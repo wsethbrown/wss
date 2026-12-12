@@ -22,7 +22,7 @@
             Society name <span class="text-ink">*</span>
           <% end %>
           <%= form.text_field :name,
-              class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-ink/30",
+              class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-ink/30",
               placeholder: "e.g., Single Malt Enthusiasts, Urban Whiskey Club" %>
           <p class="mt-1 text-sm text-mute">Choose a memorable name that reflects your community's personality and focus.</p>
         </div>
@@ -31,7 +31,7 @@
         <div>
           <%= form.label :description, "Short description", class: "block text-sm font-medium text-ink mb-2" %>
           <%= form.text_area :description, rows: 2,
-              class: "w-full resize-none rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-ink/30",
+              class: "w-full resize-none rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-ink/30",
               placeholder: "One or two sentences that introduce the society." %>
           <p class="mt-1 text-sm text-mute">Appears under the society name, on society cards, and in link previews.</p>
         </div>
@@ -40,7 +40,7 @@
         <div>
           <%= form.label :about, "About", class: "block text-sm font-medium text-ink mb-2" %>
           <%= form.text_area :about, rows: 6,
-              class: "w-full resize-none rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-ink/30",
+              class: "w-full resize-none rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-ink/30",
               placeholder: "The full story: how you gather, what you pour, what members can expect..." %>
           <p class="mt-1 text-sm text-mute">The long version, shown in the About section of your society page.</p>
         </div>
@@ -49,7 +49,7 @@
         <div>
           <%= form.label :location, class: "block text-sm font-medium text-ink mb-2" %>
           <%= form.text_field :location, data: { controller: "location-autocomplete" },
-              class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-ink/30",
+              class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-ink/30",
               placeholder: "e.g., New York, NY or Online" %>
           <p class="mt-1 text-sm text-mute">Where will your society primarily meet? This helps members find local communities.</p>
         </div>

@@ -1,9 +1,12 @@
 <%# A deck as a card: cover, title, one line of meta, price or ownership.
     Used on the homepage, the library, the deck page and the account library.
     Locals: deck (Presentation), owned (Boolean, optional),
-    loading ("lazy" or "eager", optional; eager for the first row on the library) %>
+    loading ("lazy" or "eager", optional; eager for the first row on the library),
+    heading (:h2 or :h3, optional; the title's level, :h2 where the cards sit
+    directly under the page's h1, so the outline never skips a level) %>
 <% owned = local_assigns.fetch(:owned, false) %>
 <% loading = local_assigns.fetch(:loading, "lazy") %>
+<% heading = local_assigns.fetch(:heading, :h3) %>
 <%# A deck included with membership reads as included for an active member (no purchase row). %>
 <% included = !owned && user_signed_in? && deck.included_for?(current_user) %>
 <% meta = [ deck.category.presence, deck.difficulty.presence, deck.duration_label ].compact.join(" · ") %>
@@ -17,7 +20,7 @@
       <% end %>
     </div>
     <div class="flex flex-1 flex-col px-2 pb-2 pt-4">
-      <h3 class="font-display text-xl font-semibold text-ink"><%= deck.title %></h3>
+      <%= content_tag heading, deck.title, class: "font-display text-xl font-semibold text-ink" %>
       <% if meta.present? %>
         <p class="mt-1 text-sm text-mute"><%= meta %></p>
       <% end %>

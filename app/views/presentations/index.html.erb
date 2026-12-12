@@ -38,7 +38,7 @@
       <%= form.label :search, "Search decks", class: "sr-only" %>
       <%= form.search_field :search, value: params[:search], placeholder: "Search decks...",
           data: { filter_form_target: "search", action: "input->filter-form#queue" },
-          class: "w-full rounded-2xl border border-hairline bg-white py-3 pl-12 pr-4 text-gray-900 placeholder-gray-500 focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
+          class: "w-full rounded-2xl border border-hairline bg-white py-3 pl-12 pr-4 text-gray-900 placeholder:text-mute focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
     </div>
 
     <% select_class = "min-h-11 shrink-0 rounded-2xl border border-hairline bg-white px-3.5 py-2.5 text-[15px] text-gray-900 focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/30 md:min-h-12 md:px-4 md:py-3 md:text-base" %>
@@ -121,7 +121,7 @@
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       <%# The first row (3 columns at lg) is above the fold: eager covers. %>
       <% decks.each_with_index do |deck, i| %>
-        <%= render 'presentations/deck_card', deck: deck, owned: owned_ids.include?(deck.id), loading: (i < 3 ? "eager" : "lazy") %>
+        <%= render 'presentations/deck_card', deck: deck, owned: owned_ids.include?(deck.id), loading: (i < 3 ? "eager" : "lazy"), heading: :h2 %>
       <% end %>
     </div>
     <div class="mt-12">

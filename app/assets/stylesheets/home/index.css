@@ -159,7 +159,7 @@
 
 /* Slides drawn in HTML, sized in container units so they scale like images. */
 .hx .sl { position: absolute; inset: 0; padding: 6.5cqw 7cqw; display: flex; flex-direction: column; }
-.hx .sl h4 { font-weight: 600; font-size: 6.4cqw; line-height: 1; letter-spacing: -.045em; }
+.hx .sl :is(h3, .sl-h) { color: inherit; font-weight: 600; font-size: 6.4cqw; line-height: 1; letter-spacing: -.045em; }
 .hx .sl--paper { background: #f6f4ee; color: var(--ink); }
 .hx .sl--ink { background: var(--ink); color: #f6f4ee; }
 .hx .sl--mark { background: var(--mark); color: var(--ink); }
@@ -214,7 +214,7 @@
 /* Slide four without a verdict: one real review and its palate wheel. */
 .hx .sl .review { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 40cqw; gap: 4.5cqw; }
 .hx .rv-txt { display: flex; flex-direction: column; min-width: 0; }
-.hx .rv-txt h4 { font-size: 4.8cqw; }
+.hx .rv-txt h3 { font-size: 4.8cqw; }
 .hx .rv-foot { margin-top: auto; padding-top: 2cqw; }
 .hx .rv-bottle { display: block; font-weight: 600; font-size: 4.6cqw; line-height: 1.04; letter-spacing: -.04em; color: #f6f4ee; }
 .hx .rv-quote { margin-top: 1.8cqw; font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: max(12px, 2.5cqw); line-height: 1.38; color: rgba(246, 244, 238, .82);
@@ -244,7 +244,7 @@
 @media (max-width: 599px) {
   .hx .screen--tall { aspect-ratio: 3 / 4; }
   .hx .screen--tall .where { font-size: max(12px, 2.9cqw); }
-  .hx .screen--tall .sl h4 { font-size: 7.4cqw; }
+  .hx .screen--tall .sl :is(h3, .sl-h) { font-size: 7.4cqw; }
   .hx .sl .review { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 4cqw; }
   .hx .rv-foot { margin-top: 3.5cqw; }
   .hx .rv-bottle { font-size: 6.4cqw; }
