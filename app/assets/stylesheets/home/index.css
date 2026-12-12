@@ -304,21 +304,22 @@
 @media (hover: hover) and (pointer: fine) { .hx .spot:hover .spot-img img { transform: scale(1.02); } }
 @media (min-width: 900px) { .hx .spot { grid-template-columns: 1fr 1.1fr; gap: 48px; padding: 20px 48px 20px 20px; } }
 
-/* Origin (owner-approved Option C, December 2026: panoramic spread).
-   The founding photograph spans the top of the green panel as a heavy duotone
-   band; the solid green story column and the solid warm-paper house-rules card
-   step up over its lower edge so the photograph is framed material, never
-   standing alone and never behind bare text. */
+/* Origin. The founding photograph is printed as the invite slide prints its
+   own: a heavy duotone strip across the top of an object (the warm-paper
+   house-rules card), small enough that its softness reads as print, with the
+   glasses, the year and the rules on solid ground below. The story sits beside
+   the card on the panel's green. Never a band of its own, never behind text. */
 .hx .panel { background: var(--ink); color: #f6f4ee; border-radius: 32px; overflow: hidden; box-shadow: inset 0 1px 0 rgba(246, 244, 238, .12); }
 .hx .panel h2, .hx .panel h3 { color: #f6f4ee; }
 .hx .panel p { color: rgba(246, 244, 238, .78); margin-top: 18px; }
-.hx .panel-band { margin: 0; border-radius: 0; aspect-ratio: 16 / 9; }
-.hx .panel-band img { object-position: 50% 42%; }
-.hx .panel-body { position: relative; z-index: 2; padding: 0 18px 26px; margin-top: -28px; display: grid; gap: 20px; }
-.hx .panel-story { background: var(--ink); border-radius: 22px; padding: 24px 18px 4px; }
+.hx .panel-body { padding: 30px 18px 18px; display: grid; gap: 30px; }
+.hx .panel-story { padding: 0 8px; }
 .hx .panel-story h2 { margin: 0; }
-.hx .panel-charter { background: #f6f4ee; color: var(--ink); border-radius: 22px; padding: 16px; display: grid; gap: 12px; }
-.hx .panel-charter-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 10px; border-bottom: 1px solid var(--line); }
+.hx .panel-charter { background: #f6f4ee; color: var(--ink); border-radius: 22px; overflow: hidden; padding: 0 16px 16px; display: grid; gap: 12px; }
+.hx .panel-photo { margin: 0 -16px; border-radius: 0; aspect-ratio: 2.4 / 1; }
+/* The file is already softened (IMAGE_CREDITS.md); the heavy print's extra blur is left off, as on the invite. */
+.hx .panel-photo img { object-position: 50% 44%; filter: none; transform: none; }
+.hx .panel-charter-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 4px 12px; border-bottom: 1px solid var(--line); }
 .hx .panel-glasses { display: inline-flex; align-items: center; gap: 5px; }
 .hx .panel-year { display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; color: var(--ink); background: #ffffff; border: 1px solid var(--line); border-radius: 9px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
 .hx .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; display: grid; gap: 10px; }
@@ -376,11 +377,11 @@
   .hx .tile--wide .txt { display: flex; flex-direction: column; }
   .hx .tile--wide .txt .more { margin-top: auto; padding-top: 22px; }
   .hx .tile--wide .mini { margin-top: 0; }
-  /* Panoramic origin spread: photo band across the top, story and paper charter card stepping up over its lower edge. */
-  .hx .panel-band { aspect-ratio: 3.1 / 1; }
-  .hx .panel-body { grid-template-columns: .9fr 1.1fr; gap: 36px; padding: 0 56px 52px; margin-top: -64px; align-items: start; }
-  .hx .panel-story { padding: 36px 36px 8px; margin-left: -36px; border-radius: 0 28px 0 0; }
-  .hx .panel-charter { padding: 20px; border: 5px solid var(--ink); border-radius: 26px; }
+  /* Origin: the story beside the house-rules card, the photograph across the card's top. */
+  .hx .panel-body { grid-template-columns: .9fr 1.1fr; gap: 56px; padding: 56px; align-items: center; }
+  .hx .panel-story { padding: 0; }
+  .hx .panel-charter { padding: 0 20px 20px; border-radius: 26px; }
+  .hx .panel-photo { margin: 0 -20px; aspect-ratio: 3 / 1; }
   .hx .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .hx .rules li { padding: 15px; }
   .hx .split { grid-template-columns: 5fr 7fr; gap: 64px; }
