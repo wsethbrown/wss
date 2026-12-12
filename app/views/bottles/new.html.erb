@@ -4,15 +4,31 @@
   <%= render "shared/page_header", title: "Add a bottle", back: ["The tasting record", reviews_path] %>
 
     <% if @near_matches.any? %>
-      <div class="card mb-6 p-5">
-        <p class="font-semibold text-ink">Is it one of these?</p>
-        <ul class="mt-3 space-y-2">
+      <%# "Did you mean": existing bottles the typed name could be. Choosing one
+          uses it (and remembers what was typed as another name for it);
+          saving the form again adds the new bottle anyway. %>
+      <section class="card mb-6 p-5" aria-labelledby="near-matches-heading">
+        <h2 id="near-matches-heading" class="text-xl font-semibold text-ink">Did you mean one of these?</h2>
+        <ul class="mt-3 divide-y divide-hairline">
           <% @near_matches.each do |match| %>
-            <li><%= link_to match.display_name, bottle_path(match), class: "font-medium text-ink underline underline-offset-2 hover:decoration-2" %></li>
+            <% bottle = match.bottle %>
+            <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between" data-match="<%= match.relation %>">
+              <div class="min-w-0">
+                <% if match.same? %>
+                  <p class="mb-1 text-sm font-medium text-ink">This looks like the same bottle</p>
+                <% end %>
+                <%= link_to bottle.display_name, bottle_path(bottle), class: "font-semibold text-ink underline underline-offset-2 [overflow-wrap:anywhere] hover:decoration-2" %>
+                <% meta = meta_line(bottle.style, bottle.region, (bottle.abv ? "#{number_with_precision(bottle.abv, precision: 1, strip_insignificant_zeros: true)}% ABV" : nil)) %>
+                <% if meta.present? %><p class="mt-1 text-sm text-mute"><%= meta %></p><% end %>
+              </div>
+              <%= button_to "Use this bottle", use_bottle_path(bottle),
+                    params: { typed_name: @bottle.name, typed_distillery: @bottle.distillery, return_to: @return_to }.compact_blank,
+                    class: "btn btn-secondary min-h-11 w-full cursor-pointer sm:w-auto", form: { class: "shrink-0" } %>
+            </li>
           <% end %>
         </ul>
-        <p class="mt-3 text-sm text-mute">If yours is genuinely different, save again and it'll go through.</p>
-      </div>
+        <p class="border-t border-hairline pt-4 text-sm text-mute">If yours is genuinely different, save again and it'll go through.</p>
+      </section>
     <% end %>
 
     <%= form_with model: @bottle, class: "card space-y-5 p-6" do |form| %>

@@ -238,6 +238,8 @@ Rails.application.routes.draw do
   # Bottles
   resources :bottles, only: [ :show, :new, :create ], param: :id do
     collection { get :search }
+    # "Did you mean" answered yes: pick this bottle instead of adding a new one.
+    member { post :use }
     resources :reviews, only: [ :new, :create ], module: :bottles
     resources :edits, only: [ :new, :create ], module: :bottles
     # A society's verdict on this bottle: every individual card behind the

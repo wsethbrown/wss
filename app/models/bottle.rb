@@ -131,8 +131,10 @@ class Bottle < ApplicationRecord
   end
 
   # Bottles that belong on the public tasting record: everything a member
-  # added, and any imported bottle once it has a review. Needs .with_score.
-  scope :on_the_record, -> { where("bottles.source IS NULL OR agg.reviewers > 0") }
+  # added, and any imported bottle once it has a review.
+  scope :on_the_record, -> {
+    where("bottles.source IS NULL OR EXISTS (SELECT 1 FROM reviews WHERE reviews.bottle_id = bottles.id)")
+  }
 
   # Aggregate columns (avg_rating, reviewers) computed in SQL with the SAME
   # latest-per-user semantics as #average_rating, one query for a whole page
