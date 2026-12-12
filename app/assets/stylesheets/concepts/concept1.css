@@ -28,7 +28,6 @@
 @media (min-width: 900px) { .c1 .wrap { padding: 0 36px; } }
 
 .c1 h1, .c1 h2, .c1 h3 { font-weight: 600; color: var(--ink); text-wrap: balance; }
-.c1 h1 em, .c1 h2 em { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.03em; }
 
 /* Buttons */
 .c1 .btn-k {
@@ -138,7 +137,7 @@
 .c1-demo-title { font-weight: 600; font-size: 5.6cqw; line-height: .98; letter-spacing: -.045em; }
 .c1-demo-rule { width: 6cqw; height: .45cqw; border-radius: 99px; background: var(--mark); margin: 2.4cqw 0; }
 .c1-demo-slide--orange .c1-demo-rule { background: var(--ink); }
-.c1-demo-sub { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: 2.55cqw; line-height: 1.38; opacity: .88; max-width: 24em; }
+.c1-demo-sub { font-family: "Source Serif 4", Georgia, serif; font-size: 2.55cqw; line-height: 1.38; opacity: .88; max-width: 24em; }
 .c1-demo-meta { position: absolute; left: 6.5cqw; bottom: 4cqw; font-size: 1.55cqw; opacity: .55; letter-spacing: .01em; }
 .c1-demo-photo {
   position: relative; width: 100%; height: 100%; max-height: 44cqw;
@@ -377,7 +376,7 @@
 }
 .c1-room-badge { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mark-soft); }
 .c1-room-bottle { font-size: clamp(1.6rem, 2.8vw, 2.5rem); font-weight: 600; letter-spacing: -.04em; color: #f6f4ee; line-height: 1.04; margin-top: 8px; }
-.c1-room-note { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: 17px; color: rgba(246, 244, 238, .82); margin-top: 12px; line-height: 1.45; }
+.c1-room-note { font-family: "Source Serif 4", Georgia, serif; font-size: 17px; color: rgba(246, 244, 238, .82); margin-top: 12px; line-height: 1.45; }
 .c1-room-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 .c1-room-chip { font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 10px; background: rgba(246, 244, 238, .08); color: #f6f4ee; border: 1px solid rgba(246, 244, 238, .12); font-variant-numeric: tabular-nums; }
 .c1-room-visual {
