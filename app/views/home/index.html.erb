@@ -117,7 +117,7 @@
         </div>
       </div>
       <div class="face f3">
-        <%# The one photograph on this page (owner-supplied, AI-generated; see
+        <%# The first of the page's two photographs (owner-supplied, AI-generated; see
             docs/redesign/IMAGE_CREDITS.md). Same band in both invite states. %>
         <% gathering_photo = capture do %><%= render "shared/duotone", src: "photos/tasting-night-living-room.jpg", css: "invite-photo", width: 1280, height: 512,
               alt: "Five friends at a whiskey tasting in a lamp-lit living room. One stands by the TV with a glass raised, presenting, and four listen from the sofas, laughing, with glasses in hand." %><% end %>
@@ -341,6 +341,12 @@
           <p class="lede">The first Whiskey Share Society started as a circle of friends in 2019. Each month one of us drew a topic, did the research, bought the bottles, and told its story over a deck of slides and a glass of whiskey.</p>
           <div class="acts"><%= link_to "Find your society", societies_path, class: "btn2 btn2--light" %></div>
         </div>
+        <%# The founding circle (owner-supplied, AI-generated; see
+            docs/redesign/IMAGE_CREDITS.md), in the heavy two-ink duotone so no
+            face is recognizable. Beside the words on a wide screen, between
+            the words and the rules on a phone; never behind text. %>
+        <%= render "shared/duotone", src: "photos/founding-circle.jpg", css: "duotone--heavy panel-photo", width: 1120, height: 630,
+              alt: "Six friends around a kitchen table under a pendant lamp, with three bottles and tasting glasses between them. One is mid-story, one is laughing, and the others listen." %>
         <ol class="rules" aria-label="House rules" data-appear-target="item">
           <% rules.each do |rule| %><li><%= rule %></li><% end %>
         </ol>

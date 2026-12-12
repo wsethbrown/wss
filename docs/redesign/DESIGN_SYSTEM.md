@@ -112,8 +112,10 @@ Rules:
   the half-step star control in review forms is an input and stays.
 - **Photograph**: only through `shared/_duotone`, which prints a greyscale image in bottle green
   and cream. Public-domain or owner-supplied images, or free-licence stock (Unsplash, Pexels)
-  credited in `IMAGE_CREDITS.md` with the owner's approval of each photo; at most one per view,
-  never behind text. Photographs of people use the heavy variant (`duotone--heavy`: light in
+  credited in `IMAGE_CREDITS.md` with the owner's approval of each photo; at most one per
+  screenful, never behind text (the owner asked for more photographs in December 2026; the
+  homepage carries two, the invite's and the founding panel's, a long scroll apart). A society
+  with no banner of its own shows the default photograph in the banner's frame. Photographs of people use the heavy variant (`duotone--heavy`: light in
   orange, shadows in ink, softened by a 1.5px blur), which keeps faces unrecognisable. Sources and licences are listed in `IMAGE_CREDITS.md`.
 - **Primary button**: `btn btn-primary` (green, white text, 16px radius). One per view.
 - **Secondary button**: `btn btn-secondary` (white, hairline).
