@@ -868,4 +868,40 @@ class HomeStoryFrameSystemTest < ApplicationSystemTestCase
   ensure
     page.driver.browser.manage.window.resize_to(1400, 1400)
   end
+
+  # Issue #53: the page carries nav-height scroll-padding-top in CSS so anchors
+  # and keyboard focus clear the floating nav even when the story frame is not
+  # live (small/landscape phone) or on desktop.
+  test "without the live phone band, #pricing on a short phone and keyboard focus on desktop both clear the nav" do
+    # 1. Phone in landscape (frame falls back to static faces): /#pricing clears the nav.
+    page.driver.browser.manage.window.resize_to(844, 390)
+    visit "#{root_path}#pricing"
+    wait_for_frame_connected
+    refute frame_state["live"], "landscape phone shows the static faces"
+    short = run_async(<<~JS)
+      const sf = window.__sf;
+      let last = -1, same = 0;
+      await sf.until(() => { same = scrollY === last ? same + 1 : 0; last = scrollY; return same > 8; });
+      const nav = Math.round(document.querySelector("body > nav, nav.fixed").getBoundingClientRect().bottom);
+      return { nav, heading: sf.at("#pricing h2"), padding: getComputedStyle(document.documentElement).scrollPaddingTop };
+    JS
+    assert_operator short["heading"], :>=, short["nav"], "static phone #pricing heading clears the nav: #{short}"
+
+    # 2. Desktop: focusing a link scrolled off the top scrolls it clear below the nav.
+    visit_at(1440, 900)
+    focused = run_async(<<~JS)
+      const sf = window.__sf;
+      const link = document.querySelector(".panel .btn2");
+      scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+      await sf.frames(3);
+      link.focus();
+      let last = -1, same = 0;
+      await sf.until(() => { same = scrollY === last ? same + 1 : 0; last = scrollY; return same > 8; });
+      const nav = Math.round(document.querySelector("body > nav, nav.fixed").getBoundingClientRect().bottom);
+      return { nav, top: Math.round(link.getBoundingClientRect().top), padding: getComputedStyle(document.documentElement).scrollPaddingTop };
+    JS
+    assert_operator focused["top"], :>=, focused["nav"], "desktop focused link clears the nav: #{focused}"
+  ensure
+    page.driver.browser.manage.window.resize_to(1400, 1400)
+  end
 end

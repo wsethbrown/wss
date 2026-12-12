@@ -26,7 +26,7 @@ address, no customer data and no email addresses. Keep it that way.
 14. Deploying, updating and rolling back
 15. Secrets
 16. Backups, restore and disaster recovery
-17. Open design item: the founding photograph
+17. Settled design item: the founding photograph
 18. Open issues, owner decisions and backlog
 19. Known traps
 20. Where everything is written down
@@ -158,21 +158,18 @@ GitHub: `wsethbrown/wss`, public, default branch `main`.
 
 ```
 main                               last updated 20 November 2026
- └─ claude/sleepy-thompson-wfneis   146 commits ahead of main. The main working branch.
-     │                              Draft pull request 39 into main.
-     └─ explore/two-concepts        14 commits ahead. Homepage concept studies plus December
-         │                          design fixes. (On the owner's Mac this branch is checked
-         │                          out under the local name concept4-work.)
-         └─ claude/eager-knuth-1l6uxa   Draft pull request 59 into explore/two-concepts.
+ └─ claude/sleepy-thompson-wfneis   146 commits ahead of main (draft pull request 39).
+     └─ explore/two-concepts        Contains all of the above plus the December homepage
+                                    work. Pull request 60 into main, open, ready for review.
 ```
 
-- **Pull request 59** (draft, all six CI checks green): two design-checker fixes, a Brakeman
-  fix in `HomeController#concept`, nine link arrows made into proper `with_arrow` spans, the
-  `duotone--crisp` photograph variant, a re-cut founding photograph, and this document.
-  One small copy change in it awaits the owner: on the concept 2 bourbon slide the proof
-  ladder's arrows became commas.
-- **Pull request 39** (draft): the whole November and December program, waiting to merge
-  into `main`.
+- **Pull request 60** is the release candidate: everything since 20 November. Once it is
+  merged, `main` is the branch to deploy and pull request 39 can be closed (60 contains it).
+- The four homepage concept studies (`/concepts/1` to `/concepts/4`) were removed from the
+  code on 12 December 2026 at the owner's instruction. They must not reach the live site.
+- Pull request 59 was closed without merging. Its still-useful fixes were carried onto
+  `explore/two-concepts` separately; its photograph changes were dropped.
+- This document lives on `claude/eager-knuth-1l6uxa` until someone merges it.
 - Eleven Dependabot pull requests are open and untouched.
 - **What production is running is not recorded here.** The site answered 200 on its health
   check on 12 December 2026. To see the deployed version, the owner runs
@@ -212,7 +209,7 @@ A conventional Rails monolith. No separate frontend app, no API clients, no micr
   `DeckImportJob`, `DeckSlideRenderJob`, `EventNotificationJob`, `EventReminderJob`.
 - `app/javascript/controllers/` about 35 Stimulus controllers. The large ones:
   `story_frame_controller.js`, `story_glass_controller.js`, `appear_controller.js`,
-  `concept_*_controller.js`, `slide_viewer_controller.js`.
+  `slide_viewer_controller.js`.
 - `tools/decks/` Python tools that build a deck package outside the app.
 
 **Tables** (application ones): users, societies, society_memberships, society_invitations,
@@ -396,10 +393,9 @@ short for the frame. All of it runs on real data with documented fallbacks. Read
 section of `DESIGN_SYSTEM.md` in full before touching it; the rules there (hysteresis,
 reduced motion, phone thresholds, what is left out of the band on phones) each answer a bug.
 
-**Homepage concept studies** live at `/concepts/1` through `/concepts/4` (templates
-`home/concept_N.html.erb`, controllers `concept_*_controller.js`). They are alternatives the
-owner is weighing, using the live homepage's data. Concept 4 is "The Theatre of the Pour".
-The owner has not chosen between them and the current homepage; ask before investing in any.
+**Homepage concept studies** once lived at `/concepts/1` through `/concepts/4`. The owner
+had them removed on 12 December 2026. Do not bring them back; the git history has them
+(commit "Remove the four homepage concept studies").
 
 ## 11. Local development
 
@@ -565,36 +561,17 @@ Rules:
 - Keep the Docker base image on `-slim-bookworm` (`Dockerfile`): its `pg_dump` matches
   Postgres 15. A newer client may produce dumps the server cannot restore.
 
-## 17. Open design item: the founding photograph
+## 17. Settled design item: the founding photograph
 
-**State.** The homepage's founding panel shows `photos/founding-circle.jpg` (an
-owner-supplied, generated picture of friends around a table) as a standalone photograph in
-the green panel. In pull request 59 it was re-cut for contrast and printed sharp
-(`duotone--heavy duotone--crisp panel-photo`).
+The founding panel first showed its photograph as a standalone picture. The owner rejected
+that: "I don't think that image should be a standalone image." The invite card's photograph
+works "because it's overlaid with other things".
 
-**The owner's verdict: that is not what was asked for.** In their words: "I don't think that
-image should be a standalone image." Compared with the invite card earlier on the page, the
-owner said the invite's photograph works "because it's overlaid with other things", and that
-the founding image needs to be treated the same way.
-
-**What that means.** On the invite card the photograph is one band inside a designed object:
-it sits under and beside a date, a title, a tag, a place, a row of guests' glasses and a
-going count. The picture is material, not the subject. The founding photograph is the
-opposite: a bare picture asked to be the focal point. Making it sharper did not answer the
-objection; the objection is to the picture standing alone.
-
-**What to do.** Compose the founding photograph into an object, with real content laid over
-or around it, the way `home/_story_frame` and the invite's static face do. Candidates, all
-built from things the site already has (no new copy without approval): the origin story's
-own words; a real artifact from the ritual such as a deck's first slide, a pour list or a
-scorecard; a row of glasses from `shared/_glass`. Show the owner two or three options as
-screenshots at 1280px and 390px before building any of them out. Constraints: at most one
-`.panel-ink` per view, photographs only through `shared/_duotone`, never text laid directly
-on a photograph without a surface under it, and credit changes go in `IMAGE_CREDITS.md`.
-
-Files: `app/views/home/index.html.erb` (the section before `#pricing`),
-`app/assets/stylesheets/home/index.css` (`.panel-photo`),
-`test/integration/owner_photos_test.rb` (asserts the current classes and will need updating).
+It is now a panoramic photo band with the origin story and a house-rules card overlapping
+it (owner-approved, on `explore/two-concepts`). The lesson stands for any future photograph:
+a picture is material inside a designed object, with real content over or beside it, never
+a bare focal point. An attempt to fix the first version by making it sharper missed the
+point and was dropped.
 
 ## 18. Open issues, owner decisions and backlog
 
@@ -620,9 +597,6 @@ Files: `app/views/home/index.html.erb` (the section before `#pricing`),
 | 40 | Homepage: rotate the top three selling decks as featured when none is featured |
 
 **Waiting on the owner**
-- The founding photograph (section 17).
-- Which homepage: the current one or one of the four concepts.
-- The concept 2 bourbon slide: arrows or commas in the proof ladder.
 - Account deletion: the decisions listed in `ACCOUNT_DELETION.md`.
 - Whether to keep or remove the unused `SocietyApplication` model (self-serve requests to
   join a private society).
@@ -632,7 +606,7 @@ Files: `app/views/home/index.html.erb` (the section before `#pricing`),
 - Whether paused members keep access; whether non-members may RSVP to public events
   (a constant in `Event` flips it).
 - Enforcing the Content Security Policy (it is report-only; `CSP_REPORT_ONLY.md`).
-- The operations gaps in section 13, and merging pull request 39 into `main`.
+- The operations gaps in section 13, and merging pull request 60 into `main`.
 
 **Backlog and decided-not-to-build.** `.claude/skills/wss-backlog/SKILL.md` is the register:
 cost watches (Maps, mail), real deck uploads, review-system leftovers, and features the

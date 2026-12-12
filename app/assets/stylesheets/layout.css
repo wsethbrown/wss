@@ -4,6 +4,12 @@
    with the request's nonce, and a Turbo Drive visit parses each page under
    the policy of the page it came from (issue #46,
    docs/redesign/CSP_REPORT_ONLY.md). */
+/* Clear the floating nav (top: 12px, height ~56px) for in-page anchor landings
+   and keyboard focus, including when the homepage story frame is not live
+   (small/landscape phones, desktop, or no JS; issue #53). */
+html {
+  scroll-padding-top: 84px;
+}
 /* Smooth-scroll in-page anchors (e.g. hero "See how it works", deck
    "Read the story"), but not for users who prefer reduced motion. */
 @media (prefers-reduced-motion: no-preference) {

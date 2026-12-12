@@ -211,6 +211,7 @@ This prevents context loss! Update this file IMMEDIATELY when creating important
 
 ### Key Documentation References
 - **docs/GEMINI_HANDOFF.md** - Complete handoff (December 2026): purpose, design, architecture, hosting, deploy controls, open work; `GEMINI.md` points to it
+- **docs/DEPLOY_HANDOFF.md** - Brief for a local session on the owner's Mac that puts the December 2026 release live
 - **@docs/redesign/DESIGN_SYSTEM.md** - The 2026 design system: surfaces, colour, type, components, rejected directions
 - **@docs/redesign/ARCHITECTURE_REVIEW.md** - November 2026 architecture and backend review, findings by severity
 - **@docs/redesign/TASKS.md** - The redesign and backend task list with acceptance criteria and test plans
