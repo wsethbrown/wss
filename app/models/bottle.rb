@@ -5,6 +5,10 @@ class Bottle < ApplicationRecord
   has_many :presentations, through: :presentation_bottles
   has_many :reviews, dependent: :destroy
   has_many :bottle_edits, dependent: :destroy
+  # Other names this bottle is known by (see BottleAlias). Matching only.
+  has_many :aliases, class_name: "BottleAlias", dependent: :destroy
+  # Slugs of bottles merged into this one; their old URLs redirect here.
+  has_many :slug_redirects, class_name: "BottleSlugRedirect", dependent: :destroy
 
   # :thumb is the square crop for list rows. :portrait is for identity bands —
   # a bottle is tall, and a square crop of a phone snapshot spends most of the
@@ -26,16 +30,109 @@ class Bottle < ApplicationRecord
   validate :pinned_label_image_is_valid
 
   before_validation :generate_slug, on: :create
+  before_save :set_name_key
 
   # Public URLs use the slug ("/bottles/eagle-rare-10-buffalo-trace").
   def to_param = slug
 
-  def self.search(term)
-    return none if term.blank? # '%%' would match every bottle
+  # ---- Finding a bottle by what someone typed -------------------------------
+  #
+  # Word-based, not substring: "bardstown silver oak" finds "Bardstown Bourbon
+  # Company Collaborative Series Silver Oak". Names are compared through their
+  # keys (Bottles::NameKey), against the bottle's own key and every alias.
 
-    q = "%#{sanitize_sql_like(term.to_s.strip)}%"
-    where("bottles.name ILIKE :q OR bottles.distillery ILIKE :q", q: q)
+  # One ranked candidate. relation is :same, :likely or :similar (see
+  # Bottles::NameKey.compare); conflict says why a variant is only similar.
+  Match = Struct.new(:bottle, :score, :relation, :conflict, :matched_key, keyword_init: true) do
+    def same? = relation == :same
+    def likely? = relation == :likely
   end
+
+  # Lowest score an as-you-type search result may have.
+  SEARCH_MIN_SCORE = 0.45
+  # How many keys the SQL step hands to the scorer.
+  MATCH_POOL = 200
+
+  # Ranked candidates for a typed name, best first. Two queries however many
+  # bottles match: one for candidate keys, one for the bottles.
+  #
+  # search: true is the as-you-type mode: a typed word may be the start of a
+  # word, and anything scoring SEARCH_MIN_SCORE or better is returned.
+  # Otherwise (the duplicate check) only :same, :likely and :similar
+  # candidates come back.
+  def self.match(term, distillery: nil, limit: 5, search: false, except: nil)
+    keys = [ Bottles::NameKey.key(term), Bottles::NameKey.key(term, distillery) ].uniq.reject(&:blank?)
+    return [] if keys.empty?
+
+    best = {}
+    candidate_keys(keys.last).each do |bottle_id, candidate_key, similarity|
+      next if except && bottle_id == except.id
+
+      keys.each do |typed|
+        result = Bottles::NameKey.compare(typed, candidate_key, similarity: similarity, prefix: search)
+        next if search ? result.score < SEARCH_MIN_SCORE : result.relation == :different
+        next if best[bottle_id] && best[bottle_id][0].score >= result.score
+
+        best[bottle_id] = [ result, candidate_key ]
+      end
+    end
+
+    top = best.sort_by { |bottle_id, (result, _)| [ -result.score, bottle_id ] }.first(limit)
+    bottles = where(id: top.map(&:first)).index_by(&:id)
+    top.filter_map do |bottle_id, (result, candidate_key)|
+      bottle = bottles[bottle_id] or next
+      Match.new(bottle: bottle, score: result.score, relation: result.relation,
+                conflict: result.conflict, matched_key: candidate_key)
+    end
+  end
+
+  # [bottle_id, key, word_similarity] rows worth scoring: a key that contains
+  # one of the typed words, or is trigram-close to the whole typed key (typos).
+  # A bottle offers its full key (name + distillery), its name alone, and each
+  # alias. Both tables are read through their trigram indexes.
+  def self.candidate_keys(typed_key)
+    words = typed_key.split.uniq.first(8)
+    return [] if words.empty?
+
+    binds = { key: typed_key }
+    likes = words.each_with_index.map do |word, i|
+      binds[:"w#{i}"] = "%#{sanitize_sql_like(word)}%"
+      "k LIKE :w#{i}"
+    end
+    hits = likes.map { |like| "(CASE WHEN #{like} THEN 1 ELSE 0 END)" }.join(" + ")
+    filter = "(#{likes.join(' OR ')} OR :key <% k)"
+    sql = <<~SQL
+      SELECT bottle_id, name, k, word_similarity(:key, k) AS similarity, #{hits} AS hits
+      FROM (
+        SELECT id AS bottle_id, name, name_key AS k FROM bottles
+        UNION ALL
+        SELECT bottle_id, NULL, normalized FROM bottle_aliases
+      ) keys
+      WHERE #{filter}
+      ORDER BY hits DESC, similarity DESC
+      LIMIT #{MATCH_POOL}
+    SQL
+    connection.select_rows(sanitize_sql_array([ sql, binds ]), "Bottle match").flat_map do |bottle_id, name, key, similarity, _|
+      rows = [ [ bottle_id, key, similarity.to_f ] ]
+      # The name without its distillery, so "Eagle Rare 10" is the same bottle
+      # as "Eagle Rare 10" from Buffalo Trace.
+      name_only = name && Bottles::NameKey.key(name)
+      rows << [ bottle_id, name_only, nil ] if name_only.present? && name_only != key
+      rows
+    end
+  end
+
+  # The matcher as a relation, for pages that sort and paginate their own way
+  # (/reviews). Same finder as the autocomplete.
+  def self.search(term)
+    return none if term.blank?
+
+    where(id: match(term, limit: MATCH_POOL, search: true).map { |m| m.bottle.id })
+  end
+
+  # Bottles that belong on the public tasting record: everything a member
+  # added, and any imported bottle once it has a review. Needs .with_score.
+  scope :on_the_record, -> { where("bottles.source IS NULL OR agg.reviewers > 0") }
 
   # Aggregate columns (avg_rating, reviewers) computed in SQL with the SAME
   # latest-per-user semantics as #average_rating, one query for a whole page
@@ -273,7 +370,11 @@ class Bottle < ApplicationRecord
     base = [ name, distillery ].compact_blank.join(" ").parameterize
     candidate = base
     n = 1
-    candidate = "#{base}-#{n += 1}" while Bottle.exists?(slug: candidate)
+    candidate = "#{base}-#{n += 1}" while Bottle.exists?(slug: candidate) || BottleSlugRedirect.exists?(slug: candidate)
     self.slug = candidate
+  end
+
+  def set_name_key
+    self.name_key = Bottles::NameKey.key(name, distillery)
   end
 end

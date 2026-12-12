@@ -10,9 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+  enable_extension "pg_trgm"
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
@@ -59,6 +60,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.index ["user_id"], name: "index_activity_logs_on_user_id"
   end
 
+  create_table "bottle_aliases", force: :cascade do |t|
+    t.bigint "bottle_id", null: false
+    t.string "name", null: false
+    t.string "normalized", null: false
+    t.string "source", default: "admin", null: false
+    t.bigint "created_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["bottle_id", "normalized"], name: "index_bottle_aliases_on_bottle_id_and_normalized", unique: true
+    t.index ["bottle_id"], name: "index_bottle_aliases_on_bottle_id"
+    t.index ["created_by_id"], name: "index_bottle_aliases_on_created_by_id"
+    t.index ["normalized"], name: "index_bottle_aliases_on_normalized_trgm", opclass: :gin_trgm_ops, using: :gin
+  end
+
   create_table "bottle_edits", force: :cascade do |t|
     t.bigint "bottle_id", null: false
     t.bigint "user_id", null: false
@@ -76,6 +91,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.index ["user_id"], name: "index_bottle_edits_on_user_id"
   end
 
+  create_table "bottle_slug_redirects", force: :cascade do |t|
+    t.string "slug", null: false
+    t.bigint "bottle_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["bottle_id"], name: "index_bottle_slug_redirects_on_bottle_id"
+    t.index ["slug"], name: "index_bottle_slug_redirects_on_slug", unique: true
+  end
+
   create_table "bottles", force: :cascade do |t|
     t.string "name", null: false
     t.string "distillery"
@@ -86,9 +110,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.bigint "created_by_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "name_key", default: "", null: false
+    t.string "source"
     t.index "lower((name)::text), lower((COALESCE(distillery, ''::character varying))::text)", name: "index_bottles_on_lower_name_distillery"
     t.index ["created_by_id"], name: "index_bottles_on_created_by_id"
+    t.index ["name_key"], name: "index_bottles_on_name_key_trgm", opclass: :gin_trgm_ops, using: :gin
     t.index ["slug"], name: "index_bottles_on_slug", unique: true
+    t.index ["source"], name: "index_bottles_on_source"
   end
 
   create_table "credit_transactions", force: :cascade do |t|
@@ -658,9 +686,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "activity_logs", "users"
+  add_foreign_key "bottle_aliases", "bottles"
+  add_foreign_key "bottle_aliases", "users", column: "created_by_id", on_delete: :nullify
   add_foreign_key "bottle_edits", "bottles"
   add_foreign_key "bottle_edits", "users"
   add_foreign_key "bottle_edits", "users", column: "applied_by_id"
+  add_foreign_key "bottle_slug_redirects", "bottles"
   add_foreign_key "bottles", "users", column: "created_by_id"
   add_foreign_key "credit_transactions", "presentations"
   add_foreign_key "credit_transactions", "users"
