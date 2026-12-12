@@ -19,15 +19,17 @@ class OwnerPhotosTest < ActionDispatch::IntegrationTest
     [ figure, img ]
   end
 
-  test "the homepage's founding panel carries the circle as a panoramic band overlapped by the story and charter card" do
+  test "the homepage's founding panel prints the circle as the top of the house-rules card, as the invite prints its photograph" do
     get root_path
     assert_response :success
     _, img = heavy_photo(".panel", "founding-circle")
     assert_equal "lazy", img["loading"]
     assert_match(/friends/i, img["alt"])
-    # The photograph is a direct top band of the panel, never holding text;
-    # the story block and warm-paper charter card overlap its lower edge.
-    assert_select ".panel > figure.duotone.panel-band", 1
+    # The photograph is the top strip of the house-rules card (the invite
+    # slide's arrangement), never a band of its own across the panel and
+    # never holding text; the glasses, the year and the rules sit below it.
+    assert_select ".panel > figure.duotone", 0
+    assert_select ".panel .panel-charter > figure.duotone.panel-photo:first-child", 1
     assert_select ".panel .panel-story h2", text: /Born from a\s+real society\./
     assert_select ".panel .panel-charter .panel-glasses svg[data-glass]", 6
     assert_select ".panel .panel-charter .panel-year", text: "2019"
