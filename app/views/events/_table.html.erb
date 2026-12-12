@@ -14,7 +14,7 @@
   unanswered = (event.unanswered_count if user_signed_in? && event.society.has_member?(current_user))
   levels, more = table_seat_levels(yes: yes, maybe: maybe, unanswered: unanswered)
   line = [ ("#{yes} going" if yes.positive?), ("#{maybe} maybe" if maybe.positive?),
-           ("#{unanswered} unanswered" if unanswered.to_i.positive?) ].compact.join(" · ")
+           ("#{unanswered} unanswered" if unanswered.to_i.positive?) ].compact.join(", ")
 %>
 <% if levels.any? %>
   <%# data-repour: when an RSVP stream replaces this, each changed glass moves

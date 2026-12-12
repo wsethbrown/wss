@@ -2,6 +2,6 @@
 
 <div class="mx-auto max-w-xl">
   <%= render "shared/page_header", title: "Your pour: #{@bottle.display_name}",
-             lede: "#{@event.title} · #{@event.society.name}" %>
+             lede: "#{@event.title}, #{@event.society.name}" %>
   <%= render "reviews/form", review: @review, url: event_reviews_path(@event, bottle_id: @bottle.to_param) %>
 </div>

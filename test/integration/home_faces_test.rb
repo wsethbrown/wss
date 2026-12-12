@@ -22,11 +22,13 @@ class HomeFacesTest < ActionDispatch::IntegrationTest
       assert_equal "512", img["height"]
     end
     assert_select ".f3 .invite-body figure", count: 0
-    # One photograph per view: the face's, and the story frame's copy of it,
-    # which is presentational (no alt) and shown only when the face is not.
+    # The invite's photograph appears as the face's, and as the story frame's
+    # copy of it, which is presentational (no alt) and shown only when the face
+    # is not. The page's other photograph is the founding panel's.
     assert_select ".face figure.duotone", count: 1
     assert_select ".mm[aria-hidden=true] figure.duotone img[alt='']", count: 1
-    assert_select "figure.duotone", count: 2
+    assert_select ".panel figure.duotone", count: 1
+    assert_select "figure.duotone", count: 3
   end
 
   test "the sample invite shares its face with the gathering photograph" do
@@ -86,7 +88,7 @@ class HomeFacesTest < ActionDispatch::IntegrationTest
     event.update_columns(time_zone: "Eastern Time (US & Canada)", start_time: start, end_time: start + 2.hours)
     get root_path
     assert_response :success
-    assert_select ".f3 .sl .top", text: "Fri · 7:30 pm EST"
+    assert_select ".f3 .sl .top", text: "Fri, 7:30 pm EST"
     assert_select ".f3 .sl .date", text: "Jan 15"
   end
 

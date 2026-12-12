@@ -26,10 +26,10 @@
                 <%= link_to event.title, society_event_path(event.society, event),
                       class: "text-lg font-semibold text-ink [overflow-wrap:anywhere] hover:underline hover:decoration-hairline hover:underline-offset-4" %>
                 <p class="mt-1 text-sm text-gray-900 tabular-nums">
-                  <time datetime="<%= event.start_time.iso8601 %>"><%= local.strftime("%A, %B %-d") %> · <%= local.strftime("%-l:%M %p %Z") %></time>
+                  <time datetime="<%= event.start_time.iso8601 %>"><%= local.strftime("%A, %B %-d") %> at <%= local.strftime("%-l:%M %p %Z") %></time>
                 </p>
                 <p class="mt-0.5 text-sm text-mute [overflow-wrap:anywhere]">
-                  <%= event.society.name %><% if event.location.present? %> · <%= event.location %><% end %>
+                  <%= event.society.name %><% if event.location.present? %>, <%= event.location %><% end %>
                 </p>
               </div>
               <div class="shrink-0">
@@ -73,7 +73,7 @@
                       class: "flex min-h-11 items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-whiskey-50 sm:px-6" do %>
                   <span class="min-w-0">
                     <span class="block font-semibold text-ink [overflow-wrap:anywhere]"><%= event.title %></span>
-                    <span class="block text-sm text-mute tabular-nums"><%= event.start_time.in_time_zone.strftime("%a, %b %-d · %-l:%M %p %Z") %></span>
+                    <span class="block text-sm text-mute tabular-nums"><%= event.start_time.in_time_zone.strftime("%a, %b %-d at %-l:%M %p %Z") %></span>
                   </span>
                   <span class="shrink-0 text-sm font-semibold text-ink">Coming along? <span class="arrow" aria-hidden="true">→</span></span>
                 <% end %>

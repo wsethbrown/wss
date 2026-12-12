@@ -38,7 +38,7 @@ class DeckPackageImportTest < ActiveSupport::TestCase
     assert_equal [ "A Rye", "A Bourbon" ], pours.map(&:title)
     assert_equal "Somewhere, Kentucky", pours.first.origin
     assert_equal "Straight rye", pours.first.style
-    assert_equal "Pour 1 · 100 proof", pours.first.label
+    assert_equal "Pour 1, 100 proof", pours.first.label
     assert_equal %w[history rye], deck.tags.map(&:name).sort
   end
 

@@ -26,7 +26,7 @@ class Admin::PresentationPreviewTest < ActionDispatch::IntegrationTest
     )
     assert_response :success
     assert_select "h1", text: "Typed Title"
-    assert_select "header p", text: "Cocktails · Beginner · 45 min"
+    assert_select "header p", text: "Cocktails, beginner, 45 min"
     assert_select "header p", text: "A typed pitch."
     assert_select "ol h3", text: "A typed takeaway"
     assert_select "#deck-story h2", text: "A taste of the writing"

@@ -25,6 +25,10 @@ solid panel per view; the logo orange (`mark`) only as a small mark. Instrument 
 headings and UI, Source Serif 4 for long reads only. Headings are one upright face: a page
 heading's `<em>` turning phrase looks the same as the rest of the heading: never italic, never serif, no lighter weight
 (one base rule in `application.css`). Every visual is real product data. Sentence case, no small-caps eyebrows.
+Meta lines are joined with commas through `DesignHelper#meta_line`, never a middle dot
+("Bourbon, beginner, 45 min"; `test/integration/no_middle_dots_test.rb` guards it; the admin
+panel and the footer tagline are the exceptions). Photographs go through `shared/_duotone`,
+at most one per screenful.
 
 ## Traps (each cost hours)
 1. **`whiskey-*` is green now.** The scale kept its name; 50-200 are paper and hairlines,

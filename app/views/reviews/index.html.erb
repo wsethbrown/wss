@@ -50,7 +50,7 @@
             <div class="min-w-0">
               <h2 class="truncate text-base font-semibold text-ink"><%= bottle.name %></h2>
               <p class="mt-0.5 truncate text-sm text-mute">
-                <%= [[bottle.style, bottle.region].compact_blank.join(" · ").presence, bottle.distillery.presence].compact.join(" · ") %>
+                <%= meta_line(bottle.style, bottle.region, bottle.distillery) %>
               </p>
             </div>
           </div>
@@ -76,7 +76,7 @@
               <span class="min-w-0">
                 <span class="block truncate font-semibold text-ink"><%= society.name %></span>
                 <span class="block truncate text-sm text-mute">
-                  <%= [society.location.presence, pluralize(society.members.count, "member")].compact.join(" · ") %>
+                  <%= meta_line(society.location, pluralize(society.members.count, "member")) %>
                 </span>
               </span>
               <% if society.is_private? %>
@@ -103,7 +103,7 @@
       </div>
 
       <% if @feed == "nights" %>
-        <h2 class="mb-2 font-display text-2xl font-semibold text-ink sm:text-3xl" data-appear-target="item"><%= @night_society ? "Tasting nights · #{@night_society.name}" : "From society tasting nights" %></h2>
+        <h2 class="mb-2 font-display text-2xl font-semibold text-ink sm:text-3xl" data-appear-target="item"><%= @night_society ? "Tasting nights at #{@night_society.name}" : "From society tasting nights" %></h2>
         <% if @night_societies.any? %>
           <div class="mb-6 flex flex-wrap items-center gap-2">
             <% if @night_society %>

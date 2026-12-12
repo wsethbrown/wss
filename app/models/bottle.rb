@@ -87,7 +87,7 @@ class Bottle < ApplicationRecord
   end
 
   def display_name
-    [ name, distillery ].compact_blank.join(" · ")
+    [ name, distillery ].compact_blank.join(", ")
   end
 
   # Starting points for a deck's pour list, drawn from real tastings.

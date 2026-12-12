@@ -112,8 +112,10 @@ Rules:
   the half-step star control in review forms is an input and stays.
 - **Photograph**: only through `shared/_duotone`, which prints a greyscale image in bottle green
   and cream. Public-domain or owner-supplied images, or free-licence stock (Unsplash, Pexels)
-  credited in `IMAGE_CREDITS.md` with the owner's approval of each photo; at most one per view,
-  never behind text. Photographs of people use the heavy variant (`duotone--heavy`: light in
+  credited in `IMAGE_CREDITS.md` with the owner's approval of each photo; at most one per
+  screenful, never behind text (the owner asked for more photographs in December 2026; the
+  homepage carries two, the invite's and the founding panel's, a long scroll apart). A society
+  with no banner of its own shows the default photograph in the banner's frame. Photographs of people use the heavy variant (`duotone--heavy`: light in
   orange, shadows in ink, softened by a 1.5px blur), which keeps faces unrecognisable. Sources and licences are listed in `IMAGE_CREDITS.md`.
 - **Primary button**: `btn btn-primary` (green, white text, 16px radius). One per view.
 - **Secondary button**: `btn btn-secondary` (white, hairline).
@@ -134,6 +136,18 @@ Rules:
   `rounded-2xl border-hairline bg-white px-4 py-3`, focus ring `ring-2 ring-ink/30`.
   Placeholders are `mute` at full opacity from a base rule; do not add a
   `placeholder:` color utility (a lighter one falls below 4.5:1).
+- **Meta lines** (a line of attributes under a title): commas, never a middle dot (owner,
+  December 2026: "A · B · C" reads as machine-made). Join the parts with `meta_line(*parts)`
+  (`DesignHelper`), which drops blanks and holds the one separator: "Scotch Whisky,
+  intermediate, 45 min". A common word after the first item is lower case (`deck_meta_parts`,
+  `deck_price_part`); names and categories stay as stored. A place or group after a name takes
+  a comma ("Peat Freaks, Online (Zoom)"); a time after a date takes a comma or "at" ("Mon,
+  6:09 pm EST", "Monday, November 30 at 6:09 PM EST"); a count beside a label is just the
+  number in `text-mute` ("Attending 4"); two statements are two sentences. Separate spans
+  laid out with a gap carry a visually hidden comma (`sr-only`) so a screen reader pauses.
+  A name with a Century badge goes through `with_century_badge` so no space lands before the
+  comma. The dot survives only in the admin panel and the footer tagline;
+  `test/integration/no_middle_dots_test.rb` keeps it out of everything else.
 - **Empty states**: one sentence saying what will appear here and one action. No emoji.
 - **Icons**: inline SVG, 1.8 stroke, `currentColor`. No emoji as icons.
 - **Deck covers**: the deck's first rendered slide (`slide_images.order(:id).first`), else

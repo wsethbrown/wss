@@ -19,8 +19,8 @@
       <%= render "shared/score", value: @review.rating.to_f %>
     </div>
     <p class="mt-2 text-mute">
-      <%= link_to "#{@review.user.first_name} #{@review.user.last_name}", profile_path(@review.user), class: "font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink" %> <%= render "shared/century_badge", record: @review.user %> ·
-      <%= @review.created_at.strftime("%B %-d, %Y") %><% if @review.price_paid %> &middot; paid <%= number_to_currency(@review.price_paid, precision: 0) %><% end %>
+      <%= with_century_badge(link_to("#{@review.user.first_name} #{@review.user.last_name}", profile_path(@review.user), class: "font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink"), @review.user) %>,
+      <%= @review.created_at.strftime("%B %-d, %Y") %><% if @review.price_paid %>, paid <%= number_to_currency(@review.price_paid, precision: 0) %><% end %>
     </p>
   </header>
 

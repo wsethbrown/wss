@@ -109,7 +109,7 @@ class GlassPagesTest < ActionDispatch::IntegrationTest
     sign_in users(:john)
     get society_event_path(event.society, event)
     assert_equal %w[1.0 1.0 0.0], table_levels
-    assert_select "[data-role=the-table]", text: /2 going · 1 unanswered/
+    assert_select "[data-role=the-table]", text: /2 going, 1 unanswered/
   end
 
   test "a maybe is half a glass and a no is not a seat" do
@@ -194,7 +194,7 @@ class GlassPagesTest < ActionDispatch::IntegrationTest
     sign_in users(:john)
     get society_path(society)
     assert_equal %w[1.0 0.0 0.0], css_select(".panel-ink [data-role=the-table] svg").map { |s| s["data-glass"] }
-    assert_select ".panel-ink", text: /1 going · 2 unanswered/
+    assert_select ".panel-ink", text: /1 going, 2 unanswered/
   end
 
   test "review board rows show one glass and the number instead of stars" do

@@ -41,7 +41,7 @@ module StoryFrameHelper
       deck: deck,
       slide: showcase_slides.first,
       hero_title: plain(showcase ? showcase.title : "Whiskey Share Society", 44),
-      hero_meta: showcase ? [ "#{slide_count} slides", showcase.duration.presence ].compact.join(" · ") : "",
+      hero_meta: showcase ? meta_line("#{slide_count} slides", showcase.duration) : "",
       rows: rows, picked: picked, invite: invite, record: record,
       # Glasses at the table, and glasses in all (a record's pours beyond the
       # table's seats rise straight into the record).
@@ -70,22 +70,30 @@ module StoryFrameHelper
     end
     list.map do |d|
       { deck: d, title: plain(d.title, 40),
-        meta: [ d.category.presence, (d.price.to_f.zero? ? "Free" : number_to_currency(d.price)) ].compact.join(" · "),
+        meta: meta_line(d.category, deck_price_part(d, first: d.category.blank?)),
         thumb: deck_cover_attachment(d) }
     end
+  end
+
+  # The invite's line under the title: the society and the place when both fit
+  # the frame, the society alone when they do not (a cut through the pair
+  # would end "Society,..."). The static face keeps both, whole.
+  def invite_where(event)
+    both = meta_line(event.society.name, event.location)
+    both.length <= 34 ? both : plain(event.society.name, 34)
   end
 
   def invite_shape(event, guests, going)
     if event
       local = event.start_time.in_time_zone(event.effective_time_zone)
       shown = going.positive? ? guests.first(SEATS) : []
-      { sample: false, time: local.strftime("%a · %-l:%M %P %Z"), tag: nil, date: local.strftime("%b %-d"),
-        title: plain(event.title, 24), where: plain([ event.society.name, event.location.presence ].compact.join(" · "), 34),
+      { sample: false, time: local.strftime("%a, %-l:%M %P %Z"), tag: nil, date: local.strftime("%b %-d"),
+        title: plain(event.title, 24), where: invite_where(event),
         going: going.positive? ? "#{going} going" : "", glasses: [ going, SEATS ].min, initials: shown.map(&:initials) }
     else
       day = Date.current.next_occurring(:friday)
-      { sample: true, time: "#{day.strftime('%a')} · 7:30 pm", tag: "Sample invite", date: day.strftime("%b %-d"),
-        title: "Bourbon night", where: "Your society · Your place", going: "#{SAMPLE_INITIALS.size} going",
+      { sample: true, time: "#{day.strftime('%a')}, 7:30 pm", tag: "Sample invite", date: day.strftime("%b %-d"),
+        title: "Bourbon night", where: "Your society, your place", going: "#{SAMPLE_INITIALS.size} going",
         glasses: [ SAMPLE_INITIALS.size, SEATS ].min, initials: SAMPLE_INITIALS.first(SEATS) }
     end
   end

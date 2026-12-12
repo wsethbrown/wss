@@ -12,8 +12,7 @@
       </div>
       <div class="min-w-0">
         <h1 class="font-display text-2xl font-semibold text-ink sm:text-3xl"><%= @presentation.title %></h1>
-        <% meta = ["#{@presentation.reading_time} min read", @presentation.difficulty.presence, @presentation.category.presence].compact %>
-        <p class="mt-2 text-sm text-mute"><%= meta.join(' · ') %></p>
+        <p class="mt-2 text-sm text-mute"><%= meta_line("#{@presentation.reading_time} min read", @presentation.difficulty.presence&.downcase, @presentation.category.presence) %></p>
       </div>
     </div>
     <% if @presentation.description.present? %>
