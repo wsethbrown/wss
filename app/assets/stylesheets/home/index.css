@@ -218,7 +218,7 @@
 .hx .rv-txt .sl-h { font-size: 4.8cqw; }
 .hx .rv-foot { margin-top: auto; padding-top: 2cqw; }
 .hx .rv-bottle { display: block; font-weight: 600; font-size: 4.6cqw; line-height: 1.04; letter-spacing: -.04em; color: #f6f4ee; }
-.hx .rv-quote { margin-top: 1.8cqw; font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: max(12px, 2.5cqw); line-height: 1.38; color: rgba(246, 244, 238, .82);
+.hx .rv-quote { margin-top: 1.8cqw; font-family: "Source Serif 4", Georgia, serif; font-size: max(12px, 2.5cqw); line-height: 1.38; color: rgba(246, 244, 238, .82);
                 display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .hx .rv-by { margin-top: 1.8cqw; font-size: max(12px, 2.3cqw); color: rgba(246, 244, 238, .72); }
 .hx .rv-by a { color: #f6f4ee; font-weight: 600; }
