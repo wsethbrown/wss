@@ -170,7 +170,7 @@
               <h2>Choose the story <em>you want to tell.</em></h2>
               <p class="act-copy">Tap any deck below to carry it into tonight's invite and tasting room.</p>
             </div>
-            <%= link_to "See full library →", presentations_path, class: "btn-k btn-k--quiet" %>
+            <%= link_to with_arrow("See full library"), presentations_path, class: "btn-k btn-k--quiet" %>
           </div>
 
           <div class="c1-fan">
@@ -209,7 +209,7 @@
             <h2>One link.<br><em>The table fills itself.</em></h2>
             <p class="act-copy">Attach your chosen deck, pick a Friday, and drop the link in the group chat. Calendar invites and seat counts take care of themselves.</p>
             <div style="margin-top:24px">
-              <%= link_to "Browse societies →", societies_path, class: "btn-k" %>
+              <%= link_to with_arrow("Browse societies"), societies_path, class: "btn-k" %>
             </div>
           </div>
 
@@ -433,7 +433,7 @@
               <div class="c1-plan-sub"><%= plan_billing_line(product) %></div>
             </div>
             <div class="c1-plan-price">$<%= sprintf("%.2f", product[:price] / 100.0) %><small>/mo</small></div>
-            <span class="c1-plan-go" aria-hidden="true">→</span>
+            <span class="c1-plan-go arrow" aria-hidden="true">→</span>
           <% end %>
         <% end %>
       </div>

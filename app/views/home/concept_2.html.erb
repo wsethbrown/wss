@@ -99,7 +99,7 @@
               <div class="c2-slide-top"><span>Act III · The Four Pours</span><span>04 / 04</span></div>
               <div>
                 <div class="c2-slide-h">Pour low<br>to high.</div>
-                <div class="c2-slide-p">Buffalo Trace (90°) → Maker's Mark 46 (94°) → Heaven Hill BiB (100°) → Wild Turkey Rare Breed (116.8°).</div>
+                <div class="c2-slide-p">Buffalo Trace (90°), Maker's Mark 46 (94°), Heaven Hill BiB (100°), Wild Turkey Rare Breed (116.8°).</div>
               </div>
               <div class="c2-slide-top"><span>Printable tasting mats included</span><span>Ready to present</span></div>
             </div>
@@ -108,7 +108,7 @@
 
         <div class="c2-stack-bar">
           <div class="c2-stack-hint"><b data-concept-two-target="stackCount">01 / 04</b> <span>Click the deck to flick through slides</span></div>
-          <button type="button" class="c2-stack-btn" data-action="click->concept-two#flickCard">Next slide →</button>
+          <button type="button" class="c2-stack-btn" data-action="click->concept-two#flickCard">Next slide <span class="arrow" aria-hidden="true">→</span></button>
         </div>
       </div>
     </div>
@@ -168,7 +168,7 @@
                   <p><%= deck.respond_to?(:duration_label) ? (deck.duration_label || "20 min runtime") : "20 min runtime" %></p>
                   <div class="c2-shelf-foot">
                     <span><%= deck.respond_to?(:formatted_price) ? deck.formatted_price : "$16.99" %></span>
-                    <span>Open →</span>
+                    <span>Open <span class="arrow" aria-hidden="true">→</span></span>
                   </div>
                 <% end %>
               <% end %>
@@ -183,7 +183,7 @@
               <p style="margin-top:14px;font-size:16.5px;line-height:1.52;opacity:.85;max-width:28em">
                 Every tasting night gets its own invite page with calendar downloads, blind-pour controls, and live seat glasses. Try tapping an answer on the ticket.
               </p>
-              <div style="margin-top:24px"><%= link_to "Browse societies →", societies_path, class: "btn-t" %></div>
+              <div style="margin-top:24px"><%= link_to with_arrow("Browse societies"), societies_path, class: "btn-t" %></div>
             </div>
 
             <div class="c2-ticket">
@@ -377,7 +377,7 @@
             </div>
             <div class="c2-tier-price">$<%= sprintf("%.2f", product[:price] / 100.0) %><small>/mo</small></div>
             <div class="c2-tier-bill"><%= plan_billing_line(product) %></div>
-            <span class="c2-tier-cta">See plan details →</span>
+            <span class="c2-tier-cta">See plan details <span class="arrow" aria-hidden="true">→</span></span>
           <% end %>
         <% end %>
       </div>
