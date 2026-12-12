@@ -12,7 +12,7 @@ description: WSS visual identity, tokens, layout rules, CSS traps (sticky/overfl
 disagree, the doc wins (and the homepage beats both).
 
 ## Shared pieces
-`shared/_page_header` (page title with one optional `<em>`, shown upright at a lighter weight; lede, actions, back link),
+`shared/_page_header` (page title with one optional `<em>`, shown the same as the rest of the heading; lede, actions, back link),
 `DesignHelper#deck_cover` (first slide → featured image → plain `bg-char`; a deck page
 with no cover drops the cover column instead) and `DesignHelper#avatar` (profile image →
 initials on `bg-whiskey-100`; never `avatar_color`). Both layouts have `lang="en"` and a
@@ -23,7 +23,7 @@ Warm paper ground; white rounded cards with a hairline edge and no shadow; bottl
 (`char`/`ink`) for headings, primary buttons, the floating nav, the footer and at most one
 solid panel per view; the logo orange (`mark`) only as a small mark. Instrument Sans for
 headings and UI, Source Serif 4 for long reads only. Headings are one upright face: a page
-heading's `<em>` turning phrase is the same sans at weight 400, never italic, never serif
+heading's `<em>` turning phrase looks the same as the rest of the heading: never italic, never serif, no lighter weight
 (one base rule in `application.css`). Every visual is real product data. Sentence case, no small-caps eyebrows.
 
 ## Traps (each cost hours)
