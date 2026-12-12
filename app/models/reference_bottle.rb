@@ -27,7 +27,7 @@ class ReferenceBottle < ApplicationRecord
     def distillery = producer.to_s.match?(/distill/i) ? producer : nil
 
     def absorbs?(row)
-      name_key == row.name_key && [ [ age, row.age ], [ proof, row.proof ] ].all? { |a, b| a.nil? || b.nil? || a == b }
+      name_key.split.sort == row.name_key.split.sort && [ [ age, row.age ], [ proof, row.proof ] ].all? { |a, b| a.nil? || b.nil? || a == b }
     end
 
     def absorb(row)

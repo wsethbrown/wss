@@ -12,6 +12,8 @@ module Bottles
       KEEP_UPPER = %w[BIB XO VS VSOP PX LTO LLC USA US NY KY TX II III IV VI VII VIII IX XI XII NAS ABV].to_set.freeze
       # Joining words, lower case unless they start the name.
       SMALL = %w[a an and by de du for in of on the to].to_set.freeze
+      # Short titles that are words, not initials.
+      SHORT_WORDS = %w[ST MT DR MR MRS JR SR LTD].to_set.freeze
       # Abbreviations both lists use, and what they stand for.
       ABBREVIATIONS = {
         "KSBW" => "Kentucky Straight Bourbon Whiskey",
@@ -55,12 +57,18 @@ module Bottles
         return word if KEEP_UPPER.include?(word) || word.match?(/\A(?:[A-Z]\.)+\z/) || word.match?(/\AO[BE]S[VKOQF]\z/)
         return word.downcase if word.match?(/\A\d+(?:ST|ND|RD|TH)\z/)
         return word if word.match?(/\d/)
+        # Initials run together: JP, JD, WL.
+        return word if word.match?(/\A[B-DF-HJ-NP-TV-XZ]{2,3}\z/) && !SHORT_WORDS.include?(word)
         return word.downcase if SMALL.include?(word.downcase) && !first
 
         word.split(/([-\/])/).map { |part| part.match?(/\A[-\/]\z/) ? part : capitalize(part) }.join
       end
 
       def capitalize(part)
+        # Leading punctuation (an opening quote) stays in front of the capital.
+        lead = part[/\A[^A-Z0-9]+/].to_s
+        return lead + capitalize(part.delete_prefix(lead)) if lead.present? && lead != part
+
         bare = part.delete("'.,")
         return "Mac#{part[3..].capitalize}" if MAC_NAMES.include?(bare)
         return "Mc#{part[2..].capitalize}" if part.match?(/\AMC[A-Z]{2,}/)

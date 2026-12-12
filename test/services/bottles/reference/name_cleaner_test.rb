@@ -42,6 +42,12 @@ class Bottles::Reference::NameCleanerTest < ActiveSupport::TestCase
     assert_equal "Heaven Hill Heritage Collection 19 Year 4th Ed", clean("HEAVEN HILL HERITAGE COLLECTION 19Y 4TH ED")
   end
 
+  test "initials stay capitals, short titles do not" do
+    assert_equal "JP Wiser's Triple Barrel Rye 90", clean("JP WISER'S TRIPLE BARREL RYE 90")
+    assert_equal "Great King St \"Glasgow Blend\" Scotch Whisky", clean('GREAT KING ST "GLASGOW BLEND" SCOTCH WHISKY')
+    assert_equal "Very Olde St. Nick", clean("VERY OLDE ST. NICK")
+  end
+
   test "spells out the abbreviations the lists use" do
     assert_equal "Rebel 100 Proof Kentucky Straight Bourbon Whiskey", clean("REBEL 100 PROOF KSBW")
     assert_equal "Bull Run Barrel Strength Bourbon", clean("BULL RUN BARREL STRENGTH BRBN")

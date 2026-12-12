@@ -51,6 +51,12 @@ class ReferenceBottleTest < ActiveSupport::TestCase
     assert_equal %w[ct or], suggestion.sources.sort
   end
 
+  test "the same words in another order are the same product" do
+    add("Jack Daniel's Rye Barrel Proof Single Barrel", proof: 132.5)
+    add("Jack Daniels Single Barrel Barrel Proof Rye", source: "ct")
+    assert_equal 1, ReferenceBottle.suggest("jack daniels single barrel barrel proof rye").size
+  end
+
   test "the same name at two proofs stays two suggestions" do
     add("Elijah Craig Private Barrel", proof: 94, ref: "a")
     add("Elijah Craig Private Barrel", proof: 125, ref: "b")
