@@ -99,7 +99,7 @@
      Variants: (A) no distinction: `inherit` and `inherit`; (B, shipped) a
      lighter weight in ink: `400` and `inherit`; (C) the same weight in the
      mute green-gray: `inherit` and `var(--color-mute)` (ink surfaces only). */
-  :root { --heading-phrase-weight: 400; --heading-phrase-color: inherit; }
+  :root { --heading-phrase-weight: inherit; --heading-phrase-color: inherit; }
   :is(h1, h2, h3, h4, h5, h6) em {
     font-family: inherit;
     font-style: normal;

@@ -70,14 +70,15 @@ Rules:
   automatically) and `font-sans`.
 - **Source Serif 4** (`font-reading`) for long reads only (`.prose-deck`, where a
   blockquote or an emphasis may be italic) and for a quoted tasting note. Never in a heading.
-- **Headings are one upright face.** A page-level heading may mark its *turning phrase*
-  with `<em>`, e.g. `Pick <em>a deck</em>` (one per heading at most). The phrase stays in
-  Instrument Sans, upright, in ink, and is set apart only by a lighter weight (400 beside
-  the heading's 600). One rule decides this for every page, admin included: the heading
-  `em` rule in the base layer of `application.css`, switched by the line
-  `:root { --heading-phrase-weight: 400; --heading-phrase-color: inherit; }` (`inherit`
-  and `inherit` removes the distinction). Nothing else restyles a heading's `em`. The
-  earlier italic serif phrase is retired (owner, December 2026; see Rejected directions).
+- **Headings are one upright face, one weight.** A page-level heading may still carry an
+  `<em>` around its turning phrase in the markup, e.g. `Pick <em>a deck</em>`, but it looks
+  the same as the rest of the heading: Instrument Sans, upright, ink, semibold (owner's
+  choice, December 2026, after trying a lighter weight and a muted color). One rule decides
+  this for every page, admin included: the heading `em` rule in the base layer of
+  `application.css`, set by the line
+  `:root { --heading-phrase-weight: inherit; --heading-phrase-color: inherit; }`. Nothing
+  else restyles a heading's `em`. The earlier italic serif phrase is retired (see Rejected
+  directions).
 - Headings wrap balanced and paragraphs and list items wrap "pretty" (base layer), so no
   word is left alone on a last line. Where that cannot help, join the last two words with
   a non-breaking space; do not reword.
