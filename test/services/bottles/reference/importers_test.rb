@@ -57,6 +57,18 @@ class Bottles::Reference::ImportersTest < ActiveSupport::TestCase
     assert_equal result.created, ReferenceBottle.where(source: "or").count
   end
 
+  test "Oregon: an age the name does not state is kept only when believable" do
+    list = rows("oregon")
+    pendleton = list.find { |r| r["description"].strip == "PENDLETON" }
+    forester = list.find { |r| r["description"].strip == "OLD FORESTER" }
+    pendleton["age"] = "38 YRS"
+    forester["age"] = "4 YRS"
+    import_oregon(list)
+
+    assert_nil ReferenceBottle.find_by!(source: "or", source_ref: pendleton["itemcode"].strip).age
+    assert_equal 4, ReferenceBottle.find_by!(source: "or", source_ref: forester["itemcode"].strip).age
+  end
+
   test "Oregon: flavored whiskey, liqueurs and gift sets are left out and counted" do
     result = import_oregon
 

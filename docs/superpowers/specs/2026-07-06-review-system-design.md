@@ -248,3 +248,21 @@ Supersedes the earlier derived-label rule's mechanism details:
      community is small — owner's "100" is the eventual-scale intent, not
      a launch value. Admins see pending proposals and can apply/reject
      instantly. Applied edits are logged (who proposed, when applied).
+
+## Addendum (2026-12-12): a hidden reference list of real bottle names
+
+Members build the catalog; nothing is seeded into `bottles`. To save typing and keep names
+tidy there is a separate table, `reference_bottles`, of real whiskey names from two public
+trade listings (Oregon's monthly price list and Connecticut's brand registrations). A row
+there is never a bottle: it has no page, is in no list, search result or sitemap, and
+nothing a member sees says where a name came from.
+
+- The add-a-bottle form offers up to three "fill in" suggestions under the name box. One
+  fills the name, style and ABV for the member to check; nothing is created until they
+  submit, and the usual "Did you mean" check still runs. The bottle is an ordinary member
+  bottle.
+- The admin bottle page shows "Closest official names", read only.
+- The list is filled by `bin/rails 'bottles:reference:import[all]'`, run by hand after a
+  deploy (not scheduled). It never deletes rows.
+
+Rules, sources and the whiskey filter: `.claude/skills/wss-reviews/SKILL.md`.

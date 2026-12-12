@@ -9,7 +9,7 @@ module Bottles
   module Reference
     module NameCleaner
       # Written in capitals on the label or by the trade.
-      KEEP_UPPER = %w[BIB XO VS VSOP PX LTO LLC USA US NY KY TX II III IV VI VII VIII IX XI XII NAS ABV].to_set.freeze
+      KEEP_UPPER = %w[BIB XO VS VSOP PX LLC USA US NY KY TX II III IV VI VII VIII IX XI XII NAS ABV].to_set.freeze
       # Joining words, lower case unless they start the name.
       SMALL = %w[a an and by de du for in of on the to].to_set.freeze
       # Short titles that are words, not initials.
@@ -33,6 +33,8 @@ module Bottles
       NOTE = /\((?:[^)]*\b(?:ONLY|WAS|PREVIOUSLY|PROGRAM|BOTTLES?)\b[^)]*|BARREL|OREGON|CANADA|NAS|ND|\d+)\)/i
       SIZE = /\b\d+(?:\.\d+)?\s?(?:ML|MLS|CL|L|LTR|LITER|LITRE|OZ)\b/i
       STOCK_NUMBER = /\s+-\s*SAP\s*\d+\s*\z/i
+      # "Limited time offer": a sales note, not part of the name.
+      SALES_NOTE = /\bLTO\b/
 
       module_function
 
@@ -42,7 +44,7 @@ module Bottles
 
         text = text.upcase
         leading_the = text.sub!(/\s*\(THE\)\s*\z/, "")
-        text = text.gsub(NOTE, " ").gsub(STOCK_NUMBER, " ").gsub(SIZE, " ")
+        text = text.gsub(NOTE, " ").gsub(STOCK_NUMBER, " ").gsub(SIZE, " ").gsub(SALES_NOTE, " ")
         # "O' DRISCOLLS" is one name.
         text = text.gsub(/\b([OD])' (?=[A-Z])/, "\\1'")
         # Ages and proofs written against the number: 17YR, 19Y, 8YO, 115.2PF.

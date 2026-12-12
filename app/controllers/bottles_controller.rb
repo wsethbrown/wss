@@ -1,8 +1,19 @@
 class BottlesController < ApplicationController
+  include RateLimitedResponses
+
   # How many candidates the add-a-bottle form offers.
   NEAR_MATCH_LIMIT = 5
+  # How many "fill in" suggestions the form offers from the reference list.
+  REFERENCE_SUGGESTIONS = 3
+  # Typed-as-you-go lookups a member may make. The form waits between
+  # keystrokes, so real typing stays far below this.
+  REFERENCE_LIMIT = 90
+  REFERENCE_WINDOW = 1.minute
 
-  before_action :authenticate_user!, only: [ :new, :create, :use ]
+  before_action :authenticate_user!, only: [ :new, :create, :use, :reference ]
+  rate_limit to: REFERENCE_LIMIT, within: REFERENCE_WINDOW, only: :reference, store: RateLimitStore,
+             name: "bottle-reference-user", by: -> { "user-#{current_user.id}" },
+             with: -> { rate_limit_response("user") }
 
   def show
     @bottle = Bottle.find_by(slug: params[:id])
@@ -44,6 +55,37 @@ class BottlesController < ApplicationController
     }
   end
 
+  # "Fill in" suggestions for the name being typed on the add-a-bottle form:
+  # real bottle names from the hidden reference list (ReferenceBottle), with
+  # what fills the form. Nothing here is a bottle and nothing is created; the
+  # member reviews the form and submits it through the usual duplicate check.
+  # The response never says which list a name came from.
+  #
+  # Existing bottles come first: when the catalog already has what was typed
+  # nothing is offered, and a reference name the catalog already has is left
+  # out. Three queries however many rows match.
+  def reference
+    typed = params[:q].to_s.squish.first(200)
+    return render(json: []) if typed.length < 3
+
+    existing = Bottle.match(typed, distillery: params[:distillery].to_s.squish.first(200).presence,
+                            limit: NEAR_MATCH_LIMIT, search: true)
+    if existing.any? { |match| match.same? || match.likely? }
+      Rails.logger.info "Reference suggestions not offered to user #{current_user.id}: the catalog has a match (bottle #{existing.first.bottle.id})"
+      return render(json: [])
+    end
+
+    offered = ReferenceBottle.suggest(typed, limit: REFERENCE_SUGGESTIONS + existing.size)
+                             .reject { |suggestion| on_the_shelf?(suggestion, existing) }.first(REFERENCE_SUGGESTIONS)
+    Rails.logger.info "Reference suggestions for user #{current_user.id}: #{offered.size} offered"
+    render json: offered.map { |suggestion|
+      abv = suggestion.abv
+      { name: suggestion.name, distillery: suggestion.distillery, style: suggestion.style, abv: abv&.to_s,
+        detail: helpers.meta_line(suggestion.style, (suggestion.age ? "#{suggestion.age} year" : nil),
+                                  (abv ? "#{helpers.number_with_precision(abv, precision: 1, strip_insignificant_zeros: true)}% ABV" : nil)) }
+    }
+  end
+
   def new
     @bottle = Bottle.new(name: params[:name])
     @return_to = safe_return_to
@@ -66,7 +108,8 @@ class BottlesController < ApplicationController
 
     if @bottle.save
       Rails.logger.info "Bottle #{@bottle.id} created by user #{current_user.id}" \
-                        "#{' after confirming it is not an existing bottle' if confirmed}"
+                        "#{' after confirming it is not an existing bottle' if confirmed}" \
+                        "#{' (form filled in from the reference list)' if params[:reference_fill] == '1'}"
       if @return_to
         redirect_to @return_to, notice: "#{@bottle.name} is on the shelf."
       else
@@ -99,6 +142,16 @@ class BottlesController < ApplicationController
     raise ActiveRecord::RecordNotFound unless kept
 
     redirect_to bottle_path(kept), status: :moved_permanently
+  end
+
+  # Whether a reference name is a bottle the catalog already has (the same
+  # words, or a likely match with nothing in conflict). Compared in memory
+  # against the catalog candidates already loaded for the typed name.
+  def on_the_shelf?(suggestion, existing)
+    existing.any? do |match|
+      result = Bottles::NameKey.compare(suggestion.name_key, match.matched_key)
+      result.relation == :same || result.relation == :likely
+    end
   end
 
   # Candidates for the name on the form, best first. Blank names skip the

@@ -64,6 +64,7 @@ class Bottles::Reference::NameCleanerTest < ActiveSupport::TestCase
     assert_equal "Balcones Rye Single Barrel", clean("BALCONES RYE SINGLE BARREL (BARREL ONLY)")
     assert_equal "Nikka Yoichi Single Malt Whiskey", clean("NIKKA YOICHI SINGLE MALT WHISKEY (NAS)")
     assert_equal "Bonanza Kentucky Bourbon Whiskey", clean("BONANZA KENTUCKY BOURBON WHISKEY (0502)")
+    assert_equal "Knob Creek 12 Year Cask Strength", clean("KNOB CREEK 12 YEAR CASK STRENGTH LTO")
   end
 
   test "a trailing (THE) moves to the front" do

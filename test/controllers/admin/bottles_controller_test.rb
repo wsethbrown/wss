@@ -142,6 +142,38 @@ class Admin::BottlesControllerTest < ActionDispatch::IntegrationTest
     assert_not_equal "Hijacked", bottle.reload.name
   end
 
+  # ---- closest official names (the hidden reference list) -------------------
+  test "a bottle's page shows the closest official names, read only, with the list each came from" do
+    ReferenceBottle.create!(name: "Eagle Rare Single Barrel 10 Year Bourbon", raw_name: "EAGLE RARE SINGLE BARREL 10 YR BOURBON",
+                            source: "or", source_ref: "1", style: "Bourbon", age: 10, proof: 90, size_ml: 750)
+    ReferenceBottle.create!(name: "Eagle Rare Kentucky Straight Bourbon Whiskey", raw_name: "EAGLE RARE KSBW", source: "ct",
+                            source_ref: "LBD.1", producer: "Sazerac Co Inc")
+    ReferenceBottle.create!(name: "Eagle Rare 17 Year Old", raw_name: "EAGLE RARE 17YR OLD", source: "ct", source_ref: "LBD.2", age: 17)
+    ReferenceBottle.create!(name: "Old Forester 1920", raw_name: "OLD FORESTER 1920", source: "or", source_ref: "2")
+
+    get admin_bottle_path(bottles(:eagle_rare))
+    assert_response :success
+    assert_select "#official-names h2", "Closest official names"
+    assert_select "#official-names li", 2
+    assert_select "#official-names li:first-child", /Eagle Rare Single Barrel 10 Year Bourbon/
+    assert_select "#official-names li:first-child", /Bourbon, 10 year, 90 proof, from Oregon price list/
+    assert_select "#official-names li", /registered by Sazerac Co Inc, from Connecticut brand registrations/
+    assert_select "#official-names", text: /Old Forester|17 Year/, count: 0
+    assert_select "#official-names a, #official-names form, #official-names button", false, "nothing to act on"
+  end
+
+  test "a bottle with no official name close to it says so" do
+    get admin_bottle_path(bottles(:eagle_rare))
+    assert_select "#official-names p", "Nothing in the reference lists looks like this name."
+  end
+
+  test "official names never appear on the public bottle page" do
+    ReferenceBottle.create!(name: "Eagle Rare 17 Year Old", raw_name: "EAGLE RARE 17YR OLD", source: "ct", source_ref: "LBD.1")
+    get bottle_path(bottles(:eagle_rare))
+    assert_response :success
+    assert_no_match(/17 Year Old|official names|Connecticut|Oregon price/i, response.body)
+  end
+
   # ---- duplicates, merge, alternate names -----------------------------------
   def duplicate_pair
     @keep ||= Bottle.create!(name: "Bardstown Bourbon Company Collaborative Series Silver Oak")

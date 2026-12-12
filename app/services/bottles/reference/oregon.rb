@@ -36,9 +36,19 @@ module Bottles
         { source_ref: row["itemcode"].to_s.strip, raw_name: raw, name: NameCleaner.clean(raw),
           category: row["category"],
           style: WhiskeyFilter.style(raw, category: row["category"], country: row["countryoforigin"]),
-          age: row["age"].to_s[/\d+/]&.to_i || WhiskeyFilter.age(raw),
+          age: WhiskeyFilter.age(raw) || listed_age(row["age"]),
           proof: row["proof"].presence&.to_f&.then { |p| p if p.between?(40, 160) } || WhiskeyFilter.proof(raw),
           size_ml: size_ml(row["size"]) }
+      end
+
+      # The list's own age column, when believable. A few rows carry numbers
+      # no whiskey has ("38 YRS" on a blended Canadian); the name wins, and an
+      # age over MAX_LISTED_AGE that the name does not state is dropped.
+      MAX_LISTED_AGE = 30
+
+      def listed_age(value)
+        years = value.to_s[/\d+/]&.to_i
+        years if years&.between?(1, MAX_LISTED_AGE)
       end
 
       def size_ml(size)
