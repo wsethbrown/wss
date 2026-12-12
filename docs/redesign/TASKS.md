@@ -55,7 +55,7 @@ May **append** component classes to `app/assets/tailwind/application.css`.
 3. `DesignHelper#avatar(user, size:)`: profile image, else initials on
    `bg-whiskey-100 text-ink`. Do not use `avatar_color`.
 4. Redesign `_deck_card` on top of `deck_cover`: cover, title, one line of meta
-   (category · level · duration), price or "In your library". A `.card-hover`, the whole
+   (category, level, duration), price or "In your library". A `.card-hover`, the whole
    card one link. Keep its locals (`deck`, `owned`) and the "Featured" marker.
 5. Restyle `shared/_flash_messages` (keep the `#flash-messages` target and `toast-in`),
    and the four static error pages (inline CSS only; paper ground, green heading, one

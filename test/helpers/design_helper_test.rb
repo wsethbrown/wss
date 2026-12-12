@@ -38,6 +38,13 @@ class DesignHelperTest < ActionView::TestCase
     assert_includes deck_cover(deck, preloaded: deck.featured_image), "<img"
   end
 
+  test "deck_cover is lazy by default and takes a loading option" do
+    deck.featured_image.attach(png)
+    assert_includes deck_cover(deck), 'loading="lazy"'
+    assert_includes deck_cover(deck, loading: "eager"), 'loading="eager"'
+    assert_not_includes deck_cover(deck, loading: "eager"), 'loading="lazy"'
+  end
+
   test "avatar shows initials without a profile image" do
     html = avatar(users(:admin), size: 40)
     assert_includes html, "AU"
@@ -88,5 +95,31 @@ class DesignHelperTest < ActionView::TestCase
     attachment = deck.supplemental_materials.first
     Rails.logger.expects(:warn).with(regexp_matches(/not variable/)).once
     assert_equal attachment, image_variant(attachment, :card)
+  end
+
+  test "meta_line joins the present parts with commas" do
+    assert_equal "Bourbon, 45 min", meta_line("Bourbon", nil, "", "45 min")
+    assert_equal "Bourbon, 45 min", meta_line([ "Bourbon", nil ], "45 min")
+    assert_equal "", meta_line(nil, "")
+    assert_not meta_line("Rye & Corn", "45 min").html_safe?, "plain text stays plain (it also feeds JSON)"
+  end
+
+  test "meta_line keeps a link as HTML and escapes the text beside it" do
+    line = meta_line("Rye & Corn", link_to("Ardbeg", "/x"))
+    assert line.html_safe?
+    assert_equal %(Rye &amp; Corn, <a href="/x">Ardbeg</a>), line
+  end
+
+  test "a deck's level is lower case after its category and as stored when it opens the line" do
+    with_category = Presentation.new(category: "Scotch Whisky", difficulty: "Intermediate")
+    assert_equal "Scotch Whisky, intermediate, 45 min", meta_line(deck_meta_parts(with_category), "45 min")
+    assert_equal "Beginner, 45 min", meta_line(deck_meta_parts(Presentation.new(difficulty: "Beginner")), "45 min")
+  end
+
+  test "a free deck's price is lower case unless it opens the line" do
+    free = Presentation.new(price: 0)
+    assert_equal "free", deck_price_part(free)
+    assert_equal "Free", deck_price_part(free, first: true)
+    assert_equal "$9.99", deck_price_part(Presentation.new(price: 9.99))
   end
 end

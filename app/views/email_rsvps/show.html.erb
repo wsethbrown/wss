@@ -5,7 +5,7 @@
   <div class="card p-7 text-center sm:p-8">
     <h1 class="font-display text-3xl font-semibold text-ink"><%= @event.title %></h1>
     <p class="mt-2 text-mute">
-      <%= @event.society.name %> ·
+      <%= @event.society.name %>,
       <span class="tabular-nums"><%= @event.start_time.strftime("%A, %B %-d at %-l:%M %p") %></span>
     </p>
     <%= form_with url: email_rsvp_path(@status), method: :post, class: "mt-7", data: { turbo: false } do %>

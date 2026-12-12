@@ -12,7 +12,7 @@ description: WSS visual identity, tokens, layout rules, CSS traps (sticky/overfl
 disagree, the doc wins (and the homepage beats both).
 
 ## Shared pieces
-`shared/_page_header` (page title with one optional `<em>`, lede, actions, back link),
+`shared/_page_header` (page title with one optional `<em>`, shown the same as the rest of the heading; lede, actions, back link),
 `DesignHelper#deck_cover` (first slide → featured image → plain `bg-char`; a deck page
 with no cover drops the cover column instead) and `DesignHelper#avatar` (profile image →
 initials on `bg-whiskey-100`; never `avatar_color`). Both layouts have `lang="en"` and a
@@ -22,8 +22,13 @@ skip link (`#main-content`, `#admin-main`).
 Warm paper ground; white rounded cards with a hairline edge and no shadow; bottle green
 (`char`/`ink`) for headings, primary buttons, the floating nav, the footer and at most one
 solid panel per view; the logo orange (`mark`) only as a small mark. Instrument Sans for
-headings and UI, Source Serif 4 for long reads and one italic turning phrase per page
-heading. Every visual is real product data. Sentence case, no small-caps eyebrows.
+headings and UI, Source Serif 4 for long reads only. Headings are one upright face: a page
+heading's `<em>` turning phrase looks the same as the rest of the heading: never italic, never serif, no lighter weight
+(one base rule in `application.css`). Every visual is real product data. Sentence case, no small-caps eyebrows.
+Meta lines are joined with commas through `DesignHelper#meta_line`, never a middle dot
+("Bourbon, beginner, 45 min"; `test/integration/no_middle_dots_test.rb` guards it; the admin
+panel and the footer tagline are the exceptions). Photographs go through `shared/_duotone`,
+at most one per screenful.
 
 ## Traps (each cost hours)
 1. **`whiskey-*` is green now.** The scale kept its name; 50-200 are paper and hairlines,
@@ -50,7 +55,7 @@ lists anything new for owner approval. No fabricated content.
 
 ## REJECTED directions — do not re-propose
 Brown/amber palette; any yellow or mustard; flat full-bleed colour-block sections with
-oversized type; letterspaced small-caps eyebrows; display-serif headings; glassmorphism,
+oversized type; letterspaced small-caps eyebrows; display-serif headings; an italic serif phrase inside a sans heading; glassmorphism,
 gradient text, blur blobs; skeuomorphism (shelves, spines, plaques); hard offset sticker
 shadows; title-on-a-box deck covers.
 

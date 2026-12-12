@@ -10,7 +10,7 @@
   <%= render "events/table", event: event %>
   <% attendees = event.confirmed_attendees.with_attached_profile_image.limit(10).to_a %>
   <h3 class="mt-5 text-sm font-semibold text-ink">
-    Attending<% if attendees.any? %> <span class="font-normal tabular-nums text-mute">· <%= event.yes_count %></span><% end %>
+    Attending<% if attendees.any? %> <span class="ml-1 font-normal tabular-nums text-mute"><%= event.yes_count %></span><% end %>
   </h3>
   <% if attendees.any? %>
     <ul class="mt-2 divide-y divide-hairline">

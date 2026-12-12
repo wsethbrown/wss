@@ -2,18 +2,28 @@
 
 <%= render "shared/page_header", title: "Reach <em>the Society.</em>".html_safe %>
 
-<div class="card divide-y divide-hairline">
+<%# The page's photograph (owner-supplied, AI-generated; see
+    docs/redesign/IMAGE_CREDITS.md), in the heavy two-ink duotone: beside the
+    addresses on wide screens, a short band above them on phones. The grid
+    states its own width on wide screens: the layout's main shrinks to fit its
+    content (auto margins in the body's flex column), and this page is short. %>
+<div class="grid gap-6 lg:w-[min(70rem,calc(100vw-4rem))] lg:grid-cols-12 lg:items-stretch">
+<%= render "shared/duotone", src: "photos/contact-writing-desk.jpg", width: 800, height: 1000,
+      css: "duotone--heavy aspect-[2/1] sm:aspect-[3/1] [&_img]:object-[50%_62%] lg:order-2 lg:col-span-5 lg:aspect-auto lg:min-h-[440px] lg:[&_img]:absolute lg:[&_img]:inset-0",
+      alt: "A writing desk by a window: a sheet of paper with a fountain pen on it, a stack of envelopes, a tasting glass and a desk lamp." %>
+<div class="card grid divide-y divide-hairline lg:col-span-7">
   <% [
     ["Say hello", "General questions, ideas, and everything else.", "hello@whiskeysharesociety.com"],
     ["Get help", "Trouble with your account, a deck, or an order.", "support@whiskeysharesociety.com"],
     ["Work with us", "Distillers, distributors, and collaborations.", "partners@whiskeysharesociety.com"]
   ].each do |title, blurb, email| %>
-    <div class="flex flex-col gap-2 p-6 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex flex-col justify-center gap-2 p-6 sm:flex-row sm:items-center sm:justify-between lg:flex-col lg:items-start">
       <div>
         <h2 class="text-xl font-semibold text-ink"><%= title %></h2>
         <p class="mt-1 text-mute"><%= blurb %></p>
       </div>
-      <a href="mailto:<%= email %>" class="break-all font-semibold text-ink hover:underline"><%= email %> →</a>
+      <a href="mailto:<%= email %>" class="break-all font-semibold text-ink hover:underline"><%= email %> <span class="arrow">→</span></a>
     </div>
   <% end %>
+</div>
 </div>
