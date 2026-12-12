@@ -9,7 +9,7 @@ class NoMiddleDotsTest < ActionDispatch::IntegrationTest
   SOURCES = %w[app/views app/helpers app/models app/controllers app/services app/mailers app/javascript].freeze
   ALLOWED_FILES = [
     %r{\Aapp/views/admin/}, %r{\Aapp/views/layouts/admin\.html\.erb\z}, %r{\Aapp/helpers/admin_[a-z_]+\.rb\z},
-    %r{\Aapp/views/home/index_next\d*\.html\.erb\z}, %r{/concept_[^/]*\z}
+    %r{\Aapp/views/home/index_next\d*\.html\.erb\z}
   ].freeze
   FOOTER_TAGLINE = "Discover &middot; Share &middot; Savor".freeze
 
