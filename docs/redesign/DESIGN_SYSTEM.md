@@ -68,9 +68,23 @@ Rules:
 
 - **Instrument Sans** for headings and UI: `font-display` (tight tracking is applied
   automatically) and `font-sans`.
-- **Source Serif 4** (`font-reading`) for long reads (`.prose-deck`) and for the single
-  italic *turning phrase* in a page heading, e.g. `Pick <em>a deck</em>`. One per heading
-  at most, and only on page-level headings.
+- **Source Serif 4** (`font-reading`) for long reads only (`.prose-deck`, where a
+  blockquote or an emphasis may be italic) and for a quoted tasting note. Never in a heading.
+- **Headings are one upright face.** A page-level heading may mark its *turning phrase*
+  with `<em>`, e.g. `Pick <em>a deck</em>` (one per heading at most). The phrase stays in
+  Instrument Sans, upright, in ink, and is set apart only by a lighter weight (400 beside
+  the heading's 600). One rule decides this for every page, admin included: the heading
+  `em` rule in the base layer of `application.css`, switched by the line
+  `:root { --heading-phrase-weight: 400; --heading-phrase-color: inherit; }` (`inherit`
+  and `inherit` removes the distinction). Nothing else restyles a heading's `em`. The
+  earlier italic serif phrase is retired (owner, December 2026; see Rejected directions).
+- Headings wrap balanced and paragraphs and list items wrap "pretty" (base layer), so no
+  word is left alone on a last line. Where that cannot help, join the last two words with
+  a non-breaking space; do not reword.
+- Heading levels follow the page, not the look: never skip a level going down (an `h2`
+  is followed by an `h3`, not an `h4`), and every page has one `h1`. Size and weight come
+  from classes. `presentations/_deck_card` takes `heading: :h2` where it sits straight
+  under the page heading (`test/integration/heading_order_test.rb`).
 - Sizes: page heading `text-4xl sm:text-5xl font-semibold`; section heading
   `text-2xl sm:text-3xl font-semibold`; card heading `text-xl font-semibold`; body
   `text-base` or `text-[17px]`; meta `text-sm text-mute`.
@@ -115,6 +129,8 @@ Rules:
   of small cards.
 - **Forms**: one `.card` per form, labels above inputs in `text-sm font-medium`, inputs
   `rounded-2xl border-hairline bg-white px-4 py-3`, focus ring `ring-2 ring-ink/30`.
+  Placeholders are `mute` at full opacity from a base rule; do not add a
+  `placeholder:` color utility (a lighter one falls below 4.5:1).
 - **Empty states**: one sentence saying what will appear here and one action. No emoji.
 - **Icons**: inline SVG, 1.8 stroke, `currentColor`. No emoji as icons.
 - **Deck covers**: the deck's first rendered slide (`slide_images.order(:id).first`), else
@@ -343,5 +359,6 @@ reviews, stats, ratings or guarantees.
 
 Brown-and-amber "whiskey" palette · any yellow or mustard · flat full-bleed colour-block
 sections with oversized type · letterspaced small-caps eyebrows · display-serif headings ·
+an italic serif phrase inside a sans heading ·
 glassmorphism, gradient text, blur blobs · skeuomorphism (shelves, book spines, plaques) ·
 hard offset "sticker" shadows · title-on-a-black-box deck covers.
