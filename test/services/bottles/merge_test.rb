@@ -43,9 +43,9 @@ class Bottles::MergeTest < ActiveSupport::TestCase
     old_slug = @dupe.slug
     merge!
 
-    assert_equal [ "BBC Silver Oak", "Bardstown Silver Oak" ], @keep.aliases.order(:name).pluck(:name)
+    assert_equal [ "BBC Silver Oak", "Bardstown Silver Oak" ], @keep.aliases.pluck(:name).sort
     assert_equal "merge", @keep.aliases.find_by(name: "Bardstown Silver Oak").source
-    assert_equal [ @keep.id, @keep.id ], BottleSlugRedirect.where(slug: [ old_slug, "older-slug" ]).pluck(:bottle_id)
+    assert_equal [ @keep.id, @keep.id ], BottleSlugRedirect.where(slug: [ old_slug, "older-slug" ]).order(:id).pluck(:bottle_id)
     assert Bottle.match("bardstown silver oak").first.same?
   end
 
