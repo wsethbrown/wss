@@ -12,9 +12,9 @@
         <ul class="mt-3 divide-y divide-hairline">
           <% @near_matches.each do |match| %>
             <% bottle = match.bottle %>
-            <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between" data-match="<%= match.relation %>">
+            <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between" data-match="<%= match.recommended? ? "recommended" : match.relation %>">
               <div class="min-w-0">
-                <% if match.same? %>
+                <% if match.recommended? %>
                   <p class="mb-1 text-sm font-medium text-ink">This looks like the same bottle</p>
                 <% end %>
                 <%= link_to bottle.display_name, bottle_path(bottle), class: "font-semibold text-ink underline underline-offset-2 [overflow-wrap:anywhere] hover:decoration-2" %>

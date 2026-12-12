@@ -58,7 +58,7 @@ class BottlesController < ApplicationController
     # Soft dedup, with the matcher the autocomplete uses. The member can pick
     # an existing bottle instead (#use), or confirm theirs is different.
     confirmed = params[:confirmed_duplicate] == "1"
-    @near_matches = confirmed ? [] : near_matches_for(@bottle)
+    @near_matches = confirmed ? [] : with_second_opinion(near_matches_for(@bottle), @bottle)
     if @near_matches.any?
       render :new, status: :unprocessable_entity
       return
@@ -107,11 +107,44 @@ class BottlesController < ApplicationController
     return [] if bottle.name.blank?
 
     matches = Bottle.match(bottle.name, distillery: bottle.distillery, limit: NEAR_MATCH_LIMIT)
-    if matches.any?
-      Rails.logger.info "Bottle near-match shown to user #{current_user.id}: #{matches.size} candidates " \
-                        "(bottles #{matches.map { |m| m.bottle.id }.join(', ')}), best is #{matches.first.relation}"
+    return [] if matches.empty?
+
+    # A different age, proof or variant on both sides ("Springbank 15" beside
+    # "Springbank 10") is a different product. Those are listed as similar
+    # when something closer is, but alone they never interrupt.
+    if matches.all? { |m| m.conflict == :hard }
+      Rails.logger.info "Bottle near-match not shown to user #{current_user.id}: #{matches.size} candidates " \
+                        "(bottles #{matches.map { |m| m.bottle.id }.join(', ')}) all differ by age, proof or variant"
+      return []
     end
+
+    Rails.logger.info "Bottle near-match shown to user #{current_user.id}: #{matches.size} candidates " \
+                      "(bottles #{matches.map { |m| m.bottle.id }.join(', ')}), best is #{matches.first.relation}"
     matches
+  end
+
+  # The uncertain middle: no candidate has the same key, and some are not
+  # ruled out by a different age, proof or variant. A Claude model is asked
+  # whether the typed bottle is one of those (when ANTHROPIC_API_KEY is set);
+  # a candidate it calls the same moves to the top as the recommended choice.
+  # It only reorders: the member's click still decides, and with no answer the
+  # matcher's order stands.
+  def with_second_opinion(matches, bottle)
+    return matches if matches.empty? || matches.any?(&:same?)
+
+    uncertain = matches.reject { |m| m.conflict == :hard }
+    verdicts = Bottles::SameBottleJudge.call(
+      typed: { name: bottle.name, distillery: bottle.distillery, style: bottle.style, abv: bottle.abv },
+      candidates: uncertain.map(&:bottle)
+    )
+    return matches if verdicts.empty?
+
+    matches.each { |m| m.judged = verdicts[m.bottle.id]&.verdict }
+    recommended, rest = matches.partition(&:recommended?)
+    Rails.logger.info "Bottle near-match second opinion for user #{current_user.id}: " \
+                      "#{recommended.size} of #{uncertain.size} candidates judged the same bottle " \
+                      "(bottles #{recommended.map { |m| m.bottle.id }.join(', ').presence || 'none'})"
+    recommended + rest
   end
 
   # Saves the typed name as a member alias when it plausibly is this bottle

@@ -43,9 +43,14 @@ class Bottle < ApplicationRecord
 
   # One ranked candidate. relation is :same, :likely or :similar (see
   # Bottles::NameKey.compare); conflict says why a variant is only similar.
-  Match = Struct.new(:bottle, :score, :relation, :conflict, :matched_key, keyword_init: true) do
+  # judged is the optional second opinion ("same", "different", "unsure";
+  # see Bottles::SameBottleJudge), nil when none was asked for or given.
+  Match = Struct.new(:bottle, :score, :relation, :conflict, :matched_key, :judged, keyword_init: true) do
     def same? = relation == :same
     def likely? = relation == :likely
+
+    # Shown as "This looks like the same bottle": the same key, or judged so.
+    def recommended? = same? || judged == "same"
   end
 
   # Lowest score an as-you-type search result may have.

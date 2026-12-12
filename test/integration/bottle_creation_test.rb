@@ -94,6 +94,14 @@ class BottleCreationTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "a different age of an existing bottle is a different product and is created at once" do
+    sign_in users(:jane)
+    assert_difference "Bottle.count", 2 do
+      post bottles_path, params: { bottle: { name: "Lagavulin 8", distillery: "Lagavulin" } }
+      post bottles_path, params: { bottle: { name: "Eagle Rare 17 Year Old", distillery: "Buffalo Trace" } }
+    end
+  end
+
   test "choosing an existing bottle saves what was typed as an alias, and the next person matches it directly" do
     bardstown
     sign_in users(:jane)
@@ -145,5 +153,71 @@ class BottleCreationTest < ActionDispatch::IntegrationTest
     assert_redirected_to bottle_path(bottles(:lagavulin))
     get "/bottles/never-existed"
     assert_response :not_found
+  end
+
+  # ---- the second opinion (Bottles::SameBottleJudge) ------------------------
+  def judged(verdicts)
+    verdicts.transform_values { |verdict| Bottles::SameBottleJudge::Verdict.new(verdict: verdict, reason: "x") }
+  end
+
+  test "a candidate judged the same bottle is listed first as the recommended choice, and nothing is linked" do
+    origin = Bottle.create!(name: "Bardstown Origin Series Silver Oak Finish")
+    bardstown
+    Bottles::SameBottleJudge.expects(:call).once.with do |typed:, candidates:|
+      typed[:name] == "bardstown silver oak" && candidates.to_set == [ origin, bardstown ].to_set
+    end.returns(judged(bardstown.id => "same", origin.id => "different"))
+
+    sign_in users(:jane)
+    assert_no_difference [ "Bottle.count", "BottleAlias.count" ] do
+      post bottles_path, params: { bottle: { name: "bardstown silver oak" } }
+    end
+    assert_response :unprocessable_entity
+    assert_select "[data-match]:first-of-type", text: /Collaborative Series Silver Oak/
+    assert_select "[data-match=recommended]", count: 1, text: /This looks like the same bottle/
+    assert_select "[data-match]", text: /Origin Series/
+  end
+
+  test "different and unsure verdicts, or no answer, leave the matcher's list as it was" do
+    bardstown
+    sign_in users(:jane)
+    [ judged(bardstown.id => "different"), judged(bardstown.id => "unsure"), {} ].each do |verdicts|
+      Bottles::SameBottleJudge.stubs(:call).returns(verdicts)
+      post bottles_path, params: { bottle: { name: "bardstown silver oak" } }
+      assert_response :unprocessable_entity
+      assert_select "[data-match]", count: 1, text: /Collaborative Series Silver Oak/
+      assert_select "[data-match=recommended]", count: 0
+    end
+  end
+
+  test "the second opinion is not asked when a candidate has the same key, when all differ by variant, or on confirm" do
+    Bottles::SameBottleJudge.expects(:call).never
+    sign_in users(:jane)
+    post bottles_path, params: { bottle: { name: "Eagle Rare 10 Year Old" } }            # same key
+    assert_response :unprocessable_entity
+    post bottles_path, params: { bottle: { name: "Lagavulin 8" } }                       # a different age only
+    assert_response :redirect
+    post bottles_path, params: { bottle: { name: "Eagle Rare" }, confirmed_duplicate: "1" }
+    assert_response :redirect
+    get new_bottle_path(name: "Eagle Rare")                                             # opening the form
+    assert_response :success
+  end
+
+  test "a hard-conflict candidate is never sent for a second opinion" do
+    seventeen = Bottle.create!(name: "Eagle Rare 17", distillery: "Buffalo Trace")
+    Bottles::SameBottleJudge.expects(:call).with do |typed:, candidates:|
+      candidates == [ bottles(:eagle_rare) ] && !candidates.include?(seventeen)
+    end.returns({})
+    sign_in users(:jane)
+    post bottles_path, params: { bottle: { name: "Eagle Rare 10 Single Barrel" } }
+    assert_response :unprocessable_entity
+  end
+
+  test "with no key the whole flow works as before" do
+    assert_nil ENV["ANTHROPIC_API_KEY"]
+    bardstown
+    sign_in users(:jane)
+    post bottles_path, params: { bottle: { name: "bardstown silver oak" } }
+    assert_response :unprocessable_entity
+    assert_select "[data-match]", count: 1
   end
 end
