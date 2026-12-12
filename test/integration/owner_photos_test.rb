@@ -30,7 +30,8 @@ class OwnerPhotosTest < ActionDispatch::IntegrationTest
     assert_select ".panel > figure.duotone.panel-band", 1
     assert_select ".panel .panel-story h2", text: /Born from a\s+real society\./
     assert_select ".panel .panel-charter .panel-glasses svg[data-glass]", 6
-    assert_select ".panel .panel-charter .panel-year", text: "2019"
+    assert_select ".panel .panel-charter h3", text: "House rules"
+    assert_select ".panel .panel-charter .panel-year", 0
     assert_select ".panel .panel-charter ol.rules li", 4
     # Two photographs on the page (the invite and this one) plus the story
     # frame's presentational copy of the invite's.

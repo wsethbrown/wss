@@ -351,14 +351,14 @@
           </div>
           <div class="panel-charter" data-appear-target="item">
             <div class="panel-charter-head">
+              <h3 id="house-rules">House rules</h3>
               <div class="panel-glasses" aria-hidden="true">
                 <% [ 0.75, 0.95, 0.65, 0.88, 0.7, 0.92 ].each do |level| %>
                   <%= render "shared/glass", level: level, size: 30, tone: :ink %>
                 <% end %>
               </div>
-              <span class="panel-year">2019</span>
             </div>
-            <ol class="rules" aria-label="House rules">
+            <ol class="rules" aria-labelledby="house-rules">
               <% rules.each do |rule| %><li><%= rule %></li><% end %>
             </ol>
           </div>
