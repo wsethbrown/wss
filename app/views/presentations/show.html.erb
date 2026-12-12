@@ -358,8 +358,7 @@
                       <% end %>
                     </p>
                     <p class="text-sm text-mute">
-                      <%= [pour.bottle.distillery, pour.bottle.style].compact_blank.join(" · ") %>
-                      <%= " · " if pour.bottle.distillery.present? || pour.bottle.style.present? %><%= pluralize(pour.nights, "night") %>
+                      <%= meta_line(pour.bottle.distillery, pour.bottle.style, pluralize(pour.nights, "night")) %>
                     </p>
                   </div>
                   <% if pour.average.present? %>

@@ -6,7 +6,7 @@
     2026 redesign: the header already says whether the night is upcoming. %>
 <span id="event-stats" class="tabular-nums">
   <% if user_signed_in? && event.society.has_member?(current_user) %>
-    <span aria-hidden="true">·</span>
+    <span class="sr-only">,</span>
     <%= event.unanswered_count %> unanswered
   <% end %>
 </span>

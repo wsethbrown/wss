@@ -62,7 +62,7 @@
             <div class="flex items-center justify-between gap-4 px-6 py-4">
               <div class="min-w-0">
                 <p class="truncate font-semibold text-ink"><%= bottle.name %></p>
-                <p class="text-xs text-mute"><%= [bottle.distillery, bottle.style].compact_blank.join(" · ") %></p>
+                <p class="text-xs text-mute"><%= meta_line(bottle.distillery, bottle.style) %></p>
               </div>
               <div class="shrink-0 text-right">
                 <%= render "shared/score", value: bottle.board_avg.to_f %>

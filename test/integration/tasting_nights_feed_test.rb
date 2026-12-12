@@ -34,7 +34,7 @@ class TastingNightsFeedTest < ActionDispatch::IntegrationTest
     get reviews_path(feed: "nights", society: society.id)
     assert_response :success
 
-    assert_select "h2", text: "Tasting nights · #{society.name}"
+    assert_select "h2", text: "Tasting nights at #{society.name}"
     assert_select "a", text: "All societies"
   end
 

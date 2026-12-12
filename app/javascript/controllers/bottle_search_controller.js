@@ -22,7 +22,7 @@ import { Controller } from "@hotwired/stimulus"
 //
 // - Name mode (fill mode + nameField), the deck pour form. There is ONE name
 //   box: type free text to name an uncatalogued pour, or pick a suggestion to
-//   link a catalog bottle. Picking fills the bare name (not "Name ·
+//   link a catalog bottle. Picking fills the bare name (not "Name,
 //   Distillery"), prefills the row's origin/style, and shows the link state;
 //   typing something else unlinks the row again.
 //
@@ -36,7 +36,7 @@ export default class extends Controller {
     submitOnSelect: { type: Boolean, default: false },
     addLabel: { type: String, default: "" },
     // Name mode (the deck pour form): the search box IS the name field, so it
-    // takes the bottle's bare name rather than "Name · Distillery", and typing
+    // takes the bottle's bare name rather than "Name, Distillery", and typing
     // something else unlinks the row. Off everywhere else.
     nameField: { type: Boolean, default: false }
   }

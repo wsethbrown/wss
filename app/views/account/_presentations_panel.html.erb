@@ -18,7 +18,7 @@
               <% if purchase.purchase_type == 'direct' %>
                 Bought outright, yours for good
               <% elsif current_user.subscription_active? %>
-                Unlocked with a credit · active with your membership
+                Unlocked with a credit, active with your membership
               <% else %>
                 <span class="font-semibold text-ink">Membership paused, <%= link_to 'reactivate to read', membership_path(anchor: 'pricing'), class: 'underline' %></span>
               <% end %>

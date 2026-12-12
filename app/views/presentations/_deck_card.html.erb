@@ -9,7 +9,7 @@
 <% heading = local_assigns.fetch(:heading, :h3) %>
 <%# A deck included with membership reads as included for an active member (no purchase row). %>
 <% included = !owned && user_signed_in? && deck.included_for?(current_user) %>
-<% meta = [ deck.category.presence, deck.difficulty.presence, deck.duration_label ].compact.join(" · ") %>
+<% meta = meta_line(deck_meta_parts(deck), deck.duration_label) %>
 <%# The card reveals as it first scrolls in (the appear controller on <main>). %>
 <%= link_to presentation_path(deck), class: 'group block h-full', data: { appear_target: 'item' } do %>
   <article class="card-hover flex h-full flex-col p-3">

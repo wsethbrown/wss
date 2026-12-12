@@ -26,6 +26,13 @@
           class: "h-full w-full object-cover",
           style: "object-position: #{@society.banner_position || 'center center'};" %>
     </div>
+  <% else %>
+    <%# No banner of its own: the default photograph, a table set for a tasting
+        (owner-supplied, AI-generated; see docs/redesign/IMAGE_CREDITS.md), in
+        the same frame. Never the link-preview image. %>
+    <%= render "shared/duotone", src: "photos/society-table-set.jpg", width: 1344, height: 448, loading: "eager",
+          css: "duotone--heavy mb-8 aspect-[2/1] sm:aspect-[3/1] lg:aspect-[4/1] lg:[&_img]:object-[50%_38%]",
+          alt: "A coffee table set for a tasting: five glasses in a row, four bottles, a water jug and a notebook, with a sofa and a bookshelf behind." %>
   <% end %>
 
   <%
@@ -54,7 +61,7 @@
   <%= render "shared/page_header", title: title, lede: @society.description.presence, actions: actions %>
 
   <p class="-mt-4 mb-8 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-mute sm:-mt-6">
-    <span><%= @society.private? ? 'Private society' : 'Public society' %><%= " · #{@society.location}" if @society.location.present? %></span>
+    <span><%= @society.private? ? 'Private society' : 'Public society' %><%= ", #{@society.location}" if @society.location.present? %></span>
     <span class="tabular-nums"><%= pluralize(@society.member_count, 'member') %></span>
     <span class="tabular-nums"><%= pluralize(@society.events.count, 'event') %></span>
     <span>Founded by <%= link_to @society.creator.full_name, profile_path(@society.creator), class: "font-semibold text-ink hover:underline" %>,
@@ -81,8 +88,7 @@
                     <p class="mt-1 text-sm text-mute"><%= truncate(event.description, length: 100) %></p>
                   <% end %>
                   <p class="mt-1 text-sm text-mute">
-                    <span class="tabular-nums"><%= event.start_time.strftime("%B %d, %Y at %I:%M %p") %></span>
-                    <% if event.location.present? %> · <%= event.location %><% end %>
+                    <span class="tabular-nums"><%= event.start_time.strftime("%B %d, %Y at %I:%M %p") %></span><% if event.location.present? %>, <%= event.location %><% end %>
                   </p>
                 </div>
                 <span class="arrow mt-0.5 font-bold text-ink" aria-hidden="true">→</span>
@@ -110,8 +116,7 @@
                     <p class="mt-1 text-sm text-mute"><%= truncate(event.description, length: 100) %></p>
                   <% end %>
                   <p class="mt-1 text-sm text-mute">
-                    <span class="tabular-nums"><%= event.start_time.strftime("%B %d, %Y at %I:%M %p") %></span>
-                    <% if event.location.present? %> · <%= event.location %><% end %>
+                    <span class="tabular-nums"><%= event.start_time.strftime("%B %d, %Y at %I:%M %p") %></span><% if event.location.present? %>, <%= event.location %><% end %>
                   </p>
                 </div>
                 <span class="arrow mt-0.5 font-bold text-ink" aria-hidden="true">→</span>
@@ -279,7 +284,7 @@
                 <div class="inset divide-y divide-hairline">
                   <% pending.each do |invitation| %>
                     <p class="py-2 text-sm text-ink"><%= invitation.user.full_name %>
-                      <span class="text-xs text-mute">· invited <%= time_ago_in_words(invitation.created_at) %> ago</span></p>
+                      <span class="ml-1.5 text-xs text-mute">invited <%= time_ago_in_words(invitation.created_at) %> ago</span></p>
                   <% end %>
                 </div>
               </div>

@@ -106,7 +106,7 @@
           <% quote = review.notes.presence %>
           <div class="mm-obj mm-rv" data-mm="review">
             <% if quote %><p class="mm-rv-quote">&ldquo;<%= quote %>&rdquo;</p><% end %>
-            <div class="mm-rv-by"><b><%= "#{review.user.first_name} #{review.user.last_name}" %></b> <%= render "shared/century_badge", record: review.user, tone: :dark %> · <%= review.created_at.strftime("%B %-d, %Y") %></div>
+            <div class="mm-rv-by"><%= with_century_badge(content_tag(:b, "#{review.user.first_name} #{review.user.last_name}"), review.user, tone: :dark) %>, <%= review.created_at.strftime("%B %-d, %Y") %></div>
             <span class="mm-rv-more"><%= with_arrow("Read the full tasting") %></span>
           </div>
         <% end %>

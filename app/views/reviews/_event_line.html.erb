@@ -15,11 +15,11 @@
     <%# The deck rides along when the night ran one; it is public catalog
         info, so it appears under the veil too (the veil hides the society,
         not the deck). %>
-    <% deck = event.presentation ? " · #{event.presentation.title}" : "" %>
+    <% deck = event.presentation ? ", #{event.presentation.title}" : "" %>
     <% if event.society.public? %>
-      <span>Tasted at <%= event.title %> · <%= event.society.name %><%= deck %></span>
+      <span>Tasted at <%= event.title %>, <%= event.society.name %><%= deck %></span>
     <% else %>
-      <span>Tasted at <%= event.title %> · A private society<%= deck %></span>
+      <span>Tasted at <%= event.title %>, a private society<%= deck %></span>
     <% end %>
   </p>
 <% end %>
