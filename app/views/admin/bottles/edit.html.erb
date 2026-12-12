@@ -2,7 +2,7 @@
 
 <%= render "admin/shared/page_header", title: "Edit #{@bottle.name}", back: [ @bottle.name, admin_bottle_path(@bottle) ] %>
 
-<div class="max-w-xl">
+<div class="max-w-xl space-y-6">
   <%= form_with model: @bottle, url: admin_bottle_path(@bottle), method: :patch, local: true do |form| %>
     <% if @bottle.errors.any? %>
       <div class="mb-6 rounded-2xl bg-red-50 px-5 py-4 text-sm font-medium text-red-700" role="alert">
@@ -40,4 +40,38 @@
       </div>
     <% end %>
   <% end %>
+
+  <%# Alternate names. Its own forms, outside the bottle form above. %>
+  <section class="card p-5 sm:p-7" id="alternate-names">
+    <div class="mb-5">
+      <h2 class="text-xl font-semibold text-ink">Alternate names</h2>
+      <p class="mt-1 text-sm text-mute">Other names people use for this bottle. Search and the add-a-bottle check find the bottle by them. They are not shown on the site.</p>
+    </div>
+
+    <% if @aliases.any? %>
+      <ul class="mb-5 divide-y divide-hairline rounded-2xl border border-hairline">
+        <% @aliases.each do |bottle_alias| %>
+          <li class="flex items-center justify-between gap-4 px-4 py-3">
+            <div class="min-w-0">
+              <p class="font-medium text-ink [overflow-wrap:anywhere]"><%= bottle_alias.name %></p>
+              <p class="text-sm text-mute"><%= { "member" => "Typed by a member", "merge" => "From a merged bottle", "admin" => "Added by an admin" }.fetch(bottle_alias.source, bottle_alias.source) %></p>
+            </div>
+            <% if current_user.can_delete? %>
+              <%= render "admin/shared/confirm_button", label: "Remove",
+                         url: admin_bottle_alias_path(@bottle, bottle_alias),
+                         confirm: "Remove this alternate name?" %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <%= form_with url: admin_bottle_aliases_path(@bottle), scope: :bottle_alias, local: true do |form| %>
+      <%= form.label :name, "Add an alternate name", class: admin_label_class %>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <%= form.text_field :name, maxlength: 200, required: true, class: admin_field_class %>
+        <%= form.submit "Add name", class: "btn btn-secondary shrink-0" %>
+      </div>
+    <% end %>
+  </section>
 </div>

@@ -1,7 +1,9 @@
 <% content_for :title, "Admin - Bottles" %>
 
 <%# .size, not .count, with_score's custom SELECT list can't go inside COUNT() %>
-<%= render "admin/shared/page_header", title: "Bottles", lede: "#{@bottles.size} bottles total" %>
+<%= render "admin/shared/page_header", title: "Bottles", lede: "#{@bottles.size} bottles total" do %>
+  <%= link_to "Find duplicates", duplicates_admin_bottles_path, class: "btn btn-secondary min-h-11 py-2.5" %>
+<% end %>
 
 <%= render "admin/shared/table", rows: @bottles,
            columns: [ "Bottle", [ "Reviews", :right ], "Label image" ],

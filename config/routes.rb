@@ -176,10 +176,17 @@ Rails.application.routes.draw do
 
     # Bottles moderation
     resources :bottles, only: [ :index, :show, :edit, :update ] do
+      # Likely duplicate pairs across the catalog.
+      collection { get :duplicates }
       member do
         patch :pin_image
         delete :unpin_image
+        # Merge another bottle (?other=<slug>) into this one: GET shows what
+        # will move, POST does it. Full admins only.
+        get :merge, action: :confirm_merge
+        post :merge
       end
+      resources :aliases, only: [ :create, :destroy ], module: :bottles
       resources :reviews, only: [ :destroy ], module: :bottles do
         member { delete :destroy_image }
       end

@@ -33,6 +33,50 @@
     </div>
   </section>
 
+  <%# Possible duplicates: the add-a-bottle matcher, run on this bottle's own name. %>
+  <section class="card p-5 sm:p-6" id="possible-duplicates">
+    <div class="mb-3 flex items-center justify-between gap-4">
+      <h2 class="text-lg font-semibold text-ink">Possible duplicates</h2>
+      <%= link_to "All duplicates", duplicates_admin_bottles_path, class: "text-sm #{admin_link_class}" %>
+    </div>
+    <% if @possible_duplicates.any? %>
+      <div class="divide-y divide-hairline">
+        <% @possible_duplicates.each do |match| %>
+          <div class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between" data-duplicate="<%= match.relation %>">
+            <div class="min-w-0">
+              <%= link_to match.bottle.display_name, admin_bottle_path(match.bottle), class: "#{admin_link_class} [overflow-wrap:anywhere]" %>
+              <p class="mt-1 text-sm text-mute tabular-nums"><%= pluralize(@review_counts[match.bottle.id], "review") %></p>
+            </div>
+            <div class="flex shrink-0 flex-wrap items-center gap-3">
+              <%= render "admin/bottles/match_chip", relation: match.relation %>
+              <% if current_user.can_delete? %>
+                <%= link_to "Merge into this bottle", merge_admin_bottle_path(@bottle, other: match.bottle.slug), class: "btn btn-secondary min-h-11 py-2.5" %>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <% unless current_user.can_delete? %>
+        <p class="border-t border-hairline pt-4 text-sm text-mute">Merging deletes a bottle, so it needs a full admin.</p>
+      <% end %>
+    <% else %>
+      <p class="text-mute">No other bottle looks like this one.</p>
+    <% end %>
+  </section>
+
+  <%# Alternate names (managed on the edit page) %>
+  <section class="card p-5 sm:p-6">
+    <div class="mb-3 flex items-center justify-between gap-4">
+      <h2 class="text-lg font-semibold text-ink">Alternate names</h2>
+      <%= link_to "Edit", edit_admin_bottle_path(@bottle, anchor: "alternate-names"), class: "text-sm #{admin_link_class}" %>
+    </div>
+    <% if @aliases.any? %>
+      <p class="text-gray-900 [overflow-wrap:anywhere]"><%= @aliases.map(&:name).to_sentence %></p>
+    <% else %>
+      <p class="text-mute">None yet.</p>
+    <% end %>
+  </section>
+
   <%# Pending corrections %>
   <% if @pending_edits.any? %>
     <section class="card p-5 sm:p-6">
