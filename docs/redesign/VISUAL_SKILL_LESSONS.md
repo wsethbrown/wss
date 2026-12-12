@@ -59,8 +59,8 @@ Occasional:
 - **genjutsu motion-principles**: "looping animations need a pause mechanism" led to pausing
   the hero reel on keyboard focus.
 - **genjutsu tells**: for auditing new page copy and layout, not motion. It flags several of
-  our deliberate choices (warm paper ground, italic accent word, hairline rows) as AI defaults.
-  Ignore those.
+  our deliberate choices (warm paper ground, hairline rows) as AI defaults.
+  Ignore those. (The italic accent word it also flagged was retired in December 2026.)
 
 Caution:
 

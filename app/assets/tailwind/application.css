@@ -26,8 +26,8 @@
   text on it.
 
   Type: Instrument Sans for headings and UI (`font-display`, `font-sans`),
-  Source Serif 4 for long reads and the one italic turning phrase in a
-  heading (`font-reading`).
+  Source Serif 4 for long reads only (`font-reading`). Headings are one
+  upright face: see the heading em rule in the base layer.
 
   See docs/redesign/DESIGN_SYSTEM.md for the rules and the component recipes.
 */
@@ -92,6 +92,21 @@
      `white-space: nowrap` (truncate, chips) is unaffected. */
   h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
   p, li, dd, blockquote, figcaption { text-wrap: pretty; }
+
+  /* A heading is one upright face. Its turning phrase (the <em>) stays in the
+     heading's own family, never italic and never the reading serif; the only
+     thing that sets it apart is the --heading-phrase-* pair on the next line.
+     Variants: (A) no distinction: `inherit` and `inherit`; (B, shipped) a
+     lighter weight in ink: `400` and `inherit`; (C) the same weight in the
+     mute green-gray: `inherit` and `var(--color-mute)` (ink surfaces only). */
+  :root { --heading-phrase-weight: 400; --heading-phrase-color: inherit; }
+  :is(h1, h2, h3, h4, h5, h6) em {
+    font-family: inherit;
+    font-style: normal;
+    letter-spacing: inherit;
+    font-weight: var(--heading-phrase-weight);
+    color: var(--heading-phrase-color);
+  }
 }
 
 @layer components {
