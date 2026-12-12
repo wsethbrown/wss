@@ -13,7 +13,7 @@ class AccountSubscriptionCardsTest < ActionDispatch::IntegrationTest
     assert_response :success
 
     assert_select "h2", text: "Subscription"
-    assert_select "h4", text: "Start your membership"
+    assert_select "h3", text: "Start your membership"
 
     # All three plans (cards show the short name, e.g. "Monthly").
     assert_select "#plan-cards h3", text: /Monthly/
@@ -34,7 +34,7 @@ class AccountSubscriptionCardsTest < ActionDispatch::IntegrationTest
     # Stripe portal.
     assert_no_match(/4242|Credit available:/, response.body)
     # The chooser is not shown to active subscribers.
-    assert_select "h4", text: "Start your membership", count: 0
+    assert_select "h3", text: "Start your membership", count: 0
   end
 
   test "account subscription cards submit to checkout with a price_id each" do
@@ -87,7 +87,7 @@ class AccountSubscriptionCardsTest < ActionDispatch::IntegrationTest
 
     # No per-card feature lists; one shared benefits panel with the paid perks.
     assert_select "#plan-cards ul", count: 0
-    assert_select "h4", text: "Every membership includes"
+    assert_select "h3", text: "Every membership includes"
     assert_select "li", text: /One deck credit every month/
     assert_select "li", text: /Create and run your own society/
   end

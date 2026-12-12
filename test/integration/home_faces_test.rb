@@ -135,7 +135,7 @@ class HomeFacesTest < ActionDispatch::IntegrationTest
   test "a revealed public night with reviews still shows the verdict" do
     get root_path
     assert_response :success
-    assert_select ".f4 h4", text: "The verdict"
+    assert_select ".f4 h3", text: "The verdict"
     assert_select ".f4 .review", count: 0
   end
 
@@ -148,7 +148,7 @@ class HomeFacesTest < ActionDispatch::IntegrationTest
     get root_path
     assert_response :success
 
-    assert_select ".f4 h4", text: "The tasting record"
+    assert_select ".f4 h3", text: "The tasting record"
     assert_select ".f4 .review", count: 1
     assert_select ".f4 .review a[href=?]", bottle_path(review.bottle), text: review.bottle.name
     assert_select ".f4 .review a[href=?]", profile_path(review.user), text: "Jane Smith"
@@ -193,7 +193,7 @@ class HomeFacesTest < ActionDispatch::IntegrationTest
     assert_select ".f4 .where", text: "Sample review"
     assert_select ".f4 a[href=?]", review_path(private_review), count: 0
     assert_select ".f4 a[href=?]", bottle_path(private_review.bottle), count: 0
-    assert_select ".f4 h4", text: "The tasting record"
+    assert_select ".f4 h3", text: "The tasting record"
   end
 
   test "a review from a public night whose pours are still secret is never featured" do
@@ -217,7 +217,7 @@ class HomeFacesTest < ActionDispatch::IntegrationTest
     Review.destroy_all
     get root_path
     assert_response :success
-    assert_select ".f4 h4", text: "The tasting record"
+    assert_select ".f4 h3", text: "The tasting record"
     assert_select ".f4 .review", count: 1
     assert_select ".f4 .rv-bottle", text: "Weller Antique 107"
     assert_select ".f4 .where", text: "Sample review"

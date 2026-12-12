@@ -78,6 +78,22 @@
   --font-reading: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 
+/* Base ---------------------------------------------------------------------- */
+@layer base {
+  /* Placeholders are secondary text, so they take `mute` (5.9:1 on white,
+     5.4:1 on paper) at full opacity. Preflight's default is the input's own
+     color at 50%, which lands near 3.4:1 on white. */
+  ::placeholder {
+    color: var(--color-mute);
+    opacity: 1;
+  }
+  /* No word left alone on a last line: headings split into even lines,
+     running text keeps company for its last word. Anything that sets
+     `white-space: nowrap` (truncate, chips) is unaffected. */
+  h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
+  p, li, dd, blockquote, figcaption { text-wrap: pretty; }
+}
+
 @layer components {
   /* Buttons. Each variant @applies only real utilities (Tailwind v4 does not let you
      @apply another component class), and shares a base look via the .btn utilities. */

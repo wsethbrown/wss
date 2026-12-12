@@ -96,12 +96,12 @@ class HomeFeaturedRotationTest < ActionDispatch::IntegrationTest
     get root_path(rotation: 1)
     assert_equal [], controller.instance_variable_get(:@verdict_rows)
     assert_equal @bottles[0], controller.instance_variable_get(:@featured_review).bottle
-    assert_select ".face.f4 h4", text: "The tasting record"
+    assert_select ".face.f4 h3", text: "The tasting record"
 
     @decks[0].presentation_bottles.destroy_all
     get root_path(rotation: 1)
     assert controller.instance_variable_get(:@verdict_rows).present?, "with no reviewed bottle of its own the finished night shows, as before"
-    assert_select ".face.f4 h4", text: "The verdict"
+    assert_select ".face.f4 h3", text: "The verdict"
   end
 
   test "a deck with no reviewed bottle of its own shows the sample review, labelled, with no reviewer or link" do
@@ -110,7 +110,7 @@ class HomeFeaturedRotationTest < ActionDispatch::IntegrationTest
     assert_nil controller.instance_variable_get(:@featured_review)
     assert_equal HomepageFeature::SAMPLE, controller.instance_variable_get(:@sample_review)
     # The face: the bottle named, said to be a sample, its score and wheel; no real bottle, reviewer or tasting linked.
-    assert_select ".face.f4 h4", text: "The tasting record"
+    assert_select ".face.f4 h3", text: "The tasting record"
     assert_select ".face.f4 .rv-bottle", text: "Weller Antique 107"
     assert_select ".face.f4 .where", text: "Sample review"
     assert_select ".face.f4 .rv-card .rv-wheel svg", 1
