@@ -106,7 +106,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
     get auth_path
 
     assert_response :success
-    assert_select "h2", "Join the Society"
+    assert_select "h1", "Join the Society"
     # The password path hides behind one toggle; the old Sign In / Sign Up
     # tabs are gone (email-first branching, owner-requested July 2026).
     assert_select "button", "Use a password instead"

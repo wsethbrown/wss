@@ -56,7 +56,7 @@ module AdminHelper
   # Shared classes so every admin form and table looks the same.
   # Inputs, selects and textareas: f.text_field :name, class: admin_field_class
   def admin_field_class
-    "block w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-mute focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/30"
+    "block w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-sm text-gray-900 focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/30"
   end
 
   # Labels above inputs: f.label :name, class: admin_label_class

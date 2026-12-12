@@ -41,7 +41,6 @@
 .c4 *, .c4 *::before, .c4 *::after { box-sizing: border-box; }
 .c4 [hidden] { display: none !important; }
 .c4 h1, .c4 h2 { margin: 0; font-weight: 600; text-wrap: balance; color: var(--ink); }
-.c4 h1 em, .c4 h2 em { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.03em; }
 .c4 h1 { font-size: clamp(2.75rem, 5.8vw, 5.4rem); line-height: .94; letter-spacing: -.052em; }
 .c4 h2 { font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.02; letter-spacing: -.042em; }
 .c4 p { margin: 0; }
@@ -270,7 +269,7 @@ a.c4-invite:active .c4-go { background: #ecebe3; }
 .c4-record { display: grid; gap: 12px; width: 100%; max-width: 560px; }
 .c4-where { font-size: 15.5px; line-height: 1.4; color: rgba(246, 244, 238, .82); }
 .c4-where a { color: var(--cream); font-weight: 600; text-underline-offset: 3px; display: inline-block; padding: 12px 0; margin: -12px 0; }
-.c4-quote { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.45; color: rgba(246, 244, 238, .9); }
+.c4-quote { font-family: "Source Serif 4", Georgia, serif; font-size: 17px; line-height: 1.45; color: rgba(246, 244, 238, .9); }
 .c4-ranks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .c4-rank {
   display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 12px;

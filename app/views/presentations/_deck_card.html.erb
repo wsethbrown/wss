@@ -2,8 +2,8 @@
     Used on the homepage, the library, the deck page and the account library.
     Locals: deck (Presentation), owned (Boolean, optional),
     loading ("lazy" or "eager", optional; eager for the first row on the library),
-    heading (:h2 or :h3, optional; the title's level, :h2 where the cards sit
-    directly under the page's h1, so the outline never skips a level) %>
+    heading (:h2 or :h3, optional; the title's level by where the card sits: :h2
+    straight under a page's h1, as on the library; :h3, the default, under an h2) %>
 <% owned = local_assigns.fetch(:owned, false) %>
 <% loading = local_assigns.fetch(:loading, "lazy") %>
 <% heading = local_assigns.fetch(:heading, :h3) %>

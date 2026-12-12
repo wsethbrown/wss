@@ -224,7 +224,7 @@
                 <div class="min-w-0">
                   <p class="truncate text-sm font-semibold text-ink"><%= rsvp.user.full_name %></p>
                   <% if rsvp.note.present? %>
-                    <p class="mt-0.5 text-sm italic text-mute [overflow-wrap:anywhere]">&ldquo;<%= rsvp.note %>&rdquo;</p>
+                    <p class="mt-0.5 text-sm text-mute [overflow-wrap:anywhere]">&ldquo;<%= rsvp.note %>&rdquo;</p>
                   <% end %>
                 </div>
                 <% tone = { "yes" => "text-rsvp-yes", "maybe" => "text-rsvp-maybe", "no" => "text-rsvp-no" }[rsvp.status] %>

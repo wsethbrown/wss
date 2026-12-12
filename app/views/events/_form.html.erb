@@ -43,7 +43,7 @@
       Event title <span class="text-mute">*</span>
     <% end %>
     <%= form.text_field :title,
-        class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-ink/30",
+        class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-ink/30",
         placeholder: "e.g., Highland Scotch Tasting, Bourbon & BBQ Night" %>
     <p class="mt-1 text-sm text-mute">Give your event a compelling title that captures what makes it special.</p>
   </div>
@@ -52,7 +52,7 @@
   <div>
     <%= form.label :description, class: "mb-2 block text-sm font-medium text-gray-900" %>
     <%= form.text_area :description, rows: 5,
-        class: "w-full resize-none rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-ink/30",
+        class: "w-full resize-none rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-ink/30",
         placeholder: "Describe what attendees can expect, what whiskies will be featured, any special guests, food pairings, etc..." %>
     <p class="mt-1 text-sm text-mute">Help members understand what makes this event worth attending.</p>
   </div>
@@ -77,7 +77,7 @@
     <%= form.label :host_query, "Host (optional)", class: "mb-2 block text-sm font-medium text-gray-900" %>
     <input type="text" name="event[host_query]" id="event_host_query" list="member-names"
            value="<%= params.dig(:event, :host_query) %>" placeholder="Who runs the night?"
-           class="w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-ink/30">
+           class="w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-ink/30">
     <% if society %>
       <datalist id="member-names">
         <% society.society_memberships.where(status: "active").includes(:user).map(&:user).uniq.each do |member| %>
@@ -94,7 +94,7 @@
   <div>
     <%= form.label :location, class: "mb-2 block text-sm font-medium text-gray-900" %>
     <%= form.text_field :location, data: { controller: "location-autocomplete" },
-        class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-ink/30",
+        class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-ink/30",
         placeholder: "e.g., The Whiskey Bar, 123 Main St, or Virtual (Zoom)" %>
     <p class="mt-1 text-sm text-mute">Where will your event take place? Include address or virtual meeting details.</p>
   </div>

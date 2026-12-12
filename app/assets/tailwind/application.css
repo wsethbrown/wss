@@ -26,8 +26,8 @@
   text on it.
 
   Type: Instrument Sans for headings and UI (`font-display`, `font-sans`),
-  Source Serif 4 for long reads and the one italic turning phrase in a
-  heading (`font-reading`).
+  Source Serif 4 for long reads only (`font-reading`). Headings are one
+  upright face: see the heading em rule in the base layer.
 
   See docs/redesign/DESIGN_SYSTEM.md for the rules and the component recipes.
 */
@@ -78,15 +78,35 @@
   --font-reading: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 
-/* Typesetting defaults. Headings break into lines of even length; running text
-   avoids leaving one short word alone on the last line. In the base layer, so
-   any utility (text-nowrap, text-wrap) still wins. */
+/* Base ---------------------------------------------------------------------- */
 @layer base {
-  h1, h2, h3, h4 { text-wrap: balance; }
+  /* Placeholders are secondary text, so they take `mute` (5.9:1 on white,
+     5.4:1 on paper) at full opacity. Preflight's default is the input's own
+     color at 50%, which lands near 3.4:1 on white. */
+  ::placeholder {
+    color: var(--color-mute);
+    opacity: 1;
+  }
+  /* No word left alone on a last line: headings split into even lines,
+     running text keeps company for its last word. Anything that sets
+     `white-space: nowrap` (truncate, chips) is unaffected. */
+  h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
   p, li, dd, blockquote, figcaption { text-wrap: pretty; }
-  /* Placeholder text is still text: mute is 5.6:1 on white, the browser
-     default grey is about 3.4:1. */
-  ::placeholder { color: var(--color-mute); opacity: 1; }
+
+  /* A heading is one upright face. Its turning phrase (the <em>) stays in the
+     heading's own family, never italic and never the reading serif; the only
+     thing that sets it apart is the --heading-phrase-* pair on the next line.
+     Variants: (A) no distinction: `inherit` and `inherit`; (B, shipped) a
+     lighter weight in ink: `400` and `inherit`; (C) the same weight in the
+     mute green-gray: `inherit` and `var(--color-mute)` (ink surfaces only). */
+  :root { --heading-phrase-weight: inherit; --heading-phrase-color: inherit; }
+  :is(h1, h2, h3, h4, h5, h6) em {
+    font-family: inherit;
+    font-style: normal;
+    letter-spacing: inherit;
+    font-weight: var(--heading-phrase-weight);
+    color: var(--heading-phrase-color);
+  }
 }
 
 @layer components {
@@ -185,7 +205,7 @@
   font-size: 1.125rem;
   line-height: 1.8;
   color: #1b2924;
-  max-width: 56ch; /* about 75 characters a line in Source Serif at this size */
+  max-width: 65ch;
 }
 .prose-deck > :first-child { margin-top: 0; }
 .prose-deck h1,
@@ -213,7 +233,6 @@
   margin: 1.75rem 0;
   padding: 0.25rem 0 0.25rem 1.25rem;
   border-left: 2px solid var(--color-whiskey-400);
-  font-style: italic;
   color: #3d5247;
 }
 .prose-deck hr {
@@ -309,8 +328,8 @@
    that one, and sharing it makes [data-answer="yes"] ambiguous. */
 .rsvp-indicator {
   transition:
-    transform 300ms var(--motion-ease-out),
-    width 300ms var(--motion-ease-out),
+    transform 300ms cubic-bezier(0.32, 1.28, 0.5, 1),
+    width 300ms cubic-bezier(0.32, 1.28, 0.5, 1),
     background-color 220ms ease;
 }
 .rsvp-indicator[data-fill="yes"]   { background-color: var(--color-rsvp-yes); }
@@ -331,8 +350,8 @@
   from { opacity: 0; transform: scale(0.3) rotate(-15deg); }
   to   { opacity: 1; transform: scale(1) rotate(0deg); }
 }
-.rsvp-indicator.is-popping { animation: rsvp-pop 340ms var(--motion-ease-out); }
-.rsvp-option.is-answering .rsvp-tick { animation: rsvp-tick 280ms 60ms var(--motion-ease-out) both; }
+.rsvp-indicator.is-popping { animation: rsvp-pop 340ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.rsvp-option.is-answering .rsvp-tick { animation: rsvp-tick 280ms 60ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
   .rsvp-indicator { transition: none; }

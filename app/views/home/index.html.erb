@@ -74,7 +74,7 @@
             </div>
           <% end %>
         <% else %>
-          <div class="player"><div class="screen"><div class="sl sl--ink"><div class="sl-h">Every pour has a story.</div></div></div>
+          <div class="player"><div class="screen"><div class="sl sl--ink"><h2 class="sl-h">Every pour has a story.</h2></div></div>
             <div class="bar"><b>Whiskey Share Society</b><div class="ticks" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><span>1 / 4</span></div></div>
         <% end %>
       </div>
@@ -92,7 +92,7 @@
         <div class="player">
           <div class="screen">
             <div class="sl sl--paper">
-              <h3>Latest decks</h3>
+              <h3 class="sl-h">Latest decks</h3>
               <ul>
                 <% @featured_presentations.each do |deck| %>
                   <li>
@@ -195,7 +195,7 @@
                 <%# The verdict of a real revealed night at a public society:
                     its top three pours, ranked by the room. The glass level is
                     the mean out of 5, its numeral the order it was served. %>
-                <h3>The verdict</h3>
+                <h3 class="sl-h">The verdict</h3>
                 <div class="where"><%= link_to @verdict_night.title, society_event_path(@verdict_night.society, @verdict_night) %> · <%= @verdict_night.society.name %></div>
                 <ul>
                   <% @verdict_rows.first(3).each do |row| %>
@@ -222,7 +222,7 @@
                         reviewer as the tasting card shows them. The card
                         beside them is the first row's review. %>
                     <div class="rv-txt">
-                      <h3>The tasting record</h3>
+                      <h3 class="sl-h">The tasting record</h3>
                       <ul class="rv-rows">
                         <% @record_reviews.each do |row| %>
                           <li class="pour">
@@ -239,7 +239,7 @@
                     </div>
                   <% else %>
                   <div class="rv-txt">
-                    <h3>The tasting record</h3>
+                    <h3 class="sl-h">The tasting record</h3>
                     <div class="rv-foot">
                       <%= link_to review.bottle.name, bottle_path(review.bottle), class: "rv-bottle" %>
                       <% if review.bottle.distillery.present? %><div class="where"><%= review.bottle.distillery %></div><% end %>
@@ -275,7 +275,7 @@
                     one, with no reviewer and no link to a tasting. %>
                 <div class="review">
                   <div class="rv-txt">
-                    <h3>The tasting record</h3>
+                    <h3 class="sl-h">The tasting record</h3>
                     <div class="rv-foot">
                       <span class="rv-bottle"><%= @sample_review.bottle_name %></span>
                       <div class="where">Sample review</div>
@@ -287,7 +287,7 @@
                   </div>
                 </div>
               <% else %>
-                <h3>The tasting record</h3>
+                <h3 class="sl-h">The tasting record</h3>
               <% end %>
             </div>
           </div>
