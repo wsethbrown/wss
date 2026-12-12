@@ -317,14 +317,14 @@
 .hx .panel-body { position: relative; z-index: 2; padding: 0 18px 26px; margin-top: -28px; display: grid; gap: 20px; }
 .hx .panel-story { background: var(--ink); border-radius: 22px; padding: 24px 18px 4px; }
 .hx .panel-story h2 { margin: 0; }
-.hx .panel-charter { background: #f6f4ee; color: var(--ink); border-radius: 22px; padding: 16px; display: grid; gap: 12px; }
-.hx .panel-charter-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 10px; border-bottom: 1px solid var(--line); }
+.hx .panel-charter { background: #f6f4ee; color: var(--ink); border-radius: 22px; padding: 18px 20px 6px; display: grid; gap: 0; }
+.hx .panel-charter-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 0 14px; }
+.hx .panel .panel-charter-head h3 { color: var(--ink); font-size: 18px; font-weight: 600; letter-spacing: -.02em; margin: 0; }
 .hx .panel-glasses { display: inline-flex; align-items: center; gap: 5px; }
-.hx .panel-year { display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; color: var(--ink); background: #ffffff; border: 1px solid var(--line); border-radius: 9px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
-.hx .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; display: grid; gap: 10px; }
-.hx .rules li { counter-increment: r; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px; font-size: 15px; letter-spacing: -.012em; line-height: 1.38; color: var(--ink); font-weight: 500; transition: border-color 160ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
-@media (hover: hover) and (pointer: fine) { .hx .rules li:hover { border-color: rgba(22, 51, 42, .28); transform: translateY(-2px); } }
-.hx .rules li::before { content: counter(r); display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 9px; background: #f6f4ee; color: var(--ink); font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; border: 1px solid var(--line); margin-top: 1px; }
+/* The rules read as a printed list: one card, no boxes inside it, a large numeral per line. */
+.hx .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; display: grid; }
+.hx .rules li { counter-increment: r; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; align-items: center; border-top: 1px solid var(--line); padding: 14px 0; font-size: 17px; letter-spacing: -.015em; line-height: 1.35; color: var(--ink); font-weight: 500; }
+.hx .rules li::before { content: counter(r); color: #e65c00; font-weight: 600; font-size: 26px; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 
 .hx .split { display: grid; gap: 32px; }
 /* Pricing: one row per plan, read left to right like a price list.
@@ -378,11 +378,14 @@
   .hx .tile--wide .mini { margin-top: 0; }
   /* Panoramic origin spread: photo band across the top, story and paper charter card stepping up over its lower edge. */
   .hx .panel-band { aspect-ratio: 3.1 / 1; }
-  .hx .panel-body { grid-template-columns: .9fr 1.1fr; gap: 36px; padding: 0 56px 52px; margin-top: -64px; align-items: start; }
+  .hx .panel-body { grid-template-columns: .9fr 1.1fr; gap: 36px; padding: 0 56px 52px; margin-top: -64px; align-items: stretch; }
   .hx .panel-story { padding: 36px 36px 8px; margin-left: -36px; border-radius: 0 28px 0 0; }
-  .hx .panel-charter { padding: 20px; border: 5px solid var(--ink); border-radius: 26px; }
-  .hx .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .hx .rules li { padding: 15px; }
+  /* The card runs the full height of the story beside it, whatever the text size:
+     the four rules share the height, so no green is left empty under it. */
+  .hx .panel-charter { padding: 26px 30px 14px; border: 5px solid var(--ink); border-radius: 26px; grid-template-rows: auto 1fr; }
+  .hx .rules { grid-auto-rows: 1fr; }
+  .hx .rules li { padding: 10px 0; font-size: 19px; letter-spacing: -.02em; grid-template-columns: 44px minmax(0, 1fr); gap: 20px; }
+  .hx .rules li::before { font-size: 34px; }
   .hx .split { grid-template-columns: 5fr 7fr; gap: 64px; }
 }
 
@@ -396,7 +399,7 @@
 /* Reduced motion: nothing travels on hover; the press (shade and .98)
    stays, as it does across the site (application.css). */
 @media (prefers-reduced-motion: reduce) {
-  .hx .btn2:hover, .hx .plan:hover, .hx .plan:hover .plan-go, .hx a.player:hover, .hx .rules li:hover, .hx .spot:hover .spot-img img { transform: none; }
+  .hx .btn2:hover, .hx .plan:hover, .hx .plan:hover .plan-go, .hx a.player:hover, .hx .spot:hover .spot-img img { transform: none; }
   .hx .more:hover::after { translate: none; }
   .hx summary::after { transition: none; }
   .hx .reel img, .hx .ticks i { animation: none; }
