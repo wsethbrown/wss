@@ -410,8 +410,9 @@
 /* A slight softening on top, so a face in a stock photograph (no model
    release) reads as a person, not as someone in particular. */
 .duotone--heavy img { filter: blur(1.5px); transform: scale(1.03); } /* the scale hides the blur's soft edge */
-/* A photograph with no one in it has no face to soften: it keeps the heavy
-   inks and prints sharp, so glass, paper and a pen keep their edges. */
+/* A photograph with no real person in it (a still life, or one of the
+   owner's generated pictures) has no face to protect: it keeps the heavy inks
+   and prints sharp. Stock photographs of real people stay softened. */
 .duotone--crisp img { filter: none; transform: none; }
 
 /* Page changes cross-fade, and a deck's cover travels from its card to the

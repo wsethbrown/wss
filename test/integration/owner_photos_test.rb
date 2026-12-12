@@ -23,7 +23,7 @@ class OwnerPhotosTest < ActionDispatch::IntegrationTest
     get root_path
     assert_response :success
     figure, img = heavy_photo(".panel", "founding-circle")
-    assert_not_includes figure["class"].split, "duotone--crisp", "people stay softened"
+    assert_includes figure["class"].split, "duotone--crisp", "the panel's focal point prints sharp, like the invite's photograph"
     assert_equal "lazy", img["loading"]
     assert_match(/friends/i, img["alt"])
     # The words, the house rules and the photograph are siblings in the panel.

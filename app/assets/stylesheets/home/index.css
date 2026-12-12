@@ -310,6 +310,8 @@
 .hx .panel p { color: rgba(246, 244, 238, .78); margin-top: 18px; }
 /* The founding photograph: a sibling of the words and the rules, never behind either. */
 .hx .panel-photo { margin: 0; aspect-ratio: 16 / 9; border-radius: 20px; }
+/* The print's shadows are the panel's own green, so a hairline holds the frame. */
+.hx .panel-photo { outline: 1px solid rgba(246, 244, 238, .14); outline-offset: -1px; }
 .hx .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; display: grid; gap: 10px; }
 .hx .rules li { counter-increment: r; background: rgba(246, 244, 238, .07); box-shadow: inset 0 0 0 1px rgba(246, 244, 238, .08); border-radius: 20px; padding: 18px 20px 20px; font-size: 17px; letter-spacing: -.015em; line-height: 1.3; transition: background-color 160ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
 @media (hover: hover) and (pointer: fine) { .hx .rules li:hover { background: rgba(246, 244, 238, .105); transform: translateY(-2px); } }
