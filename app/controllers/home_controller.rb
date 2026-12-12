@@ -29,11 +29,15 @@ class HomeController < ApplicationController
     end
   end
 
+  # The route admits only 1 to 4; the template name comes from this list, never
+  # from the parameter itself.
+  CONCEPT_TEMPLATES = (1..4).to_h { |n| [ n.to_s, "home/concept_#{n}" ] }.freeze
+
   def concept
     load_homepage_data
     @concept_decks = Presentation.published.recent.limit(6)
                                  .includes(slide_images_attachments: { blob: :variant_records }, featured_image_attachment: { blob: :variant_records }).to_a
-    render "home/concept_#{params[:id]}"
+    render CONCEPT_TEMPLATES.fetch(params[:id])
   end
 
   # Standalone membership page: the "start your own whiskey club" pitch plus
