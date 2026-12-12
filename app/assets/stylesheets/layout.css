@@ -34,3 +34,19 @@ main {
 footer {
   flex-shrink: 0;
 }
+/* The paper lip: the floating nav sits 12px from the top, and anything
+   scrolling by used to show in that gap. A strip of the page's own paper
+   fills the gap and the top half of the bar's height, then fades out just
+   below the bar, so content slips under paper instead of poking out above
+   the nav. Under the nav (z-50), over the page; never takes a click. */
+.nav-lip {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 80px;
+  z-index: 49;
+  pointer-events: none;
+  background: linear-gradient(#f6f4ee 0, #f6f4ee 44px, rgb(246 244 238 / 0) 80px);
+}
+@media print {
+  .nav-lip { display: none; }
+}
