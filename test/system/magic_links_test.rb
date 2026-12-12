@@ -14,7 +14,7 @@ class MagicLinksTest < ApplicationSystemTestCase
 
     # Clear any existing emails
     mail_dir = Rails.root.join("tmp/mail")
-    Dir.glob("#{mail_dir}/*").each { |file| File.delete(file) } if Dir.exist?(mail_dir)
+    Dir.glob("#{mail_dir}/*").each { |file| FileUtils.rm_f(file) } if Dir.exist?(mail_dir)
   end
 
   # Where this test's lines start in the server log (see before_teardown).
@@ -68,7 +68,7 @@ class MagicLinksTest < ApplicationSystemTestCase
   def teardown
     # Clean up emails after test
     mail_dir = Rails.root.join("tmp/mail")
-    Dir.glob("#{mail_dir}/*").each { |file| File.delete(file) } if Dir.exist?(mail_dir)
+    Dir.glob("#{mail_dir}/*").each { |file| FileUtils.rm_f(file) } if Dir.exist?(mail_dir)
   end
 
   test "magic link form submission for existing user" do

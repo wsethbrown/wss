@@ -11,7 +11,7 @@ class AppleOAuthTest < ActionDispatch::IntegrationTest
     clear_oauth_mocks
 
     # Clean up any existing test emails
-    Dir.glob("#{Rails.root}/tmp/mail/*").each { |file| File.delete(file) }
+    Dir.glob("#{Rails.root}/tmp/mail/*").each { |file| FileUtils.rm_f(file) }
 
     # Ensure we start with a clean database state
     User.destroy_all
