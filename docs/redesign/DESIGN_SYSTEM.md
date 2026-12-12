@@ -68,8 +68,10 @@ Rules:
 
 - **Instrument Sans** for headings and UI: `font-display` (tight tracking is applied
   automatically) and `font-sans`.
-- **Source Serif 4** (`font-reading`) for long reads only (`.prose-deck`, where a
-  blockquote or an emphasis may be italic) and for a quoted tasting note. Never in a heading.
+- **Source Serif 4** (`font-reading`) for long reads only (`.prose-deck`) and for a quoted
+  tasting note, always upright. Never in a heading.
+- **No italics** (owner, December 2026): not in headings, quotes, labels or notes. The one
+  exception is emphasis an author writes inside a deck's reading text.
 - **Headings are one upright face, one weight.** A page-level heading may still carry an
   `<em>` around its turning phrase in the markup, e.g. `Pick <em>a deck</em>`, but it looks
   the same as the rest of the heading: Instrument Sans, upright, ink, semibold (owner's

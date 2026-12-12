@@ -233,7 +233,6 @@
   margin: 1.75rem 0;
   padding: 0.25rem 0 0.25rem 1.25rem;
   border-left: 2px solid var(--color-whiskey-400);
-  font-style: italic;
   color: #3d5247;
 }
 .prose-deck hr {
