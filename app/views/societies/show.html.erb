@@ -61,7 +61,7 @@
   <%= render "shared/page_header", title: title, lede: @society.description.presence, actions: actions %>
 
   <p class="-mt-4 mb-8 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-mute sm:-mt-6">
-    <span><%= @society.private? ? 'Private society' : 'Public society' %><%= " · #{@society.location}" if @society.location.present? %></span>
+    <span><%= @society.private? ? 'Private society' : 'Public society' %><%= ", #{@society.location}" if @society.location.present? %></span>
     <span class="tabular-nums"><%= pluralize(@society.member_count, 'member') %></span>
     <span class="tabular-nums"><%= pluralize(@society.events.count, 'event') %></span>
     <span>Founded by <%= link_to @society.creator.full_name, profile_path(@society.creator), class: "font-semibold text-ink hover:underline" %>,
@@ -88,8 +88,7 @@
                     <p class="mt-1 text-sm text-mute"><%= truncate(event.description, length: 100) %></p>
                   <% end %>
                   <p class="mt-1 text-sm text-mute">
-                    <span class="tabular-nums"><%= event.start_time.strftime("%B %d, %Y at %I:%M %p") %></span>
-                    <% if event.location.present? %> · <%= event.location %><% end %>
+                    <span class="tabular-nums"><%= event.start_time.strftime("%B %d, %Y at %I:%M %p") %></span><% if event.location.present? %>, <%= event.location %><% end %>
                   </p>
                 </div>
                 <span class="arrow mt-0.5 font-bold text-ink" aria-hidden="true">→</span>
@@ -117,8 +116,7 @@
                     <p class="mt-1 text-sm text-mute"><%= truncate(event.description, length: 100) %></p>
                   <% end %>
                   <p class="mt-1 text-sm text-mute">
-                    <span class="tabular-nums"><%= event.start_time.strftime("%B %d, %Y at %I:%M %p") %></span>
-                    <% if event.location.present? %> · <%= event.location %><% end %>
+                    <span class="tabular-nums"><%= event.start_time.strftime("%B %d, %Y at %I:%M %p") %></span><% if event.location.present? %>, <%= event.location %><% end %>
                   </p>
                 </div>
                 <span class="arrow mt-0.5 font-bold text-ink" aria-hidden="true">→</span>
@@ -286,7 +284,7 @@
                 <div class="inset divide-y divide-hairline">
                   <% pending.each do |invitation| %>
                     <p class="py-2 text-sm text-ink"><%= invitation.user.full_name %>
-                      <span class="text-xs text-mute">· invited <%= time_ago_in_words(invitation.created_at) %> ago</span></p>
+                      <span class="ml-1.5 text-xs text-mute">invited <%= time_ago_in_words(invitation.created_at) %> ago</span></p>
                   <% end %>
                 </div>
               </div>

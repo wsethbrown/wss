@@ -9,18 +9,16 @@
             <%= @bottle.name %>
           </h1>
           <p class="mt-2 text-[17px] text-mute">
-            <%= [@bottle.style, @bottle.region, (@bottle.abv && "#{@bottle.abv.to_f % 1 == 0 ? @bottle.abv.to_i : @bottle.abv}% ABV")].compact_blank.join(" · ") %>
-            <% if @bottle.distillery.present? %>
-              <%= " · " if [@bottle.style, @bottle.region, @bottle.abv].any?(&:present?) %><%= link_to @bottle.distillery, reviews_path(distillery: @bottle.distillery), class: "font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink" %>
-            <% end %>
+            <%= meta_line(@bottle.style, @bottle.region, (@bottle.abv && "#{@bottle.abv.to_f % 1 == 0 ? @bottle.abv.to_i : @bottle.abv}% ABV"),
+                          (link_to(@bottle.distillery, reviews_path(distillery: @bottle.distillery), class: "font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink") if @bottle.distillery.present?)) %>
           </p>
           <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
             <%= render "shared/score", value: @bottle.average_rating %>
             <% if @bottle.average_rating %>
-              <span class="text-mute">· <%= pluralize(@bottle.reviewer_count, "reviewer") %></span>
+              <span class="text-mute"><%= pluralize(@bottle.reviewer_count, "reviewer") %><% if @bottle.price_summary %>,<% end %></span>
             <% end %>
             <% if (prices = @bottle.price_summary) %>
-              <span class="text-mute">&middot;
+              <span class="text-mute">
                 <% if prices[:median] %>
                   ~<%= number_to_currency(prices[:median], precision: 0) %>
                 <% else %>

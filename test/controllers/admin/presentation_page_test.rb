@@ -518,7 +518,7 @@ class Admin::PresentationPageTest < ActionDispatch::IntegrationTest
     assert_equal "allow-same-origin", frame["sandbox"], "no scripts run in the preview"
     preview = Nokogiri::HTML(frame["srcdoc"])
     assert_equal "Page Deck", preview.at_css("#customer-view h1").text
-    assert_match "Cocktails · Intermediate · 45 min · 2 slides", preview.at_css("#customer-view header p").text
+    assert_match "Cocktails, intermediate, 45 min, 2 slides", preview.at_css("#customer-view header p").text
     assert_equal "A takeaway", preview.at_css("#customer-view ol h3").text
     assert_equal "Who it's for", preview.at_css("#customer-view [data-deck-section] h2").text
     assert preview.at_css("#customer-view[inert]"), "its links do nothing"

@@ -370,7 +370,7 @@ class DeckPackageImport
         origin: pour["origin"].presence,
         style: pour["style"].presence,
         notes: pour["notes"].presence,
-        label: [ "Pour #{index + 1}", pour["strength"].presence ].compact.join(" · ")
+        label: [ "Pour #{index + 1}", pour["strength"].presence ].compact.join(", ")
       )
     end
   end

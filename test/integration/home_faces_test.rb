@@ -88,7 +88,7 @@ class HomeFacesTest < ActionDispatch::IntegrationTest
     event.update_columns(time_zone: "Eastern Time (US & Canada)", start_time: start, end_time: start + 2.hours)
     get root_path
     assert_response :success
-    assert_select ".f3 .sl .top", text: "Fri · 7:30 pm EST"
+    assert_select ".f3 .sl .top", text: "Fri, 7:30 pm EST"
     assert_select ".f3 .sl .date", text: "Jan 15"
   end
 

@@ -55,7 +55,7 @@
           <%= link_to "Browse the decks", presentations_path, class: "btn2" %>
           <a href="#how-it-works" class="btn2 btn2--quiet">See how it works</a>
         </div>
-        <p class="note">One credit a month with membership · Or buy any deck outright</p>
+        <p class="note">One credit a month with membership, or buy any deck outright.</p>
       </div>
       <div class="face f1">
         <% if showcase_slides.any? %>
@@ -70,7 +70,7 @@
               <b><%= @showcase_deck.title %></b>
               <%# One tick per slide in the reel, lit with its slide. %>
               <div class="ticks ticks--reel ticks--reel-<%= reel %>" aria-hidden="true"><% showcase_slides.size.times do |i| %><i style="animation-delay: <%= i * 4 %>s"></i><% end %></div>
-              <span><%= [ "#{showcase_slide_count} slides", @showcase_deck.duration.presence ].compact.join(" · ") %></span>
+              <span><%= meta_line("#{showcase_slide_count} slides", @showcase_deck.duration) %></span>
             </div>
           <% end %>
         <% else %>
@@ -97,7 +97,7 @@
                 <% @featured_presentations.each do |deck| %>
                   <li>
                     <%= link_to deck.title, presentation_path(deck) %>
-                    <small><%= [ deck.category.presence, (deck.price.to_f.zero? ? "Free" : number_to_currency(deck.price)) ].compact.join(" · ") %></small>
+                    <small><%= meta_line(deck.category, deck_price_part(deck, first: deck.category.blank?)) %></small>
                   </li>
                 <% end %>
               </ul>
@@ -134,12 +134,12 @@
               <%= link_to event_path(@next_event), class: "sl sl--mark invite" do %>
                 <%= gathering_photo %>
                 <div class="invite-body">
-                <div class="top"><span><%= local.strftime("%a · %-l:%M %P %Z") %></span></div>
+                <div class="top"><span><%= local.strftime("%a, %-l:%M %P %Z") %></span></div>
                 <div class="date"><%= local.strftime("%b %-d") %></div>
                 <div class="foot">
                   <div>
                     <div class="ev"><%= @next_event.title %></div>
-                    <div class="where"><%= [ @next_event.society.name, @next_event.location.presence ].compact.join(" · ") %></div>
+                    <div class="where"><%= meta_line(@next_event.society.name, @next_event.location) %></div>
                   </div>
                   <% if @next_event_going.positive? %>
                     <div class="guests">
@@ -158,12 +158,12 @@
               <div class="sl sl--mark invite">
                 <%= gathering_photo %>
                 <div class="invite-body">
-                <div class="top"><span><%= sample_date.strftime("%a") %> · 7:30 pm</span><span class="tag">Sample invite</span></div>
+                <div class="top"><span><%= sample_date.strftime("%a") %>, 7:30 pm</span><span class="tag">Sample invite</span></div>
                 <div class="date"><%= sample_date.strftime("%b %-d") %></div>
                 <div class="foot">
                   <div>
                     <div class="ev">Bourbon night</div>
-                    <div class="where">Your society · Your place</div>
+                    <div class="where">Your society, your place</div>
                   </div>
                   <div class="guests">
                     <span class="faces" aria-hidden="true"><% %w[JM AR TK LS DW].each do |initials| %><i><%= initials %></i><% end %></span>
@@ -196,7 +196,7 @@
                     its top three pours, ranked by the room. The glass level is
                     the mean out of 5, its numeral the order it was served. %>
                 <h3 class="sl-h">The verdict</h3>
-                <div class="where"><%= link_to @verdict_night.title, society_event_path(@verdict_night.society, @verdict_night) %> · <%= @verdict_night.society.name %></div>
+                <div class="where"><%= link_to @verdict_night.title, society_event_path(@verdict_night.society, @verdict_night) %>, <%= @verdict_night.society.name %></div>
                 <ul>
                   <% @verdict_rows.first(3).each do |row| %>
                     <li class="pour">
@@ -245,7 +245,7 @@
                       <% if review.bottle.distillery.present? %><div class="where"><%= review.bottle.distillery %></div><% end %>
                       <% if quote %><p class="rv-quote">&ldquo;<%= quote %>&rdquo;</p><% end %>
                       <div class="rv-by">
-                        <%= link_to "#{review.user.first_name} #{review.user.last_name}", profile_path(review.user) %> <%= render "shared/century_badge", record: review.user, tone: :dark %> · <%= review.created_at.strftime("%B %-d, %Y") %>
+                        <%= with_century_badge(link_to("#{review.user.first_name} #{review.user.last_name}", profile_path(review.user)), review.user, tone: :dark) %>, <%= review.created_at.strftime("%B %-d, %Y") %>
                       </div>
                       <%= link_to with_arrow("Read the full tasting"), review_path(review), class: "rv-more" %>
                     </div>
@@ -378,7 +378,7 @@
             <span class="plan-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <% end %>
         <% end %>
-        <p class="plans-note" data-appear-target="item">Joining a society is free · Membership required to run a society</p>
+        <p class="plans-note" data-appear-target="item">Joining a society is free. Running one takes a membership.</p>
       </div>
     </div>
   </section>

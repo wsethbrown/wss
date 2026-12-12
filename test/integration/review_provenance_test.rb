@@ -14,7 +14,7 @@ class ReviewProvenanceTest < ActionDispatch::IntegrationTest
   test "bottle page veils private-society events behind an unlinked card with no society name" do
     get bottle_path(bottles(:four_roses_sb))
     assert_response :success
-    assert_match "A private society", response.body # jane's private-club night
+    assert_match(/a private society/i, response.body) # jane's private-club night
     assert_match "Allocated Bottles Night", response.body # event title still shows
     assert_no_match "Exclusive Bourbon Club", response.body # society name never appears
     assert_no_match society_event_path(societies(:bourbon_club), events(:allocated_night)), response.body
@@ -25,7 +25,7 @@ class ReviewProvenanceTest < ActionDispatch::IntegrationTest
   test "solo reviews carry no provenance" do
     get bottle_path(bottles(:eagle_rare))
     assert_response :success
-    assert_no_match "A private society", response.body
+    assert_no_match(/a private society/i, response.body)
     assert_select "a[href*=?]", "/events/", count: 0
   end
 
@@ -36,13 +36,13 @@ class ReviewProvenanceTest < ActionDispatch::IntegrationTest
     # would be invalid HTML, so provenance here is plain text, not a link.
     assert_select "a[href=?]", society_event_path(societies(:single_malt), events(:spring_blind)), count: 0
     assert_match "The Spring Blind Flight", response.body
-    assert_match "A private society", response.body # jane's veiled review, same feed
+    assert_match(/a private society/i, response.body) # jane's veiled review, same feed
   end
 
   test "profile tastings veil private societies but link public events" do
     sign_in users(:john)
     get profile_path(users(:jane)) # jane's only tasting is at the private club
-    assert_match "A private society", response.body
+    assert_match(/a private society/i, response.body)
     assert_no_match "Exclusive Bourbon Club", response.body
     assert_match "Allocated Bottles Night", response.body
 
@@ -65,6 +65,6 @@ class ReviewProvenanceTest < ActionDispatch::IntegrationTest
     assert_match "Allocated Bottles Night", response.body
     assert_no_match "Exclusive Bourbon Club", response.body
     assert_select "a[href=?]", society_event_path(societies(:bourbon_club), events(:allocated_night)), count: 0
-    assert_match "A private society", response.body
+    assert_match(/a private society/i, response.body)
   end
 end

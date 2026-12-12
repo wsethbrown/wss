@@ -78,10 +78,10 @@ class HomeStoryFrameTest < ActionDispatch::IntegrationTest
     assert_equal 3, config["rows"]
     assert_equal 1, config["picked"], "the showcase deck's own row"
     assert_equal [ "Newest Deck", "Older Deck" ], css_select(".mm .mm-row .mm-rt").map(&:text)
-    assert_equal [ "Scotch · $9.99" ] * 2, css_select(".mm .mm-row .mm-rm").map(&:text)
+    assert_equal [ "Scotch, $9.99" ] * 2, css_select(".mm .mm-row .mm-rm").map(&:text)
     assert_equal [ "Showcase Deck", "Bourbon night" ], roll("title").first(2) if config["sample"]
     assert_equal "Showcase Deck", roll("title").first
-    assert_equal "Scotch · $9.99", roll("meta").first
+    assert_equal "Scotch, $9.99", roll("meta").first
     assert_select ".mm [data-mm=slide] img", 1
     assert_equal [ "Showcase Deck", "The library" ], JSON.parse(css_select(".mm [data-mm=cap-l]").first["data-states"]).first(2)
     assert_equal "2 slides", JSON.parse(css_select(".mm [data-mm=cap-r]").first["data-states"]).first
@@ -135,12 +135,26 @@ class HomeStoryFrameTest < ActionDispatch::IntegrationTest
     assert_select ".mm [data-mm=tag]", 0, "only the sample invite carries its tag"
   end
 
+  test "the invite names the society and the place when both fit, the society alone when they do not" do
+    event = events(:mystery_flight)
+    event.society.update_columns(name: "Peat Freaks")
+    event.update_columns(location: "Online (Zoom)")
+    get root_path
+    assert_equal "Peat Freaks, Online (Zoom)", roll("meta")[1]
+
+    event.society.update_columns(name: "Athens Whiskey Society")
+    event.update_columns(location: "Member's home, upstairs")
+    get root_path
+    assert_equal "Athens Whiskey Society", roll("meta")[1], "never a cut that ends in a comma"
+    assert_select ".f3 .where", text: "Athens Whiskey Society, Member's home, upstairs"
+  end
+
   test "without an upcoming public night the frame draws the faces' sample invite" do
     Event.where("start_time > ?", Time.current).update_all(start_time: 1.day.ago)
     get root_path
     assert_equal true, config["sample"]
     assert_equal "Bourbon night", roll("title")[1]
-    assert_equal "Your society · Your place", roll("meta")[1]
+    assert_equal "Your society, your place", roll("meta")[1]
     assert_equal [ "", "5 going", "" ], roll("going")
     assert_equal [ "", "Sample invite", "" ], roll("tag")
     assert_equal 4, config["invite_glasses"]
@@ -348,7 +362,8 @@ class HomeStoryFrameTest < ActionDispatch::IntegrationTest
     cut = ->(n) { tricky.truncate(n, separator: " ") }
     assert_equal cut.(40), roll("title")[0], "the picked row's title"
     assert_equal cut.(24), roll("title")[1], "the night's title"
-    assert_equal [ tricky, event.reload.location.presence ].compact.join(" · ").truncate(34, separator: " "), roll("meta")[1], "the night's place"
+    both = [ tricky, event.reload.location.presence ].compact.join(", ")
+    assert_equal (both.length <= 34 ? both : cut.(34)), roll("meta")[1], "the night's place"
     caps = JSON.parse(css_select(".mm [data-mm=cap-l]").first["data-states"])
     assert_equal tricky, caps[0], "the hero caption"
     labels = css_select(".mm [data-mm=label] .mm-roll").map { |r| JSON.parse(r["data-states"])[2] }

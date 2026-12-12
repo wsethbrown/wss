@@ -136,6 +136,18 @@ Rules:
   `rounded-2xl border-hairline bg-white px-4 py-3`, focus ring `ring-2 ring-ink/30`.
   Placeholders are `mute` at full opacity from a base rule; do not add a
   `placeholder:` color utility (a lighter one falls below 4.5:1).
+- **Meta lines** (a line of attributes under a title): commas, never a middle dot (owner,
+  December 2026: "A · B · C" reads as machine-made). Join the parts with `meta_line(*parts)`
+  (`DesignHelper`), which drops blanks and holds the one separator: "Scotch Whisky,
+  intermediate, 45 min". A common word after the first item is lower case (`deck_meta_parts`,
+  `deck_price_part`); names and categories stay as stored. A place or group after a name takes
+  a comma ("Peat Freaks, Online (Zoom)"); a time after a date takes a comma or "at" ("Mon,
+  6:09 pm EST", "Monday, November 30 at 6:09 PM EST"); a count beside a label is just the
+  number in `text-mute` ("Attending 4"); two statements are two sentences. Separate spans
+  laid out with a gap carry a visually hidden comma (`sr-only`) so a screen reader pauses.
+  A name with a Century badge goes through `with_century_badge` so no space lands before the
+  comma. The dot survives only in the admin panel and the footer tagline;
+  `test/integration/no_middle_dots_test.rb` keeps it out of everything else.
 - **Empty states**: one sentence saying what will appear here and one action. No emoji.
 - **Icons**: inline SVG, 1.8 stroke, `currentColor`. No emoji as icons.
 - **Deck covers**: the deck's first rendered slide (`slide_images.order(:id).first`), else

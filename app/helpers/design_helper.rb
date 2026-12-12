@@ -3,6 +3,40 @@ module DesignHelper
   # A link's words followed by its arrow, the arrow in its own span so it can
   # nudge on hover (application.css, .arrow). The text reads exactly as
   # "words →", so the link's accessible name does not change.
+  # One line of attributes ("Bourbon, beginner, 45 min"): the present parts
+  # joined by the site's one separator. The separator is decided here and
+  # nowhere else (the owner retired the middle dot, December 2026; a test
+  # keeps it out of public views). A plain String unless a part is HTML
+  # (a link), so it can also feed JSON and data attributes.
+  META_SEPARATOR = ", ".freeze
+
+  def meta_line(*parts)
+    parts = parts.flatten.compact_blank
+    parts.any? { |part| part.respond_to?(:html_safe?) && part.html_safe? } ? safe_join(parts, META_SEPARATOR) : parts.join(META_SEPARATOR)
+  end
+
+  # A deck's category and level for a meta line: the category as stored (a
+  # name: "Scotch Whisky"), the level in lower case after it ("beginner"),
+  # or as stored when it opens the line.
+  def deck_meta_parts(deck)
+    category = deck.category.presence
+    level = deck.difficulty.presence
+    [ category, (category ? level&.downcase : level) ]
+  end
+
+  # A deck's price for a meta line: "$9.99", or "free" ("Free" when it opens the line).
+  def deck_price_part(deck, first: false)
+    return number_to_currency(deck.price) unless deck.price.to_f.zero?
+    first ? "Free" : "free"
+  end
+
+  # A name followed by its Century badge when it has one, with no stray space
+  # when it has none (so a comma can follow the name directly).
+  def with_century_badge(name, record, tone: :light)
+    badge = render("shared/century_badge", record: record, tone: tone).to_s.strip.html_safe
+    safe_join([ name, badge.presence ].compact, " ")
+  end
+
   def with_arrow(text)
     safe_join([ text, " ", content_tag(:span, "→", class: "arrow") ])
   end

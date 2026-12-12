@@ -62,7 +62,7 @@ class ReviewsController < ApplicationController
     societies = q.length >= 2 ? policy_scope(Society).search(q).order(:name).limit(4) : Society.none
     distilleries = q.length >= 2 ? Bottle.where("distillery ILIKE ?", "%#{Bottle.sanitize_sql_like(q)}%").distinct.order(:distillery).limit(4).pluck(:distillery) : []
     render json: {
-      distilleries: distilleries.map { |d| { label: "#{d} · Distillery", url: reviews_path(distillery: d) } },
+      distilleries: distilleries.map { |d| { label: "#{d}, distillery", url: reviews_path(distillery: d) } },
       bottles:   bottles.map { |b| { label: b.display_name, url: bottle_path(b) } },
       societies: societies.map { |s| { label: s.name, url: society_path(s) } }
     }
