@@ -26,7 +26,7 @@ The stock photographs: `/auth` beside the form on wide screens (sofa and lamp), 
 signed-in `/reviews` rail on wide screens (glass and book), and the deck page as a band
 after the story (decanter).
 The December 2026 photographs, all in the heavy duotone: the homepage's "Born from a real
-society" panel (founding circle; beside the words on wide screens, between the words and
-the house rules on phones), `/contact` (writing desk; beside the addresses on wide screens,
+society" panel (founding circle; panoramic top band overlapped from below by the solid green
+story block and a warm-paper house-rules card), `/contact` (writing desk; beside the addresses on wide screens,
 a 2:1 band above them on phones), and a society's page when it has no banner of its own
 (table set; the default banner, never the link-preview image).

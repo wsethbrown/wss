@@ -334,22 +334,35 @@
 
   <section>
     <div class="wrap">
-      <%# The panel stays put; its two halves reveal (it is tall on a phone). %>
-      <div class="panel">
-        <div data-appear-target="item">
-          <h2>Born from a <em>real society.</em></h2>
-          <p class="lede">The first Whiskey Share Society started as a circle of friends in 2019. Each month one of us drew a topic, did the research, bought the bottles, and told its story over a deck of slides and a glass of whiskey.</p>
-          <div class="acts"><%= link_to "Find your society", societies_path, class: "btn2 btn2--light" %></div>
-        </div>
-        <%# The founding circle (owner-supplied, AI-generated; see
-            docs/redesign/IMAGE_CREDITS.md), in the heavy two-ink duotone so no
-            face is recognizable. Beside the words on a wide screen, between
-            the words and the rules on a phone; never behind text. %>
-        <%= render "shared/duotone", src: "photos/founding-circle.jpg", css: "duotone--heavy panel-photo", width: 1120, height: 630,
+      <%# The panel stays put; its two halves reveal (it is tall on a phone).
+          The founding circle (owner-supplied, AI-generated; see
+          docs/redesign/IMAGE_CREDITS.md) runs across the top as a panoramic
+          heavy two-ink duotone band, overlapped from below by the solid green
+          story block and a solid warm-paper house-rules card (owner-approved
+          Option C, December 2026). Never text directly on a photograph. %>
+      <div class="panel panel--origin">
+        <%= render "shared/duotone", src: "photos/founding-circle.jpg", css: "duotone--heavy panel-band", width: 1120, height: 630,
               alt: "Six friends around a kitchen table under a pendant lamp, with three bottles and tasting glasses between them. One is mid-story, one is laughing, and the others listen." %>
-        <ol class="rules" aria-label="House rules" data-appear-target="item">
-          <% rules.each do |rule| %><li><%= rule %></li><% end %>
-        </ol>
+        <div class="panel-body">
+          <div class="panel-story" data-appear-target="item">
+            <h2>Born from a <em>real society.</em></h2>
+            <p class="lede">The first Whiskey Share Society started as a circle of friends in 2019. Each month one of us drew a topic, did the research, bought the bottles, and told its story over a deck of slides and a glass of whiskey.</p>
+            <div class="acts"><%= link_to "Find your society", societies_path, class: "btn2 btn2--light" %></div>
+          </div>
+          <div class="panel-charter" data-appear-target="item">
+            <div class="panel-charter-head">
+              <div class="panel-glasses" aria-hidden="true">
+                <% [ 0.75, 0.95, 0.65, 0.88, 0.7, 0.92 ].each do |level| %>
+                  <%= render "shared/glass", level: level, size: 30, tone: :ink %>
+                <% end %>
+              </div>
+              <span class="panel-year">2019</span>
+            </div>
+            <ol class="rules" aria-label="House rules">
+              <% rules.each do |rule| %><li><%= rule %></li><% end %>
+            </ol>
+          </div>
+        </div>
       </div>
     </div>
   </section>

@@ -304,16 +304,27 @@
 @media (hover: hover) and (pointer: fine) { .hx .spot:hover .spot-img img { transform: scale(1.02); } }
 @media (min-width: 900px) { .hx .spot { grid-template-columns: 1fr 1.1fr; gap: 48px; padding: 20px 48px 20px 20px; } }
 
-/* Origin */
-.hx .panel { background: var(--ink); color: #f6f4ee; border-radius: 32px; padding: 32px 26px; display: grid; gap: 36px; box-shadow: inset 0 1px 0 rgba(246, 244, 238, .12); }
+/* Origin (owner-approved Option C, December 2026: panoramic spread).
+   The founding photograph spans the top of the green panel as a heavy duotone
+   band; the solid green story column and the solid warm-paper house-rules card
+   step up over its lower edge so the photograph is framed material, never
+   standing alone and never behind bare text. */
+.hx .panel { background: var(--ink); color: #f6f4ee; border-radius: 32px; overflow: hidden; box-shadow: inset 0 1px 0 rgba(246, 244, 238, .12); }
 .hx .panel h2, .hx .panel h3 { color: #f6f4ee; }
 .hx .panel p { color: rgba(246, 244, 238, .78); margin-top: 18px; }
-/* The founding photograph: a sibling of the words and the rules, never behind either. */
-.hx .panel-photo { margin: 0; aspect-ratio: 16 / 9; border-radius: 20px; }
+.hx .panel-band { margin: 0; border-radius: 0; aspect-ratio: 16 / 9; }
+.hx .panel-band img { object-position: 50% 42%; }
+.hx .panel-body { position: relative; z-index: 2; padding: 0 18px 26px; margin-top: -28px; display: grid; gap: 20px; }
+.hx .panel-story { background: var(--ink); border-radius: 22px; padding: 24px 18px 4px; }
+.hx .panel-story h2 { margin: 0; }
+.hx .panel-charter { background: #f6f4ee; color: var(--ink); border-radius: 22px; padding: 16px; display: grid; gap: 12px; }
+.hx .panel-charter-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 10px; border-bottom: 1px solid var(--line); }
+.hx .panel-glasses { display: inline-flex; align-items: center; gap: 5px; }
+.hx .panel-year { display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; color: var(--ink); background: #ffffff; border: 1px solid var(--line); border-radius: 9px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
 .hx .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; display: grid; gap: 10px; }
-.hx .rules li { counter-increment: r; background: rgba(246, 244, 238, .07); box-shadow: inset 0 0 0 1px rgba(246, 244, 238, .08); border-radius: 20px; padding: 18px 20px 20px; font-size: 17px; letter-spacing: -.015em; line-height: 1.3; transition: background-color 160ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
-@media (hover: hover) and (pointer: fine) { .hx .rules li:hover { background: rgba(246, 244, 238, .105); transform: translateY(-2px); } }
-.hx .rules li::before { content: counter(r); display: block; color: #ff8a33; font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; margin-bottom: 22px; }
+.hx .rules li { counter-increment: r; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px; font-size: 15px; letter-spacing: -.012em; line-height: 1.38; color: var(--ink); font-weight: 500; transition: border-color 160ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) and (pointer: fine) { .hx .rules li:hover { border-color: rgba(22, 51, 42, .28); transform: translateY(-2px); } }
+.hx .rules li::before { content: counter(r); display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 9px; background: #f6f4ee; color: var(--ink); font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; border: 1px solid var(--line); margin-top: 1px; }
 
 .hx .split { display: grid; gap: 32px; }
 /* Pricing: one row per plan, read left to right like a price list.
@@ -365,9 +376,13 @@
   .hx .tile--wide .txt { display: flex; flex-direction: column; }
   .hx .tile--wide .txt .more { margin-top: auto; padding-top: 22px; }
   .hx .tile--wide .mini { margin-top: 0; }
-  /* One composition: the words beside the photograph, the four rules in a row beneath both. */
-  .hx .panel { grid-template-columns: 1fr 1.2fr; gap: 48px 64px; padding: 64px; align-items: center; }
-  .hx .rules { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+  /* Panoramic origin spread: photo band across the top, story and paper charter card stepping up over its lower edge. */
+  .hx .panel-band { aspect-ratio: 3.1 / 1; }
+  .hx .panel-body { grid-template-columns: .9fr 1.1fr; gap: 36px; padding: 0 56px 52px; margin-top: -64px; align-items: start; }
+  .hx .panel-story { padding: 36px 36px 8px; margin-left: -36px; border-radius: 0 28px 0 0; }
+  .hx .panel-charter { padding: 20px; border: 5px solid var(--ink); border-radius: 26px; }
+  .hx .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hx .rules li { padding: 15px; }
   .hx .split { grid-template-columns: 5fr 7fr; gap: 64px; }
 }
 
