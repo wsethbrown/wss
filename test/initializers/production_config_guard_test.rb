@@ -26,6 +26,12 @@ class ProductionConfigGuardTest < ActiveSupport::TestCase
     assert_equal %w[AR_ENCRYPTION_PRIMARY_KEY R2_BUCKET].sort, missing.sort
   end
 
+  test "the Claude API key is optional: production boots without it" do
+    assert_not FULL.key?("ANTHROPIC_API_KEY")
+    assert_nothing_raised { ProductionConfigGuard.check!(FULL) }
+    assert_no_match(/ANTHROPIC/, File.read(Rails.root.join("config/initializers/production_config_guard.rb")))
+  end
+
   test "blank values count as missing" do
     assert_includes ProductionConfigGuard.missing(FULL.merge("R2_ENDPOINT" => "  ")), "R2_ENDPOINT"
   end
