@@ -1,6 +1,7 @@
 require "test_helper"
 require_relative "support/system_test_timeline"
 require_relative "support/stale_node_retry"
+require_relative "support/chrome_storage_reset"
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   # No back/forward cache in the test browser. In CI a page reached by a full
