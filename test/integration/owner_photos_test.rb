@@ -22,7 +22,8 @@ class OwnerPhotosTest < ActionDispatch::IntegrationTest
   test "the homepage's founding panel carries the circle at the kitchen table" do
     get root_path
     assert_response :success
-    _, img = heavy_photo(".panel", "founding-circle")
+    figure, img = heavy_photo(".panel", "founding-circle")
+    assert_not_includes figure["class"].split, "duotone--crisp", "people stay softened"
     assert_equal "lazy", img["loading"]
     assert_match(/friends/i, img["alt"])
     # The words, the house rules and the photograph are siblings in the panel.
@@ -41,6 +42,7 @@ class OwnerPhotosTest < ActionDispatch::IntegrationTest
     figure, = heavy_photo("main", "contact-writing-desk")
     assert_select "figure.duotone", 1
     classes = figure["class"].split
+    assert_includes classes, "duotone--crisp", "no one is in it, so it prints sharp"
     assert_includes classes, "aspect-[2/1]", "a short band above the list on phones"
     assert_includes classes, "lg:aspect-auto", "the list's height beside it on wide screens"
     assert_select "a[href^='mailto:']", 3
@@ -56,6 +58,7 @@ class OwnerPhotosTest < ActionDispatch::IntegrationTest
     # sliver there) and shallower on wide screens, where a default should not
     # take the first screen.
     %w[aspect-[2/1] sm:aspect-[3/1] lg:aspect-[4/1]].each { |c| assert_includes figure["class"].split, c }
+    assert_includes figure["class"].split, "duotone--crisp", "no one is in it, so it prints sharp"
     assert_equal "eager", img["loading"], "it opens the page"
     assert_select "figure.duotone", 1
     assert_no_match(/og:image[^>]*society-table-set/, response.body, "never the link-preview image")

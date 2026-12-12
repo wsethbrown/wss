@@ -410,6 +410,9 @@
 /* A slight softening on top, so a face in a stock photograph (no model
    release) reads as a person, not as someone in particular. */
 .duotone--heavy img { filter: blur(1.5px); transform: scale(1.03); } /* the scale hides the blur's soft edge */
+/* A photograph with no one in it has no face to soften: it keeps the heavy
+   inks and prints sharp, so glass, paper and a pen keep their edges. */
+.duotone--crisp img { filter: none; transform: none; }
 
 /* Page changes cross-fade, and a deck's cover travels from its card to the
    deck page (view-transition-name set on both). Browsers without view
