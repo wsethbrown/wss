@@ -119,6 +119,30 @@ class BottleCreationTest < ActionDispatch::IntegrationTest
     end
   end
 
+  # Each choice can save what was typed as an alias, so a member's choices
+  # are limited: a script cannot fill the alias list.
+  test "choosing an existing bottle is rate limited per member, and a refused choice saves nothing" do
+    bardstown
+    RateLimitStore.enable_for_test!
+    sign_in users(:jane)
+    BottlesController::USE_LIMIT.times { post use_bottle_path(bardstown), params: { typed_name: "bardstown silver oak" } }
+    assert_redirected_to bottle_path(bardstown)
+
+    assert_no_difference "BottleAlias.count" do
+      post use_bottle_path(bardstown), params: { typed_name: "bardstown origin silver" }
+    end
+    assert_response :see_other
+    assert_equal RateLimitedResponses::RATE_LIMITED_MESSAGE, flash[:alert]
+
+    sign_out users(:jane)
+    sign_in users(:john)
+    post use_bottle_path(bardstown), params: { typed_name: "bardstown silver oak" }
+    assert_redirected_to bottle_path(bardstown)
+    assert_match "already on the shelf", flash[:notice]
+  ensure
+    RateLimitStore.disable_for_test!
+  end
+
   test "choosing an existing bottle returns to where the member came from" do
     bardstown
     sign_in users(:jane)
