@@ -11,9 +11,7 @@ class AccountNavigationTest < ApplicationSystemTestCase
     )
   end
 
-  # Password sign-in through the unified /auth page: the email goes in the
-  # magic-link field, "Use a password instead" reveals the password form for an
-  # existing account, which copies the email into #signin-email.
+  # Switching to a password moves the same visible email field to the sign-in form.
   def sign_in_user
     visit_sign_in_page
 
@@ -22,7 +20,8 @@ class AccountNavigationTest < ApplicationSystemTestCase
 
     assert_selector "#password-signin", visible: true
     assert_selector "#signin-password", visible: true
-    assert_equal @user.email, find("#signin-email", visible: :all).value
+    assert_field "magic-link-email", with: @user.email
+    assert_selector "#magic-link-email[form='signin-form'][name='user[email]']"
     fill_in "signin-password", with: "password123"
     within("#password-signin") { click_button "Sign in" }
 
