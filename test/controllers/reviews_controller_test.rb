@@ -12,6 +12,10 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest
     # Add a favorite for john (User)
     Favorite.create!(user: jane, favoritable: users(:john))
 
+    # Six fixtures share one timestamp, but the sidebar shows only five.
+    # Make both expected reviews newer than the remaining candidates.
+    Review.where.not(id: [ reviews(:john_eagle_rare).id, reviews(:john_spring_ardbeg).id ]).update_all(created_at: 1.day.ago)
+
     sign_in jane
     get reviews_path
     assert_response :success

@@ -17,7 +17,7 @@ class Review < ApplicationRecord
     attachable.variant :portrait, resize_to_fill: [ 320, 400 ], saver: { quality: 80 }
   end
 
-  validates :rating, presence: true, inclusion: { in: VALID_RATINGS }
+  validates :rating, presence: { message: "is required. Pick a score from ½ to 5." }, inclusion: { in: VALID_RATINGS, allow_nil: true }
   validates :notes, length: { maximum: 5_000 }
   validates :price_paid, numericality: { greater_than: 0, less_than: 100_000 }, allow_nil: true
   validates :nose, :palate, :finish, :body_notes, length: { maximum: 500 }
@@ -30,11 +30,15 @@ class Review < ApplicationRecord
 
   scope :recent_first, -> { order(created_at: :desc) }
 
+  # An organizer can reschedule a night after reviews have been posted.
+  # Keep those reviews public without identifying a still-hidden lineup.
+  scope :at_revealed_events, -> { joins(:event).merge(Event.with_revealed_pours) }
+
   # The "Tasting nights" feed: reviews poured at PUBLIC societies' events.
   # Private societies stay veiled, their nights are never sourceable here,
   # matching the provenance-card veiling rule.
   scope :from_tasting_nights, ->(society: nil) {
-    scoped = joins(event: :society).where(societies: { is_private: false })
+    scoped = at_revealed_events.joins(event: :society).where(societies: { is_private: false })
     scoped = scoped.where(events: { society_id: society.id }) if society
     scoped
   }
@@ -48,7 +52,7 @@ class Review < ApplicationRecord
       .joins("LEFT JOIN review_votes recent_votes ON recent_votes.review_id = reviews.id AND recent_votes.created_at >= #{connection.quote(since)}")
       .group("reviews.id")
       .order("recent_votes_count DESC, reviews.created_at DESC")
-      .includes(:user, :bottle, event: [ :society, :event_bottles ])
+      .includes(:user, :bottle, event: [ :society, :presentation ])
       .limit(limit)
   end
 
@@ -64,7 +68,7 @@ class Review < ApplicationRecord
 
     return none if review_ids.empty?
 
-    where(id: review_ids.uniq).includes(:user, :bottle, event: [ :society, :event_bottles ]).recent_first.limit(limit)
+    where(id: review_ids.uniq).includes(:user, :bottle, event: [ :society, :presentation ]).recent_first.limit(limit)
   end
 
   # A tasting outside any event.
@@ -192,6 +196,9 @@ class Review < ApplicationRecord
   def event_review_gates
     unless event.event_bottles.exists?(bottle_id: bottle_id)
       errors.add(:base, "That bottle isn't on this event's pour list")
+    end
+    if event.live? || event.upcoming?
+      errors.add(:base, "Use tasting mode when the host starts the night")
     end
     unless event.pours_revealed?
       errors.add(:base, "The pours haven't been revealed yet")

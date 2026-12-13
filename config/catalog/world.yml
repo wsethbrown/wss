@@ -1,0 +1,291 @@
+# WSS editorial selections. Product names only. Optional ABV follows the name.
+# Keep keys stable when correcting a label. Do not infer ABV for variable batches.
+- country: Japan
+  style: Japanese Single Malt
+  source: https://house.suntory.com/products/whisky
+  bottles:
+    yamazaki-reserve: Yamazaki Distiller’s Reserve
+    yamazaki-12: Yamazaki 12 Year
+    yamazaki-18: Yamazaki 18 Year
+    yamazaki-18-mizunara: Yamazaki 18 Year Mizunara
+    yamazaki-25: Yamazaki 25 Year
+    yamazaki-55: Yamazaki 55 Year
+    yamazaki-12-anniversary: Yamazaki 12 Year Anniversary Edition
+    hakushu-12-anniversary: Hakushu 12 Year Anniversary Edition
+    yamazaki-refill: Yamazaki Refill Spanish Oak
+    hakushu-reserve: Hakushu Distiller’s Reserve
+    hakushu-12: Hakushu 12 Year
+    hakushu-18: Hakushu 18 Year
+    hakushu-18-peated: Hakushu 18 Year Peated Malt
+    hakushu-25: Hakushu 25 Year
+- country: Japan
+  style: Japanese Blended Whisky
+  source: https://house.suntory.com/products/whisky
+  bottles:
+    toki: Suntory Toki
+    toki-black: Suntory Toki Black
+    hibiki-harmony: Hibiki Japanese Harmony
+    hibiki-12: Hibiki 12 Year
+    hibiki-21: Hibiki 21 Year
+    hibiki-30: Hibiki 30 Year
+    hibiki-40: Hibiki 40 Year
+    hibiki-21-anniversary: Hibiki 21 Year Anniversary Edition
+    hibiki-harmony-anniversary: Hibiki Japanese Harmony Anniversary Edition
+- country: Japan
+  style: Japanese Single Malt
+  source: https://www.nikka.com/en/brands/yoichi_miyagikyo/products/
+  bottles:
+    yoichi: [Nikka Yoichi Single Malt, 45]
+    yoichi-10: [Nikka Yoichi 10 Year, 45]
+    miyagikyo: [Nikka Miyagikyo Single Malt, 45]
+    miyagikyo-10: [Nikka Miyagikyo 10 Year, 45]
+- country: Japan
+  style: Japanese Whisky
+  source: https://www.nikka.com/en/brands/
+  bottles:
+    nikka-taketsuru: Nikka Taketsuru Pure Malt
+    nikka-coffey-grain: Nikka Coffey Grain
+    nikka-coffey-malt: Nikka Coffey Malt
+- country: Japan
+  style: Blended Whisky
+  source: https://www.nikka.com/en/brands/
+  bottles:
+    nikka-days: Nikka Days
+    nikka-super: Super Nikka
+    nikka-tailored: The Nikka Tailored
+- country: Taiwan
+  style: Taiwanese Single Malt
+  source: https://www.kavalanwhisky.eu/whiskies/
+  bottles:
+    kavalan-classic: Kavalan Classic Single Malt
+    kavalan-select-1: Kavalan Distillery Select No. 1
+    kavalan-select-2: Kavalan Distillery Select No. 2
+    kavalan-podium: Kavalan Podium
+    solist-bourbon: Kavalan Solist Ex-Bourbon Cask
+    solist-sherry: Kavalan Solist Ex-Sherry Cask
+    solist-port: Kavalan Solist Port Cask
+    solist-vinho: Kavalan Solist Vinho Barrique
+    solist-fino: Kavalan Solist Fino Sherry Cask
+    solist-amontillado: Kavalan Solist Amontillado Sherry Single Cask
+    solist-manzanilla: Kavalan Solist Manzanilla Sherry Single Cask
+    solist-moscatel: Kavalan Solist Moscatel Sherry Single Cask
+    solist-px: Kavalan Solist Pedro Ximénez Cask
+- country: India
+  style: Indian Single Malt
+  source: https://pauljohnwhisky.com/faqs.php
+  bottles:
+    paul-nirvana: Paul John Nirvana
+    paul-brilliance: Paul John Brilliance
+    paul-bold: Paul John Bold
+    paul-edited: Paul John Edited
+    paul-oloroso: Paul John Oloroso
+    paul-px: Paul John Pedro Ximénez
+    paul-mithuna: Mithuna by Paul John
+- country: India
+  style: Indian Single Malt
+  source: https://amrutdistilleries.com/amrut-indian/
+  bottles:
+    amrut: Amrut Indian Single Malt
+- country: Australia
+  style: Australian Single Malt
+  source: https://starward.com.au/collections/core-range
+  bottles:
+    starward-nova: Starward Nova
+    starward-solera: Starward Solera
+- country: Australia
+  style: Australian Double Grain
+  source: https://starward.com.au/collections/core-range
+  bottles:
+    starward-two-fold: Starward Two-Fold
+- country: Australia
+  style: Australian Single Malt
+  source: https://larkdistillery.com/products/classic-cask
+  bottles:
+    lark-classic: Lark Classic Cask
+- country: New Zealand
+  style: New Zealand Single Malt
+  source: https://thomsonwhisky.co.nz/collections/all
+  bottles:
+    thomson-manuka: Thomson Manuka Smoke
+    thomson-peat: Thomson South Island Peat
+- country: Denmark
+  style: Danish Rye
+  source: https://us.stauningwhisky.com/collections/whisky-bottles
+  bottles:
+    stauning-rye: Stauning Rye
+    stauning-sherry: Stauning Rye Sherry Cask Finish
+    stauning-clasico: Stauning El Clásico Rye Vermouth Finish
+    stauning-bastard: Stauning Bastard Rye Mezcal Finish
+- country: Denmark
+  style: Danish Triple Malt
+  source: https://us.stauningwhisky.com/collections/whisky-bottles
+  bottles:
+    stauning-kaos: Stauning KAOS
+- country: Denmark
+  style: Danish Single Malt
+  source: https://us.stauningwhisky.com/collections/whisky-bottles
+  bottles:
+    stauning-smoke: Stauning Smoke
+- country: Finland
+  style: Finnish Malt Rye
+  source: https://kyrodistillery.com/pages/whisky-finder
+  bottles:
+    kyro-malt: Kyrö Malt Rye
+    kyro-oloroso: Kyrö Malt Oloroso Malt Rye
+    kyro-wood: Kyrö Wood Smoke Malt Rye
+    kyro-peat: Kyrö Peat Smoke Malt Rye
+- country: Israel
+  style: Israeli Single Malt
+  source: https://mh-distillery.com/product-tag/single-malt-whisky/
+  bottles:
+    mh-classic: M&H Classic
+    mh-sherry: M&H Elements Sherry Cask
+    mh-wine: M&H Elements Red Wine Cask
+    mh-peated: M&H Elements Lightly Peated
+    mh-pomegranate: M&H Elements Pomegranate Wine Cask
+- country: France
+  style: French Single Malt
+  source: https://distillerie-warenghem.bzh/wp-content/uploads/2024/10/Catalogue-2024-2025.pdf
+  bottles:
+    armorik-classic: [Armorik Classic, 46]
+    armorik-sherry: [Armorik Sherry Cask, 46]
+    armorik-double: [Armorik Double Maturation, 46]
+- country: England
+  style: English Single Malt
+  source: https://www.englishwhisky.co.uk/collections/core-range
+  bottles:
+    english-original: The English Original
+    english-smokey: The English Smokey
+    english-sherry: The English Sherry Cask
+- country: Wales
+  style: Welsh Single Malt
+  source: https://www.penderyn.wales/our-whisky/
+  bottles:
+    penderyn-madeira: Penderyn Madeira Finish
+    penderyn-sherry: Penderyn Sherrywood
+    penderyn-peated: Penderyn Peated
+    penderyn-oak: Penderyn Rich Oak
+    penderyn-port: Penderyn Portwood
+- country: Scotland
+  style: Single Malt Scotch
+  source: https://www.ardbeg.com/en-gb/collections/core-range
+  bottles:
+    ardbeg-10: Ardbeg 10 Year
+    ardbeg-wee: Ardbeg Wee Beastie
+    ardbeg-an-oa: Ardbeg An Oa
+    ardbeg-trudernish: Ardbeg Trudernish
+    ardbeg-uigeadail: Ardbeg Uigeadail
+    ardbeg-corry: Ardbeg Corryvreckan
+    ardbeg-25: Ardbeg 25 Year
+    ardbeg-y2k: Ardbeg Vintage Y2K 25 Year
+    ardbeg-smokiverse: Ardbeg Smokiverse
+    ardbeg-spectacular: Ardbeg Spectacular
+    ardbeg-traigh-7: Ardbeg Traigh Bhan Batch 7
+    ardbeg-10-cs: Ardbeg 10 Year Cask Strength
+    ardbeg-eureka: Ardbeg Eureka
+    ardbeg-17: Ardbeg 17 Year
+- country: Scotland
+  style: Single Malt Scotch
+  source: https://www.lochlomondwhiskies.com/collections/single-malt-whisky
+  bottles:
+    lomond-original: [Loch Lomond Original Triple Oak, 40]
+    lomond-12: Loch Lomond 12 Year
+    lomond-18: Loch Lomond 18 Year
+- country: Scotland
+  style: Single Malt Scotch
+  source: https://us.bruichladdich.com/collections/bruichladdich-archive
+  bottles:
+    laddie-classic: Bruichladdich The Classic Laddie
+    laddie-2014: Bruichladdich Islay Barley 2014
+    laddie-art-11: Bruichladdich Black Art Edition 11
+- country: Ireland
+  style: Irish Single Pot Still
+  source: https://www.redbreastwhiskey.com/en/whiskey-collections/
+  bottles:
+    redbreast-12: Redbreast 12 Year
+    redbreast-12-cs: Redbreast 12 Year Cask Strength
+    redbreast-15: Redbreast 15 Year
+    redbreast-18: Redbreast 18 Year
+    redbreast-21: Redbreast 21 Year
+    redbreast-27: Redbreast 27 Year
+    redbreast-px: Redbreast PX Edition
+    redbreast-lustau: Redbreast Lustau
+    redbreast-port: Redbreast Tawny Port Cask Edition
+    redbreast-cuatro: Redbreast Cuatro Barriles Edition
+    redbreast-distillery: Redbreast Distillery Edition
+- country: Scotland
+  style: Single Malt Scotch
+  source: https://www.malts.com/en-us/products/lagavulin-16-year-old-single-malt-scotch-whisky-750ml
+  bottles:
+    lagavulin-16: [Lagavulin 16 Year, 43]
+- country: Scotland
+  style: Blended Scotch
+  source: https://www.royalsalute.com/en/whisky/21-year-old-the-signature-blend/
+  bottles:
+    royal-salute-21: [Royal Salute 21 Year Signature Blend, 40]
+- country: Ireland
+  style: Irish Single Malt
+  source: https://www.connemarawhiskey.com/connemara-original
+  bottles:
+    connemara-original: Connemara Original
+- country: Belgium
+  style: Belgian Single Malt
+  source: https://www.hetanker.be/en/drinks/gouden-carolus-single-malt
+  bottles:
+    carolus-single-malt: Gouden Carolus Single Malt
+- country: Belgium
+  style: Belgian Single Malt
+  source: https://www.hetanker.be/en/drinks/gouden-carolus-blaasveld-broek
+  bottles:
+    carolus-peated: [Gouden Carolus Single Malt Peated, 46]
+- country: Switzerland
+  style: Swiss Single Malt
+  source: https://www.langatun.ch/en/3-whisky
+  bottles:
+    langatun-deer: Langatun Old Deer
+    langatun-jacobs: Langatun Jacob's Dram
+    langatun-cigar: [Langatun Cigar Malt, 45.6]
+    langatun-nero: Langatun Nero d'Avola Cask Finish
+    langatun-16: Langatun 16 Year Vintage Reserve
+- country: Switzerland
+  style: Swiss Single Grain
+  source: https://www.langatun.ch/en/3-whisky
+  bottles:
+    langatun-12: Langatun 12 Year Vintage Reserve
+- country: Canada
+  style: Canadian Whisky
+  source: https://www.canadianclub.com/en-ca/products/whiskies
+  bottles:
+    canadian-club-classic: Canadian Club Classic 12 Year
+    canadian-club-20: Canadian Club 20 Year
+    canadian-club-invitation: Canadian Club Invitation Series Sherry Cask
+    canadian-club-40: Canadian Club 40 Year
+    canadian-club-41: Canadian Club Chronicles 41 Year
+    canadian-club-42: Canadian Club Chronicles 42 Year
+    canadian-club-43: Canadian Club Chronicles 43 Year
+    canadian-club-44: Canadian Club Chronicles 44 Year
+- country: Canada
+  style: Canadian Rye
+  source: https://www.canadianclub.com/en-ca/products/100-canadian-rye-whisky
+  bottles:
+    canadian-club-rye: Canadian Club 100% Canadian Rye
+- country: Ireland
+  style: Irish Single Malt
+  source: https://www.connemarawhiskey.com/connemara-12-year
+  bottles:
+    connemara-12: Connemara 12 Year
+- country: Ireland
+  style: Irish Single Malt
+  source: https://www.connemarawhiskey.com/connemara-cask-strength
+  bottles:
+    connemara-cask: Connemara Cask Strength
+- country: Japan
+  style: Blended Whisky
+  source: https://commons.wikimedia.org/wiki/File:Suntory-royal-Japanese-whisky.jpg
+  bottles:
+    suntory-royal: [Suntory Royal, 43]
+- country: Ireland
+  style: Irish Whiskey
+  source: https://pub-mediabox-storage.rxweb-prd.com/exhibitor/document/exh-1780bc57-4ea7-4ef3-843d-63edabb871fe/f06993c9-aa5d-4616-af8c-53387de54fb7.pdf
+  bottles:
+    mcconnells-sherry: ["McConnell's Irish Whisky Sherry Cask", 46]

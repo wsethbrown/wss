@@ -1,23 +1,34 @@
-<%# locals: bottle, size (tailwind h-* class), (optional) tone
-    The designed stand-in until a label photo exists: a linework bottle, tinted
-    by style.
-
-    tone: :dark switches to a lighter palette for use on the char surface — the
-    default greens are drawn for a paper ground and disappear on dark. %>
-<% dark = local_assigns[:tone] == :dark %>
-<% tint = case bottle.style.to_s.downcase
-   when /bourbon|rye/ then dark ? "#f6f4ee" : "#16332a"
-   when /scotch|malt|peat/ then dark ? "#dedccf" : "#2f5546"
-   when /irish/ then dark ? "#c2cf9b" : "#7a8a4f"
-   when /cocktail/ then dark ? "#ecebe3" : "#1d4034"
-   else dark ? "#dedccf" : "#5f6b64"
-   end %>
-<svg viewBox="0 0 60 120" class="<%= local_assigns.fetch(:size, 'h-24') %> w-auto" role="img" aria-label="<%= bottle.name %>">
-  <g fill="none" stroke="<%= tint %>" stroke-width="2.5" stroke-linejoin="round">
-    <path d="M25 8 h10 v6 h-10 z" fill="<%= tint %>" fill-opacity="0.9"/>
-    <path d="M26 14 v18 c0 6 -9 8 -9 18 v58 a4 4 0 0 0 4 4 h18 a4 4 0 0 0 4 -4 v-58 c0 -10 -9 -12 -9 -18 v-18"/>
-    <rect x="21" y="62" width="18" height="26" rx="2" fill="<%= tint %>" fill-opacity="0.16"/>
-    <line x1="24" y1="70" x2="36" y2="70" stroke-width="1.5" stroke-opacity="0.7"/>
-    <line x1="24" y1="76" x2="34" y2="76" stroke-width="1.5" stroke-opacity="0.45"/>
-  </g>
+<%# An illustration, never a reproduction of a product label. %>
+<%
+  shape, glass, paper, foil = case bottle.style.to_s.downcase
+    when /bourbon|tennessee/ then [:square, "#994819", "#ffe8bc", "#91371f"]
+    when /rye/ then [:square, "#754123", "#e8d8a8", "#23604c"]
+    when /irish/ then [:round, "#295b42", "#fff3cd", "#994422"]
+    when /scotch|malt/ then [:tall, "#9b531d", "#f5eacf", "#394b59"]
+    when /japanese/ then [:round, "#ba6325", "#fff7e5", "#96352c"]
+    else [:tall, "#955126", "#ffecc3", "#203f35"]
+  end
+  body = case shape
+    when :square then "M28 18v17Q28 39 14 42Q9 43 9 49V108Q9 114 15 114H57Q63 114 63 108V49Q63 43 58 42Q44 39 44 35V18Z"
+    when :round then "M27 18v12C27 39 7 38 7 61V102Q7 114 19 114H53Q65 114 65 102V61C65 38 45 39 45 30V18Z"
+    else "M29 18v23C29 49 14 45 14 60V109Q14 114 19 114H53Q58 114 58 109V60C58 45 43 49 43 41V18Z"
+  end
+  id = "glass-#{SecureRandom.hex(6)}"
+%>
+<svg viewBox="0 0 72 120" class="<%= local_assigns.fetch(:size, 'h-24') %> w-auto" role="img" aria-label="<%= bottle.name %> illustration">
+  <defs>
+    <linearGradient id="<%= id %>">
+      <stop stop-color="#261c10"/><stop offset=".12" stop-color="<%= glass %>"/>
+      <stop offset=".24" stop-color="#ffdc90" stop-opacity=".65"/><stop offset=".32" stop-color="<%= glass %>"/>
+      <stop offset=".75" stop-color="<%= glass %>"/><stop offset="1" stop-color="#301d10"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="36" cy="114" rx="31" ry="4" fill="#221508" opacity=".16"/>
+  <path d="<%= body %>" fill="url(#<%= id %>)" stroke="<%= local_assigns[:tone] == :dark ? '#dcc194' : '#553520' %>" stroke-width="1.3"/>
+  <rect x="25" y="5" width="22" height="16" rx="3" fill="<%= foil %>" stroke="#d2a060" stroke-width="1.2"/>
+  <path d="M26 16H46M29 25H43" stroke="#ecc681" stroke-width="3"/>
+  <rect x="18" y="61" width="36" height="36" rx="2" fill="<%= paper %>"/>
+  <path d="M19 66H53M19 92H53" stroke="<%= foil %>" stroke-width="2"/>
+  <text x="36" y="86" font-family="Georgia,serif" font-weight="bold" font-size="20" fill="<%= foil %>" text-anchor="middle"><%= bottle.name.to_s.first&.upcase %></text>
+  <path d="M22 108H50" stroke="#ffcc77" stroke-width="3" opacity=".55"/>
 </svg>

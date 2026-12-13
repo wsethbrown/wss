@@ -26,16 +26,20 @@ export default class extends Controller {
   set(event) {
     event.preventDefault()
     this.valueTarget.value = event.currentTarget.dataset.value
+    this.valueTarget.dispatchEvent(new Event("input", { bubbles: true }))
     this.paint(this.current())
   }
 
   paint(value) {
     this.starTargets.forEach((star, i) => {
       const fill = Math.max(0, Math.min(1, value - i))
+      for (const button of star.querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", String(Number(button.dataset.value) === this.current()))
+      }
       star.querySelector("[data-fill]").style.width = `${fill * 100}%`
     })
     if (this.hasLabelTarget) {
-      this.labelTarget.textContent = value > 0 ? `${value % 1 === 0 ? value : value.toFixed(1)} / 5` : "Pick a rating"
+      this.labelTarget.textContent = value > 0 ? `${value % 1 === 0 ? value : value.toFixed(1)} / 5` : ""
     }
   }
 }

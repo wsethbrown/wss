@@ -54,7 +54,7 @@ class EventMailerTest < ActionMailer::TestCase
     bodies(mail).each do |body|
       assert_not_includes body, "Tomorrow"
       assert_not_includes body, "at any time"
-      assert_includes body, "You can change your answer until the night starts. A new yes closes 24 hours before."
+      assert_includes body, "You can change your answer until the night starts. RSVP Yes by Jan 13 at 7:30 PM EST."
     end
     assert_not_includes EventMailer.event_created(@member, @event).html_part.body.decoded, "at any time"
   end

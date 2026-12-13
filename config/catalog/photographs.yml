@@ -1,0 +1,44 @@
+# Only verified CC0 photos, linked to exact releases. Hashes refer to the original downloads.
+lagavulin-16:
+  names: [Lagavulin 16, Lagavulin 16 Year, Lagavulin 16 Year Old, Lagavulin Single Malt 16 Year, Lagavulin 16 Year Old Single Malt Scotch Whisky]
+  abv: 43
+  license: CC0-1.0
+  author: Amitbalani
+  page: https://commons.wikimedia.org/wiki/File:Lagavulin_Single_Malt_Scotch_Whisky_Aged_16_Years.jpg
+  original_sha256: 61472f3f885c29102b2fb7289a158fce6389d4fb02f9e40d526bad54506eb8d4
+connemara-original:
+  names: [Connemara Original, Connemara Peated Single Malt Irish Whiskey Original]
+  abv: 40
+  license: CC0-1.0
+  author: Kantonicity
+  page: https://commons.wikimedia.org/wiki/File:Connemara_Bottle.jpg
+  original_sha256: 4703321650745a4247b0dbe741d9c4d4834498fd9f47da72946a63444a780a2a
+royal-salute-21:
+  names: [Royal Salute 21 Year Signature Blend, Royal Salute 21 Year Old The Signature Blend]
+  abv: 40
+  license: CC0-1.0
+  author: Amitbalani
+  page: https://commons.wikimedia.org/wiki/File:Royal_Salute_scotch_whiskey.jpg
+  original_sha256: 8cf1b048826a19fab5071e8d5fa026f431a21d7cf4913c2ce021956dc52cbb40
+suntory-royal:
+  names: [Suntory Royal, Suntory Whisky Royal, Suntory Royal Blended Whisky]
+  abv: 43
+  license: CC0-1.0
+  author: Wiki Taro
+  page: https://commons.wikimedia.org/wiki/File:Suntory-royal-Japanese-whisky.jpg
+  original_sha256: 0e325b7ea52ed8ac1f5b4f704404dc408869dd4cf3ac8c19e3d8fc19aec387b7
+mcconnells-sherry:
+  names: ["McConnell's Irish Whisky Sherry Cask", "McConnell's Irish Whiskey Sherry Cask", "McConnell's 5 Year Sherry Cask Finish", "McConnell's Sherry Cask Finish"]
+  abv: 46
+  license: CC0-1.0
+  author: Peter Clarke
+  page: https://commons.wikimedia.org/wiki/File:McConnell%27s_Irish_Whisky.jpg
+  original_sha256: 14be8599a2569253c8544d0f21adcea5d595a4b59a6ffad7ab965e052affcfb9
+old-overholt-80:
+  names: [Old Overholt, Old Overholt Straight Rye Whiskey, Old Overholt 80 Proof]
+  abv: 40
+  require_strength: true
+  license: CC0-1.0
+  author: Kenneth C. Zirkel
+  page: https://commons.wikimedia.org/wiki/File:Old_Overholt_Rye_Whiskey_bottle_and_tumbler.jpg
+  original_sha256: a09a0833c626b837bc964612b38c89031951e4f11c24c0c3ece76b1f441895eb

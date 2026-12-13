@@ -65,6 +65,9 @@ env:
     # Cloudflare Turnstile bot check on sign-up (inert unless BOTH are set)
     - TURNSTILE_SITE_KEY
     - TURNSTILE_SECRET_KEY
+    # Second opinion on uncertain bottle matches (Bottles::SameBottleJudge);
+    # blank = the plain matcher on its own
+    - ANTHROPIC_API_KEY
     # Cloudflare R2: uploads (Active Storage) + nightly DB backups
     - R2_ENDPOINT
     - R2_ACCESS_KEY_ID

@@ -54,7 +54,7 @@ class EventRsvp < ApplicationRecord
 
     previous = persisted? ? status_in_database : nil
     unless event.answer_allowed?(status, previous)
-      errors.add(:base, "New yes answers close 24 hours before the event")
+      errors.add(:base, event.cutoff_message)
     end
   end
 end

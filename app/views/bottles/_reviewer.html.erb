@@ -1,0 +1,10 @@
+<% author = [review.user.first_name, review.user.last_name].compact_blank.join(" ") %>
+<div class="review-byline">
+  <span aria-hidden="true" class="review-initials"><%= author.split.map(&:first).first(2).join.upcase %></span>
+  <div class="min-w-0 grow">
+    <%= link_to author, profile_path(review.user), class: "font-semibold hover:underline", title: ("Sign in to see this profile" unless user_signed_in?) %>
+    <%= render "shared/century_badge", record: review.user %>
+    <div class="text-sm text-mute"><%= review_setting(review) %><% unless local_assigns[:full] %> <span class="block sm:inline">Posted <%= review.created_at.strftime("%b %-d, %Y") %></span><% end %></div>
+  </div>
+  <%= render "shared/score", value: review.rating %>
+</div>

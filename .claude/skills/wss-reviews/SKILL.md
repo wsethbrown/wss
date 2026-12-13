@@ -15,8 +15,8 @@ read before extending). Plans in `docs/superpowers/plans/2026-07-06-*` and `-07-
   reviewer count) plus a "Latest tastings" feed. Sort control uses `Bottle::SORTS`
   (top rated, most reviewed, A–Z, recently added; `Bottle.with_score`, default `top`).
 - **Bottle detail/new/create under `/bottles`**: `bottle_path` (`/bottles/<slug>`,
-  slug via `to_param`). No hard uniqueness; creation shows a near-match warning
-  (`confirmed_duplicate=1` bypasses).
+  slug via `to_param`). No hard uniqueness; creation shows "Did you mean one of
+  these?" (`confirmed_duplicate=1` bypasses). See "Bottle matching" below.
 - **Autocomplete**: `GET /bottles/search?q=` → JSON `[{id,name,display_name,url,review_url}]`,
   consumed by `bottle_search_controller.js`.
 - **Every review has a public page** (`review_path`, `ReviewsController#show`) — the
@@ -101,6 +101,94 @@ read before extending). Plans in `docs/superpowers/plans/2026-07-06-*` and `-07-
 - Phase 3 (deck ties): `events.presentation_id`, deck pour-list ↔ bottle links, deck
   names on provenance cards, "search by chapter," review badges on deck pages.
 
+## Bottle matching, aliases and merging (December 2026)
+
+One matcher for every bottle lookup: `Bottle.match(term, distillery:, limit:, search:,
+except:)` returns ranked `Bottle::Match` rows (bottle, score, relation, conflict) in two
+queries however many candidates. `Bottle.search(q)` is a scope over the same matcher.
+Never write a bottle-name ILIKE again; distillery search goes through the key too.
+
+- **Keys**: `Bottles::NameKey.key(name, distillery)` lower-cases, strips accents and
+  punctuation, drops filler words (the documented `FILLER` list, style words such as
+  whiskey/bourbon/scotch included), folds phrases to one token ("bottled in bond" → `bib`,
+  "cask strength"/"barrel proof" → `caskstrength`), turns ages and proofs into bare
+  numbers and ABV into proof. Stored on `bottles.name_key` and `bottle_aliases.normalized`
+  (set in callbacks), both with GIN trigram indexes (`pg_trgm`, enabled in the migration).
+- **Score** = 0.6 × share of typed tokens found + 0.25 × share of the candidate's tokens
+  typed + 0.15 × `word_similarity`, then × 0.8 when one side has an unmatched number or
+  marker (age, proof, cask strength, single barrel, a finish, a pick…) and × 0.6 when both
+  do. Relations: `:same` (equal token sets), `:likely` (≥ 0.7), `:similar` (≥ 0.5).
+  Different ages, proofs and variants are never `:same` or `:likely`. This is for all
+  whiskey; nothing in the lists is bourbon-only, and additions must not be either.
+- **Add-a-bottle** (`BottlesController#new`/`#create`): candidates are listed above the
+  form, each with "Use this bottle" (`POST /bottles/:id/use`), which goes to the bottle or
+  the internal `return_to`, and saves the typed name as a `BottleAlias` (source `member`)
+  only when the matcher itself puts that name on that bottle with no hard conflict. When
+  every candidate differs by age, proof or variant the bottle is created at once (the
+  event pour form relies on this: "Springbank 15" after "Springbank 10").
+- **Second opinion**: `Bottles::SameBottleJudge` asks a Claude model about the uncertain
+  middle (no `:same` candidate; hard conflicts are not sent), on `create` only, when
+  `ANTHROPIC_API_KEY` is set. It sends bottle facts and nothing about the member, has a 4s
+  timeout and no retries, caches a day, and on any failure returns `{}` so the matcher's
+  order stands. A candidate judged the same moves first with "This looks like the same
+  bottle". It only reorders: nothing is ever linked or merged without the member's click.
+  The key is optional and must stay out of `ProductionConfigGuard`. Tests use
+  `test/support/fake_claude_api.rb` (a local socket; no network).
+- **Aliases** (`bottle_aliases`: source member/merge/admin) are searched like names and
+  never shown on the public site. Admins add them on the admin bottle edit page.
+- **Merging** is `Bottles::Merge` only (admin, full admins; see wss-admin). It moves every
+  `bottle_id` row, and the merged bottle's slug goes to `bottle_slug_redirects`, which
+  `bottles#show` answers with a 301. A new table with a `bottle_id` must be added to
+  `Bottles::Merge` in the same change.
+- **`bottles.source`** is nil for bottles people added and set for a seeded catalog (none
+  imported yet). `Bottle.on_the_record` (source nil, or reviewed) is what /reviews browsing
+  and the sitemap list, so a seeded, unreviewed bottle is found by search but not listed.
+  Member-added bottles with no review are still listed, as before.
+
+## The reference list of real bottle names (December 2026)
+
+`reference_bottles` (`ReferenceBottle`) is a hidden help list of real whiskey names from
+two public trade listings. **A row is never a bottle**: no page, no reviews, not in
+/reviews, search, the sitemap or any link, and no member-facing text says where a name
+came from (the owner wants no source that needs credit; the admin page may name the list).
+Members still build the catalog; this only saves typing and tidies names.
+
+- **Sources** (`source`, `source_ref` unique together): `or` is Oregon's monthly price list
+  (data.oregon.gov `vmf2-f83h`: item code, description, category, size, age, proof; whiskey
+  categories of the latest snapshot, one row per item code) and `ct` is Connecticut's brand
+  registrations (data.ct.gov `u6ds-fzyp`, public domain: names and the registrant only,
+  every kind of drink).
+- **Import**: `bin/rails 'bottles:reference:import[all]'` (or `[or]`, `[ct]`), run by hand
+  after a deploy; it is deliberately NOT in `config/recurring.yml`. `all` runs Oregon first
+  because the Connecticut rule uses Oregon's brand names. Each list is read whole before
+  anything is written (a failed read changes nothing and the task exits non-zero), rows
+  are upserted on (source, source_ref) in batches of 500, and nothing is ever deleted.
+  About 50 seconds; start, finish, counts and reasons are logged ("Reference bottle import").
+- **What is kept** (`Bottles::Reference::WhiskeyFilter`, leaning toward leaving rows out):
+  never gift sets, multi-packs, flavored whiskey, liqueurs, canned or mixed drinks, or
+  another drink (a cask finish that names one is fine). Oregon rows also need container
+  type "Bottle". A Connecticut row needs its name to say whiskey/whisky, or bourbon, rye,
+  Scotch or single/blended/pure malt ("bourbon barrel/cask" alone does not count), or to
+  start with the first two words of an Oregon whiskey ("EAGLE RARE 17YR OLD").
+- **Names** are upper case with trade abbreviations; `Bottles::Reference::NameCleaner`
+  re-cases them, spells out its `ABBREVIATIONS` (KSBW, S/B, 12YR…) and strips sizes, pack
+  text and stock notes. It never adds a word. `raw_name` keeps the original.
+- **Matching**: `ReferenceBottle.suggest(term, limit:, search:)` uses the same key and
+  `Bottles::NameKey.compare` as the catalog, in one query. Rows with the same words and no
+  disagreeing age or proof (sizes, both lists) fold into one suggestion; a different age or
+  proof is always its own suggestion. Dedupe happens when suggesting, never when storing.
+- **Add-a-bottle**: `GET /bottles/reference?q=` (`bottles#reference`, JSON, signed-in,
+  90 a minute per member) feeds `reference_fill_controller.js`. Up to 3 "fill in"
+  suggestions appear under the name box; choosing one fills name, style and ABV (proof ÷ 2),
+  and the distillery only when the registrant is a distillery by name (registrants are often
+  importers). Empty fields only, apart from the name. Nothing is offered when the catalog
+  already matches what was typed, and a reference name the catalog already has is left out.
+  Nothing is created until the member submits, through the same "Did you mean" check; the
+  bottle is an ordinary member bottle (`source` nil). `reference_fill=1` on the form only
+  adds a note to the creation log line.
+- **Admin**: the admin bottle page shows "Closest official names" (top 3, read only, with
+  the list each came from). No actions.
+
 ## Section search + three search modes
 
 /reviews search covers bottles AND societies: `policy_scope(Society).search(q)` renders a
@@ -144,6 +232,9 @@ Favorites (follows), review votes, Latest/Circle/Hot feeds, and the Century badg
 - Never store society/deck on a review; always derive through the event.
 - `BottlesController#create` skips the near-match check for blank names so validation
   renders (`@bottle.name.blank?` short-circuit) — don't "fix" it to always search.
+- Do not make the matcher stop a member whose bottle differs only by age, proof or
+  variant from what is on the shelf; those are different products (tests in
+  `bottle_creation_test.rb` and `event_pours_test.rb` pin it).
 - Adding a migration (review tables first hit this) requires committing the regenerated
   `db/schema.rb` or parallel workers error while single-file runs pass — full trap in wss-testing.
 - Fixture landmines: `eagle_rare` must keep exactly one review (john, 4.0), `lagavulin`

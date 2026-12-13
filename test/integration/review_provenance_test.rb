@@ -15,7 +15,7 @@ class ReviewProvenanceTest < ActionDispatch::IntegrationTest
     get bottle_path(bottles(:four_roses_sb))
     assert_response :success
     assert_match(/a private society/i, response.body) # jane's private-club night
-    assert_match "Allocated Bottles Night", response.body # event title still shows
+    assert_no_match "Allocated Bottles Night", response.body
     assert_no_match "Exclusive Bourbon Club", response.body # society name never appears
     assert_no_match society_event_path(societies(:bourbon_club), events(:allocated_night)), response.body
     # …while john's public-society review of the same bottle still links out.
@@ -44,25 +44,25 @@ class ReviewProvenanceTest < ActionDispatch::IntegrationTest
     get profile_path(users(:jane)) # jane's only tasting is at the private club
     assert_match(/a private society/i, response.body)
     assert_no_match "Exclusive Bourbon Club", response.body
-    assert_match "Allocated Bottles Night", response.body
+    assert_no_match "Allocated Bottles Night", response.body
 
     get profile_path(users(:john))
     assert_select "a[href=?]", society_event_path(societies(:single_malt), events(:spring_blind))
   end
 
   test "review's own page renders the event card for a public society's event" do
-    get review_path(reviews(:john_spring_ardbeg))
+    review = reviews(:john_spring_ardbeg)
+    get review_path(review)
     assert_response :success
-    assert_select "a[href=?]", society_event_path(societies(:single_malt), events(:spring_blind)) do
-      assert_select "span", text: "The Spring Blind Flight"
-      assert_select "span", text: "Single Malt Appreciation"
-    end
+    assert_select "a[href=?]", society_event_path(review.event.society, review.event, pour: review.bottle_id, anchor: "verdict"),
+                  text: "The Spring Blind Flight"
+    assert_select "a[href=?]", verdict_bottle_path(review.bottle, society_id: review.event.society_id), text: "Single Malt Appreciation"
   end
 
-  test "review's own page veils a private society's event: title shows, society and link do not" do
+  test "review's own page veils a private society's event: title, society and link are hidden" do
     get review_path(reviews(:jane_allocated_four_roses))
     assert_response :success
-    assert_match "Allocated Bottles Night", response.body
+    assert_no_match "Allocated Bottles Night", response.body
     assert_no_match "Exclusive Bourbon Club", response.body
     assert_select "a[href=?]", society_event_path(societies(:bourbon_club), events(:allocated_night)), count: 0
     assert_match(/a private society/i, response.body)

@@ -137,5 +137,11 @@ class TurnstileSignUpTest < ActionDispatch::IntegrationTest
     reset!
     post magic_links_path, params: { email: NEW_EMAIL, "cf-turnstile-response" => "ok" }
     assert_equal known, [ response.status, response.location, flash.to_hash ]
+    follow_redirect!
+    assert_select "h1", "Check your email"
+    assert_select "main strong", text: NEW_EMAIL
+    assert_select "#magic-link-form", count: 0
+    get auth_path
+    assert_select "#magic-link-form"
   end
 end

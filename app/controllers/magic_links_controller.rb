@@ -26,6 +26,10 @@ class MagicLinksController < ApplicationController
     result = Auth::MagicLinkService.deliver(params[:email], return_to: params[:return_to])
 
     if result.success?
+      # Show only what the visitor typed, never account data. Keep the address
+      # out of the redirect URL and consume it on the confirmation page.
+      session[:link_recipient] = params[:email].to_s.strip.first(254)
+      flash[:link_sent] = true
       redirect_to auth_path, notice: result.message
     else
       redirect_to auth_path, alert: result.message

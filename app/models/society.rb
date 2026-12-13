@@ -22,20 +22,9 @@ class Society < ApplicationRecord
   # latest-per-member (owner-pinned math, see wss-reviews). Shared by the
   # society page and the public invite peek; callers add their own limit.
   def review_board
-    latest_per_member = <<~SQL
-      INNER JOIN (
-        SELECT DISTINCT ON (reviews.user_id, reviews.bottle_id) reviews.id
-        FROM reviews
-        INNER JOIN events ON events.id = reviews.event_id
-        WHERE events.society_id = #{id.to_i}
-        ORDER BY reviews.user_id, reviews.bottle_id, reviews.created_at DESC, reviews.id DESC
-      ) latest ON latest.id = reviews.id
-    SQL
-    Bottle.joins(:reviews).joins(latest_per_member)
-          .select("bottles.*, AVG(reviews.rating) AS board_avg, COUNT(DISTINCT reviews.user_id) AS board_reviewers")
-          .group("bottles.id")
-          .order(Arel.sql("board_avg DESC, bottles.name ASC"))
+    Bottles::Ratings.board(self)
   end
+
   has_many :members, through: :society_memberships, source: :user
   has_many :events, dependent: :destroy
   has_many :admins, -> { where(society_memberships: { role: "admin", status: "active" }) },
@@ -75,11 +64,11 @@ class Society < ApplicationRecord
   end
 
   def upcoming_events
-    events.where("start_time > ?", Time.current).order(:start_time)
+    events.upcoming
   end
 
   def past_events
-    events.where("start_time < ?", Time.current).order(start_time: :desc)
+    events.past
   end
 
   def has_admin?(user)

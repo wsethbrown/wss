@@ -1,0 +1,8 @@
+<%= turbo_stream.replace "tasting-entry", partial: "events/tasting_entry", locals: { event: @event, going: @rsvp.yes? } %>
+<% if @event.pours_visible_to?(current_user) %>
+  <% mine = @event.reviews.where(user: current_user).index_by(&:bottle_id) %>
+  <% @event.event_bottles.includes(:bottle).each do |pour| %>
+    <%= turbo_stream.replace "pour-action-#{pour.id}", partial: "events/pour_action",
+        locals: { event: @event, pour: pour, going: @rsvp.yes?, mine: mine[pour.bottle_id] } %>
+  <% end %>
+<% end %>

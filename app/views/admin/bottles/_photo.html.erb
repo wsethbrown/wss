@@ -1,0 +1,17 @@
+<section class="card space-y-3 p-5 sm:p-6">
+  <h2 class="text-lg font-semibold text-ink">Photo submitted for <%= photo.submitted_name %></h2>
+  <p class="text-sm text-mute">Permission recorded <%= photo.consented_at.to_date.to_fs(:long) %>. Check the release, strength and label. Decline photos with people or private information.</p>
+  <%= link_to url_for(photo.image), target: "_blank", rel: "noopener", class: "block w-fit" do %>
+    <%= image_tag photo.image.variant(resize_to_limit: [800, 1000]), alt: "Inspect #{photo.submitted_name} at full size", class: "max-h-96 rounded-lg object-contain" %>
+  <% end %>
+  <div class="flex flex-wrap items-center gap-3">
+    <% if @bottle.pinned_label_image.attached? %>
+      <p>Unpin the current photo to approve a replacement.</p>
+    <% else %>
+      <%= button_to "Approve and pin", admin_bottle_photo_path(@bottle, photo), method: :patch, params: { decision: "approved" }, class: "btn btn-primary" %>
+    <% end %>
+    <% if current_user.can_delete? %>
+      <%= button_to "Decline", admin_bottle_photo_path(@bottle, photo), method: :patch, params: { decision: "declined" }, class: "btn btn-secondary", form: { data: { turbo_confirm: "Decline and remove this photo?" } } %>
+    <% end %>
+  </div>
+</section>

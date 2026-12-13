@@ -56,7 +56,7 @@ class SocietiesControllerTest < ActionDispatch::IntegrationTest
     sign_in @user
     get new_society_url
     assert_response :success
-    assert_select "h1", /Whiskey Community/
+    assert_select "h1", /Create a society/
   end
 
   test "should redirect to sign in when not authenticated" do

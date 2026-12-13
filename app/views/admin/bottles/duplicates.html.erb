@@ -1,0 +1,29 @@
+<% content_for :title, "Admin - Possible duplicate bottles" %>
+
+<%= render "admin/shared/page_header", title: "Possible duplicate bottles",
+           lede: "Pairs whose names look like the same bottle, closest first. Different ages, proofs and cask strengths are left out.",
+           back: [ "Bottles", admin_bottles_path ] %>
+
+<%= render "admin/shared/table", rows: @pairs,
+           columns: [ "Bottle", "Looks like", "Match", [ "", :right ] ],
+           empty: "No likely duplicates found." do |pair| %>
+  <% keep, other = [ pair.first, pair.second ].sort_by { |bottle| [ -@review_counts[bottle.id], bottle.id ] } %>
+  <%= admin_td do %>
+    <%= link_to keep.display_name, admin_bottle_path(keep), class: admin_link_class %>
+    <p class="text-mute tabular-nums"><%= pluralize(@review_counts[keep.id], "review") %></p>
+  <% end %>
+  <%= admin_td do %>
+    <%= link_to other.display_name, admin_bottle_path(other), class: admin_link_class %>
+    <p class="text-mute tabular-nums"><%= pluralize(@review_counts[other.id], "review") %></p>
+  <% end %>
+  <%= admin_td { render "admin/bottles/match_chip", relation: pair.relation } %>
+  <%= admin_td(align: :right) do %>
+    <% if current_user.can_delete? %>
+      <%= link_to "Review merge", merge_admin_bottle_path(keep, other: other.slug), class: admin_link_class %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<% if @pairs.size >= Bottles::DuplicatePairs::LIMIT %>
+  <p class="mt-4 text-sm text-mute">Showing the <%= Bottles::DuplicatePairs::LIMIT %> closest pairs. Merge some and more will appear.</p>
+<% end %>

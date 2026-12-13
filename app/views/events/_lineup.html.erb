@@ -1,0 +1,34 @@
+<% decks = event.offerable_decks(organizer: current_user, include_current: false) %>
+<% recommendations = decks.to_h { |deck| [deck.id, deck.pour_list.map { |row| {id: row.bottle_id, name: row.display_name} }] } %>
+<% saved = Bottle.where(id: @lineup).index_by(&:id) %>
+<section class="card space-y-4 p-5 sm:p-7" data-controller="lineup"
+         data-lineup-decks-value="<%= recommendations.to_json %>"
+         data-lineup-url-value="<%= search_bottles_path %>">
+  <h2 class="text-xl font-semibold">2. The tasting</h2>
+  <% if decks.any? %>
+    <div>
+      <%= form.label :presentation_id, "The deck (optional)", class: "font-semibold" %>
+      <%= form.collection_select :presentation_id, decks, :id, :title, { include_blank: "No deck for this night" },
+          class: field, data: { lineup_target: "deck", action: "change->lineup#choose" } %>
+      <p class="mt-1 text-sm text-mute">Choosing a deck adds its catalog bottles. Move or remove any pour below.</p>
+    </div>
+  <% end %>
+  <p class="text-sm text-mute" role="status" data-lineup-target="hint"></p>
+  <%= hidden_field_tag :lineup_edited, @lineup.nil? ? "0" : "1", data: { lineup_target: "edited" } %>
+  <ol data-lineup-target="list" class="divide-y divide-hairline">
+    <% Array(@lineup).each do |id| %>
+      <% if (bottle = saved[id]) %><li><%= hidden_field_tag "lineup[]", id, id: nil %><%= bottle.display_name %></li><% end %>
+    <% end %>
+  </ol>
+  <div>
+    <label for="lineup-search" class="font-semibold">Add a pour</label>
+    <input type="search" id="lineup-search" autocomplete="off" class="<%= field %>" placeholder="Search bottles or distilleries"
+           data-lineup-target="query" data-action="input->lineup#search keydown.enter->lineup#prevent">
+    <div data-lineup-target="results" aria-live="polite"></div>
+    <p class="mt-2 text-sm text-mute">Missing a bottle? <%= link_to "Add to the catalog in a new tab", new_bottle_path, target: "_blank", rel: "noopener", class: "underline" %>, then search again.</p>
+  </div>
+  <label class="flex items-start gap-3">
+    <%= form.check_box :pours_hidden_until_complete, class: "mt-1" %>
+    <span><strong>Blind tasting</strong><span class="block text-sm text-mute">Hide the bottles and deck from guests. In tasting mode, reveal each glass or wait until the end.</span></span>
+  </label>
+</section>

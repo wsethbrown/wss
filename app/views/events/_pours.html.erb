@@ -2,7 +2,7 @@
     management: EventPolicy#manage_pours? (organizer / society admins / the host).
     Group means use ONLY event-tagged reviews (@pour_reviews), a solo
     review of the same bottle never counts toward the night. %>
-<% manage_pours = user_signed_in? && policy(@event).manage_pours? %><%# once, not per pour row %>
+<% manage_pours = user_signed_in? && policy(@event).manage_pours? && !@event.live? && !@event.tasting_finished_at? %><%# once, not per pour row %>
 <section class="card p-6 sm:p-7">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <h2 class="text-xl font-semibold text-ink">The pours</h2>
@@ -26,18 +26,11 @@
                 <% if pour.label.present? %><p class="mt-0.5 text-sm text-mute"><%= pour.label %></p><% end %>
               </div>
               <div class="flex shrink-0 items-center gap-3">
-                <% if night_reviews.any? %>
+                <% if night_reviews.any? && (!@going || @my_event_reviews[pour.bottle_id] || @event.tasting_finished_at? || @event.end_time.past?) %>
                   <% mean = (night_reviews.sum(&:rating) / night_reviews.size).to_f.round(2) %>
                   <%= render "shared/score", value: mean %>
                 <% end %>
-                <% if @can_review_pours %>
-                  <% if (mine = @my_event_reviews[pour.bottle_id]) %>
-                    <%= link_to "Edit your review", edit_review_path(mine), class: "text-sm font-semibold text-ink hover:text-whiskey-500" %>
-                  <% else %>
-                    <%= link_to "Review this pour", new_event_review_path(@event, bottle_id: pour.bottle.to_param),
-                        class: "btn-secondary px-4 py-2" %>
-                  <% end %>
-                <% end %>
+                <%= render "events/pour_action", event: @event, pour: pour, going: @going, mine: @my_event_reviews[pour.bottle_id] %>
                 <% if manage_pours %>
                   <%= button_to "Remove", event_event_bottle_path(@event, pour), method: :delete,
                       form: { data: { turbo_confirm: "Remove #{pour.bottle.name} from the pour list?" } },
@@ -65,7 +58,7 @@
               </details>
             <% end %>
 
-            <% if night_reviews.any? %>
+            <% if night_reviews.any? && (!@going || @my_event_reviews[pour.bottle_id] || @event.tasting_finished_at? || @event.end_time.past?) %>
               <details class="mt-3">
                 <summary class="cursor-pointer text-sm font-semibold text-ink hover:text-whiskey-500">
                   <%= pluralize(night_reviews.size, "review") %> from the night
@@ -78,6 +71,7 @@
                         <%= render "shared/score", value: review.rating.to_f %>
                       </div>
                       <% if review.notes.present? %><p class="mt-1 text-sm text-gray-900"><%= review.notes %></p><% end %>
+                      <%= link_to "Read review", review_path(review), class: "text-sm font-semibold hover:underline" %>
                     </div>
                   <% end %>
                 </div>
@@ -93,17 +87,18 @@
         <%# bottle-search wraps the WHOLE form so picking a bottle can prefill
             the notes box ([data-bottle-fill]) with what tasters have said about
             it. A starting point for the host to rewrite, not a verdict. %>
-        <%= form_with url: event_event_bottles_path(@event), method: :post, class: "space-y-3",
+        <%= form_with url: event_event_bottles_path(@event), method: :post, id: "add-pour", class: "scroll-mt-28 space-y-3",
                       data: { controller: "bottle-search",
                               bottle_search_url_value: search_bottles_path,
+                              bottle_search_reference_url_value: reference_bottles_path,
                               bottle_search_return_to_value: society_event_path(@event.society, @event) } do %>
           <div class="relative">
-            <input type="search" placeholder="Add a pour, search bottles or distilleries…" autocomplete="off"
+            <input type="search" name="event_bottle[query]" value="<%= @selected_bottle&.display_name %>" aria-label="Search for a bottle" placeholder="Add a pour, search bottles or distilleries…" autocomplete="off"
                    data-bottle-search-target="input" data-action="input->bottle-search#query"
                    class="w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ink/30">
-            <input type="hidden" name="event_bottle[bottle_id]" data-bottle-search-target="bottleId">
+            <input type="hidden" name="event_bottle[bottle_id]" value="<%= @selected_bottle&.id %>" data-bottle-search-target="bottleId">
             <div data-bottle-search-target="results"
-                 class="absolute inset-x-0 top-full z-20 mt-1 hidden overflow-hidden rounded-2xl border border-hairline bg-white shadow-lg"></div>
+                 class="absolute inset-x-0 top-full z-20 mt-1 hidden max-h-80 overflow-y-auto rounded-2xl border border-hairline bg-white shadow-lg"></div>
           </div>
           <%# Single-quoted attribute: the examples carry double quotes. %>
           <input type="text" name="event_bottle[label]" placeholder='How it appears on the pour list, e.g. "the blind" (optional)'
@@ -114,7 +109,7 @@
                 class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ink/30" %>
             <p class="mt-1 text-xs text-mute">Filled in from what tasters have said, if anything. Make it yours.</p>
           </div>
-          <%= submit_tag "Add pour", class: "btn-secondary cursor-pointer" %>
+          <%= submit_tag "Add pour", disabled: !@selected_bottle, data: { bottle_search_target: "addPour" }, class: "btn-secondary cursor-pointer disabled:opacity-50" %>
         <% end %>
 
         <%= button_to (@event.pours_hidden_until_complete? ? "Reveal the pours now" : "Keep the pours secret until the night ends"),

@@ -1,4 +1,5 @@
 class EventsController < ApplicationController
+  include EventPlanning
   # Reading is open (show? applies the society's privacy); every write and the
   # autocomplete reads need a signed-in user, so signed-out requests go to
   # sign in instead of falling through to a policy with a nil user.
@@ -38,8 +39,8 @@ class EventsController < ApplicationController
     @no_attendees = @event.no_attendees
     @pour_reviews = @event.reviews.includes(:user).recent_first.group_by(&:bottle_id)
     @my_event_reviews = user_signed_in? ? @event.reviews.where(user: current_user).index_by(&:bottle_id) : {}
-    @can_review_pours = user_signed_in? && @event.pours_revealed? &&
-                        @event.event_rsvps.exists?(user: current_user, status: "yes")
+    @going = user_signed_in? && @event.event_rsvps.yes.exists?(user: current_user)
+    @selected_bottle = Bottle.find_by(id: params[:selected_bottle]) if params[:selected_bottle].present? && policy(@event).manage_pours?
   end
 
   def new
@@ -47,9 +48,18 @@ class EventsController < ApplicationController
     @event = Event.new
     @event.society_id = params[:society_id] if params[:society_id]
     authorize @event
+    return unless params[:draft_id].present?
+
+    load_draft
+    if params[:preview] == "1" && @event.valid? && allowed_plan?
+      @bottles = Bottle.where(id: @lineup).index_by(&:id)
+      render :preview
+    end
   end
 
   def create
+    return prepare_plan if params[:intent].present?
+
     @society = Society.find(event_params[:society_id]) if event_params[:society_id]
     @event = Event.new(event_params)
     @event.organizer = current_user
@@ -77,11 +87,12 @@ class EventsController < ApplicationController
 
     authorize @event
 
-    if @event.save
-      # Announce to active members and schedule the 24h reminder.
-      Rails.logger.info "Event #{@event.id} created in society #{@event.society_id} by user #{current_user.id}; member notifications enqueued"
-      EventNotificationJob.perform_later(@event.id, "created")
-      EventReminderJob.schedule(@event)
+    if @event.valid?
+      Event.transaction do
+        @event.save!
+        @event.seed_deck!
+        announce_event
+      end
       redirect_to @event, notice: "Event was successfully created."
     else
       render :new, status: :unprocessable_entity
@@ -98,6 +109,7 @@ class EventsController < ApplicationController
     authorize @event
 
     # Convert times from browser timezone to UTC for storage
+    return redirect_to @event, alert: "Finish the tasting before changing event details." if @event.live?
     updated_params = event_params
     if browser_timezone.present? && (params[:event][:start_time].present? || params[:event][:end_time].present?)
       Time.use_zone(browser_timezone) do
@@ -135,6 +147,7 @@ class EventsController < ApplicationController
     @society = @event.society
     authorize @event, :manage_deck?
 
+    return redirect_to @event, alert: "Finish the tasting before changing the deck." if @event.live?
     if params[:presentation_id].blank?
       @event.update!(presentation: nil)
       Rails.logger.info "Event #{@event.id}: deck cleared by user #{current_user.id}"
@@ -142,7 +155,10 @@ class EventsController < ApplicationController
     else
       deck = @event.offerable_decks.find { |p| p.id == params[:presentation_id].to_i }
       if deck
-        @event.update!(presentation: deck)
+        @event.with_lock do
+          @event.update!(presentation: deck)
+          @event.seed_deck! unless @event.tasting_finished_at?
+        end
         Rails.logger.info "Event #{@event.id}: deck set to presentation #{deck.id} by user #{current_user.id}"
         redirect_to society_event_path(@society, @event), notice: "This night runs #{deck.title}."
       else
@@ -233,6 +249,7 @@ class EventsController < ApplicationController
     authorize @event
     society = @event.society
 
+    return redirect_to @event, alert: "Finish the tasting first." if @event.live?
     if @event.destroy
       Rails.logger.info "Event #{@event.id} deleted by user #{current_user.id} (society #{society.id})"
       redirect_to society_path(society), notice: "Event was successfully deleted."
@@ -295,7 +312,7 @@ class EventsController < ApplicationController
     # society_id is permitted only on create (the nested form); update must not
     # re-home an event, that would re-attribute its reviews/board rows and
     # switch their veiling.
-    permitted = [ :title, :description, :location, :start_time, :end_time, :pours_hidden_until_complete ]
+    permitted = [ :title, :description, :location, :start_time, :end_time, :pours_hidden_until_complete, :yes_cutoff_hours ]
     permitted.push(:society_id, :presentation_id) if action_name == "create" || action_name == "new"
     params.require(:event).permit(*permitted)
   end

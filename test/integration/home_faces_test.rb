@@ -4,6 +4,14 @@ require "test_helper"
 # section's plan cards. Each face shows real public data when it exists and a
 # designed fallback when it does not.
 class HomeFacesTest < ActionDispatch::IntegrationTest
+  test "the introduction explains the deck and links to the first step" do
+    get root_path
+    assert_select ".b1 .lede", text: /slides, a script to read aloud and a list of bottles to buy/
+    assert_select '.b1 a[href="#how-it-works"]', text: "How it works"
+    assert_select "#how-it-works.b2", count: 1
+    assert_select "#faq details p", text: /Bourbon Basics takes about 45 minutes/
+  end
+
   def face_text(selector)
     css_select(selector).map(&:text).join(" ")
   end

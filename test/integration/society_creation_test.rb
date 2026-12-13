@@ -15,7 +15,7 @@ class SocietyCreationTest < ActionDispatch::IntegrationTest
     # Visit new society page
     get new_society_path
     assert_response :success
-    assert_select "h1", /Whiskey Community/
+    assert_select "h1", /Create a society/
     assert_select "form[action='#{societies_path}']"
 
     # Fill and submit form

@@ -1,0 +1,11 @@
+<% if bottle.bottle_photos.pending.exists?(user: current_user) %>
+  <p class="py-3 text-sm text-mute">Your label photo is awaiting staff review.</p>
+<% else %>
+  <details class="border-y border-hairline text-sm text-ink">
+    <summary class="cursor-pointer py-4 font-semibold">Contribute a bottle photo</summary>
+    <%= form_with url: bottle_photos_path(bottle), multipart: true, class: "space-y-4 pb-5" do |f| %>
+      <%= render "bottles/photo_fields", form: f, field: :photo, required: true, label: "Photo of #{bottle.name}" %>
+      <%= f.submit "Send for review", class: "btn btn-secondary" %>
+    <% end %>
+  </details>
+<% end %>

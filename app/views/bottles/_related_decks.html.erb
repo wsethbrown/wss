@@ -1,0 +1,18 @@
+<%# Decks that call for this bottle (Phase 3 deck ties). PUBLISHED only:
+    a draft deck is not public, and this is a public page. %>
+<% decks = @bottle.presentations.published.distinct.to_a %>
+<% if decks.any? %>
+  <div class="card mb-6 p-5">
+    <h2 class="text-xl font-semibold text-ink">Poured in <%= decks.size == 1 ? "this deck" : "these decks" %></h2>
+    <ul class="mt-3 divide-y divide-hairline">
+      <% decks.each do |deck| %>
+        <li class="py-2 first:pt-0 last:pb-0">
+          <%= link_to deck.title, presentation_path(deck), class: "font-semibold text-ink hover:underline" %>
+          <% if deck.reviewed? %>
+            <span class="ml-1 align-middle"><%= render "shared/score", value: deck.average_review_rating %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
