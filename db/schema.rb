@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_020100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_021000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -112,7 +112,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_020100) do
     t.datetime "updated_at", null: false
     t.string "name_key", default: "", null: false
     t.string "source"
+    t.datetime "catalog_checked_at"
+    t.bigint "catalog_checked_by_id"
     t.index "lower((name)::text), lower((COALESCE(distillery, ''::character varying))::text)", name: "index_bottles_on_lower_name_distillery"
+    t.index "lower(btrim((name)::text))", name: "index_bottles_on_folded_name"
+    t.index ["catalog_checked_by_id"], name: "index_bottles_on_catalog_checked_by_id"
     t.index ["created_by_id"], name: "index_bottles_on_created_by_id"
     t.index ["name_key"], name: "index_bottles_on_name_key_trgm", opclass: :gin_trgm_ops, using: :gin
     t.index ["slug"], name: "index_bottles_on_slug", unique: true
@@ -737,6 +741,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_020100) do
   add_foreign_key "bottle_edits", "users"
   add_foreign_key "bottle_edits", "users", column: "applied_by_id"
   add_foreign_key "bottle_slug_redirects", "bottles"
+  add_foreign_key "bottles", "users", column: "catalog_checked_by_id", on_delete: :nullify
   add_foreign_key "bottles", "users", column: "created_by_id"
   add_foreign_key "credit_transactions", "presentations"
   add_foreign_key "credit_transactions", "users"

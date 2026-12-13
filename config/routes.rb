@@ -184,6 +184,7 @@ Rails.application.routes.draw do
       # Likely duplicate pairs across the catalog.
       collection { get :duplicates }
       member do
+        patch :check_catalog
         patch :pin_image
         delete :unpin_image
         # Merge another bottle (?other=<slug>) into this one: GET shows what

@@ -14,7 +14,26 @@ class Admin::BottlesController < Admin::BaseController
   before_action :set_other_bottle, only: [ :confirm_merge, :merge ]
 
   def index
-    @bottles = Bottle.with_score.order(:name)
+    @unchecked = Bottle.unchecked.count
+    bottles = case params[:queue]
+    when "unchecked" then Bottle.unchecked
+    when "photos" then Bottle.where.missing(:pinned_label_image_attachment)
+    else Bottle.all
+    end
+    @bottles = bottles.with_attached_pinned_label_image.with_attached_label_image.order(:name, :id).page(params[:page]).per(40)
+    @review_counts = review_counts(@bottles)
+  end
+
+  def check_catalog
+    @bottle.with_lock do
+      if params[:version] != @bottle.updated_at.iso8601(6)
+        return redirect_to admin_bottle_path(@bottle), alert: "The bottle changed. Check the latest details first."
+      end
+
+      @bottle.update!(catalog_checked_by: current_user, catalog_checked_at: Time.current)
+    end
+    Rails.logger.info "Catalog bottle #{@bottle.id} checked by admin #{current_user.id}"
+    redirect_to admin_bottles_path(queue: "unchecked"), notice: "#{@bottle.name} checked."
   end
 
   def show
@@ -23,6 +42,7 @@ class Admin::BottlesController < Admin::BaseController
     @aliases = @bottle.aliases.order(:name)
     @possible_duplicates = Bottle.match(@bottle.name, distillery: @bottle.distillery,
                                         limit: POSSIBLE_DUPLICATES, except: @bottle)
+    @possible_duplicates.reject! { |match| @bottle.abv && match.bottle.abv && @bottle.abv != match.bottle.abv }
     @review_counts = review_counts(@possible_duplicates.map(&:bottle))
     # Read-only help for tidying the name: how the trade lists write it.
     @official_names = ReferenceBottle.suggest(@bottle.name, limit: OFFICIAL_NAMES, search: false)
@@ -65,8 +85,11 @@ class Admin::BottlesController < Admin::BaseController
     if params.dig(:bottle, :pinned_label_image).blank?
       redirect_to admin_bottle_path(@bottle), alert: "Choose an image to pin."
     else
-      @bottle.pinned_label_image.attach(bottle_params[:pinned_label_image])
-      redirect_to admin_bottle_path(@bottle), notice: "Label image pinned."
+      if @bottle.update(bottle_params)
+        redirect_to admin_bottle_path(@bottle), notice: "Label image pinned."
+      else
+        redirect_to admin_bottle_path(@bottle), alert: @bottle.errors.full_messages.to_sentence
+      end
     end
   end
 

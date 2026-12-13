@@ -1,20 +1,28 @@
 <% content_for :title, "Admin - Bottles" %>
 
-<%# .size, not .count, with_score's custom SELECT list can't go inside COUNT() %>
-<%= render "admin/shared/page_header", title: "Bottles", lede: "#{@bottles.size} bottles total" do %>
+<%= render "admin/shared/page_header", title: "Bottles", lede: "#{pluralize(@bottles.total_count, 'bottle')} in this view" do %>
   <%= link_to "Find duplicates", duplicates_admin_bottles_path, class: "btn btn-secondary min-h-11 py-2.5" %>
 <% end %>
 
-<%= render "admin/shared/table", rows: @bottles,
+<nav aria-label="Bottle queues" class="mb-5 flex flex-wrap gap-2">
+  <% [[nil, "All"], ["unchecked", "Needs review (#{@unchecked})"], ["photos", "Needs a pinned photo"]].each do |key, title| %>
+    <%= link_to title, admin_bottles_path(queue: key), class: "chip", aria: { current: params[:queue] == key } %>
+  <% end %>
+</nav>
+<%= render "admin/shared/table", rows: @bottles, paginate: true,
            columns: [ "Bottle", [ "Reviews", :right ], "Label image" ],
            empty: "No bottles yet." do |bottle| %>
   <%= admin_td do %>
-    <%= link_to bottle.name, admin_bottle_path(bottle), class: admin_link_class %>
+    <%= link_to bottle.display_name, admin_bottle_path(bottle), class: admin_link_class %>
   <% end %>
-  <%= admin_td(bottle.reviews.count, align: :right) %>
+  <%= admin_td(@review_counts[bottle.id], align: :right) %>
   <%= admin_td do %>
     <% if bottle.pinned_label_image.attached? %>
       <%= render "admin/shared/status_chip", label: "Pinned", tone: :ok %>
+    <% elsif bottle.label_image.attached? %>
+      Member upload
+    <% else %>
+      Unpinned
     <% end %>
   <% end %>
 <% end %>

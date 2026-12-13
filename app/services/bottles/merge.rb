@@ -54,7 +54,16 @@ class Bottles::Merge
     counts = nil
     Bottle.transaction do
       [ @keep, @merge ].sort_by(&:id).each(&:lock!)
+      # A pour ID is the guest's voting target until the host finishes.
+      nights = Event.where(id: EventBottle.where(bottle_id: [ @keep.id, @merge.id ]).select(:event_id))
+      if nights.order(:id).lock.to_a.any?(&:live?)
+        return refuse("Finish the live tasting before merging these bottles.")
+      end
       counts = preview
+      EventDraft.where("plan -> 'lineup' @> ?::jsonb", [ @merge.id ].to_json).lock.find_each do |draft|
+        ids = draft.lineup.map { |id| id == @merge.id ? @keep.id : id }.uniq
+        draft.update!(plan: draft.plan.merge("lineup" => ids))
+      end
 
       colliding_reviews.find_each(&:destroy!)
       @merge.reviews.update_all(bottle_id: @keep.id)

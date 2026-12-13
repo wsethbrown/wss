@@ -31,6 +31,7 @@ export default class extends Controller {
   static targets = ["input", "results", "bottleId", "customName", "linkState", "addPour"]
   static values = {
     url: String,
+    referenceUrl: String,
     grouped: { type: Boolean, default: false },
     returnTo: { type: String, default: "" },
     submitOnSelect: { type: Boolean, default: false },
@@ -60,6 +61,37 @@ export default class extends Controller {
     const data = await response.json()
     if (!this.element.isConnected || q !== this.inputTarget.value.trim()) return
     this.groupedValue ? this.renderGroups(data) : this.renderPicker(data, q)
+    if (this.hasReferenceUrlValue && q.length >= 3) this.suggest(q)
+  }
+
+  async suggest(q) {
+    const add = this.resultsTarget.lastElementChild
+    try {
+      const response = await fetch(this.referenceUrlValue + "?picker=1&q=" + encodeURIComponent(q), {
+        headers: { Accept: "application/json" }
+      })
+      if (!response.ok) return
+      const rows = await response.json()
+      if (!add.isConnected || q !== this.inputTarget.value.trim() || !rows.length) return
+      add.before(this.heading("Check the label before adding"))
+      for (const row of rows) {
+        const url = new URL(add.href)
+        url.searchParams.set("suggestion", row.suggestion)
+        url.searchParams.set("name", row.name)
+        const link = this.link(row.name, url.href)
+        if (row.detail) this.addDetail(link, row.detail)
+        add.before(link)
+      }
+    } catch {
+      // The catalog results and manual entry remain usable offline.
+    }
+  }
+
+  addDetail(row, text) {
+    const detail = document.createElement("span")
+    detail.className = "block text-xs text-mute"
+    detail.textContent = text
+    row.appendChild(detail)
   }
 
   renderGroups(data) {
@@ -79,11 +111,9 @@ export default class extends Controller {
   renderPicker(matches, q) {
     this.resultsTarget.textContent = ""
     for (const match of matches) {
-      if (this.hasBottleIdTarget) {
-        this.resultsTarget.appendChild(this.fillRow(match))
-      } else {
-        this.resultsTarget.appendChild(this.link(match.display_name, match.review_url || match.url))
-      }
+      const row = this.hasBottleIdTarget ? this.fillRow(match) : this.link(match.display_name, match.review_url || match.url)
+      if (this.hasReferenceUrlValue && match.detail) this.addDetail(row, match.detail)
+      this.resultsTarget.appendChild(row)
     }
     const add = this.hasCustomNameTarget ? this.customNameRow(q) : this.catalogRow(q)
     add.classList.add("border-t", "border-gray-100", "font-medium", "text-whiskey-700")

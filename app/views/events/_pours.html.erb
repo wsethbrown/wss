@@ -89,6 +89,7 @@
         <%= form_with url: event_event_bottles_path(@event), method: :post, id: "add-pour", class: "scroll-mt-28 space-y-3",
                       data: { controller: "bottle-search",
                               bottle_search_url_value: search_bottles_path,
+                              bottle_search_reference_url_value: reference_bottles_path,
                               bottle_search_return_to_value: society_event_path(@event.society, @event) } do %>
           <div class="relative">
             <input type="search" name="event_bottle[query]" value="<%= @selected_bottle&.display_name %>" aria-label="Search for a bottle" placeholder="Add a pour, search bottles or distilleries…" autocomplete="off"
@@ -96,7 +97,7 @@
                    class="w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ink/30">
             <input type="hidden" name="event_bottle[bottle_id]" value="<%= @selected_bottle&.id %>" data-bottle-search-target="bottleId">
             <div data-bottle-search-target="results"
-                 class="absolute inset-x-0 top-full z-20 mt-1 hidden overflow-hidden rounded-2xl border border-hairline bg-white shadow-lg"></div>
+                 class="absolute inset-x-0 top-full z-20 mt-1 hidden max-h-80 overflow-y-auto rounded-2xl border border-hairline bg-white shadow-lg"></div>
           </div>
           <%# Single-quoted attribute: the examples carry double quotes. %>
           <input type="text" name="event_bottle[label]" placeholder='How it appears on the pour list, e.g. "the blind" (optional)'

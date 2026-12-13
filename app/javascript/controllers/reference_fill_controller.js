@@ -17,6 +17,15 @@ export default class extends Controller {
 
   connect() {
     this.request = 0
+    if (this.hasUsedTarget && this.usedTarget.value === "1") {
+      this.filledName = this.nameTarget.value.trim()
+      if (this.element.dataset.prefilled === "true") {
+        for (const field of [this.distilleryTarget, this.styleTarget, this.abvTarget]) {
+          field.dataset.referenceFilled = field.value
+        }
+      }
+      return
+    }
     // A name carried in by the link that led here ("+ Add … as a new bottle").
     if (this.nameTarget.value.trim().length >= 3) this.lookUp()
   }
@@ -28,7 +37,16 @@ export default class extends Controller {
 
   query() {
     clearTimeout(this.timer)
+    this.close()
     this.statusTarget.classList.add("hidden")
+    if (this.filledName && this.nameTarget.value.trim() !== this.filledName) {
+      this.filledName = null
+      this.usedTarget.value = ""
+      for (const field of this.element.querySelectorAll("[data-reference-filled]")) {
+        if (field.value === field.dataset.referenceFilled) field.value = ""
+        delete field.dataset.referenceFilled
+      }
+    }
     const typed = this.nameTarget.value.trim()
     // The name a suggestion just filled in needs no second lookup.
     if (typed.length < 3 || typed === this.filledName) { this.close(); return }

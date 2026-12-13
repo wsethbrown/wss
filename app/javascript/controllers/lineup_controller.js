@@ -47,7 +47,7 @@ export default class extends Controller {
         if (this.queryTarget.value.trim() !== query) return
         if (!matches.length) this.resultsTarget.textContent = "No matches."
         for (const match of matches) {
-          const button = this.button(match.display_name, () => {
+          const button = this.button([match.display_name, match.detail].filter(Boolean).join(" — "), () => {
             this.rows.push({id: match.id, name: match.display_name})
             this.queryTarget.value = ""
             this.resultsTarget.replaceChildren()

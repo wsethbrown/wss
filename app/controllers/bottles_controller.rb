@@ -50,6 +50,7 @@ class BottlesController < ApplicationController
         # Prefill fodder for the deck pour form, so an admin doesn't retype
         # what the catalog already knows (bottle_search#autofill).
         origin: b.origin_line, style: b.style,
+        detail: helpers.meta_line(b.style, ("#{b.abv}% ABV" if b.abv)),
         price: b.suggested_price, notes: b.suggested_notes,
         url: bottle_path(b), review_url: new_bottle_review_path(b) }
     }
@@ -80,7 +81,12 @@ class BottlesController < ApplicationController
     Rails.logger.info "Reference suggestions for user #{current_user.id}: #{offered.size} offered"
     render json: offered.map { |suggestion|
       abv = suggestion.abv
-      { name: suggestion.name, distillery: suggestion.distillery, style: suggestion.style, abv: abv&.to_s,
+      fields = { name: suggestion.name, distillery: suggestion.distillery, style: suggestion.style, abv: abv&.to_s }
+      if params[:picker] == "1"
+        token = Rails.application.message_verifier(:bottle_suggestion).generate(fields, expires_in: 1.hour, purpose: :prefill)
+        fields[:suggestion] = token
+      end
+      { **fields,
         detail: helpers.meta_line(suggestion.style, (suggestion.age ? "#{suggestion.age} year" : nil),
                                   (abv ? "#{helpers.number_with_precision(abv, precision: 1, strip_insignificant_zeros: true)}% ABV" : nil)) }
     }
@@ -88,12 +94,20 @@ class BottlesController < ApplicationController
 
   def new
     @bottle = Bottle.new(name: params[:name])
+    if params[:suggestion].present?
+      fields = Rails.application.message_verifier(:bottle_suggestion).verified(params[:suggestion], purpose: :prefill)
+      if fields
+        @bottle.assign_attributes(fields)
+        @prefilled = true
+      end
+    end
     @return_to = safe_return_to
     @near_matches = near_matches_for(@bottle)
   end
 
   def create
     @bottle = Bottle.new(bottle_params)
+    @bottle.name = @bottle.name.to_s.squish
     @bottle.created_by = current_user
     @return_to = safe_return_to
 
@@ -106,7 +120,22 @@ class BottlesController < ApplicationController
       return
     end
 
-    if @bottle.save
+    # Serialize simultaneous submissions of the same name, including a second
+    # submission after the duplicate warning. Distinct strengths stay separate.
+    saved = Bottle.transaction do
+      lock_key = Digest::SHA256.digest(@bottle.name.downcase).unpack1("q>")
+      Bottle.connection.execute("SELECT pg_advisory_xact_lock(#{lock_key})")
+      @exact = Bottle.uncached do
+        Bottle.where("lower(btrim(name)) = lower(?)", @bottle.name).detect do |other|
+          (@bottle.distillery.blank? || other.distillery.blank? || @bottle.distillery.strip.casecmp?(other.distillery.strip)) &&
+            (@bottle.abv.blank? || other.abv.blank? || @bottle.abv == other.abv)
+        end
+      end
+      !@exact && @bottle.save
+    end
+    if @exact
+      redirect_to bottle_destination(@exact), notice: "#{@exact.name} is already on the shelf."
+    elsif saved
       Rails.logger.info "Bottle #{@bottle.id} created by user #{current_user.id}" \
                         "#{' after confirming it is not an existing bottle' if confirmed}" \
                         "#{' (form filled in from the reference list)' if params[:reference_fill] == '1'}"
@@ -163,6 +192,12 @@ class BottlesController < ApplicationController
     return [] if bottle.name.blank?
 
     matches = Bottle.match(bottle.name, distillery: bottle.distillery, limit: NEAR_MATCH_LIMIT)
+    matches.each do |match|
+      next unless bottle.abv && match.bottle.abv && bottle.abv != match.bottle.abv
+
+      match.conflict = :hard
+      match.relation = :similar
+    end
     return [] if matches.empty?
 
     # A different age, proof or variant on both sides ("Springbank 15" beside

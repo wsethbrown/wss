@@ -27,7 +27,7 @@
             </li>
           <% end %>
         </ul>
-        <p class="border-t border-hairline pt-4 text-sm text-mute">If yours is genuinely different, save again and it'll go through.</p>
+        <p class="border-t border-hairline pt-4 text-sm text-mute">For a different release, include its batch, age or strength before saving. Identical entries will use the existing bottle.</p>
       </section>
     <% end %>
 
@@ -35,7 +35,7 @@
         fill in this form (never existing bottles, never created until the
         member submits). Without JavaScript the panel stays hidden. %>
     <%= form_with model: @bottle, class: "card space-y-5 p-6",
-          data: { controller: "reference-fill", reference_fill_url_value: reference_bottles_path } do |form| %>
+          data: { controller: "reference-fill", prefilled: @prefilled, reference_fill_url_value: reference_bottles_path } do |form| %>
       <% if @bottle.errors.any? %>
         <div class="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700">
           <%= @bottle.errors.full_messages.to_sentence %>
@@ -44,18 +44,19 @@
       <% if @near_matches.any? %><input type="hidden" name="confirmed_duplicate" value="1"><% end %>
       <%= hidden_field_tag :review, "1" if params[:review] == "1" %>
       <% if @return_to %><input type="hidden" name="return_to" value="<%= @return_to %>"><% end %>
-      <input type="hidden" name="reference_fill" value="<%= params[:reference_fill] == "1" ? "1" : "" %>" data-reference-fill-target="used">
+      <input type="hidden" name="reference_fill" value="<%= (@prefilled || params[:reference_fill] == "1") ? "1" : "" %>" data-reference-fill-target="used">
 
       <div>
         <%= form.label :name, "Bottle name", class: "mb-2 block text-sm font-medium text-ink" %>
         <%= form.text_field :name, placeholder: "e.g., Eagle Rare 10", autocomplete: "off",
               class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30",
               data: { reference_fill_target: "name", action: "input->reference-fill#query" } %>
+        <p class="mt-2 text-sm text-mute">Include the age, batch or release year shown on the label. Leave out the bottle size.</p>
         <div class="inset mt-3 hidden" data-reference-fill-target="panel">
           <p class="pt-2.5 text-sm font-medium text-ink" id="reference-fill-heading">Is it one of these? Choose one to fill in the form.</p>
           <ul class="divide-y divide-hairline" aria-labelledby="reference-fill-heading" data-reference-fill-target="list"></ul>
         </div>
-        <p class="mt-2 hidden text-sm text-mute" role="status" data-reference-fill-target="status">Filled in. Check the details, then add the bottle.</p>
+        <p class="mt-2 <%= "hidden" unless @prefilled %> text-sm text-mute" role="status" data-reference-fill-target="status">Filled in. Check the details, then add the bottle.</p>
       </div>
       <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
@@ -78,12 +79,13 @@
 
       <div>
         <%= form.label :label_image, "A photo of the bottle (optional)", class: "mb-2 block text-sm font-medium text-ink" %>
+        <p class="mb-2 text-sm text-mute">Use your own photo. Shoot straight on in soft light, with the entire bottle in frame and the label in focus.</p>
         <%= form.file_field :label_image, accept: "image/jpeg,image/jpg,image/png,image/gif,image/webp", class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
       </div>
 
       <div class="flex items-center gap-3 pt-2">
         <%= form.submit "Add the bottle", class: "btn btn-primary cursor-pointer" %>
-        <%= link_to "Cancel", reviews_path, class: "btn btn-secondary" %>
+        <%= link_to "Cancel", (@return_to || (params[:review] == "1" ? start_reviews_path : reviews_path)), class: "btn btn-secondary" %>
       </div>
     <% end %>
 </div>

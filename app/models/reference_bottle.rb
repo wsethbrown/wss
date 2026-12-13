@@ -2,8 +2,8 @@
 #
 # This is a hidden help list, not the catalog. A row here is never a Bottle:
 # it has no page, no reviews, and nothing public lists it, links to it or names
-# where it came from. It is used in two places only: "fill in" suggestions on
-# the add-a-bottle form, and "Closest official names" on the admin bottle page.
+# where it came from. Suggestions help signed-in members identify a bottle
+# and staff check a submission against trade records.
 class ReferenceBottle < ApplicationRecord
   SOURCES = { "ct" => "Connecticut brand registrations", "or" => "Oregon price list" }.freeze
   # How many rows the SQL step hands to the scorer.
@@ -27,7 +27,14 @@ class ReferenceBottle < ApplicationRecord
     def distillery = producer.to_s.match?(/distill/i) ? producer : nil
 
     def absorbs?(row)
-      name_key.split.sort == row.name_key.split.sort && [ [ age, row.age ], [ proof, row.proof ] ].all? { |a, b| a.nil? || b.nil? || a == b }
+      # Some registrations put the region after "whisky" instead of before.
+      # Only discard that redundant word when both styles confirm the region.
+      left, right = [ name_key, row.name_key ].map { |key| key.split.sort }
+      if style == row.style && %w[Irish Canadian Japanese].include?(style)
+        left.delete(style.downcase)
+        right.delete(style.downcase)
+      end
+      left == right && [ [ age, row.age ], [ proof, row.proof ] ].all? { |a, b| a.nil? || b.nil? || a == b }
     end
 
     def absorb(row)
@@ -53,6 +60,10 @@ class ReferenceBottle < ApplicationRecord
     scored = candidates(typed).filter_map do |row|
       # A name that still holds a trade code nobody can read is never offered.
       next if Bottles::Reference::NameCleaner.unexplained?(row.name)
+
+      # Quarantine known truncated or misspelled listings. Keep the raw
+      # record intact so a corrected upstream listing becomes eligible.
+      next if row.name.match?(/\Aredbeast lustau\b|\bwhi\z/i)
 
       result = Bottles::NameKey.compare(typed, row.name_key, similarity: row[:similarity].to_f, prefix: search)
       [ result.score, row ] if result.score >= MIN_SCORE

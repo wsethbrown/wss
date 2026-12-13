@@ -1,4 +1,7 @@
 class Bottle < ApplicationRecord
+  belongs_to :catalog_checked_by, class_name: "User", optional: true
+  scope :unchecked, -> { where(catalog_checked_at: nil) }
+
   belongs_to :created_by, class_name: "User", optional: true
   # Decks that call for this bottle (only published decks are ever shown).
   has_many :presentation_bottles, dependent: :destroy
@@ -31,6 +34,7 @@ class Bottle < ApplicationRecord
 
   before_validation :generate_slug, on: :create
   before_save :set_name_key
+  before_update :recheck_identity, if: -> { %w[name distillery style region abv].intersect?(changed) }
 
   # Public URLs use the slug ("/bottles/eagle-rare-10-buffalo-trace").
   def to_param = slug
@@ -379,6 +383,11 @@ class Bottle < ApplicationRecord
     n = 1
     candidate = "#{base}-#{n += 1}" while Bottle.exists?(slug: candidate) || BottleSlugRedirect.exists?(slug: candidate)
     self.slug = candidate
+  end
+
+  def recheck_identity
+    self.catalog_checked_at = nil
+    self.catalog_checked_by = nil
   end
 
   def set_name_key

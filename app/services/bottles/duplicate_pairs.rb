@@ -16,6 +16,7 @@ class Bottles::DuplicatePairs
       SELECT a.id, b.id, a.name, b.name, a.name_key, b.name_key
       FROM bottles a
       JOIN bottles b ON a.id < b.id AND a.name_key % b.name_key
+      WHERE a.abv IS NULL OR b.abv IS NULL OR a.abv = b.abv
       ORDER BY similarity(a.name_key, b.name_key) DESC, a.id, b.id
       LIMIT #{POOL}
     SQL
