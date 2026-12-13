@@ -158,7 +158,7 @@ class BottlesController < ApplicationController
     # submission after the duplicate warning. Distinct strengths stay separate.
     saved = Bottle.transaction do
       lock_key = Digest::SHA256.digest(@bottle.name.downcase).unpack1("q>")
-      Bottle.connection.execute("SELECT pg_advisory_xact_lock(#{lock_key})")
+      Bottle.connection.exec_query("SELECT pg_advisory_xact_lock($1::bigint)::text", "Lock bottle name", [ lock_key ])
       @exact = Bottle.uncached do
         Bottle.where("lower(btrim(name)) = lower(?)", @bottle.name).detect do |other|
           (@bottle.distillery.blank? || other.distillery.blank? || @bottle.distillery.strip.casecmp?(other.distillery.strip)) &&
