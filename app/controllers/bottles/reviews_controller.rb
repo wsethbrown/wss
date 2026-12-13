@@ -11,10 +11,10 @@ class Bottles::ReviewsController < ApplicationController
   def create
     @review = @bottle.reviews.new(review_params)
     @review.user = current_user
-    # Owner rule (July 2026): reviewing a bottle within a week of attending an
-    # event where it was poured makes this an event review; otherwise it's a
-    # plain solo review. Most recent qualifying night wins.
-    @review.event = recent_attended_event_for(@bottle)
+    # Only attach the night shown when the form was opened.
+    if !params.key?(:link_event) || params[:link_event] == @recent_event&.id.to_s
+      @review.event = @recent_event
+    end
 
     if @review.save
       notice = if @review.event
@@ -32,6 +32,7 @@ class Bottles::ReviewsController < ApplicationController
 
   def set_bottle
     @bottle = Bottle.find_by!(slug: params[:bottle_id])
+    @recent_event = recent_attended_event_for(@bottle)
   end
 
   # The most recent event, ended within the last 7 days, that the reviewer
@@ -42,6 +43,7 @@ class Bottles::ReviewsController < ApplicationController
     Event.joins(:event_bottles, :event_rsvps)
          .where(event_bottles: { bottle_id: bottle.id })
          .where(event_rsvps: { user_id: current_user.id, status: "yes" })
+         .where(current_pour_id: nil)
          .where(end_time: 7.days.ago..Time.current)
          .order(end_time: :desc)
          .detect { |event| !current_user.reviews.exists?(bottle: bottle, event: event) }

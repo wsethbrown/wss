@@ -20,6 +20,14 @@ module GlassHelper
     [ levels.first(TABLE_SEATS_SHOWN), [ levels.size - TABLE_SEATS_SHOWN, 0 ].max ]
   end
 
+  def widest_split(rows, reviews)
+    rows.filter_map do |row|
+      pour = row[:pour]
+      low, high = reviews.fetch(pour.bottle_id).map(&:rating).minmax
+      [ pour.bottle, low, high ] if high > low
+    end.max_by { |_, low, high| high - low }
+  end
+
   # The verdict: the night's pours ranked by the room's mean event-review
   # score (event-tagged reviews only, as on the event page), best first, ties
   # in serve order. `number` is the order the pour was served.

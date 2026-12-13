@@ -35,8 +35,9 @@ export default class extends Controller {
     const start = dates[0]
     if (!start) return
     const end = this.endPicker.selectedDates[0]
-    if (!end || end <= start) {
-      this.endPicker.setDate(new Date(start.getTime() + 3 * 60 * 60 * 1000), false)
+    if (!end || end <= start || end.getTime() === this.suggestedEnd) {
+      this.suggestedEnd = start.getTime() + 3 * 60 * 60 * 1000
+      this.endPicker.setDate(new Date(this.suggestedEnd), false)
     }
   }
 }

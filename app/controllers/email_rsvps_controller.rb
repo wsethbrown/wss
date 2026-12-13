@@ -105,8 +105,8 @@ class EmailRsvpsController < ApplicationController
     # A new yes closes 24 hours out (Event#answer_allowed?); say so before the
     # confirm page offers a button that cannot work.
     unless event.answer_allowed?(status, existing&.status)
-      Rails.logger.warn "Email RSVP rejected for event #{event.id}, user #{user.id}: new yes inside the last 24 hours"
-      redirect_to society_event_path(event.society, event), alert: "New yes answers close 24 hours before the event"
+      Rails.logger.warn "Email RSVP rejected for event #{event.id}, user #{user.id}: new yes after cutoff"
+      redirect_to society_event_path(event.society, event), alert: event.cutoff_message
       return false
     end
     true

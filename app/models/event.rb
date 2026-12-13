@@ -114,6 +114,7 @@ class Event < ApplicationRecord
   validates :title, presence: true, length: { minimum: 2, maximum: 200 }
   validates :description, length: { maximum: 2000 }
   validates :location, length: { maximum: 200 }
+  validates :yes_cutoff_hours, inclusion: { in: [ 0, 12, 24, 48 ] }
   validates :start_time, presence: true
   validate :time_zone_is_known
   validates :end_time, presence: true
@@ -124,8 +125,8 @@ class Event < ApplicationRecord
   before_update :bump_calendar_sequence, if: -> { will_save_change_to_start_time? || will_save_change_to_end_time? || will_save_change_to_location? }
 
   # Scopes
-  scope :upcoming, -> { where("start_time > ?", Time.current).order(:start_time) }
-  scope :past, -> { where("start_time < ?", Time.current).order(start_time: :desc) }
+  scope :upcoming, -> { where(tasting_finished_at: nil).where("start_time > ?", Time.current).order(:start_time) }
+  scope :past, -> { where("start_time < ? OR tasting_finished_at IS NOT NULL", Time.current).order(start_time: :desc) }
   scope :today, -> { where(start_time: Time.current.beginning_of_day..Time.current.end_of_day) }
   scope :this_week, -> { where(start_time: Time.current.beginning_of_week..Time.current.end_of_week) }
   scope :by_society, ->(society_id) { where(society_id: society_id) if society_id.present? }
@@ -183,15 +184,15 @@ class Event < ApplicationRecord
   end
 
   def upcoming?
-    start_time > Time.current
+    !tasting_finished_at? && start_time > Time.current
   end
 
   def past?
-    start_time < Time.current
+    tasting_finished_at? || start_time < Time.current
   end
 
   def ongoing?
-    start_time <= Time.current && end_time >= Time.current
+    live? || (!tasting_finished_at? && start_time <= Time.current && end_time >= Time.current)
   end
 
   def duration
@@ -199,26 +200,29 @@ class Event < ApplicationRecord
     (end_time - start_time) / 1.hour
   end
 
-  # The RSVP window (owner decision, November 2026). Answers can be given,
-  # changed or withdrawn until the event starts. A NEW yes (from someone not
-  # currently at yes) closes YES_CUTOFF before the start to protect the
-  # headcount, except for events created less than YES_CUTOFF before their
-  # start ("drinks tonight"), which take yeses until they start.
-  YES_CUTOFF = 24.hours
-
+  # Last-minute invitations accept Yes until the start. Otherwise the
+  # organizer's chosen cutoff protects the headcount.
   # Every answer is closed: the night has started.
   def rsvp_closed?
-    start_time <= Time.current
+    live? || tasting_finished_at? || start_time <= Time.current
   end
 
   # Whether the last-day cutoff applies to this event at all.
   def yes_cutoff_applies?
-    created_at.nil? || start_time - created_at >= YES_CUTOFF
+    start_time && start_time - (created_at || Time.current) >= yes_cutoff_hours.hours
   end
 
   # A new yes can no longer be given (maybe and no still can, until the start).
   def new_yes_closed?
-    rsvp_closed? || (yes_cutoff_applies? && start_time <= YES_CUTOFF.from_now)
+    rsvp_closed? || (yes_cutoff_applies? && start_time <= yes_cutoff_hours.hours.from_now)
+  end
+
+  def yes_deadline
+    yes_cutoff_applies? ? start_time - yes_cutoff_hours.hours : start_time
+  end
+
+  def cutoff_message
+    "New yes answers close #{yes_cutoff_hours} hours before the event"
   end
 
   # Whether moving from current_status to status is allowed right now.
@@ -258,12 +262,35 @@ class Event < ApplicationRecord
     rsvp&.status
   end
 
+  def live? = current_pour_id.present?
+
+  def awaiting_tasting?
+    !live? && !tasting_finished_at? && end_time.future? && event_bottles.exists? && !reviews.exists?
+  end
+
+  def scoring_open?
+    !live? && pours_revealed? && (start_time <= Time.current || tasting_finished_at?)
+  end
+
+  def add_lineup!(ids)
+    position = event_bottles.maximum(:position).to_i
+    (ids.uniq - event_bottles.pluck(:bottle_id)).each do |id|
+      position += 1
+      event_bottles.create!(bottle_id: id, position: position)
+    end
+  end
+
+  def seed_deck!
+    return unless presentation
+    add_lineup!(presentation.presentation_bottles.linked.ordered.pluck(:bottle_id))
+  end
+
   # --- Pours (review system Phase 2) ---
 
   # Secret pours auto-reveal once the night ends; non-secret pours are
   # always revealed (even before the event happens).
   def pours_revealed?
-    !pours_hidden_until_complete? || (end_time.present? && end_time <= Time.current)
+    !pours_hidden_until_complete? || (!live? && end_time.present? && end_time <= Time.current)
   end
 
   # The host sees hidden pours too: they set the list, so the secret toggle

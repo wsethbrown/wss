@@ -23,7 +23,7 @@
   ]
   faqs = [
     [ "What if I'm a complete whiskey beginner?", "Perfect. The decks are written for every experience level. Each one covers the fundamentals and makes you sound like you've done this before." ],
-    [ "How long is a deck?", "Most run 15–20 minutes, built for a relaxed evening. The structure bends: linger on a tasting when the room is into it, or trim sections for a casual night." ],
+    [ "How long is a deck?", "Check the running time on each deck. Bourbon Basics takes about 45 minutes. Allow extra time if you want to compare notes between pours." ],
     [ "What equipment do I need?", "Glasses, water for rinsing, and the bottles from the deck's list. Tasting mats and notes come as downloadable PDFs. Nothing fancy required." ],
     [ "Can I customize a deck?", "Yes. Swap bottles for budget or availability, skip sections, or add a chapter of your own. The deck is a starting point." ],
     [ "How much do the whiskeys cost?", "Every deck recommends bottles across price ranges. You can host a full tasting for $60–80 total, or go deep with bottles north of $200, there's a version of the night for both." ],
@@ -50,10 +50,10 @@
       <!-- Beat 1: the pitch, with the real deck on screen -->
       <div class="beat b1" data-story-frame-target="beat">
         <h1>Every pour<br>has <em>a story.</em></h1>
-        <p class="lede" style="margin-top:26px">Narrative tasting decks for whiskey nights that hold together, the research done, the script written, the bottles picked.</p>
+        <p class="lede" style="margin-top:26px">Host a whiskey tasting with friends. Each deck includes slides, a script to read aloud and a list of bottles to buy.</p>
         <div class="acts">
           <%= link_to "Browse the decks", presentations_path, class: "btn2" %>
-          <a href="#how-it-works" class="btn2 btn2--quiet">See how it works</a>
+          <a href="#how-it-works" class="btn2 btn2--quiet">How it works</a>
         </div>
         <p class="note">One credit a month with membership, or buy any deck outright.</p>
       </div>
@@ -84,7 +84,7 @@
         <div class="beat-body" data-appear-target="item">
           <span class="n">1 of 3</span>
           <h2>Pick <em>a deck</em></h2>
-          <p class="lede">Browse the library and choose the story you want to tell, bourbon, scotch, rye, or something stranger. Filter by difficulty and budget.</p>
+          <p class="lede">Start with a subject your friends are curious about. Each deck tells you how long the tasting takes and which bottles to look for.</p>
           <%= link_to "See the full library", presentations_path, class: "more" %>
         </div>
       </div>
@@ -112,7 +112,7 @@
         <div class="beat-body" data-appear-target="item">
           <span class="n">2 of 3</span>
           <h2>Gather <em>your society</em></h2>
-          <p class="lede">Start a private society for your friends or join a public one near you. Schedule the night, share the link, and RSVPs take care of themselves.</p>
+          <p class="lede">Invite friends to a private club or join a public one for free. Pick a date and track who’s coming.</p>
           <%= link_to "Browse societies", societies_path, class: "more" %>
         </div>
       </div>
@@ -183,7 +183,7 @@
         <div class="beat-body" data-appear-target="item">
           <span class="n">3 of 3</span>
           <h2>Pour <em>and present</em></h2>
-          <p class="lede">Open the deck, pour the first bottle, and tell the story. Everyone rates each whiskey as you go, and the scores are saved to your society's record.</p>
+          <p class="lede">Show the slides and read the story as you pour. Everyone can rate each whiskey on their phone and compare notes afterward.</p>
           <%= link_to "Read the record", reviews_path, class: "more" %>
         </div>
       </div>

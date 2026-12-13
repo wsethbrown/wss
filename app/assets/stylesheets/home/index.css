@@ -405,3 +405,34 @@
   .hx .reel img, .hx .ticks i { animation: none; }
   .hx .reel img:first-child, .hx .ticks--reel i:first-child { opacity: 1; }
 }
+
+.hx .b1 h1 { letter-spacing: -.033em; line-height: .99; }
+.hx .b1 .lede { color: #43574e; }
+.hx .b1 .acts { gap: 20px; align-items: center; }
+.hx .b1 .btn2--quiet {
+  background: transparent;
+  box-shadow: none;
+  padding-inline: 2px;
+  text-decoration: underline;
+  text-decoration-color: rgba(22,51,42,.35);
+  text-underline-offset: 5px;
+}
+@media (hover: hover) and (pointer: fine) { .hx .b1 .btn2--quiet:hover { text-decoration-color: currentColor; } }
+.hx .b1 .btn2--quiet::after { content: "↓"; }
+@media (min-width: 900px) {
+  .hx .story .mm-player { box-shadow: 0 1px 3px rgba(22,51,42,.18), 0 24px 48px -24px rgba(22,51,42,.38); }
+}
+@media (max-width: 899px) {
+  .hx .story.is-live .b1 { justify-content: flex-start; padding-top: 8px; }
+  .hx .b1 .acts { margin-top: 22px; gap: 14px; }
+  .hx .b1 .btn2 { min-height: 48px; font-size: 15px; }
+  .hx .b1 .btn2:not(.btn2--quiet) { padding-inline: 16px; }
+  .hx .b1 .note { margin-top: 14px; }
+}
+@media (min-width: 350px) and (max-width: 639px) {
+  body:has(.hx) a[href="/"] > img.h-9 + span { display: inline; font-size: 15px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  body:has(.hx) nav.fixed > div:first-child > div.hidden { display: none; }
+  body:has(.hx) nav.fixed > div:first-child > details { display: block; }
+}

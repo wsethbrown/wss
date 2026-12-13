@@ -1,7 +1,7 @@
 <%# locals: review
     Where this tasting happened. Public society → a clickable event card
     (title, date, society, pour count), linking out to the event page.
-    Private society → the SAME card shape (title + date) but UNLINKED, with
+    Private society → the SAME card shape (no title or date) but UNLINKED, with
     no society name/link anywhere, the society line reads "A private
     society" instead. Solo → nothing. The rule is society.public?, NOT a
     per-viewer policy, private context is veiled for everyone, members and
@@ -23,8 +23,6 @@
     <% end %>
   <% else %>
     <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[18px] bg-paper px-4 py-2.5 text-sm">
-      <span class="font-semibold text-ink"><%= event.title %></span>
-      <span class="text-mute"><%= event.start_time.strftime("%B %-d, %Y") %></span>
       <span class="text-mute">A private society</span>
       <% if event.presentation %>
         <span class="text-ink">Ran <%= event.presentation.title %></span>

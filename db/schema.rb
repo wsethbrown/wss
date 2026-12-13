@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_020100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -131,6 +131,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "notes"
+    t.datetime "revealed_at"
     t.index ["bottle_id"], name: "index_event_bottles_on_bottle_id"
     t.index ["event_id", "bottle_id"], name: "index_event_bottles_on_event_id_and_bottle_id", unique: true
     t.index ["event_id", "position"], name: "index_event_bottles_on_event_id_and_position"
@@ -146,6 +147,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.index ["event_id", "created_at"], name: "index_event_comments_on_event_id_and_created_at"
     t.index ["event_id"], name: "index_event_comments_on_event_id"
     t.index ["user_id"], name: "index_event_comments_on_user_id"
+  end
+
+  create_table "event_drafts", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "society_id", null: false
+    t.jsonb "plan", default: {}, null: false
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["society_id"], name: "index_event_drafts_on_society_id"
+    t.index ["user_id"], name: "index_event_drafts_on_user_id"
   end
 
   create_table "event_rsvps", force: :cascade do |t|
@@ -177,6 +189,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.string "host_name"
     t.string "time_zone"
     t.integer "calendar_sequence", default: 0, null: false
+    t.bigint "current_pour_id"
+    t.datetime "tasting_finished_at"
+    t.integer "yes_cutoff_hours", default: 24, null: false
     t.index ["host_id"], name: "index_events_on_host_id"
     t.index ["location"], name: "index_events_on_location"
     t.index ["organizer_id"], name: "index_events_on_organizer_id"
@@ -577,6 +592,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.index ["name"], name: "index_tags_on_name", unique: true
   end
 
+  create_table "tasting_scores", force: :cascade do |t|
+    t.bigint "event_bottle_id", null: false
+    t.bigint "user_id", null: false
+    t.decimal "rating", precision: 2, scale: 1, null: false
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["event_bottle_id", "user_id"], name: "index_tasting_scores_on_event_bottle_id_and_user_id", unique: true
+    t.index ["event_bottle_id"], name: "index_tasting_scores_on_event_bottle_id"
+    t.index ["user_id"], name: "index_tasting_scores_on_user_id"
+  end
+
   create_table "user_presentations", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "presentation_id", null: false
@@ -670,6 +697,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
   add_foreign_key "event_bottles", "events"
   add_foreign_key "event_comments", "events"
   add_foreign_key "event_comments", "users"
+  add_foreign_key "event_drafts", "societies", on_delete: :cascade
+  add_foreign_key "event_drafts", "users", on_delete: :cascade
   add_foreign_key "event_rsvps", "events"
   add_foreign_key "event_rsvps", "users"
   add_foreign_key "events", "presentations"
@@ -712,6 +741,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
   add_foreign_key "solid_queue_ready_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
+  add_foreign_key "tasting_scores", "event_bottles"
+  add_foreign_key "tasting_scores", "users", on_delete: :cascade
   add_foreign_key "user_presentations", "presentations"
   add_foreign_key "user_presentations", "users"
   add_foreign_key "user_tags", "tags"

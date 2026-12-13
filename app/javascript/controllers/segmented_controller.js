@@ -52,7 +52,9 @@ export default class extends Controller {
   // Move the fill to whichever option is currently marked chosen.
   settle({ animate = true } = {}) {
     const option = this.chosen()
-    if (!option || !this.hasIndicatorTarget) return
+    if (!this.hasIndicatorTarget) return
+    this.indicatorTarget.hidden = !option
+    if (!option) return
 
     const indicator = this.indicatorTarget
     if (!animate) indicator.classList.add("is-instant")
@@ -60,7 +62,6 @@ export default class extends Controller {
     indicator.style.width = `${option.offsetWidth}px`
     indicator.style.transform = `translateX(${option.offsetLeft}px)`
     indicator.dataset.fill = option.dataset.answer
-    indicator.dataset.fillResting = option.dataset.resting || "false"
 
     if (!animate) {
       // Flush before transitions come back, or removing the class and moving
@@ -76,7 +77,6 @@ export default class extends Controller {
 
     // Remember the truth we had, so a failed request can be undone.
     this.previous = this.optionTargets.find((o) => o.getAttribute("aria-pressed") === "true") || null
-    this.previousResting = this.optionTargets.find((o) => o.dataset.resting === "true") || null
 
     // Hold the resize observer off until the fill has finished travelling.
     this.sliding = true
@@ -104,25 +104,20 @@ export default class extends Controller {
     this.optionTargets.forEach((o) => {
       o.setAttribute("aria-pressed", "false")
       o.classList.remove("is-answering")
-      delete o.dataset.resting
     })
     if (this.previous) this.previous.setAttribute("aria-pressed", "true")
-    if (this.previousResting) this.previousResting.dataset.resting = "true"
     this.settle()
   }
 
   select(option) {
     this.optionTargets.forEach((o) => {
       o.setAttribute("aria-pressed", String(o === option))
-      // Resting is the pre-answer state only; once anything is chosen it's gone.
-      delete o.dataset.resting
       if (o !== option) o.classList.remove("is-answering")
     })
     this.settle()
   }
 
   chosen() {
-    return this.optionTargets.find((o) => o.getAttribute("aria-pressed") === "true") ||
-           this.optionTargets.find((o) => o.dataset.resting === "true")
+    return this.optionTargets.find((o) => o.getAttribute("aria-pressed") === "true")
   }
 }

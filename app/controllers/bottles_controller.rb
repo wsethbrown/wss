@@ -64,17 +64,25 @@ class BottlesController < ApplicationController
     end
 
     if @bottle.save
-      if @return_to
-        redirect_to @return_to, notice: "#{@bottle.name} is on the shelf."
-      else
-        redirect_to bottle_path(@bottle), notice: "#{@bottle.name} is on the shelf. Add your tasting."
-      end
+      redirect_to bottle_destination(@bottle), notice: "#{@bottle.name} is on the shelf."
     else
       render :new, status: :unprocessable_entity
     end
   end
 
+  helper_method :bottle_destination
+
   private
+
+  def bottle_destination(bottle)
+    if @return_to&.match?(%r{\A/societies/\d+/events/\d+\z})
+      "#{@return_to}?selected_bottle=#{bottle.id}#add-pour"
+    elsif params[:review] == "1"
+      new_bottle_review_path(bottle)
+    else
+      @return_to || bottle_path(bottle)
+    end
+  end
 
   def bottle_params
     params.require(:bottle).permit(:name, :distillery, :region, :style, :abv, :label_image)

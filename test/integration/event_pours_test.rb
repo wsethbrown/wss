@@ -75,7 +75,10 @@ class EventPoursTest < ActionDispatch::IntegrationTest
 
     post bottles_path, params: { bottle: { name: "Springbank 10", distillery: "Springbank" },
                                  return_to: event_page }
-    assert_redirected_to event_page
+    bottle = Bottle.find_by!(name: "Springbank 10")
+    assert_redirected_to "#{event_page}?selected_bottle=#{bottle.id}#add-pour"
+    follow_redirect!
+    assert_select "#add-pour input[name='event_bottle[bottle_id]'][value='#{bottle.id}']"
 
     post bottles_path, params: { bottle: { name: "Springbank 15", distillery: "Springbank" },
                                  return_to: "https://evil.example/phish" }

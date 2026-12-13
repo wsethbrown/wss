@@ -49,6 +49,7 @@ class SocietiesController < ApplicationController
 
   def show
     authorize @society
+    @drafts = EventDraft.where(user: current_user, society: @society).order(updated_at: :desc) if user_signed_in? && policy(Event.new(society: @society)).create?
     @upcoming_events = @society.upcoming_events.limit(5)
     @past_events = @society.past_events.limit(5)
     # Member rows: avatars and role lookups are loaded for the whole list at once so the
@@ -81,7 +82,7 @@ class SocietiesController < ApplicationController
   end
 
   def new
-    @society = Society.new
+    @society = Society.new(is_private: true)
     authorize @society
   end
 

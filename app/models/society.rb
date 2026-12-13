@@ -75,11 +75,11 @@ class Society < ApplicationRecord
   end
 
   def upcoming_events
-    events.where("start_time > ?", Time.current).order(:start_time)
+    events.upcoming
   end
 
   def past_events
-    events.where("start_time < ?", Time.current).order(start_time: :desc)
+    events.past
   end
 
   def has_admin?(user)

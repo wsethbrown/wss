@@ -115,6 +115,11 @@ Rails.application.routes.draw do
   # Keep top-level event routes for existing functionality
   # but they should redirect to the society page
   resources :events, only: [ :show ] do
+    member do
+      get :tasting, controller: "tastings", action: :show
+      patch :tasting, controller: "tastings", action: :update
+      post :score, controller: "tastings", action: :score
+    end
     resources :event_rsvps, only: [ :create, :update, :destroy ]
     # The pour list (organizer/society admins manage it; everyone reads it).
     resources :event_bottles, only: [ :create, :update, :destroy ], module: :events

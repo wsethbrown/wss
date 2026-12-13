@@ -17,7 +17,7 @@ class Review < ApplicationRecord
     attachable.variant :portrait, resize_to_fill: [ 320, 400 ], saver: { quality: 80 }
   end
 
-  validates :rating, presence: true, inclusion: { in: VALID_RATINGS }
+  validates :rating, presence: { message: "is required. Pick a score from ½ to 5." }, inclusion: { in: VALID_RATINGS, allow_nil: true }
   validates :notes, length: { maximum: 5_000 }
   validates :price_paid, numericality: { greater_than: 0, less_than: 100_000 }, allow_nil: true
   validates :nose, :palate, :finish, :body_notes, length: { maximum: 500 }
@@ -192,6 +192,9 @@ class Review < ApplicationRecord
   def event_review_gates
     unless event.event_bottles.exists?(bottle_id: bottle_id)
       errors.add(:base, "That bottle isn't on this event's pour list")
+    end
+    if event.live? || event.upcoming?
+      errors.add(:base, "Use tasting mode when the host starts the night")
     end
     unless event.pours_revealed?
       errors.add(:base, "The pours haven't been revealed yet")

@@ -2,6 +2,7 @@
 # admins; the reviews that reference it are the society's record of the night.
 class EventBottle < ApplicationRecord
   belongs_to :event
+  has_many :tasting_scores, dependent: :restrict_with_error
   belongs_to :bottle
 
   validates :position, presence: true, numericality: { only_integer: true, greater_than: 0 }

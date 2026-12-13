@@ -44,10 +44,7 @@ class EventMastheadTest < ActionDispatch::IntegrationTest
     assert_select "#event-rsvp-buttons .bg-red-50", count: 0
   end
 
-  # "Default to maybe" is a RESTING POSITION for the control, never a record.
-  # Writing a maybe on page view would tell every host that people who never
-  # opened the page are undecided, and would create data on a GET.
-  test "an unanswered control rests on maybe without recording anything" do
+  test "an unanswered control has no selection and records nothing" do
     sign_in @member
     assert_no_difference "EventRsvp.count" do
       get society_event_path(@society, @event)
@@ -55,10 +52,8 @@ class EventMastheadTest < ActionDispatch::IntegrationTest
 
     assert_nil @event.event_rsvps.find_by(user: @member)
     assert_equal 0, @event.reload.maybe_count, "nobody is counted as maybe until they say so"
-    # Nothing is pressed, so CSS reveals no tick; Maybe is only the resting
-    # position, which is a different attribute entirely.
     assert_select "#event-rsvp-buttons [role=group] button[aria-pressed=true]", count: 0
-    assert_select "#event-rsvp-buttons button[data-resting=true][data-answer=maybe]", count: 1
+    assert_select "#event-rsvp-buttons button[data-resting=true]", count: 0
   end
 
   test "whichever answer was given is the pressed one" do

@@ -8,7 +8,7 @@
         <p class="font-semibold text-ink">Is it one of these?</p>
         <ul class="mt-3 space-y-2">
           <% @near_matches.each do |match| %>
-            <li><%= link_to match.display_name, bottle_path(match), class: "font-medium text-ink underline underline-offset-2 hover:decoration-2" %></li>
+            <li><%= link_to match.display_name, bottle_destination(match), class: "font-medium text-ink underline underline-offset-2 hover:decoration-2" %></li>
           <% end %>
         </ul>
         <p class="mt-3 text-sm text-mute">If yours is genuinely different, save again and it'll go through.</p>
@@ -22,6 +22,7 @@
         </div>
       <% end %>
       <% if @near_matches.any? %><input type="hidden" name="confirmed_duplicate" value="1"><% end %>
+      <%= hidden_field_tag :review, "1" if params[:review] == "1" %>
       <% if @return_to %><input type="hidden" name="return_to" value="<%= @return_to %>"><% end %>
 
       <div>

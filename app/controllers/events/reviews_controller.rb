@@ -18,6 +18,9 @@ class Events::ReviewsController < ApplicationController
     @review.bottle = @bottle
 
     if @review.save
+      if params[:advance] == "1" && @next_bottle
+        return redirect_to new_event_review_path(@event, bottle_id: @next_bottle), notice: "Review saved."
+      end
       redirect_to society_event_path(@event.society, @event), notice: "Your pour is on the record."
     else
       render :new, status: :unprocessable_entity
@@ -33,6 +36,12 @@ class Events::ReviewsController < ApplicationController
     @event = Event.find(params[:event_id])
     authorize @event, :show?
     @bottle = Bottle.find_by!(slug: params[:bottle_id])
+    if @event.pours_revealed? && !@event.live?
+      pours = @event.event_bottles.includes(:bottle).order(:position).map(&:bottle)
+      rated = current_user.reviews.where(event: @event).pluck(:bottle_id)
+      @progress = "#{rated.size} of #{pours.size} reviewed"
+      @next_bottle = pours.rotate((pours.index(@bottle) || 0) + 1).find { |b| b != @bottle && !rated.include?(b.id) }
+    end
   end
 
   def review_params

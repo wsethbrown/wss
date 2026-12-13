@@ -4,8 +4,7 @@
     to the event would be invalid HTML, so this renders plain text with a
     calendar glyph instead. The drill-down to the event happens via the
     review's own page. Same veiling rule as reviews/_event_card: private
-    societies show the event title but never the society name
-    (owner directive, 2026-07-07). %>
+    societies show neither the event title nor the society name. %>
 <% if review.event %>
   <% event = review.event %>
   <p class="mt-2 flex items-center gap-1.5 text-sm text-mute">
@@ -19,7 +18,7 @@
     <% if event.society.public? %>
       <span>Tasted at <%= event.title %>, <%= event.society.name %><%= deck %></span>
     <% else %>
-      <span>Tasted at <%= event.title %>, a private society<%= deck %></span>
+      <span>Tasted at a private society<%= deck %></span>
     <% end %>
   </p>
 <% end %>
