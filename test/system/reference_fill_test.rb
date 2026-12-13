@@ -4,6 +4,8 @@ require "application_system_test_case"
 # suggestions from the hidden reference list, and choosing one fills the form
 # without saving anything (reference-fill controller).
 class ReferenceFillTest < ApplicationSystemTestCase
+  include Devise::Test::IntegrationHelpers
+
   setup do
     @user = users(:john)
     ReferenceBottle.create!(name: "Talisker 10 Year", raw_name: "TALISKER 10 YEAR", source: "or", source_ref: "1",
@@ -12,18 +14,14 @@ class ReferenceFillTest < ApplicationSystemTestCase
                             producer: "Diageo Americas Supply Inc")
   end
 
-  # Return directly to the form after sign-in. On CI, a separate full-page
-  # visit from the Turbo-rendered dashboard could lose every keystroke.
-  def sign_in_to_bottle_form
-    visit auth_path(return_to: new_bottle_path)
-    assert_current_path auth_path, ignore_query: true
-    fill_in "magic-link-email", with: @user.email
-    find("#password-toggle").click
-    fill_in "signin-password", with: "password"
-    within("#password-signin") { click_button "Sign in" }
-    assert_link "Sign out"
+  # Start the browser on the form. Chrome in CI can drop all keystrokes
+  # following a Turbo sign-in, even after its view transition has finished.
+  # AuthPasswordPathTest covers the interactive sign-in and return path.
+  def open_bottle_form
+    sign_in @user
+    visit new_bottle_path
     assert_current_path new_bottle_path
-    wait_for_turbo_visit
+    assert_link "Sign out"
   end
 
   def type_bottle_name(name)
@@ -32,7 +30,7 @@ class ReferenceFillTest < ApplicationSystemTestCase
   end
 
   test "typing a name offers reference names, and choosing one fills the form for review" do
-    sign_in_to_bottle_form
+    open_bottle_form
     assert_no_text "Is it one of these?"
 
     type_bottle_name "talisker"
@@ -60,7 +58,7 @@ class ReferenceFillTest < ApplicationSystemTestCase
   end
 
   test "a name the catalog already has offers nothing" do
-    sign_in_to_bottle_form
+    open_bottle_form
     type_bottle_name "talisker"
     assert_text "Talisker Storm"
 
