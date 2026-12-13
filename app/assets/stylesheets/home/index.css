@@ -258,7 +258,8 @@
   /* The right padding keeps the step words clear of the story glass,
      which hangs in the gutter beside them (home/_story_glass). */
   .hx .beat { grid-column: 1; min-height: 64svh; padding: 40px 28px 40px 0; }
-  .hx .b1 { min-height: 100svh; padding-top: 104px; }
+  /* The glass starts in row 2. Give the headline the full first column. */
+  .hx .b1 { min-height: 100svh; padding-top: 104px; padding-right: 0; }
   /* Without JS: each face sits beside its step's words and scrolls with them. */
   .hx .face { grid-column: 2; align-self: center; margin: 0; }
   .hx .f1 { grid-row: 1; } .hx .f2 { grid-row: 2; } .hx .f3 { grid-row: 3; } .hx .f4 { grid-row: 4; }
