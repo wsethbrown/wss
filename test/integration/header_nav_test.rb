@@ -43,4 +43,13 @@ class HeaderNavTest < ActionDispatch::IntegrationTest
     assert_select "nav a[href=?]", "/dashboard", count: 0
     assert_select "nav a[href=?] img[alt=?]", "/", "Whiskey Share Society"
   end
+
+  # The gap above the floating nav is filled with paper, so nothing scrolling
+  # by shows there. One strip, before the nav, hidden from assistive tech.
+  test "the paper lip sits before the nav and is hidden from screen readers" do
+    get root_path
+    assert_response :success
+    assert_select "body > div.nav-lip[aria-hidden=true]", 1
+    assert_select "div.nav-lip + nav", 1
+  end
 end

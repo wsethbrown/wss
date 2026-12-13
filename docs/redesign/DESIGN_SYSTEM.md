@@ -160,7 +160,9 @@ Rules:
 
 - Content width `max-w-6xl` (non-full-bleed pages get it from the layout) or the
   homepage's 1240px wrap. The floating nav is 12px from the top; page content starts at
-  `pt-24` or lower.
+  `pt-24` or lower. The gap above the nav is never see-through: the paper lip (`.nav-lip`
+  in `layout.css`, owner's choice, December 2026) fills it with paper down to the middle of
+  the bar and fades out 12px below it, so content slips under paper. Not a blur.
 - Left-aligned by default. Centre only short, self-contained things (auth card, 404).
 - Two-column page pattern: heading and text in the narrow column (5/12), content in the
   wide one (7/12). Single column below `md`.

@@ -109,6 +109,8 @@
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink">Skip to content</a>
     <!-- Top Navigation Bar -->
     <%# A floating rounded bar, inset from the viewport edges. Solid, not glass. %>
+    <%# The paper lip (layout.css): paper fills the gap above the bar, so nothing scrolling by shows there. %>
+    <div class="nav-lip" aria-hidden="true"></div>
     <nav class="fixed left-1/2 top-3 z-50 w-[min(1240px,calc(100%-1.5rem))] -translate-x-1/2 rounded-[22px] bg-char shadow-[0_10px_30px_-12px_rgba(22,51,42,0.45)]">
       <div class="flex items-center justify-between py-2 pl-4 pr-2.5">
         <!-- Logo -->
