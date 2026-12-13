@@ -181,10 +181,17 @@ Rails.application.routes.draw do
 
     # Bottles moderation
     resources :bottles, only: [ :index, :show, :edit, :update ] do
+      # Likely duplicate pairs across the catalog.
+      collection { get :duplicates }
       member do
         patch :pin_image
         delete :unpin_image
+        # Merge another bottle (?other=<slug>) into this one: GET shows what
+        # will move, POST does it. Full admins only.
+        get :merge, action: :confirm_merge
+        post :merge
       end
+      resources :aliases, only: [ :create, :destroy ], module: :bottles
       resources :reviews, only: [ :destroy ], module: :bottles do
         member { delete :destroy_image }
       end
@@ -242,7 +249,14 @@ Rails.application.routes.draw do
 
   # Bottles
   resources :bottles, only: [ :show, :new, :create ], param: :id do
-    collection { get :search }
+    collection do
+      get :search
+      # "Fill in" suggestions for the add-a-bottle form, from the hidden
+      # reference list (JSON, signed-in only). Never bottles, never linked.
+      get :reference
+    end
+    # "Did you mean" answered yes: pick this bottle instead of adding a new one.
+    member { post :use }
     resources :reviews, only: [ :new, :create ], module: :bottles
     resources :edits, only: [ :new, :create ], module: :bottles
     # A society's verdict on this bottle: every individual card behind the

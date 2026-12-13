@@ -4,18 +4,38 @@
   <%= render "shared/page_header", title: "Add a bottle", back: ["The tasting record", reviews_path] %>
 
     <% if @near_matches.any? %>
-      <div class="card mb-6 p-5">
-        <p class="font-semibold text-ink">Is it one of these?</p>
-        <ul class="mt-3 space-y-2">
+      <%# "Did you mean": existing bottles the typed name could be. Choosing one
+          uses it (and remembers what was typed as another name for it);
+          saving the form again adds the new bottle anyway. %>
+      <section class="card mb-6 p-5" aria-labelledby="near-matches-heading">
+        <h2 id="near-matches-heading" class="text-xl font-semibold text-ink">Did you mean one of these?</h2>
+        <ul class="mt-3 divide-y divide-hairline">
           <% @near_matches.each do |match| %>
-            <li><%= link_to match.display_name, bottle_destination(match), class: "font-medium text-ink underline underline-offset-2 hover:decoration-2" %></li>
+            <% bottle = match.bottle %>
+            <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between" data-match="<%= match.recommended? ? "recommended" : match.relation %>">
+              <div class="min-w-0">
+                <% if match.recommended? %>
+                  <p class="mb-1 text-sm font-medium text-ink">This looks like the same bottle</p>
+                <% end %>
+                <%= link_to bottle.display_name, bottle_path(bottle), class: "font-semibold text-ink underline underline-offset-2 [overflow-wrap:anywhere] hover:decoration-2" %>
+                <% meta = meta_line(bottle.style, bottle.region, (bottle.abv ? "#{number_with_precision(bottle.abv, precision: 1, strip_insignificant_zeros: true)}% ABV" : nil)) %>
+                <% if meta.present? %><p class="mt-1 text-sm text-mute"><%= meta %></p><% end %>
+              </div>
+              <%= button_to "Use this bottle", use_bottle_path(bottle),
+                    params: { typed_name: @bottle.name, typed_distillery: @bottle.distillery, return_to: @return_to, review: ("1" if params[:review] == "1") }.compact_blank,
+                    class: "btn btn-secondary min-h-11 w-full cursor-pointer sm:w-auto", form: { class: "shrink-0" } %>
+            </li>
           <% end %>
         </ul>
-        <p class="mt-3 text-sm text-mute">If yours is genuinely different, save again and it'll go through.</p>
-      </div>
+        <p class="border-t border-hairline pt-4 text-sm text-mute">If yours is genuinely different, save again and it'll go through.</p>
+      </section>
     <% end %>
 
-    <%= form_with model: @bottle, class: "card space-y-5 p-6" do |form| %>
+    <%# reference-fill: as the name is typed, offers real bottle names that
+        fill in this form (never existing bottles, never created until the
+        member submits). Without JavaScript the panel stays hidden. %>
+    <%= form_with model: @bottle, class: "card space-y-5 p-6",
+          data: { controller: "reference-fill", reference_fill_url_value: reference_bottles_path } do |form| %>
       <% if @bottle.errors.any? %>
         <div class="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700">
           <%= @bottle.errors.full_messages.to_sentence %>
@@ -24,15 +44,23 @@
       <% if @near_matches.any? %><input type="hidden" name="confirmed_duplicate" value="1"><% end %>
       <%= hidden_field_tag :review, "1" if params[:review] == "1" %>
       <% if @return_to %><input type="hidden" name="return_to" value="<%= @return_to %>"><% end %>
+      <input type="hidden" name="reference_fill" value="<%= params[:reference_fill] == "1" ? "1" : "" %>" data-reference-fill-target="used">
 
       <div>
         <%= form.label :name, "Bottle name", class: "mb-2 block text-sm font-medium text-ink" %>
-        <%= form.text_field :name, placeholder: "e.g., Eagle Rare 10", class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
+        <%= form.text_field :name, placeholder: "e.g., Eagle Rare 10", autocomplete: "off",
+              class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30",
+              data: { reference_fill_target: "name", action: "input->reference-fill#query" } %>
+        <div class="inset mt-3 hidden" data-reference-fill-target="panel">
+          <p class="pt-2.5 text-sm font-medium text-ink" id="reference-fill-heading">Is it one of these? Choose one to fill in the form.</p>
+          <ul class="divide-y divide-hairline" aria-labelledby="reference-fill-heading" data-reference-fill-target="list"></ul>
+        </div>
+        <p class="mt-2 hidden text-sm text-mute" role="status" data-reference-fill-target="status">Filled in. Check the details, then add the bottle.</p>
       </div>
       <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <%= form.label :distillery, class: "mb-2 block text-sm font-medium text-ink" %>
-          <%= form.text_field :distillery, placeholder: "e.g., Buffalo Trace", class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
+          <%= form.text_field :distillery, placeholder: "e.g., Buffalo Trace", data: { reference_fill_target: "distillery" }, class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
         </div>
         <div>
           <%= form.label :region, class: "mb-2 block text-sm font-medium text-ink" %>
@@ -40,11 +68,11 @@
         </div>
         <div>
           <%= form.label :style, class: "mb-2 block text-sm font-medium text-ink" %>
-          <%= form.text_field :style, placeholder: "e.g., Bourbon or Single Malt", class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
+          <%= form.text_field :style, placeholder: "e.g., Bourbon or Single Malt", data: { reference_fill_target: "style" }, class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
         </div>
         <div>
           <%= form.label :abv, "ABV %", class: "mb-2 block text-sm font-medium text-ink" %>
-          <%= form.number_field :abv, step: 0.1, min: 0, max: 99, placeholder: "45.0", class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
+          <%= form.number_field :abv, step: 0.1, min: 0, max: 99, placeholder: "45.0", data: { reference_fill_target: "abv" }, class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
         </div>
       </div>
 

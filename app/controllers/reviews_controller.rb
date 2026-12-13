@@ -8,7 +8,9 @@ class ReviewsController < ApplicationController
     @sort = Bottle::SORTS.key?(params[:sort]) ? params[:sort] : "top"
     @tags = params[:tags].to_s.split(",").map { |t| t.downcase.strip }.compact_blank.uniq.first(6)
     @bottles = Bottle.with_score.order(Arel.sql(Bottle::SORTS.fetch(@sort)))
-    @bottles = @bottles.search(params[:q]) if params[:q].present?
+    # Browsing shows the record: member-added bottles and any imported bottle
+    # that has a review. A search looks through the whole catalog.
+    @bottles = params[:q].present? ? @bottles.search(params[:q]) : @bottles.on_the_record
     @bottles = @bottles.where(id: Review.tagged(@tags).select(:bottle_id)) if @tags.any?
     @distillery = params[:distillery].to_s.strip.presence
     @bottles = @bottles.where("bottles.distillery ILIKE ?", @distillery) if @distillery
@@ -58,7 +60,7 @@ class ReviewsController < ApplicationController
   # cataloging happens in the start-a-review flow, where intent is explicit.
   def search
     q = params[:q].to_s.strip
-    bottles  = q.length >= 2 ? Bottle.search(q).order(:name).limit(6) : Bottle.none
+    bottles  = q.length >= 2 ? Bottle.match(q, limit: 6, search: true).map(&:bottle) : []
     societies = q.length >= 2 ? policy_scope(Society).search(q).order(:name).limit(4) : Society.none
     distilleries = q.length >= 2 ? Bottle.where("distillery ILIKE ?", "%#{Bottle.sanitize_sql_like(q)}%").distinct.order(:distillery).limit(4).pluck(:distillery) : []
     render json: {

@@ -1,8 +1,24 @@
 class BottlesController < ApplicationController
-  before_action :authenticate_user!, only: [ :new, :create ]
+  include RateLimitedResponses
+
+  # How many candidates the add-a-bottle form offers.
+  NEAR_MATCH_LIMIT = 5
+  # How many "fill in" suggestions the form offers from the reference list.
+  REFERENCE_SUGGESTIONS = 3
+  # Typed-as-you-go lookups a member may make. The form waits between
+  # keystrokes, so real typing stays far below this.
+  REFERENCE_LIMIT = 90
+  REFERENCE_WINDOW = 1.minute
+
+  before_action :authenticate_user!, only: [ :new, :create, :use, :reference ]
+  rate_limit to: REFERENCE_LIMIT, within: REFERENCE_WINDOW, only: :reference, store: RateLimitStore,
+             name: "bottle-reference-user", by: -> { "user-#{current_user.id}" },
+             with: -> { rate_limit_response("user") }
 
   def show
-    @bottle = Bottle.find_by!(slug: params[:id])
+    @bottle = Bottle.find_by(slug: params[:id])
+    return redirect_merged_bottle if @bottle.nil?
+
     @reviews = @bottle.reviews.includes(:user, event: [ :society, :event_bottles ]).order(votes_count: :desc, created_at: :desc).page(params[:page]).per(10)
     @my_review = current_user && @bottle.reviews.find_by(user: current_user, event_id: nil)
     # Society verdict cards lead the Tastings list. The expandable member
@@ -28,7 +44,7 @@ class BottlesController < ApplicationController
   end
 
   def search
-    bottles = Bottle.search(params[:q]).order(:name).limit(8)
+    bottles = Bottle.match(params[:q], limit: 8, search: true).map(&:bottle)
     render json: bottles.map { |b|
       { id: b.id, name: b.name, display_name: b.display_name,
         # Prefill fodder for the deck pour form, so an admin doesn't retype
@@ -39,10 +55,41 @@ class BottlesController < ApplicationController
     }
   end
 
+  # "Fill in" suggestions for the name being typed on the add-a-bottle form:
+  # real bottle names from the hidden reference list (ReferenceBottle), with
+  # what fills the form. Nothing here is a bottle and nothing is created; the
+  # member reviews the form and submits it through the usual duplicate check.
+  # The response never says which list a name came from.
+  #
+  # Existing bottles come first: when the catalog already has what was typed
+  # nothing is offered, and a reference name the catalog already has is left
+  # out. Three queries however many rows match.
+  def reference
+    typed = params[:q].to_s.squish.first(200)
+    return render(json: []) if typed.length < 3
+
+    existing = Bottle.match(typed, distillery: params[:distillery].to_s.squish.first(200).presence,
+                            limit: NEAR_MATCH_LIMIT, search: true)
+    if existing.any? { |match| match.same? || match.likely? }
+      Rails.logger.info "Reference suggestions not offered to user #{current_user.id}: the catalog has a match (bottle #{existing.first.bottle.id})"
+      return render(json: [])
+    end
+
+    offered = ReferenceBottle.suggest(typed, limit: REFERENCE_SUGGESTIONS + existing.size)
+                             .reject { |suggestion| on_the_shelf?(suggestion, existing) }.first(REFERENCE_SUGGESTIONS)
+    Rails.logger.info "Reference suggestions for user #{current_user.id}: #{offered.size} offered"
+    render json: offered.map { |suggestion|
+      abv = suggestion.abv
+      { name: suggestion.name, distillery: suggestion.distillery, style: suggestion.style, abv: abv&.to_s,
+        detail: helpers.meta_line(suggestion.style, (suggestion.age ? "#{suggestion.age} year" : nil),
+                                  (abv ? "#{helpers.number_with_precision(abv, precision: 1, strip_insignificant_zeros: true)}% ABV" : nil)) }
+    }
+  end
+
   def new
     @bottle = Bottle.new(name: params[:name])
-    @near_matches = []
     @return_to = safe_return_to
+    @near_matches = near_matches_for(@bottle)
   end
 
   def create
@@ -50,27 +97,35 @@ class BottlesController < ApplicationController
     @bottle.created_by = current_user
     @return_to = safe_return_to
 
-    # Soft dedup: same search the autocomplete uses. The user can click an
-    # existing bottle instead, or confirm theirs is genuinely different.
-    @near_matches =
-      if params[:confirmed_duplicate] == "1" || @bottle.name.blank?
-        []
-      else
-        Bottle.search(@bottle.name).limit(5)
-      end
+    # Soft dedup, with the matcher the autocomplete uses. The member can pick
+    # an existing bottle instead (#use), or confirm theirs is different.
+    confirmed = params[:confirmed_duplicate] == "1"
+    @near_matches = confirmed ? [] : with_second_opinion(near_matches_for(@bottle), @bottle)
     if @near_matches.any?
       render :new, status: :unprocessable_entity
       return
     end
 
     if @bottle.save
+      Rails.logger.info "Bottle #{@bottle.id} created by user #{current_user.id}" \
+                        "#{' after confirming it is not an existing bottle' if confirmed}" \
+                        "#{' (form filled in from the reference list)' if params[:reference_fill] == '1'}"
       redirect_to bottle_destination(@bottle), notice: "#{@bottle.name} is on the shelf."
     else
       render :new, status: :unprocessable_entity
     end
   end
 
-  helper_method :bottle_destination
+  # "Did you mean" answered yes: the member picked an existing bottle instead
+  # of adding theirs. What they typed becomes an alias of that bottle, so the
+  # next person who types it matches directly. Nothing is created or merged.
+  def use
+    @bottle = Bottle.find_by!(slug: params[:id])
+    record_member_alias(@bottle, params[:typed_name], params[:typed_distillery])
+
+    @return_to = safe_return_to
+    redirect_to bottle_destination(@bottle), notice: "#{@bottle.name} is already on the shelf."
+  end
 
   private
 
@@ -81,6 +136,90 @@ class BottlesController < ApplicationController
       new_bottle_review_path(bottle)
     else
       @return_to || bottle_path(bottle)
+    end
+  end
+
+  # /bottles/<slug of a bottle that was merged away> goes to the kept bottle.
+  def redirect_merged_bottle
+    kept = BottleSlugRedirect.includes(:bottle).find_by(slug: params[:id])&.bottle
+    raise ActiveRecord::RecordNotFound unless kept
+
+    redirect_to bottle_path(kept), status: :moved_permanently
+  end
+
+  # Whether a reference name is a bottle the catalog already has (the same
+  # words, or a likely match with nothing in conflict). Compared in memory
+  # against the catalog candidates already loaded for the typed name.
+  def on_the_shelf?(suggestion, existing)
+    existing.any? do |match|
+      result = Bottles::NameKey.compare(suggestion.name_key, match.matched_key)
+      result.relation == :same || result.relation == :likely
+    end
+  end
+
+  # Candidates for the name on the form, best first. Blank names skip the
+  # check so validation can say the name is missing.
+  def near_matches_for(bottle)
+    return [] if bottle.name.blank?
+
+    matches = Bottle.match(bottle.name, distillery: bottle.distillery, limit: NEAR_MATCH_LIMIT)
+    return [] if matches.empty?
+
+    # A different age, proof or variant on both sides ("Springbank 15" beside
+    # "Springbank 10") is a different product. Those are listed as similar
+    # when something closer is, but alone they never interrupt.
+    if matches.all? { |m| m.conflict == :hard }
+      Rails.logger.info "Bottle near-match not shown to user #{current_user.id}: #{matches.size} candidates " \
+                        "(bottles #{matches.map { |m| m.bottle.id }.join(', ')}) all differ by age, proof or variant"
+      return []
+    end
+
+    Rails.logger.info "Bottle near-match shown to user #{current_user.id}: #{matches.size} candidates " \
+                      "(bottles #{matches.map { |m| m.bottle.id }.join(', ')}), best is #{matches.first.relation}"
+    matches
+  end
+
+  # The uncertain middle: no candidate has the same key, and some are not
+  # ruled out by a different age, proof or variant. A Claude model is asked
+  # whether the typed bottle is one of those (when ANTHROPIC_API_KEY is set);
+  # a candidate it calls the same moves to the top as the recommended choice.
+  # It only reorders: the member's click still decides, and with no answer the
+  # matcher's order stands.
+  def with_second_opinion(matches, bottle)
+    return matches if matches.empty? || matches.any?(&:same?)
+
+    uncertain = matches.reject { |m| m.conflict == :hard }
+    verdicts = Bottles::SameBottleJudge.call(
+      typed: { name: bottle.name, distillery: bottle.distillery, style: bottle.style, abv: bottle.abv },
+      candidates: uncertain.map(&:bottle)
+    )
+    return matches if verdicts.empty?
+
+    matches.each { |m| m.judged = verdicts[m.bottle.id]&.verdict }
+    recommended, rest = matches.partition(&:recommended?)
+    Rails.logger.info "Bottle near-match second opinion for user #{current_user.id}: " \
+                      "#{recommended.size} of #{uncertain.size} candidates judged the same bottle " \
+                      "(bottles #{recommended.map { |m| m.bottle.id }.join(', ').presence || 'none'})"
+    recommended + rest
+  end
+
+  # Saves the typed name as a member alias when it plausibly is this bottle
+  # and says something the bottle's own names do not. Anything else is a
+  # logged no-op: an alias must never attach an unrelated name to a bottle.
+  def record_member_alias(bottle, typed_name, typed_distillery)
+    typed_name = typed_name.to_s.squish.first(200)
+    skipped = ->(why) { Rails.logger.info "Bottle alias not recorded for bottle #{bottle.id} by user #{current_user.id}: #{why}" }
+    return skipped.call("no name was typed") if typed_name.blank?
+
+    match = Bottle.match(typed_name, distillery: typed_distillery, limit: NEAR_MATCH_LIMIT).find { |m| m.bottle == bottle }
+    return skipped.call("the typed name is not a match for this bottle") if match.nil? || match.conflict == :hard
+    return skipped.call("the bottle already answers to that name") if match.same?
+
+    bottle_alias = bottle.aliases.new(name: typed_name, source: "member", created_by: current_user)
+    if bottle_alias.save
+      Rails.logger.info "Bottle alias recorded: alias #{bottle_alias.id} on bottle #{bottle.id} by user #{current_user.id} (source member)"
+    else
+      skipped.call(bottle_alias.errors.full_messages.to_sentence)
     end
   end
 

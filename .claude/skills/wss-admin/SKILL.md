@@ -41,6 +41,21 @@ admin minus HARD-DELETE rights: the deck + review admin destroy actions call
 `destroy?` policies gate the admin-override delete on `can_delete?` (owners and
 organizers keep deleting their OWN records). Delete buttons hide for limited admins.
 
+**Duplicate bottles** (December 2026): `/admin/bottles/duplicates` lists likely
+pairs (`Bottles::DuplicatePairs`, capped at 100, two queries); the admin bottle
+page shows "Possible duplicates" for that bottle. Merging goes through a
+confirmation page (`GET /admin/bottles/:id/merge?other=`) that shows what moves
+and what is dropped, then `POST` runs `Bottles::Merge` in one transaction. A
+merge deletes a bottle, so `confirm_merge` and `merge` call
+`require_delete_rights!`; limited admins see the lists without the merge
+controls. Alternate names (`Admin::Bottles::AliasesController`): any admin adds
+one, only a full admin removes one. Matching rules live in wss-reviews.
+
+**Closest official names** (December 2026): the admin bottle page lists the top 3
+names from the hidden reference list (`ReferenceBottle.suggest`, see wss-reviews) as
+read-only help for tidying a bottle's name, with the list each came from. No actions;
+the list is refreshed by `bin/rails 'bottles:reference:import[all]'`, run by hand.
+
 ## Layout traps
 - Fixed sidebar + `main` with `lg:ml-60 min-w-0` (no margin below `lg`, where the
   sidebar is a top bar). NEVER flex-1 on main (overflows the viewport by the

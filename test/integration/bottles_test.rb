@@ -133,4 +133,31 @@ class BottlesTest < ActionDispatch::IntegrationTest
     get bottle_path(id: "not-a-bottle")
     assert_response :not_found
   end
+
+  test "search finds a bottle from a few of its words, on the page and in both autocompletes" do
+    Bottle.create!(name: "Bardstown Bourbon Company Collaborative Series Silver Oak")
+    get reviews_path(q: "bardstown silver oak")
+    assert_match "Collaborative Series Silver Oak", response.body
+    assert_no_match "Eagle Rare 10", response.body
+
+    get search_reviews_path(q: "bardstown silver oak", format: :json)
+    assert_equal [ "Bardstown Bourbon Company Collaborative Series Silver Oak" ], response.parsed_body["bottles"].map { |b| b["label"] }
+
+    get search_bottles_path(q: "bardstown silver oak", format: :json)
+    assert_equal [ "Bardstown Bourbon Company Collaborative Series Silver Oak" ], response.parsed_body.map { |b| b["name"] }
+  end
+
+  test "an imported bottle with no reviews stays off the tasting record until someone searches for it" do
+    seeded = Bottle.create!(name: "Imported Example 21", source: "seed")
+    get reviews_path
+    assert_no_match "Imported Example 21", response.body
+    assert_match "Lagavulin 16", response.body, "a member-added bottle with no reviews still shows"
+
+    get reviews_path(q: "imported example")
+    assert_match "Imported Example 21", response.body
+
+    Review.create!(user: users(:jane), bottle: seeded, rating: 4.0)
+    get reviews_path
+    assert_match "Imported Example 21", response.body
+  end
 end
