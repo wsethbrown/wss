@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { addBottlePhoto } from "controllers/bottle_photo"
 
 // Live search dropdown, three shapes:
 //
@@ -79,6 +80,7 @@ export default class extends Controller {
         url.searchParams.set("suggestion", row.suggestion)
         url.searchParams.set("name", row.name)
         const link = this.link(row.name, url.href)
+        addBottlePhoto(link, row.photo_url)
         if (row.detail) this.addDetail(link, row.detail)
         add.before(link)
       }
@@ -112,6 +114,7 @@ export default class extends Controller {
     this.resultsTarget.textContent = ""
     for (const match of matches) {
       const row = this.hasBottleIdTarget ? this.fillRow(match) : this.link(match.display_name, match.review_url || match.url)
+      addBottlePhoto(row, match.photo_url)
       if (this.hasReferenceUrlValue && match.detail) this.addDetail(row, match.detail)
       this.resultsTarget.appendChild(row)
     }

@@ -5,7 +5,7 @@
 # where it came from. Suggestions help signed-in members identify a bottle
 # and staff check a submission against trade records.
 class ReferenceBottle < ApplicationRecord
-  SOURCES = { "ct" => "Connecticut brand registrations", "or" => "Oregon price list" }.freeze
+  SOURCES = { "ct" => "Connecticut brand registrations", "or" => "Oregon price list", "world" => "WSS international selections" }.freeze
   # How many rows the SQL step hands to the scorer.
   MATCH_POOL = 200
   # Lowest score a suggestion may have (the matcher's "similar" line).
@@ -19,7 +19,7 @@ class ReferenceBottle < ApplicationRecord
   # One suggestion: a name with what the lists know about it. Rows that are
   # the same product (the same key, with no age or proof that disagrees) are
   # folded into one, so a bottle listed in three sizes is offered once.
-  Suggestion = Struct.new(:name, :producer, :style, :age, :proof, :score, :sources, :name_key, keyword_init: true) do
+  Suggestion = Struct.new(:name, :producer, :region, :style, :age, :proof, :score, :sources, :name_key, keyword_init: true) do
     def abv = proof && (proof / 2).round(1)
 
     # A producer that is a distillery by its own name. A registrant is often an
@@ -29,15 +29,25 @@ class ReferenceBottle < ApplicationRecord
     def absorbs?(row)
       # Some registrations put the region after "whisky" instead of before.
       # Only discard that redundant word when both styles confirm the region.
-      left, right = [ name_key, row.name_key ].map { |key| key.split.sort }
-      if style == row.style && %w[Irish Canadian Japanese].include?(style)
-        left.delete(style.downcase)
-        right.delete(style.downcase)
+      left, right = [ name_key, row.name_key ].map do |key|
+        key = "hibiki japanese harmony" if key == "suntory hibiki harmony"
+        key.split.sort
+      end
+      region = style.to_s.split.first
+      if %w[Irish Canadian Japanese].include?(region) && region == row.style.to_s.split.first
+        left.delete(region.downcase)
+        right.delete(region.downcase)
       end
       left == right && [ [ age, row.age ], [ proof, row.proof ] ].all? { |a, b| a.nil? || b.nil? || a == b }
     end
 
     def absorb(row)
+      if row.source == "world"
+        self.name_key = row.name_key
+        self.name = row.name
+        self.style = row.style
+        self.region = row.category
+      end
       self.age ||= row.age
       self.proof ||= row.proof
       self.style ||= row.style
@@ -59,7 +69,7 @@ class ReferenceBottle < ApplicationRecord
 
     scored = candidates(typed).filter_map do |row|
       # A name that still holds a trade code nobody can read is never offered.
-      next if Bottles::Reference::NameCleaner.unexplained?(row.name)
+      next if row.source != "world" && Bottles::Reference::NameCleaner.unexplained?(row.name)
 
       # Quarantine known truncated or misspelled listings. Keep the raw
       # record intact so a corrected upstream listing becomes eligible.
@@ -68,17 +78,23 @@ class ReferenceBottle < ApplicationRecord
       result = Bottles::NameKey.compare(typed, row.name_key, similarity: row[:similarity].to_f, prefix: search)
       [ result.score, row ] if result.score >= MIN_SCORE
     end
-    # Best score first; among equals a standard bottle with the most facts.
-    ordered = scored.sort_by { |score, row| [ -score, row.size_ml == 750 ? 0 : 1, row.proof ? 0 : 1, row.id ] }
+    # Best score first; prefer a curated name, then a standard bottle with the most facts.
+    ordered = scored.sort_by { |score, row| [ -score, row.source == "world" ? 0 : 1, row.size_ml == 750 ? 0 : 1, row.proof ? 0 : 1, row.id ] }
 
     ordered.each_with_object([]) do |(score, row), suggestions|
       if (same = suggestions.find { |s| s.absorbs?(row) })
         same.absorb(row)
       else
-        suggestions << Suggestion.new(name: row.name, producer: row.producer, style: row.style, age: row.age,
+        suggestions << Suggestion.new(name: row.name, region: (row.category if row.source == "world"), producer: row.producer, style: row.style, age: row.age,
                                       proof: row.proof, score: score, sources: [ row.source ], name_key: row.name_key)
       end
-    end.first(limit)
+    end.then do |suggestions|
+      # This registration identifies only the brand. Offer the actual releases.
+      if suggestions.any? { |s| s.sources.include?("world") && s.name.start_with?("Connemara ") }
+        suggestions.reject! { |s| s.name == "Connemara Whisky-Irish" }
+      end
+      suggestions.first(limit)
+    end
   end
 
   # Rows worth scoring: a key that contains one of the typed words, or is

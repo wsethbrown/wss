@@ -59,7 +59,11 @@ class Bottles::Merge
       if nights.order(:id).lock.to_a.any?(&:live?)
         return refuse("Finish the live tasting before merging these bottles.")
       end
+      if @merge.bottle_photos.pending.where(user_id: @keep.bottle_photos.pending.select(:user_id)).exists?
+        return refuse("Review the pending photos from the same member before merging these bottles.")
+      end
       counts = preview
+      @merge.bottle_photos.update_all(bottle_id: @keep.id)
       EventDraft.where("plan -> 'lineup' @> ?::jsonb", [ @merge.id ].to_json).lock.find_each do |draft|
         ids = draft.lineup.map { |id| id == @merge.id ? @keep.id : id }.uniq
         draft.update!(plan: draft.plan.merge("lineup" => ids))

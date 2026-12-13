@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_021000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_023000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -89,6 +89,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_021000) do
     t.index ["bottle_id", "field", "user_id"], name: "index_bottle_edits_on_live_proposal", unique: true, where: "((status)::text = 'pending'::text)"
     t.index ["bottle_id"], name: "index_bottle_edits_on_bottle_id"
     t.index ["user_id"], name: "index_bottle_edits_on_user_id"
+  end
+
+  create_table "bottle_photos", force: :cascade do |t|
+    t.bigint "bottle_id", null: false
+    t.bigint "user_id"
+    t.bigint "reviewer_id"
+    t.string "status", default: "pending", null: false
+    t.string "submitted_name", null: false
+    t.datetime "consented_at", null: false
+    t.datetime "reviewed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["bottle_id", "user_id"], name: "index_bottle_photos_on_bottle_id_and_user_id", unique: true, where: "((status)::text = 'pending'::text)"
+    t.index ["bottle_id"], name: "index_bottle_photos_on_bottle_id"
+    t.index ["reviewer_id"], name: "index_bottle_photos_on_reviewer_id"
+    t.index ["user_id"], name: "index_bottle_photos_on_user_id"
   end
 
   create_table "bottle_slug_redirects", force: :cascade do |t|
@@ -740,6 +756,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_021000) do
   add_foreign_key "bottle_edits", "bottles"
   add_foreign_key "bottle_edits", "users"
   add_foreign_key "bottle_edits", "users", column: "applied_by_id"
+  add_foreign_key "bottle_photos", "bottles"
+  add_foreign_key "bottle_photos", "users", column: "reviewer_id", on_delete: :nullify
+  add_foreign_key "bottle_photos", "users", on_delete: :nullify
   add_foreign_key "bottle_slug_redirects", "bottles"
   add_foreign_key "bottles", "users", column: "catalog_checked_by_id", on_delete: :nullify
   add_foreign_key "bottles", "users", column: "created_by_id"

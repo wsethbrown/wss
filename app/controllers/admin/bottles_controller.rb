@@ -14,9 +14,11 @@ class Admin::BottlesController < Admin::BaseController
   before_action :set_other_bottle, only: [ :confirm_merge, :merge ]
 
   def index
+    @photo_count = BottlePhoto.pending.count
     @unchecked = Bottle.unchecked.count
     bottles = case params[:queue]
     when "unchecked" then Bottle.unchecked
+    when "submissions" then Bottle.where(id: BottlePhoto.pending.select(:bottle_id))
     when "photos" then Bottle.where.missing(:pinned_label_image_attachment)
     else Bottle.all
     end

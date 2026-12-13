@@ -5,7 +5,7 @@
 <% end %>
 
 <nav aria-label="Bottle queues" class="mb-5 flex flex-wrap gap-2">
-  <% [[nil, "All"], ["unchecked", "Needs review (#{@unchecked})"], ["photos", "Needs a pinned photo"]].each do |key, title| %>
+  <% [[nil, "All"], ["unchecked", "Needs review (#{@unchecked})"], ["submissions", "Photo submissions (#{@photo_count})"], ["photos", "Needs a pinned photo"]].each do |key, title| %>
     <%= link_to title, admin_bottles_path(queue: key), class: "chip", aria: { current: params[:queue] == key } %>
   <% end %>
 </nav>

@@ -7,6 +7,7 @@ class Bottle < ApplicationRecord
   has_many :presentation_bottles, dependent: :destroy
   has_many :presentations, through: :presentation_bottles
   has_many :reviews, dependent: :destroy
+  has_many :bottle_photos, dependent: :destroy
   has_many :bottle_edits, dependent: :destroy
   # Other names this bottle is known by (see BottleAlias). Matching only.
   has_many :aliases, class_name: "BottleAlias", dependent: :destroy

@@ -15,6 +15,10 @@ class BottlesController < ApplicationController
              name: "bottle-reference-user", by: -> { "user-#{current_user.id}" },
              with: -> { rate_limit_response("user") }
 
+  rate_limit to: 10, within: 1.hour, only: :create, store: RateLimitStore,
+             name: "new-bottle-photo", if: -> { params[:bottle].is_a?(ActionController::Parameters) && params[:bottle][:label_image].present? },
+             by: -> { "user-#{current_user.id}" }, with: -> { rate_limit_response("user") }
+
   def show
     @bottle = Bottle.find_by(slug: params[:id])
     return redirect_merged_bottle if @bottle.nil?
@@ -45,14 +49,21 @@ class BottlesController < ApplicationController
 
   def search
     bottles = Bottle.match(params[:q], limit: 8, search: true).map(&:bottle)
+    ActiveRecord::Associations::Preloader.new(records: bottles, associations: { pinned_label_image_attachment: :blob }).call
     render json: bottles.map { |b|
-      { id: b.id, name: b.name, display_name: b.display_name,
+      fields = {
+        id: b.id, name: b.name, display_name: b.display_name,
         # Prefill fodder for the deck pour form, so an admin doesn't retype
         # what the catalog already knows (bottle_search#autofill).
         origin: b.origin_line, style: b.style,
-        detail: helpers.meta_line(b.style, ("#{b.abv}% ABV" if b.abv)),
+        detail: helpers.meta_line(b.style, ("#{helpers.number_with_precision(b.abv, precision: 1, strip_insignificant_zeros: true)}% ABV" if b.abv)),
         price: b.suggested_price, notes: b.suggested_notes,
-        url: bottle_path(b), review_url: new_bottle_review_path(b) }
+        url: bottle_path(b), review_url: new_bottle_review_path(b)
+      }
+      if (photo = helpers.catalog_photo_url(b))
+        fields[:photo_url] = photo
+      end
+      fields
     }
   end
 
@@ -82,9 +93,13 @@ class BottlesController < ApplicationController
     render json: offered.map { |suggestion|
       abv = suggestion.abv
       fields = { name: suggestion.name, distillery: suggestion.distillery, style: suggestion.style, abv: abv&.to_s }
+      fields[:region] = suggestion.region if suggestion.region.present?
       if params[:picker] == "1"
         token = Rails.application.message_verifier(:bottle_suggestion).generate(fields, expires_in: 1.hour, purpose: :prefill)
         fields[:suggestion] = token
+      end
+      if (asset = Bottles::Photographs.asset(suggestion))
+        fields[:photo_url] = helpers.image_path(asset)
       end
       { **fields,
         detail: helpers.meta_line(suggestion.style, (suggestion.age ? "#{suggestion.age} year" : nil),
@@ -106,7 +121,7 @@ class BottlesController < ApplicationController
   end
 
   def create
-    @bottle = Bottle.new(bottle_params)
+    @bottle = Bottle.new(bottle_params.except(:label_image))
     @bottle.name = @bottle.name.to_s.squish
     @bottle.created_by = current_user
     @return_to = safe_return_to
@@ -118,6 +133,15 @@ class BottlesController < ApplicationController
     if @near_matches.any?
       render :new, status: :unprocessable_entity
       return
+    end
+
+    if (file = bottle_params[:label_image].presence)
+      begin
+        Bottles::PhotoUpload.build(bottle: @bottle, user: current_user, file: file, consent: params[:consent])
+      rescue Bottles::PhotoUpload::Invalid => e
+        @bottle.errors.add(:base, e.message)
+        return render :new, status: :unprocessable_entity
+      end
     end
 
     # Serialize simultaneous submissions of the same name, including a second
@@ -139,7 +163,9 @@ class BottlesController < ApplicationController
       Rails.logger.info "Bottle #{@bottle.id} created by user #{current_user.id}" \
                         "#{' after confirming it is not an existing bottle' if confirmed}" \
                         "#{' (form filled in from the reference list)' if params[:reference_fill] == '1'}"
-      redirect_to bottle_destination(@bottle), notice: "#{@bottle.name} is on the shelf."
+      notice = "#{@bottle.name} is on the shelf."
+      notice += " Your photo is waiting for staff review." if file
+      redirect_to bottle_destination(@bottle), notice: notice
     else
       render :new, status: :unprocessable_entity
     end

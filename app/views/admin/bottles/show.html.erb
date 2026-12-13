@@ -17,6 +17,7 @@
           params: { version: @bottle.updated_at.iso8601(6) }, class: "btn btn-secondary" %>
     <% end %>
   </section>
+  <%= render partial: "admin/bottles/photo", collection: @bottle.bottle_photos.pending.with_attached_image.order(:created_at) %>
   <%# Label image %>
   <section class="card p-5 sm:p-6">
     <h2 class="mb-5 text-lg font-semibold text-ink">Label image</h2>
@@ -29,7 +30,7 @@
     <% end %>
     <% if @bottle.pinned_label_image.attached? %>
       <div class="mb-5">
-        <%= image_tag @bottle.pinned_label_image.variant(:thumb), class: "h-48 w-auto rounded-[18px] border border-hairline" %>
+        <%= image_tag @bottle.pinned_label_image.variant(resize_to_limit: [480, 640]), class: "h-48 w-auto rounded-[18px] border border-hairline" %>
       </div>
       <div class="mb-5">
         <%= button_to "Unpin", unpin_image_admin_bottle_path(@bottle), method: :delete, class: "btn btn-secondary min-h-11 py-2.5" %>

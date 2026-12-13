@@ -1,11 +1,11 @@
 namespace :bottles do
   namespace :reference do
-    desc "Import the hidden reference list of real bottle names: bottles:reference:import[or], [ct] or [all]"
+    desc "Import the hidden reference list of real bottle names: bottles:reference:import[or], [ct], [world] or [all]"
     task :import, [ :source ] => :environment do |_, args|
-      importers = { "or" => Bottles::Reference::Oregon, "ct" => Bottles::Reference::Connecticut }
+      importers = { "or" => Bottles::Reference::Oregon, "ct" => Bottles::Reference::Connecticut, "world" => Bottles::Reference::World }
       # Oregon first: the Connecticut import uses its brand names.
       wanted = args[:source].to_s == "all" ? importers.keys : [ args[:source].to_s ]
-      abort "Usage: bin/rails 'bottles:reference:import[SOURCE]' where SOURCE is or, ct or all" unless wanted.all? { |s| importers.key?(s) }
+      abort "Usage: bin/rails 'bottles:reference:import[SOURCE]' where SOURCE is or, ct, world or all" unless wanted.all? { |s| importers.key?(s) }
 
       wanted.each do |source|
         result = importers.fetch(source).call

@@ -192,6 +192,7 @@ Rails.application.routes.draw do
         get :merge, action: :confirm_merge
         post :merge
       end
+      resources :photos, only: :update, module: :bottles
       resources :aliases, only: [ :create, :destroy ], module: :bottles
       resources :reviews, only: [ :destroy ], module: :bottles do
         member { delete :destroy_image }
@@ -259,6 +260,7 @@ Rails.application.routes.draw do
     # "Did you mean" answered yes: pick this bottle instead of adding a new one.
     member { post :use }
     resources :reviews, only: [ :new, :create ], module: :bottles
+    resources :photos, only: :create, module: :bottles
     resources :edits, only: [ :new, :create ], module: :bottles
     # A society's verdict on this bottle: every individual card behind the
     # aggregate. Public societies only (the action re-checks).

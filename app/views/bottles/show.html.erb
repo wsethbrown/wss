@@ -3,7 +3,7 @@
     <%= link_to "← The tasting record", reviews_path, class: "mb-4 inline-block text-sm font-medium text-mute hover:text-ink" %>
     <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div class="flex min-w-0 items-center gap-5">
-        <%= render "bottles/identity_tile", bottle: @bottle, tone: :light %>
+        <%= render "bottles/identity_tile", bottle: @bottle, tone: :light, expandable: true %>
         <div class="min-w-0">
           <h1 class="font-display text-3xl font-semibold text-ink sm:text-5xl">
             <%= @bottle.name %>
@@ -73,6 +73,9 @@
             </div>
           <% end %>
         </div>
+      <% end %>
+      <% if user_signed_in? && !@bottle.pinned_label_image.attached? %>
+        <%= render "bottles/contribute_photo", bottle: @bottle %>
       <% end %>
       <%= render "bottles/flavor_wave", bottle: @bottle %>
     </div>

@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { addBottlePhoto } from "controllers/bottle_photo"
 
 // "Fill in" suggestions on the add-a-bottle form.
 //
@@ -12,7 +13,7 @@ import { Controller } from "@hotwired/stimulus"
 // Without JavaScript the panel stays hidden and the form works as before.
 // All rendering is textContent/createElement; nothing typed becomes HTML.
 export default class extends Controller {
-  static targets = ["name", "distillery", "style", "abv", "panel", "list", "status", "used"]
+  static targets = ["name", "distillery", "region", "style", "abv", "panel", "list", "status", "used"]
   static values = { url: String, delay: { type: Number, default: 250 } }
 
   connect() {
@@ -20,7 +21,7 @@ export default class extends Controller {
     if (this.hasUsedTarget && this.usedTarget.value === "1") {
       this.filledName = this.nameTarget.value.trim()
       if (this.element.dataset.prefilled === "true") {
-        for (const field of [this.distilleryTarget, this.styleTarget, this.abvTarget]) {
+        for (const field of [this.distilleryTarget, this.regionTarget, this.styleTarget, this.abvTarget]) {
           field.dataset.referenceFilled = field.value
         }
       }
@@ -92,6 +93,7 @@ export default class extends Controller {
     const name = document.createElement("p")
     name.className = "font-semibold text-ink [overflow-wrap:anywhere]"
     name.textContent = suggestion.name
+    addBottlePhoto(text, suggestion.photo_url)
     text.appendChild(name)
     if (suggestion.detail) {
       const detail = document.createElement("p")
@@ -115,6 +117,7 @@ export default class extends Controller {
     this.nameTarget.value = suggestion.name
     this.filledName = suggestion.name
     this.fillField("distillery", suggestion.distillery)
+    this.fillField("region", suggestion.region)
     this.fillField("style", suggestion.style)
     this.fillField("abv", suggestion.abv)
     if (this.hasUsedTarget) this.usedTarget.value = "1"
