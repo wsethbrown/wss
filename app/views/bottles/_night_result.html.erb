@@ -1,0 +1,9 @@
+<%= link_to pour_results_path(night, bottle), class: "rating-row" do %>
+  <span class="min-w-0">
+    <strong><%= night.title %></strong>
+    <small><%= meta_line(night.society.name, night.start_time.strftime("%b %-d, %Y")) %></small>
+    <small>#<%= night.night_rank %> of <%= pluralize(night.night_size, "rated pour") %>, <%= pluralize(night.night_reviewers, "taster") %></small>
+  </span>
+  <%= render "shared/score", value: night.night_avg %>
+  <span class="arrow" aria-hidden="true">→</span>
+<% end %>

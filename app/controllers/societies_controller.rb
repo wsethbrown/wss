@@ -8,8 +8,8 @@ class SocietiesController < ApplicationController
   # message describing the attempted action, rather than the app-wide default.
   rescue_from Pundit::NotAuthorizedError, with: :society_not_authorized
 
-  # How many bottles the society page's review board lists before it stops.
-  BOARD_LIMIT = 15
+  # Number of bottles on each page of the ranked board.
+  BOARD_LIMIT = Bottles::Ratings::BOARD_SIZE
 
   def index
     if user_signed_in?
@@ -67,18 +67,12 @@ class SocietiesController < ApplicationController
     # newer score replaces their older one instead of double-weighting them,
     # and "N reviewers" is exactly the mean's denominator.
     #
-    # Capped at BOARD_LIMIT bottles (I15): the page used to load every bottle and every
-    # review in the society's history. The member reviews are fetched only for the
-    # bottles shown.
-    @review_board = @society.review_board.limit(BOARD_LIMIT).to_a
-    @board_total = if @review_board.size >= BOARD_LIMIT
-                     Bottle.from(@society.review_board.reorder(nil), :bottles).count
-    else
-                     @review_board.size
-    end
-    @board_reviews = Review.joins(:event).where(events: { society_id: @society.id }, bottle_id: @review_board.map(&:id))
-                           .includes(:user).recent_first.group_by(&:bottle_id)
-    Rails.logger.info "Society #{@society.id} review board capped: showing #{@review_board.size} of #{@board_total} bottles" if @board_total > @review_board.size
+    # Page the ranked list and fetch member reviews only for the bottles shown.
+    @board_page = params[:board_page].to_i.clamp(1, 1_000_000)
+    @review_board = @society.review_board.offset((@board_page - 1) * BOARD_LIMIT).limit(BOARD_LIMIT).to_a
+    @board_total = @review_board.first&.board_size.to_i
+    @board_reviews = Review.at_revealed_events.where(events: { society_id: @society.id }, bottle_id: @review_board.map(&:id))
+                           .preload(:user).recent_first.group_by(&:bottle_id)
   end
 
   def new

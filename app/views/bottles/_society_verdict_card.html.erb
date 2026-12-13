@@ -1,38 +1,27 @@
-<%# A society's collective take on this bottle, shaped like any tasting
-    card, but the author is the room: aggregate score plus the most common
-    tasting words across the members' reviews. Clicking through opens the
-    verdict page with every individual card.
-    locals: society (with verdict_avg/verdict_reviewers), bottle, reviews %>
-<article class="card min-w-0 border-ink/40 p-6">
-  <p class="mb-2 flex items-center gap-1.5 text-sm font-semibold text-ink">
-    Society verdict
-  </p>
-  <div class="flex flex-wrap items-baseline justify-between gap-2">
-    <span><%= link_to society.name, society_path(society), class: "font-semibold text-ink hover:underline" %> <%= render "shared/century_badge", record: society %></span>
-    <span class="flex items-center gap-2 whitespace-nowrap">
-      <%= render "shared/score", value: society.verdict_avg.to_f %>
-    </span>
+<article class="society-rating">
+  <div class="rating-row">
+    <div class="min-w-0">
+      <%= link_to society.name, verdict_bottle_path(bottle, society_id: society.id), class: "font-semibold hover:underline" %>
+      <%= render "shared/century_badge", record: society %>
+      <small><b class="text-[#97400b]">#<%= society.board_rank %> of <%= society.board_size %></b> in <%= link_to "society rankings", board_bottle_path_for(society, bottle), class: "hover:underline" %></small>
+      <small><%= pluralize(society.verdict_reviewers, "taster") %> at <%= pluralize(nights.size, "event") %></small>
+    </div>
+    <%= link_to verdict_bottle_path(bottle, society_id: society.id), class: "rating-link", aria: { label: "Read the tastings behind #{society.name}’s rating of #{society.verdict_avg.round(2)}" } do %>
+      <%= render "shared/score", value: society.verdict_avg %>
+      <span class="sr-only">Read the tastings</span><span class="arrow" aria-hidden="true">→</span>
+    <% end %>
   </div>
-
   <% sections = Review.common_descriptors(reviews) %>
   <% wheel = Review.blended_wheel(reviews) %>
   <% if sections.any? || wheel.any? %>
-    <div class="mt-4 grid items-start gap-6 border-t border-hairline pt-4 <%= 'sm:grid-cols-[1fr_11rem]' if sections.any? && wheel.any? %>">
-      <% if sections.any? %>
-        <dl class="grid grid-cols-2 gap-x-6 gap-y-3">
-          <% sections.each do |label, words| %>
-            <div><dt class="text-sm font-semibold text-ink"><%= label %></dt><dd class="mt-1 text-sm text-gray-700"><%= words.join(", ").capitalize %></dd></div>
-          <% end %>
-        </dl>
-      <% end %>
-      <% if wheel.any? %>
-        <%= render "reviews/palate_wheel", profile: wheel %>
-      <% end %>
-    </div>
+    <details class="mb-4 text-sm">
+      <summary class="cursor-pointer font-semibold">What members tasted</summary>
+      <dl class="mt-3 grid grid-cols-2 gap-3">
+        <% sections.each do |label, words| %>
+          <div><dt class="font-semibold"><%= label %></dt><dd><%= words.join(", ").capitalize %></dd></div>
+        <% end %>
+      </dl>
+      <% if wheel.any? %><div class="mx-auto max-w-56"><%= render "reviews/palate_wheel", profile: wheel %></div><% end %>
+    </details>
   <% end %>
-
-  <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
-    <p class="text-sm text-mute"><%= pluralize(society.verdict_reviewers, "taster") %> at their nights</p>
-    <%= link_to with_arrow("Read the tastings"), verdict_bottle_path(bottle, society_id: society.id), class: "text-sm font-semibold text-ink hover:underline" %>
-  </div>
 </article>

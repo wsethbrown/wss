@@ -240,8 +240,17 @@ class Bottle < ApplicationRecord
     parts.uniq { |part| part.downcase }.join(", ")
   end
 
-  # The public score: each reviewer counts once, via their latest tasting
-  # (re-tastes at events arrive in Phase 2 and refresh their contribution).
+  # Only revealed, eligible pours the member has yet to rate.
+  def review_events_for(user)
+    already_rated = reviews.where(user: user).where.not(event_id: nil).select(:event_id)
+    visible = EventPolicy::Scope.new(user, Event).resolve.select(:id)
+    Event.joins(:event_bottles, :event_rsvps)
+         .where(id: visible, event_bottles: { bottle_id: id }, event_rsvps: { user_id: user.id, status: "yes" })
+         .where.not(id: already_rated).where(current_pour_id: nil)
+         .where("events.start_time <= ? OR events.tasting_finished_at IS NOT NULL", Time.current)
+         .preload(:society).order(start_time: :desc).select(&:scoring_open?)
+  end
+
   def average_rating
     latest_per_user.average(:rating)&.to_f&.round(2)
   end
@@ -255,21 +264,7 @@ class Bottle < ApplicationRecord
   # re-taster refreshes their contribution instead of double-voting.
   # Rows respond to #verdict_avg / #verdict_reviewers.
   def society_verdicts
-    latest_per_member = <<~SQL
-      INNER JOIN (
-        SELECT DISTINCT ON (reviews.user_id, events.society_id) reviews.id
-        FROM reviews
-        INNER JOIN events ON events.id = reviews.event_id
-        WHERE reviews.bottle_id = #{id.to_i}
-        ORDER BY reviews.user_id, events.society_id, reviews.created_at DESC, reviews.id DESC
-      ) latest ON latest.id = reviews.id
-    SQL
-    Society.public_societies
-      .joins(events: :reviews).joins(latest_per_member)
-      .where(reviews: { bottle_id: id })
-      .select("societies.*, AVG(reviews.rating) AS verdict_avg, COUNT(DISTINCT reviews.user_id) AS verdict_reviewers")
-      .group("societies.id")
-      .order(Arel.sql("verdict_avg DESC, societies.name ASC"))
+    Bottles::Ratings.new(self).societies
   end
 
   # /bottles/<slug> image: pin > top-rated review hero (ties: votes, newest)

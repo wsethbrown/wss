@@ -142,7 +142,7 @@ class GlassPagesTest < ActionDispatch::IntegrationTest
 
   # --- The verdict ----------------------------------------------------------
 
-  test "a revealed night ranks its pours by the room, glass level = mean / 5, top glass numeral = serve order" do
+  test "a revealed night ranks its pours by the room, glass level = mean / 5, serving order labelled separately" do
     event = events(:spring_blind)
     get society_event_path(event.society, event)
     assert_select "[data-role=verdict] h2", text: "The verdict"
@@ -153,8 +153,9 @@ class GlassPagesTest < ActionDispatch::IntegrationTest
     assert_match "Four Roses", rows[1].text
     assert_match "GlenDronach 12", rows[2].text
     assert_equal %w[0.85 0.8 0.65], rows.map { |r| r.at_css("svg")["data-glass"] }
-    # Numeral only on the top (64px) glass; serve order stays in the sr-only label.
-    assert_equal [ "1", nil, nil ], rows.map { |r| r.at_css("svg text")&.text }
+    assert_empty css_select("[data-role=verdict-row] svg text")
+    assert_equal [ "#1", "#2", "#3" ], rows.map { |r| r.at_css("b").text }
+    assert_equal [ "Served 1st", "Served 3rd", "Served 2nd" ], rows.map { |r| r.at_css("p").text }
     assert_equal [ "64", "40", "40" ], rows.map { |r| r.at_css("svg")["height"] }
     assert_equal [ "Pour 1,", "Pour 3,", "Pour 2," ], rows.map { |r| r.at_css(".sr-only").text }
     assert_match "4.25", rows[0].text

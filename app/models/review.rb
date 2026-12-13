@@ -30,11 +30,15 @@ class Review < ApplicationRecord
 
   scope :recent_first, -> { order(created_at: :desc) }
 
+  # An organizer can reschedule a night after reviews have been posted.
+  # Keep those reviews public without identifying a still-hidden lineup.
+  scope :at_revealed_events, -> { joins(:event).merge(Event.with_revealed_pours) }
+
   # The "Tasting nights" feed: reviews poured at PUBLIC societies' events.
   # Private societies stay veiled, their nights are never sourceable here,
   # matching the provenance-card veiling rule.
   scope :from_tasting_nights, ->(society: nil) {
-    scoped = joins(event: :society).where(societies: { is_private: false })
+    scoped = at_revealed_events.joins(event: :society).where(societies: { is_private: false })
     scoped = scoped.where(events: { society_id: society.id }) if society
     scoped
   }
@@ -48,7 +52,7 @@ class Review < ApplicationRecord
       .joins("LEFT JOIN review_votes recent_votes ON recent_votes.review_id = reviews.id AND recent_votes.created_at >= #{connection.quote(since)}")
       .group("reviews.id")
       .order("recent_votes_count DESC, reviews.created_at DESC")
-      .includes(:user, :bottle, event: [ :society, :event_bottles ])
+      .includes(:user, :bottle, event: [ :society, :presentation ])
       .limit(limit)
   end
 
@@ -64,7 +68,7 @@ class Review < ApplicationRecord
 
     return none if review_ids.empty?
 
-    where(id: review_ids.uniq).includes(:user, :bottle, event: [ :society, :event_bottles ]).recent_first.limit(limit)
+    where(id: review_ids.uniq).includes(:user, :bottle, event: [ :society, :presentation ]).recent_first.limit(limit)
   end
 
   # A tasting outside any event.

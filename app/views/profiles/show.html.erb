@@ -42,11 +42,12 @@
                   <div class="flex flex-wrap items-baseline justify-between gap-2">
                     <%= link_to review.bottle.display_name, bottle_path(review.bottle), class: "font-semibold text-ink hover:underline" %>
                     <span class="flex items-center gap-2 text-sm text-mute">
-                      <%= link_to "view", review_path(review), class: "font-semibold text-ink hover:underline" %>
+                      <%= link_to "Read review", review_path(review), class: "font-semibold text-ink hover:underline" %>
                       <%= render "shared/score", value: review.rating.to_f %>
-                      <%= review.created_at.strftime("%b %Y") %>
+                      Posted <%= review.created_at.strftime("%b %-d, %Y") %>
                     </span>
                   </div>
+                  <% if review.solo? %><p class="mt-1 text-sm text-mute">Outside an event</p><% end %>
                   <%= render "reviews/event_card", review: review %>
                 </div>
               <% end %>

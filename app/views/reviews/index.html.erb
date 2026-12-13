@@ -3,11 +3,18 @@
 <div class="mx-auto w-full max-w-6xl px-4">
   <%= render "shared/page_header", clear_nav: true,
       title: "The tasting record",
-      lede: "Every bottle we've tasted and rated, and the societies doing the tasting, search either, and say what you found in the glass.",
+      lede: "Find a bottle, read individual reviews or see how it placed at a society tasting.",
       actions: link_to("Add a review", start_reviews_path, class: "btn btn-primary") %>
 
   <div class="pb-16 <%= 'grid gap-8 lg:grid-cols-3' if user_signed_in? %>">
     <div class="min-w-0 <%= 'lg:col-span-2' if user_signed_in? %>">
+    <nav class="review-tabs mb-6" aria-label="Browse reviews">
+      <% [[nil, "Bottles"], ["latest", "Latest reviews"], ["nights", "Tasting events"]].each do |key, label| %>
+        <% active = key == "latest" ? @feed.in?(%w[latest circle hot]) : @feed == key %>
+        <%= link_to label, reviews_path(feed: key), aria: { current: ("page" if active) } %>
+      <% end %>
+    </nav>
+    <% unless @feed %>
     <div class="mb-6"
          data-controller="bottle-search" data-bottle-search-url-value="<%= search_reviews_path %>" data-bottle-search-grouped-value="true">
       <%= form_with url: reviews_path, method: :get, class: "flex flex-col gap-3 sm:flex-row sm:items-start" do %>
@@ -48,7 +55,7 @@
           <div class="flex min-w-0 items-center gap-3">
             <%= render "bottles/identity_tile", bottle: bottle, tone: :light, size: :sm %>
             <div class="min-w-0">
-              <h2 class="truncate text-base font-semibold text-ink"><%= bottle.name %></h2>
+              <h2 class="text-base font-semibold text-ink [overflow-wrap:anywhere]"><%= bottle.name %></h2>
               <p class="mt-0.5 truncate text-sm text-mute">
                 <%= meta_line(bottle.style, bottle.region, bottle.distillery) %>
               </p>
@@ -58,6 +65,7 @@
             <% if bottle.avg_rating %>
               <%= render "shared/score", value: bottle.avg_rating.to_f %>
               <p class="text-sm text-mute"><%= pluralize(bottle.reviewers, "reviewer") %></p>
+              <% if (count = @society_counts[bottle.id]) %><p class="text-xs text-mute"><%= pluralize(count, "society", "societies") %></p><% end %>
             <% else %>
               <%= render "shared/score", value: nil %>
             <% end %>
@@ -88,20 +96,16 @@
       </div>
     <% end %>
 
-    <%# id + anchor on the tab links: switching feeds reloads the page, so
-        without the anchor the browser dumps you back at the top of the
-        bottle grid instead of the feed you just picked. %>
-    <div class="mt-14 scroll-mt-24" id="tastings">
-      <div class="mb-6 flex flex-wrap items-center gap-2">
-        <% { "Latest" => nil, "Circle" => "circle", "Hot" => "hot", "Tasting nights" => "nights" }.each do |label, key| %>
-          <% next if key == "circle" && !user_signed_in? %>
-          <%# Switching feeds drops the society filter, it only means something
-              inside Tasting nights. %>
-          <%= link_to label, reviews_path(request.query_parameters.except("society").merge(feed: key).compact_blank) + "#tastings",
-              class: "chip", "aria-current": (@feed == key ? "true" : nil) %>
-        <% end %>
-      </div>
-
+    <% end %>
+    <div class="<%= "mt-12" unless @feed %> scroll-mt-24" id="tastings">
+      <% if @feed.in?(%w[latest circle hot]) || (!@feed && params[:q].blank? && @tags.empty? && !@distillery) %>
+        <nav class="mb-6 flex flex-wrap gap-3" aria-label="Filter individual reviews">
+          <% { "Latest" => "latest", "Circle" => "circle", "Hot" => "hot" }.each do |label, key| %>
+            <% next if key == "circle" && !user_signed_in? %>
+            <%= link_to label, reviews_path(feed: key), class: "chip", aria: { current: ((@feed || "latest") == key) } %>
+          <% end %>
+        </nav>
+      <% end %>
       <% if @feed == "nights" %>
         <h2 class="mb-2 font-display text-2xl font-semibold text-ink sm:text-3xl" data-appear-target="item"><%= @night_society ? "Tasting nights at #{@night_society.name}" : "From society tasting nights" %></h2>
         <% if @night_societies.any? %>
@@ -126,10 +130,24 @@
         <% else %>
           <p class="text-mute">No tastings from society nights yet.</p>
         <% end %>
+      <% elsif @feed == "circle" %>
+          <div class="card p-6">
+            <h2 class="mb-4 text-xl font-semibold text-ink">Your full circle feed</h2>
+            <% if @circle_feed_reviews.any? %>
+              <div class="space-y-3"><%= render partial: "reviews/circle_row", collection: @circle_feed_reviews, as: :review %></div>
+            <% elsif @in_circle %>
+              <p class="text-sm text-mute">No pours from your circle yet, their next tastings will land here.</p>
+            <% else %>
+              <p class="text-sm text-mute">Favorite a society or a fellow taster to see their pours here.</p>
+            <% end %>
+            <%= link_to "← Back to all tastings", reviews_path, class: "mt-4 block text-sm font-semibold text-ink hover:underline" %>
+          </div>
       <% elsif @feed == "hot" %>
         <h2 class="mb-6 font-display text-2xl font-semibold text-ink sm:text-3xl" data-appear-target="item">Hot tastings</h2>
         <div class="grid gap-4 sm:grid-cols-2"><%= render partial: "reviews/review_card", collection: @hot_reviews, as: :review %></div>
-      <% elsif @recent_reviews.any? && (params[:q].blank? || @tags.any? || @distillery) %>
+      <% elsif @feed == "latest" && @recent_reviews.empty? %>
+        <p class="text-mute">No reviews yet.</p>
+      <% elsif @recent_reviews&.any? %>
         <h2 class="mb-6 font-display text-2xl font-semibold text-ink sm:text-3xl" data-appear-target="item"><%= if @tags.any? then "Tastings of #{@tags.join(" + ")}" elsif @distillery then "Tastings from #{@distillery}" else "Latest tastings" end %></h2>
         <div class="grid gap-4 sm:grid-cols-2"><%= render partial: "reviews/review_card", collection: @recent_reviews, as: :review %></div>
       <% end %>
@@ -143,19 +161,7 @@
         <%= render "shared/duotone", src: "photos/reviews-glass-book.jpg", width: 1280, height: 960,
               css: "duotone--heavy mb-6 hidden aspect-[4/3] lg:block",
               alt: "A hand holds a tumbler of whiskey over an open book by a fire." %>
-        <% if @feed == "circle" %>
-          <div class="card p-6">
-            <h2 class="mb-4 text-xl font-semibold text-ink">Your full circle feed</h2>
-            <% if @circle_feed_reviews.any? %>
-              <div class="space-y-3"><%= render partial: "reviews/circle_row", collection: @circle_feed_reviews, as: :review %></div>
-            <% elsif @in_circle %>
-              <p class="text-sm text-mute">No pours from your circle yet, their next tastings will land here.</p>
-            <% else %>
-              <p class="text-sm text-mute">Favorite a society or a fellow taster to see their pours here.</p>
-            <% end %>
-            <%= link_to "← Back to all tastings", reviews_path, class: "mt-4 block text-sm font-semibold text-ink hover:underline" %>
-          </div>
-        <% else %>
+        <% unless @feed == "circle" %>
           <%= render "reviews/circle_sidebar", circle_reviews: @circle_reviews, in_circle: @in_circle %>
         <% end %>
       </div>

@@ -16,7 +16,7 @@ class ProfilesController < ApplicationController
              .distinct.includes(:creator)
       end
 
-    @tastings = @user.reviews.includes(:bottle, event: [ :society, :event_bottles ]).recent_first.limit(20)
+    @tastings = @user.reviews.includes(:bottle, event: [ :society, :event_bottles, :presentation ]).recent_first.limit(20)
 
     # The shelf: one with_score query covers every linked bottle's community
     # rating; free-text entries have no bottle and no score.

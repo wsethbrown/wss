@@ -71,6 +71,7 @@
                         <%= render "shared/score", value: review.rating.to_f %>
                       </div>
                       <% if review.notes.present? %><p class="mt-1 text-sm text-gray-900"><%= review.notes %></p><% end %>
+                      <%= link_to "Read review", review_path(review), class: "text-sm font-semibold hover:underline" %>
                     </div>
                   <% end %>
                 </div>

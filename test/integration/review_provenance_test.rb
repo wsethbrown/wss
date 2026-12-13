@@ -51,12 +51,12 @@ class ReviewProvenanceTest < ActionDispatch::IntegrationTest
   end
 
   test "review's own page renders the event card for a public society's event" do
-    get review_path(reviews(:john_spring_ardbeg))
+    review = reviews(:john_spring_ardbeg)
+    get review_path(review)
     assert_response :success
-    assert_select "a[href=?]", society_event_path(societies(:single_malt), events(:spring_blind)) do
-      assert_select "span", text: "The Spring Blind Flight"
-      assert_select "span", text: "Single Malt Appreciation"
-    end
+    assert_select "a[href=?]", society_event_path(review.event.society, review.event, pour: review.bottle_id, anchor: "verdict"),
+                  text: "The Spring Blind Flight"
+    assert_select "a[href=?]", verdict_bottle_path(review.bottle, society_id: review.event.society_id), text: "Single Malt Appreciation"
   end
 
   test "review's own page veils a private society's event: title, society and link are hidden" do

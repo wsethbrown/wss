@@ -125,6 +125,10 @@ class Event < ApplicationRecord
   before_update :bump_calendar_sequence, if: -> { will_save_change_to_start_time? || will_save_change_to_end_time? || will_save_change_to_location? }
 
   # Scopes
+  # SQL counterpart to pours_revealed? for public tasting results.
+  scope :with_revealed_pours, -> {
+    where("NOT events.pours_hidden_until_complete OR (events.current_pour_id IS NULL AND events.end_time <= ?)", Time.current)
+  }
   scope :upcoming, -> { where(tasting_finished_at: nil).where("start_time > ?", Time.current).order(:start_time) }
   scope :past, -> { where("start_time < ? OR tasting_finished_at IS NOT NULL", Time.current).order(start_time: :desc) }
   scope :today, -> { where(start_time: Time.current.beginning_of_day..Time.current.end_of_day) }

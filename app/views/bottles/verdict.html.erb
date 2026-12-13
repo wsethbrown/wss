@@ -1,22 +1,37 @@
 <% content_for :title, "#{@society.name} on #{@bottle.name} - Whiskey Share Society" %>
-<%# The drill-in behind a society verdict card: the aggregate as the
-    header, every member's tasting card below. %>
-
-<div class="max-w-3xl">
-  <header class="pb-8 pt-2 sm:pb-10">
-    <%= link_to "← #{@bottle.name}", bottle_path(@bottle), class: "mb-4 inline-block text-sm font-medium text-mute hover:text-ink" %>
+<div class="mx-auto w-full max-w-5xl px-4 pb-16">
+  <header class="pb-6 pt-24 sm:pt-28">
+    <%= link_to "← All reviews of #{@bottle.name}", bottle_path(@bottle), class: "mb-4 inline-block text-sm font-medium text-mute hover:underline" %>
     <h1 class="font-display text-3xl font-semibold text-ink sm:text-4xl">
       <%= link_to @society.name, society_path(@society), class: "hover:underline" %>
       <span class="text-mute">on</span>
       <%= link_to @bottle.name, bottle_path(@bottle), class: "hover:underline" %>
     </h1>
-    <div class="mt-5 flex items-center gap-3 text-xl">
-      <%= render "shared/score", value: @verdict.verdict_avg.to_f %>
-    </div>
-    <p class="mt-2 text-mute"><%= pluralize(@verdict.verdict_reviewers, "taster") %> at their nights</p>
+    <p class="mt-2 text-mute"><%= pluralize(@verdict.verdict_reviewers, "taster") %> at <%= pluralize(@nights.size, "event") %></p>
+    <div class="rating-primary mt-2"><%= render "shared/score", value: @verdict.verdict_avg %><span aria-hidden="true">/ 5</span></div>
   </header>
-
-  <div class="space-y-6">
-    <%= render partial: "bottles/tasting_card", collection: @reviews, as: :review %>
+  <div class="reading-layout">
+    <section>
+      <div class="card mb-7 px-5 pt-5 sm:px-7 sm:pt-6">
+        <h2 class="text-2xl font-semibold">Society rating</h2>
+        <p class="mt-2 text-mute">Each person’s latest rating of this bottle at a <%= @society.name %> event counts once.</p>
+        <%= link_to board_bottle_path_for(@society, @bottle), class: "rating-row" do %>
+          <span><strong>#<%= @verdict.board_rank %> of <%= pluralize(@verdict.board_size, "bottle") %></strong><small>See the full society ranking</small></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        <% end %>
+      </div>
+      <h2 id="member-reviews" class="scroll-mt-24 text-2xl font-semibold">Member reviews</h2>
+      <nav class="review-tabs" aria-label="Society reviews">
+        <%= link_to "In the average #{@verdict.verdict_reviewers}", verdict_bottle_path(@bottle, society_id: @society.id, anchor: "member-reviews"), aria: { current: ("page" unless @history) } %>
+        <%= link_to "All reviews #{@review_count}", verdict_bottle_path(@bottle, society_id: @society.id, history: "all", anchor: "member-reviews"), aria: { current: ("page" if @history) } %>
+      </nav>
+      <%= render partial: "bottles/tasting_card", collection: @reviews, as: :review %>
+      <%= paginate @reviews, params: { anchor: "member-reviews" } %>
+    </section>
+    <aside>
+      <h2>Events with <%= @bottle.name %></h2>
+      <%= render partial: "night_result", collection: @nights, as: :night, locals: { bottle: @bottle } %>
+      <%= render "ratings_help" %>
+    </aside>
   </div>
 </div>

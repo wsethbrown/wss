@@ -64,6 +64,9 @@
     <span><%= @society.private? ? 'Private society' : 'Public society' %><%= ", #{@society.location}" if @society.location.present? %></span>
     <span class="tabular-nums"><%= pluralize(@society.member_count, 'member') %></span>
     <span class="tabular-nums"><%= pluralize(@society.events.count, 'event') %></span>
+    <% if @board_total.positive? %>
+      <%= link_to "Review board (#{pluralize(@board_total, 'bottle')})", "#review-board", class: "font-semibold text-ink underline underline-offset-4" %>
+    <% end %>
     <span>Founded by <%= link_to @society.creator.full_name, profile_path(@society.creator), class: "font-semibold text-ink hover:underline" %>,
       <%= @society.created_at.strftime("%B %Y") %></span>
   </p>
@@ -144,16 +147,20 @@
 
       <% if @review_board.any? %>
         <!-- The review board -->
-        <section class="card overflow-hidden">
+        <section id="review-board" class="card scroll-mt-24 overflow-hidden">
           <div class="<%= card_head %>">
             <h2 class="text-xl font-semibold text-ink">The review board</h2>
-            <p class="mt-1 text-sm text-mute">Every bottle poured at our events, ranked by the room.</p>
+            <p class="mt-1 text-sm text-mute"><%= pluralize(@board_total, "bottle") %> ranked by each person’s latest rating at our events.</p>
           </div>
           <div class="divide-y divide-hairline">
             <% @review_board.each do |bottle| %>
-              <div class="px-6 py-4" data-role="board-row">
+              <div class="board-bottle scroll-mt-24 px-6 py-4" id="board-bottle-<%= bottle.id %>" data-role="board-row">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <%= link_to bottle.display_name, bottle_path(bottle), class: "font-semibold text-ink hover:underline" %>
+                  <div class="min-w-0">
+                    <span class="mr-2 text-sm font-semibold text-mute">#<%= bottle.board_rank %></span>
+                    <% destination = @society.public? ? verdict_bottle_path(bottle, society_id: @society.id) : bottle_path(bottle) %>
+                    <%= link_to bottle.display_name, destination, class: "font-semibold text-ink hover:underline" %>
+                  </div>
                   <span class="flex items-center gap-2 whitespace-nowrap text-sm text-mute">
                     <%= render "shared/glass", level: bottle.board_avg.to_f / 5, size: 28 %>
                     <span class="font-semibold tabular-nums text-ink"><%= number_with_precision(bottle.board_avg, precision: 2, strip_insignificant_zeros: true) %><span class="sr-only"> out of 5</span></span>
@@ -164,6 +171,9 @@
                 <% if member_reviews.any? %>
                   <details class="mt-2">
                     <summary class="cursor-pointer text-sm font-semibold text-ink">Member reviews</summary>
+                    <% if @society.public? %>
+                      <%= link_to "All reviews of #{bottle.name}", bottle_path(bottle), class: "mt-2 inline-block text-sm underline" %>
+                    <% end %>
                     <div class="inset mt-2 divide-y divide-hairline">
                       <% member_reviews.each do |review| %>
                         <div class="py-3">
@@ -172,6 +182,7 @@
                             <%= render "shared/score", value: review.rating.to_f %>
                           </div>
                           <% if review.notes.present? %><p class="mt-1 text-sm text-mute"><%= review.notes %></p><% end %>
+                          <%= link_to "Read review", review_path(review), class: "text-sm font-semibold hover:underline" %>
                         </div>
                       <% end %>
                     </div>
@@ -181,7 +192,11 @@
             <% end %>
           </div>
           <% if @board_total > @review_board.size %>
-            <p class="border-t border-hairline px-6 py-4 text-sm text-mute tabular-nums">Showing the top <%= @review_board.size %> of <%= @board_total %> bottles.</p>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-hairline px-6 py-4 text-sm">
+              <% if @board_page > 1 %><%= link_to "← Previous", society_path(@society, board_page: @board_page - 1, anchor: "review-board"), class: "font-semibold" %><% end %>
+              <span class="text-mute"><%= @review_board.first.board_position %>–<%= @review_board.last.board_position %> of <%= @board_total %> bottles</span>
+              <% if @review_board.last.board_position < @board_total %><%= link_to with_arrow("Next"), society_path(@society, board_page: @board_page + 1, anchor: "review-board"), class: "font-semibold" %><% end %>
+            </div>
           <% end %>
         </section>
       <% end %>

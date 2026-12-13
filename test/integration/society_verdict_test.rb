@@ -93,7 +93,8 @@ class SocietyVerdictTest < ActionDispatch::IntegrationTest
     # John re-tastes lower at a later event of the same society: his newer
     # score replaces the old one instead of double-counting him.
     # save(validate: false): the event-review guards (pour list, RSVP,
-    # reveal) are out of scope — this test pins the aggregate SQL only.
+    # membership) are out of scope — this test pins the aggregate SQL only.
+    events(:mystery_flight).update_columns(start_time: 2.days.ago, end_time: 1.day.ago)
     old_reviewers = single_malt.verdict_reviewers
     Review.new(user: users(:john), bottle: bottle, event: events(:mystery_flight), rating: 1.0, notes: "Off night.").save(validate: false)
     fresh = bottle.society_verdicts.to_a.find { |s| s.id == societies(:single_malt).id }

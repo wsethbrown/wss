@@ -23,28 +23,38 @@ class BottlesController < ApplicationController
     @bottle = Bottle.find_by(slug: params[:id])
     return redirect_merged_bottle if @bottle.nil?
 
-    @reviews = @bottle.reviews.includes(:user, event: [ :society, :event_bottles ]).order(votes_count: :desc, created_at: :desc).page(params[:page]).per(10)
+    ratings = Bottles::Ratings.new(@bottle)
     @my_review = current_user && @bottle.reviews.find_by(user: current_user, event_id: nil)
-    # Society verdict cards lead the Tastings list. The expandable member
-    # rows show every event review (the aggregate itself dedups re-tastes).
-    @society_verdicts = @bottle.society_verdicts
-    @verdict_reviews = Review.joins(:event)
-                             .where(bottle_id: @bottle.id, events: { society_id: @society_verdicts.map(&:id) })
-                             .includes(:user, :event).recent_first
-                             .group_by { |r| r.event.society_id }
+    @eligible_events = current_user ? @bottle.review_events_for(current_user) : []
+    @setting = params[:setting].presence_in(%w[events outside])
+    @review_count = @bottle.reviews.count
+    @event_count = @bottle.reviews.where.not(event_id: nil).count
+    reviews = @bottle.reviews
+    reviews = reviews.where.not(event_id: nil) if @setting == "events"
+    reviews = reviews.where(event_id: nil) if @setting == "outside"
+    @reviews = tasting_page(reviews)
+    @counting_ids = @bottle.reviews.where(id: ratings.current_ids).where(id: @reviews.map(&:id)).ids.to_set
+    @society_verdicts = ratings.societies.to_a
+    @nights = ratings.nights.to_a
+    @verdict_reviews = Review.at_revealed_events
+                             .where(bottle: @bottle, events: { society_id: @society_verdicts.map(&:id) })
+                             .select("DISTINCT ON (events.society_id, reviews.user_id) reviews.*, events.society_id AS rating_society_id")
+                             .order("events.society_id, reviews.user_id, reviews.created_at DESC, reviews.id DESC")
+                             .group_by(&:rating_society_id)
   end
 
-  # A society's verdict on one bottle: the aggregate up top, every
-  # individual tasting card below. Private societies 404, same veil as
-  # everywhere else.
   def verdict
     @bottle = Bottle.find_by!(slug: params[:id])
-    @society = Society.public_societies.find(params[:society_id])
-    @verdict = @bottle.society_verdicts.find { |s| s.id == @society.id }
-    raise ActiveRecord::RecordNotFound unless @verdict
-    @reviews = @bottle.reviews.joins(:event).where(events: { society_id: @society.id })
-                      .includes(:user, event: [ :society, :event_bottles ])
-                      .order(created_at: :desc)
+    ratings = Bottles::Ratings.new(@bottle)
+    @verdict = ratings.societies.find(params[:society_id])
+    @society = @verdict
+    @nights = ratings.nights(society: @society).to_a
+    records = @bottle.reviews.where(event_id: @nights.map(&:id))
+    @review_count = records.count
+    @history = params[:history] == "all"
+    current = ratings.current_ids(society: @society)
+    @reviews = tasting_page(@history ? records : records.where(id: current))
+    @counting_ids = records.where(id: current).where(id: @reviews.map(&:id)).ids.to_set
   end
 
   def search
@@ -183,6 +193,11 @@ class BottlesController < ApplicationController
   end
 
   private
+
+  def tasting_page(records)
+    records.preload(:user, event: [ :society, :event_bottles, :presentation ])
+           .order(created_at: :desc, id: :desc).page(params[:page]).per(10)
+  end
 
   def bottle_destination(bottle)
     if @return_to&.match?(%r{\A/societies/\d+/events/\d+\z})
