@@ -244,7 +244,12 @@ Rails.application.routes.draw do
 
   # Bottles
   resources :bottles, only: [ :show, :new, :create ], param: :id do
-    collection { get :search }
+    collection do
+      get :search
+      # "Fill in" suggestions for the add-a-bottle form, from the hidden
+      # reference list (JSON, signed-in only). Never bottles, never linked.
+      get :reference
+    end
     # "Did you mean" answered yes: pick this bottle instead of adding a new one.
     member { post :use }
     resources :reviews, only: [ :new, :create ], module: :bottles

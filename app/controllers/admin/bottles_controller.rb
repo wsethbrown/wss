@@ -5,6 +5,8 @@
 class Admin::BottlesController < Admin::BaseController
   # How many possible duplicates a bottle's page lists.
   POSSIBLE_DUPLICATES = 5
+  # How many names from the reference list a bottle's page shows.
+  OFFICIAL_NAMES = 3
 
   # A merge deletes the merged bottle, so it is a hard delete: full admins only.
   before_action :require_delete_rights!, only: [ :confirm_merge, :merge ]
@@ -22,6 +24,8 @@ class Admin::BottlesController < Admin::BaseController
     @possible_duplicates = Bottle.match(@bottle.name, distillery: @bottle.distillery,
                                         limit: POSSIBLE_DUPLICATES, except: @bottle)
     @review_counts = review_counts(@possible_duplicates.map(&:bottle))
+    # Read-only help for tidying the name: how the trade lists write it.
+    @official_names = ReferenceBottle.suggest(@bottle.name, limit: OFFICIAL_NAMES, search: false)
   end
 
   # Likely duplicate pairs across the whole catalog, closest first.

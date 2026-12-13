@@ -145,6 +145,50 @@ Never write a bottle-name ILIKE again; distillery search goes through the key to
   and the sitemap list, so a seeded, unreviewed bottle is found by search but not listed.
   Member-added bottles with no review are still listed, as before.
 
+## The reference list of real bottle names (December 2026)
+
+`reference_bottles` (`ReferenceBottle`) is a hidden help list of real whiskey names from
+two public trade listings. **A row is never a bottle**: no page, no reviews, not in
+/reviews, search, the sitemap or any link, and no member-facing text says where a name
+came from (the owner wants no source that needs credit; the admin page may name the list).
+Members still build the catalog; this only saves typing and tidies names.
+
+- **Sources** (`source`, `source_ref` unique together): `or` is Oregon's monthly price list
+  (data.oregon.gov `vmf2-f83h`: item code, description, category, size, age, proof; whiskey
+  categories of the latest snapshot, one row per item code) and `ct` is Connecticut's brand
+  registrations (data.ct.gov `u6ds-fzyp`, public domain: names and the registrant only,
+  every kind of drink).
+- **Import**: `bin/rails 'bottles:reference:import[all]'` (or `[or]`, `[ct]`), run by hand
+  after a deploy; it is deliberately NOT in `config/recurring.yml`. `all` runs Oregon first
+  because the Connecticut rule uses Oregon's brand names. Each list is read whole before
+  anything is written (a failed read changes nothing and the task exits non-zero), rows
+  are upserted on (source, source_ref) in batches of 500, and nothing is ever deleted.
+  About 50 seconds; start, finish, counts and reasons are logged ("Reference bottle import").
+- **What is kept** (`Bottles::Reference::WhiskeyFilter`, leaning toward leaving rows out):
+  never gift sets, multi-packs, flavored whiskey, liqueurs, canned or mixed drinks, or
+  another drink (a cask finish that names one is fine). Oregon rows also need container
+  type "Bottle". A Connecticut row needs its name to say whiskey/whisky, or bourbon, rye,
+  Scotch or single/blended/pure malt ("bourbon barrel/cask" alone does not count), or to
+  start with the first two words of an Oregon whiskey ("EAGLE RARE 17YR OLD").
+- **Names** are upper case with trade abbreviations; `Bottles::Reference::NameCleaner`
+  re-cases them, spells out its `ABBREVIATIONS` (KSBW, S/B, 12YR…) and strips sizes, pack
+  text and stock notes. It never adds a word. `raw_name` keeps the original.
+- **Matching**: `ReferenceBottle.suggest(term, limit:, search:)` uses the same key and
+  `Bottles::NameKey.compare` as the catalog, in one query. Rows with the same words and no
+  disagreeing age or proof (sizes, both lists) fold into one suggestion; a different age or
+  proof is always its own suggestion. Dedupe happens when suggesting, never when storing.
+- **Add-a-bottle**: `GET /bottles/reference?q=` (`bottles#reference`, JSON, signed-in,
+  90 a minute per member) feeds `reference_fill_controller.js`. Up to 3 "fill in"
+  suggestions appear under the name box; choosing one fills name, style and ABV (proof ÷ 2),
+  and the distillery only when the registrant is a distillery by name (registrants are often
+  importers). Empty fields only, apart from the name. Nothing is offered when the catalog
+  already matches what was typed, and a reference name the catalog already has is left out.
+  Nothing is created until the member submits, through the same "Did you mean" check; the
+  bottle is an ordinary member bottle (`source` nil). `reference_fill=1` on the form only
+  adds a note to the creation log line.
+- **Admin**: the admin bottle page shows "Closest official names" (top 3, read only, with
+  the list each came from). No actions.
+
 ## Section search + three search modes
 
 /reviews search covers bottles AND societies: `policy_scope(Society).search(q)` renders a

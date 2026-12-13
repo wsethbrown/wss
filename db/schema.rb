@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -334,6 +334,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_130000) do
     t.index ["price"], name: "index_presentations_on_price"
     t.index ["title"], name: "index_presentations_on_title"
     t.index ["whiskey_recommendations_json"], name: "index_presentations_on_whiskey_recommendations_json", using: :gin
+  end
+
+  create_table "reference_bottles", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "raw_name", null: false
+    t.string "name_key", default: "", null: false
+    t.string "producer"
+    t.string "category"
+    t.string "style"
+    t.integer "age"
+    t.decimal "proof", precision: 5, scale: 1
+    t.integer "size_ml"
+    t.string "source", null: false
+    t.string "source_ref", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name_key"], name: "index_reference_bottles_on_name_key_trgm", opclass: :gin_trgm_ops, using: :gin
+    t.index ["source", "source_ref"], name: "index_reference_bottles_on_source_and_source_ref", unique: true
   end
 
   create_table "review_reports", force: :cascade do |t|
