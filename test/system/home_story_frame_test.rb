@@ -653,6 +653,41 @@ class HomeStoryFrameSystemTest < ApplicationSystemTestCase
   # Issue #44: the band covers only the story, so only the story's own
   # elements keep clear of it; a link to the rest of the page lands its
   # heading just under the nav.
+  # The hero's "See how it works" scrolls down to the first step, so the frame
+  # plays its move on the way. Turbo used to take the click as a page visit:
+  # the page was fetched and rendered again and the frame landed on the step
+  # at once, with nothing to watch.
+  test "the hero's link to how it works scrolls there smoothly, with no page visit, and the frame plays its move" do
+    visit_at(1440, 900)
+    assert_selector ".story.is-live", visible: :all
+    r = run_async(<<~JS)
+      const sf = window.__sf, c = window.__storyFrame;
+      await sf.until(() => !c.layoutFrame && !c.scrollFrame);
+      let visits = 0, jumps = 0;
+      addEventListener("turbo:visit", () => visits++);
+      const jump = c.jump.bind(c);
+      c.jump = () => { jumps++; return jump(); };
+      const ys = new Set(), ps = new Set();
+      const sample = () => { ys.add(Math.round(scrollY)); ps.add(Math.round(window.__storyFrame.P * 100) / 100); };
+      document.querySelector('.b1 a[href="#how-it-works"]').click();
+      let last = -1, same = 0;
+      await sf.until(() => { sample(); same = scrollY === last ? same + 1 : 0; last = scrollY; return scrollY > 0 && same > 8; });
+      await sf.until(() => { sample(); return window.__storyFrame.P === 1; }, 6000);
+      const end = Math.round(scrollY);
+      return { visits, jumps, end, same: window.__storyFrame === c, P: window.__storyFrame.P, hash: location.hash,
+               between: [...ys].filter((y) => y > 0 && y < end).length, moving: [...ps].filter((p) => p > 0 && p < 1).length };
+    JS
+    assert_equal 0, r["visits"], "the click was taken as a Turbo page visit: #{r}"
+    assert r["same"], "the frame's controller was connected again: #{r}"
+    assert_equal "#how-it-works", r["hash"], r
+    assert_operator r["between"], :>, 2, "the page did not scroll through the distance: #{r}"
+    assert_equal 0, r["jumps"], "the frame cut straight to the step: #{r}"
+    assert_equal 1, r["P"], "the frame did not arrive at the first step: #{r}"
+    assert_operator r["moving"], :>, 2, "the frame's move was not played: #{r}"
+  ensure
+    page.driver.browser.manage.window.resize_to(1400, 1400)
+  end
+
   test "on a phone a link to #pricing lands its heading just under the nav, and the story's own link still clears the band" do
     page.driver.browser.manage.window.resize_to(500, 1000)
     visit "#{root_path}#pricing"
