@@ -9,10 +9,19 @@ class BottlesController < ApplicationController
   # keystrokes, so real typing stays far below this.
   REFERENCE_LIMIT = 90
   REFERENCE_WINDOW = 1.minute
+  # "Did you mean" choices a member may make. Each can save an alias, so the
+  # limit keeps a script from filling the alias list; picking bottles by hand
+  # stays far below it.
+  USE_LIMIT = 30
+  USE_WINDOW = 1.hour
 
   before_action :authenticate_user!, only: [ :new, :create, :use, :reference ]
   rate_limit to: REFERENCE_LIMIT, within: REFERENCE_WINDOW, only: :reference, store: RateLimitStore,
              name: "bottle-reference-user", by: -> { "user-#{current_user.id}" },
+             with: -> { rate_limit_response("user") }
+
+  rate_limit to: USE_LIMIT, within: USE_WINDOW, only: :use, store: RateLimitStore,
+             name: "bottle-use-user", by: -> { "user-#{current_user.id}" },
              with: -> { rate_limit_response("user") }
 
   rate_limit to: 10, within: 1.hour, only: :create, store: RateLimitStore,
