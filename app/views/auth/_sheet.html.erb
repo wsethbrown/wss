@@ -1,0 +1,14 @@
+<% content_for :auth_page, "true" %>
+<% content_for :head do %>
+  <meta name="turbo-cache-control" content="no-cache">
+<% end %>
+<div class="auth-page">
+  <div class="auth-sheet">
+    <%= render "shared/duotone", src: "photos/signin-sofa-lamp.jpg", width: 640, height: 800,
+          css: "duotone--heavy hidden aspect-[4/5] min-h-full w-full lg:block",
+          alt: "Friends sharing a drink under an arc lamp." %>
+    <div class="auth-panel">
+      <%= yield %>
+    </div>
+  </div>
+</div>
