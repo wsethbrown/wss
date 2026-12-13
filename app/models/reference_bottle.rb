@@ -42,7 +42,8 @@ class ReferenceBottle < ApplicationRecord
   # Ranked suggestions for a typed name, best first, with the matcher the
   # catalog uses (Bottles::NameKey.compare: word coverage plus trigram
   # similarity), so "bardstown silver oak" finds the long official name. A
-  # different age or proof is a different suggestion. One query.
+  # different age or proof is a different suggestion. One query. Names the
+  # cleaner could not fully read (NameCleaner.unexplained?) are left out.
   #
   # search: true lets a typed word be the start of a word (as-you-type).
   def self.suggest(term, limit: 3, search: true)
@@ -50,6 +51,9 @@ class ReferenceBottle < ApplicationRecord
     return [] if typed.blank?
 
     scored = candidates(typed).filter_map do |row|
+      # A name that still holds a trade code nobody can read is never offered.
+      next if Bottles::Reference::NameCleaner.unexplained?(row.name)
+
       result = Bottles::NameKey.compare(typed, row.name_key, similarity: row[:similarity].to_f, prefix: search)
       [ result.score, row ] if result.score >= MIN_SCORE
     end

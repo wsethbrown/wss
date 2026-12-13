@@ -21,7 +21,9 @@ module Bottles
         "BBN" => "Bourbon", "BRBN" => "Bourbon", "BOURB" => "Bourbon",
         "S/B" => "Single Barrel", "S/M" => "Single Malt",
         "WHSK" => "Whiskey", "TENN." => "Tennessee", "TENN" => "Tennessee",
-        "BLK" => "Black", "YR" => "Year", "YRS" => "Year", "YO" => "Year", "PF" => "Proof"
+        "BLK" => "Black", "YR" => "Year", "YRS" => "Year", "YO" => "Year", "PF" => "Proof", "PRF" => "Proof",
+        "KSRW" => "Kentucky Straight Rye Whiskey", "SGL" => "Single", "MLT" => "Malt",
+        "CNDN" => "Canadian", "DBL" => "Double"
       }.freeze
       # "Mac" names that take a second capital. Everything else starting with
       # Mac (Macallan, Mackmyra) is left alone.
@@ -36,7 +38,33 @@ module Bottles
       # "Limited time offer": a sales note, not part of the name.
       SALES_NOTE = /\bLTO\b/
 
+      # A light-weight (plastic) bottle: packaging, like a size.
+      LIGHT_WEIGHT = /\bLT\.?\s*WGT\b\.?/
+      # Grains a label joins with an x ("Bourbon x Rye"); the trade runs them together.
+      GRAIN = "BOURBON|RYE|WHEAT|MALT"
+      # A whiskey word with something run onto it through an x.
+      FUSED = /\A(?:[a-z]{3,}x(?:bourbon|whiske?y|scotch|rye|wheat(?:ed)?|malt)|(?:bourbon|whiske?y|scotch|rye|wheat|malt)x[a-z]{3,})\z/i
+      ROMAN = /\A[IVXLC]+\z/
+
       module_function
+
+      # True when a cleaned name still holds a trade code the cleaner could not
+      # read: a word of three or more letters with no vowel ("Lhsh", "CFS",
+      # "WHK"), or a whiskey word with another run onto it ("Ryexwheated").
+      # Such a name is kept in the table but never offered to anyone
+      # (ReferenceBottle.suggest). Roman numerals, initials with full stops,
+      # the marks in KEEP_UPPER and short titles (Ltd) are explained.
+      def unexplained?(name)
+        name.to_s.split(%r{[\s/\-,:|&]+}).any? do |token|
+          next false if token.match?(/\d/) || token.match?(/\A(?:[A-Za-z]\.)+\z/)
+
+          letters = token.gsub(/[^A-Za-z]/, "")
+          upper = letters.upcase
+          next false if KEEP_UPPER.include?(upper) || SHORT_WORDS.include?(upper) || (letters == upper && upper.match?(ROMAN))
+
+          (letters.length >= 3 && !letters.match?(/[aeiouy]/i)) || letters.match?(FUSED)
+        end
+      end
 
       def clean(raw)
         text = raw.to_s.tr("’‘`", "'").squish
@@ -45,13 +73,15 @@ module Bottles
         text = text.upcase
         leading_the = text.sub!(/\s*\(THE\)\s*\z/, "")
         text = text.gsub(NOTE, " ").gsub(STOCK_NUMBER, " ").gsub(SIZE, " ").gsub(SALES_NOTE, " ")
+        text = text.gsub(LIGHT_WEIGHT, " ").gsub(/\bCNDN WHY\b/, "CNDN WHISKY").gsub(/\b(#{GRAIN})X(#{GRAIN})\b/, '\1 X \2')
         # "O' DRISCOLLS" is one name.
         text = text.gsub(/\b([OD])' (?=[A-Z])/, "\\1'")
         # Ages and proofs written against the number: 17YR, 19Y, 8YO, 115.2PF.
         text = text.gsub(/\b(\d{1,2})\s?(?:YRS?|YO|Y)\b/, '\1 YEAR').gsub(/\b(\d{2,3}(?:\.\d+)?)\s?PF\b/, '\1 PROOF')
         text = "THE #{text}" if leading_the
         words = text.gsub(/[()]/, " ").squish.split
-        words.each_with_index.map { |word, i| word_case(word, first: i.zero?) }.join(" ")
+        cased = words.each_with_index.map { |word, i| word_case(word, first: i.zero?) }.join(" ")
+        cased.gsub(/\b(#{GRAIN}) X (?=(?:#{GRAIN})\b)/i, '\1 x ')
       end
 
       def word_case(word, first:)

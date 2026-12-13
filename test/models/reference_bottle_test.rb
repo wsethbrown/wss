@@ -21,6 +21,13 @@ class ReferenceBottleTest < ActiveSupport::TestCase
     assert_not_includes names, "Old Forester 1920"
   end
 
+  test "a name that still holds an unreadable trade code is never suggested" do
+    add("Knob Creek Lhsh")
+    add("Knob Creek Small Batch")
+    assert_equal [ "Knob Creek Small Batch" ], ReferenceBottle.suggest("knob creek").map(&:name)
+    assert_empty ReferenceBottle.suggest("knob creek lhsh", search: false).map(&:name) - [ "Knob Creek Small Batch" ]
+  end
+
   test "a typo still finds the bottle" do
     add("Lagavulin 16 Year")
     assert_equal [ "Lagavulin 16 Year" ], ReferenceBottle.suggest("lagavullin 16").map(&:name)

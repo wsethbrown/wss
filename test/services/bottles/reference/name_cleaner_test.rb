@@ -82,6 +82,40 @@ class Bottles::Reference::NameCleanerTest < ActiveSupport::TestCase
     assert_equal raw.split.sort, clean(raw).upcase.split.sort
   end
 
+  test "spells out trade codes whose meaning is certain" do
+    assert_equal "Giant Straight Rye Whiskey 100 Proof", clean("GIANT STRAIGHT RYE WHISKEY 100 PRF")
+    assert_equal "Lagavulin Distillers Edition 15 Year Single Malt", clean("LAGAVULIN DISTILLERS EDITION 15Y SGL MLT")
+    assert_equal "Black Velvet Canadian Whisky 12 Year Signature", clean("BLACK VELVET CNDN WHY 12YR SIGNATURE")
+    assert_equal "Isle of Skye 12 Year Double Smoke Scotch", clean("ISLE OF SKYE 12YR DBL SMOKE SCOTCH")
+    assert_equal "New Riff Balboa Rye Kentucky Straight Rye Whiskey", clean("NEW RIFF BALBOA RYE KSRW")
+    assert_equal "Why Not Whiskey", clean("WHY NOT WHISKEY") # WHY is only "whisky" after CNDN
+  end
+
+  test "two grains joined by an x are written apart" do
+    assert_equal "Knob Creek Bourbon x Rye", clean("KNOB CREEK BOURBONXRYE LTO")
+    assert_equal "Knob Creek Bourbon x Rye", clean("KNOB CREEK BOURBON X RYE")
+    assert_equal "Brand X Whiskey", clean("BRAND X WHISKEY")
+  end
+
+  test "a light-weight bottle is packaging, not part of the name" do
+    assert_equal "Jim Beam", clean("JIM BEAM LT. WGT.")
+    assert_equal "Monarch Canadian", clean("MONARCH CANADIAN LT WGT")
+  end
+
+  test "a name with a code nobody can read is unexplained" do
+    cleaner = Bottles::Reference::NameCleaner
+    [ "Knob Creek Lhsh", "Barrell Bourbon CFS Armagnac", "Rabbit Hole Dareringer SBW", "Jd/Gj/Jdsb Family of Brands",
+      "Hatozaki Small Batch 12 Year Umeshu CK WHK", "Old Tub Ryexwheated", "Pinhook Bourbon | Mdp: Aged 50 Years" ].each do |name|
+      assert cleaner.unexplained?(name), "#{name} should be unexplained"
+    end
+    [ "Knob Creek Bourbon x Rye", "The Glenlivet XXV Scotch Whiskey", "JP Wiser's Triple Barrel Rye 90", "Canadian Ltd",
+      "Nc'nean Single Malt Scotch Whisky", "Old Fitzgerald BIB", "J.T.S. Brown Bottled in Bond", "Very Olde St. Nick",
+      "Courvoisier VSOP", "Dry Fly Straight Wheat", "Poli Conclave Whisky 5 Year 92 Proof 6CS", "Knoxville Whiskey Works",
+      "Rhythm & Rye" ].each do |name|
+      assert_not cleaner.unexplained?(name), "#{name} should be fine"
+    end
+  end
+
   test "blank in, blank out" do
     assert_equal "", clean(nil)
     assert_equal "", clean("   ")
