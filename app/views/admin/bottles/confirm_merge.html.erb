@@ -1,7 +1,8 @@
 <% content_for :title, "Merge bottles - Admin" %>
 
+<% conflicts = @preview[:review_conflicts] %>
 <%= render "admin/shared/page_header", title: "Merge bottles",
-           lede: "Everything on the second bottle moves to the first, then the second is deleted. This cannot be undone.",
+           lede: (conflicts.positive? ? "These bottles must stay separate for now." : "Check what will move before deleting the second bottle. This cannot be undone."),
            back: [ @bottle.name, admin_bottle_path(@bottle) ] %>
 
 <% facts = ->(bottle) {
@@ -16,40 +17,52 @@
     <%= render "admin/shared/detail_panel", title: "Merge and delete", rows: facts.call(@other) %>
   </div>
 
-  <% moves = [
-       [ "Reviews", @preview[:reviews] ],
-       [ "Event pours", @preview[:event_pours] ],
-       [ "Deck pours", @preview[:deck_pours] ],
-       [ "Suggested corrections", @preview[:edits] ],
-       [ "Shelf entries", @preview[:shelf_items] ],
-       [ "Alternate names added", @preview[:aliases] ],
-       [ "Images carried over", @preview[:images] ],
-       [ "Blank facts filled in", @preview[:filled].any? ? @preview[:filled].map { |field| field == :abv ? "ABV" : field.to_s }.to_sentence : "None" ]
-     ] %>
-  <%= render "admin/shared/detail_panel", title: "What moves to #{@bottle.name}", rows: moves %>
+  <% if conflicts.positive? %>
+    <section class="card space-y-4 p-5 sm:p-6" role="alert">
+      <h2 class="text-xl font-semibold">Merge blocked to protect <%= pluralize(conflicts, "pair") %> of reviews</h2>
+      <p>Each pair comes from one member who reviewed both bottles at the same event or wrote two personal reviews outside an event. Merging would erase a review.</p>
+      <p>Both entries and all reviews are unchanged. Check whether these bottles are different releases. Switching which bottle you keep won’t resolve the conflict.</p>
+      <div class="flex flex-wrap gap-3">
+        <% [@bottle, @other].each do |bottle| %>
+          <%= link_to "Reviews for #{bottle.name}", admin_bottle_path(bottle, anchor: "reviews"), class: "btn btn-secondary" %>
+        <% end %>
+      </div>
+    </section>
+  <% else %>
+    <% moves = [
+         [ "Reviews", @preview[:reviews] ],
+         [ "Event pours", @preview[:event_pours] ],
+         [ "Deck pours", @preview[:deck_pours] ],
+         [ "Suggested corrections", @preview[:edits] ],
+         [ "Shelf entries", @preview[:shelf_items] ],
+         [ "Alternate names added", @preview[:aliases] ],
+         [ "Images carried over", @preview[:images] ],
+         [ "Blank facts filled in", @preview[:filled].any? ? @preview[:filled].map { |field| field == :abv ? "ABV" : field.to_s }.to_sentence : "None" ]
+       ] %>
+    <%= render "admin/shared/detail_panel", title: "What moves to #{@bottle.name}", rows: moves %>
 
-  <% dropped = [
-       [ "Reviews deleted: the same member already reviewed the kept bottle in the same setting", @preview[:reviews_dropped] ],
-       [ "Event pours removed: both bottles are on the same event, and that night's reviews move to the kept pour", @preview[:event_pours_dropped] ],
-       [ "Deck pours removed: both bottles are on the same deck", @preview[:deck_pours_dropped] ],
-       [ "Shelf entries removed: the member already has the kept bottle on their shelf", @preview[:shelf_items_dropped] ],
-       [ "Suggested corrections removed: the same member suggested the same field on the kept bottle", @preview[:edits_dropped] ]
-     ].select { |_, count| count.positive? } %>
-  <% if dropped.any? %>
-    <%= render "admin/shared/detail_panel", title: "What cannot move", rows: dropped %>
+    <% dropped = [
+         [ "Event pours removed: both bottles are on the same event, and that night's reviews move to the kept pour", @preview[:event_pours_dropped] ],
+         [ "Deck pours removed: both bottles are on the same deck", @preview[:deck_pours_dropped] ],
+         [ "Shelf entries removed: the member already has the kept bottle on their shelf", @preview[:shelf_items_dropped] ],
+         [ "Suggested corrections removed: the same member suggested the same field on the kept bottle", @preview[:edits_dropped] ]
+       ].select { |_, count| count.positive? } %>
+    <% if dropped.any? %>
+      <%= render "admin/shared/detail_panel", title: "What cannot move", rows: dropped %>
+    <% end %>
+
+    <section class="card p-5 sm:p-6">
+      <p class="text-sm text-mute">
+        <%= @other.name %> becomes an alternate name of <%= @bottle.name %>, and its old address will redirect to the kept bottle.
+      </p>
+      <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-hairline pt-5">
+        <%= render "admin/shared/confirm_button", label: "Merge and delete #{@other.name}",
+                   url: merge_admin_bottle_path(@bottle), method: :post, variant: :button,
+                   params: { other: @other.slug },
+                   confirm: "Merge #{@other.name} into #{@bottle.name} and delete it? This cannot be undone." %>
+        <%= link_to "Keep the other bottle instead", merge_admin_bottle_path(@other, other: @bottle.slug), class: "btn btn-secondary min-h-11 py-2.5" %>
+        <%= link_to "Cancel", admin_bottle_path(@bottle), class: "btn btn-secondary min-h-11 py-2.5" %>
+      </div>
+    </section>
   <% end %>
-
-  <section class="card p-5 sm:p-6">
-    <p class="text-sm text-mute">
-      <%= @other.name %> becomes an alternate name of <%= @bottle.name %>, and its old address will redirect to the kept bottle.
-    </p>
-    <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-hairline pt-5">
-      <%= render "admin/shared/confirm_button", label: "Merge and delete #{@other.name}",
-                 url: merge_admin_bottle_path(@bottle), method: :post, variant: :button,
-                 params: { other: @other.slug },
-                 confirm: "Merge #{@other.name} into #{@bottle.name} and delete it? This cannot be undone." %>
-      <%= link_to "Keep the other bottle instead", merge_admin_bottle_path(@other, other: @bottle.slug), class: "btn btn-secondary min-h-11 py-2.5" %>
-      <%= link_to "Cancel", admin_bottle_path(@bottle), class: "btn btn-secondary min-h-11 py-2.5" %>
-    </div>
-  </section>
 </div>

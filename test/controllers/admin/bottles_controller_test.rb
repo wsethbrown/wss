@@ -224,6 +224,24 @@ class Admin::BottlesControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", merge_admin_bottle_path(dupe, other: keep.slug), text: "Keep the other bottle instead"
   end
 
+  test "an overlapping review blocks a previously confirmed merge and removes the submit action" do
+    keep, dupe = duplicate_pair
+    Review.create!(user: users(:jane), bottle: dupe, rating: 4.0)
+    get merge_admin_bottle_path(keep, other: dupe.slug)
+    assert_select "form[action=?]", merge_admin_bottle_path(keep)
+    Review.create!(user: users(:jane), bottle: keep, rating: 3.0)
+    assert_no_difference [ "Bottle.count", "Review.count" ] do
+      post merge_admin_bottle_path(keep), params: { other: dupe.slug }
+    end
+    assert_redirected_to admin_bottle_path(keep)
+    assert_match(/both reviews/i, flash[:alert])
+    get merge_admin_bottle_path(keep, other: dupe.slug)
+    assert_select "[role=alert]", text: /1 pair of reviews/
+    assert_select "form[action=?]", merge_admin_bottle_path(keep), count: 0
+    assert_select "a[href=?]", admin_bottle_path(dupe, anchor: "reviews")
+    assert_select "a[href=?]", admin_bottle_path(keep, anchor: "reviews")
+  end
+
   test "a full admin merges a duplicate into the bottle kept" do
     keep, dupe = duplicate_pair
     review = Review.create!(user: users(:jane), bottle: dupe, rating: 4.0)
