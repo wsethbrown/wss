@@ -184,8 +184,8 @@ text(s, 0.85, 3.05, 7.0, 2.7, [
     [('Without enzymes there is no sugar, and without sugar nothing ferments.', {'bold': True})],
 ], size=17.5, ls=1.25, space_after=11)
 picture(s, A / 'rings.jpg', 8.38, 3.05, 4.1, 2.75, radius_in=0.22)
-strip(s, 0.85, 5.95, 7.0, 0.7, [[('A question for glass 1. ', {'bold': True}),
-                                 ('Where else could the enzymes come from?', {})]],
+strip(s, 0.85, 5.95, 7.0, 0.7, [[('Enzymes ', {'bold': True}),
+                                 ('turn starch into sugars during mashing.', {})]],
       size=15)
 footer(s, 7)
 

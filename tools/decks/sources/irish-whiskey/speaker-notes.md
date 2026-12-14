@@ -54,9 +54,9 @@ The Dublin distillers did not want it. They thought the spirit it made was hardl
 
 ## [SLIDE 6] 1909: A Royal Commission declines to limit whisky to the pot still
 
-The four Dublin firms were so offended by what came off Coffey’s still that they wrote a book about it. Here’s their verdict on the spirit. “Pure alcohol and water, or nearly so, without distinctive flavour or quality.”
+In 1878 four Dublin firms published a book about whisky from a Coffey still. Here’s their verdict on the spirit. “Pure alcohol and water, or nearly so, without distinctive flavour or quality.”
 
-A Royal Commission eventually decided that whisky could come from either kind of still. Remember one of the names on that book, John Power and Son. We’ll be pouring their whiskey in a minute.
+A Royal Commission eventually decided that whisky could come from either kind of still.
 
 ## [SLIDE 7] From 1922, two jurisdictions
 
@@ -100,15 +100,13 @@ Irish Distillers decided to leave Dublin. Bow Street stopped distilling in 1971 
 
 Once the grain stills at Coleraine stopped in 1978, that left Midleton and Bushmills. Think of all those names we started with. By 1980 you could buy Powers, Paddy and Redbreast, and every drop of new whiskey for all three came from the same place.
 
-Midleton had room for both kinds of still. Which brings us back to that book.
+Midleton had room for both kinds of still.
 
 ## [SLIDE 13] Pour 3 of 4: Powers Gold Label
 
-_Pour glass 3 now._
+_Pour Powers Gold Label._
 
-Remember what John Power and Son thought of whiskey from a column still? There’s some in your glass. Midleton blends it with pot still whiskey to make Powers Gold Label.
-
-Try it alongside the Redbreast you saved. Can you pick out anything the two share?
+Midleton blends pot still whiskey with grain whiskey from a column still to make Powers Gold Label. Try it beside the Redbreast you saved. How do the two feel on your tongue?
 
 ## [SLIDE 14] The revival starts at Cooley in 1987
 

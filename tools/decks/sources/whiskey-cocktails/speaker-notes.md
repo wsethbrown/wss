@@ -24,13 +24,11 @@ Each recipe below makes one full drink. Split each one between two or three peop
 
 ## [SLIDE 1] Whiskey Cocktails
 
-If you’d ordered a whiskey cocktail in 1806, what would you have expected to find in the glass?
+In 1806 a New York newspaper ran a list of drinks a candidate supposedly bought during an election. One reader wrote in to find out what a “cock-tail” was.
 
-We’ll make one from the first printed definition we have, then try an Old Fashioned, a Manhattan and a Sazerac. Keep a little of the first drink to compare with the second.
+We’ll make the drink the editor described, then an Old Fashioned, a Manhattan and a Sazerac.
 
 ## [SLIDE 2] The first printed definition, 1806
-
-We owe this definition to a curious newspaper reader. A newspaper in Hudson, New York, printed a list of the drinks a losing candidate had supposedly paid for during an election. A reader wanted to know what on earth a “cock-tail” was.
 
 The editor gave him the four ingredients on the screen. Then he explained why it was such a useful election drink. It “renders the heart stout and bold, at the same time that it fuddles the head.”
 
@@ -96,7 +94,7 @@ Another bartender later credited a man named Black who ran a bar on Broadway. We
 
 _Stir 2 oz Wild Turkey 101 Rye, 1 oz sweet vermouth and 2 dashes of Angostura with plenty of ice for about 30 seconds. Strain into a chilled coupe. Add a cocktail cherry or lemon twist if you like._
 
-There’s twice as much rye as vermouth in this one. Which comes through first? Would you go back to equal parts?
+There’s twice as much rye as vermouth in this one. Which comes through first?
 
 ## [SLIDE 12] Peychaud's bitters and the Sazerac House
 

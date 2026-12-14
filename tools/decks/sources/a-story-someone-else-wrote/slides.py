@@ -48,17 +48,17 @@ text(s, 0.8, 6.55, 11.733, 0.35, 'The Whiskey Share Society  ·  A blind tasting
 
 # ---------------------------------------------------------------- 2 the premise
 s = new_slide()
-label_line(s, 0.85, 0.85, 6.5, 'The premise')
-heading(s, 1.3, 'How much would you pay?', size=36, w=6.9, h=1.3)
+label_line(s, 0.85, 0.85, 6.5, 'Blind tasting')
+heading(s, 1.3, 'Six glasses, A through F', size=36, w=6.9, h=1.3)
 text(s, 0.85, 2.85, 6.4, 3.6, [
-    'A price reflects age, proof and barrel selection. It also reflects scarcity and marketing.',
-    'Every pour is scored blind. Names and prices come at the end.',
+    'Give each whiskey a score. Write down a flavor or two so you can remember it later.',
+    'Once everyone has scored all six, we’ll compare our notes.',
 ], size=18, ls=1.25, space_after=12)
 rrect(s, 7.95, 0.85, 4.53, 5.65, r=0.36, fill=WHITE, line=HAIR)
 rect(s, 8.4, 1.55, 0.9, 0.045, fill=MARK_DEEP)
-text(s, 8.4, 1.85, 3.7, 2.9, 'Which glass would you buy?', size=32, italic=True,
+text(s, 8.4, 1.85, 3.7, 2.9, 'Keep the labels hidden', size=32, italic=True,
      color=INK, ls=1.15)
-text(s, 8.4, 4.55, 3.7, 1.2, 'Age, proof, scarcity, marketing.', size=18, font=SANS, color=MUTE, ls=1.2)
+text(s, 8.4, 4.55, 3.7, 1.2, 'Names and prices come after the scores.', size=18, font=SANS, color=MUTE, ls=1.2)
 footer(s, 2)
 
 # ---------------------------------------------------------------- 3 tips on tasting

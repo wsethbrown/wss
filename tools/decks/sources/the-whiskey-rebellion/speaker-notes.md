@@ -28,21 +28,17 @@ How did a dispute over a few cents per gallon get that far? We’ll start with w
 
 ## [SLIDE 2] In 1790 the federal government took on the war debts.
 
-Imagine the war is over and the bills are still coming in. Hamilton has persuaded Congress to take on the states’ war debts along with its own. Now he has to find the money for the interest, every year.
-
-Most of the federal government’s money came in at the ports. Hamilton figured he’d pushed import taxes about as far as they’d go. In 1791 he got Congress to tax something people were making at home.
+After the Revolution, Hamilton persuaded Congress to take on the states’ war debts along with its own. The government needed money for the interest every year. Most of the federal government’s money came in at the ports. Hamilton figured he’d pushed import taxes about as far as they’d go. In 1791 he got Congress to tax something people were making at home.
 
 ## [SLIDE 3] Eastern distillers and western farmers
 
-Say you’ve got a hundred-gallon still out on your farm. You can pay by the gallon of whiskey you actually make, or you can pay a flat sixty dollars for the year, even if you only run it for a few weeks after harvest.
-
-Either way, the collector wants coins. If you’re selling whiskey for cash in Philadelphia, fine. What do you do if your neighbours pay you in rye?
+A farmer with a hundred-gallon still could pay by the gallon of whiskey he made or pay sixty dollars a year. Some farmers ran their stills for just a few weeks after harvest.
 
 ## [SLIDE 4] West of the Alleghenies, whiskey was how grain got to market.
 
-You’ve got one packhorse and a mountain between you and the buyer. What do you load up? A few bushels of rye, or the whiskey you could make from several times that much grain?
+A packhorse could carry more rye across the mountains if the farmer turned it into whiskey first. Back home, he could pay a farmhand in whiskey. The tax collector wanted coins.
 
-The obvious way around the mountains was by river. But Spain controlled the lower Mississippi and kept it closed to American trade. Out in western Pennsylvania, whiskey came in handy even if it never left the county. You could pay a farmhand with it, or settle up at the store.
+Spain controlled the lower Mississippi and kept it closed to American trade. That left the trip over the mountains.
 
 ## [SLIDE 5] Pour 1 of 4: Old Overholt Straight Rye
 
@@ -62,9 +58,7 @@ Soon even the farmers who paid up were taking a risk. Notices signed “Tom the 
 
 ## [SLIDE 7] July 1794: summonses to a court in Philadelphia
 
-Now a federal marshal and a wealthy local tax official arrive at your farm with a court order. You have to appear in Philadelphia, three hundred miles away, just as the harvest is coming in.
-
-Congress had already changed the law so these cases could be heard locally. The orders had been written a few days too early. They still said Philadelphia.
+The orders told farmers to appear in Philadelphia, three hundred miles away, just as the harvest was coming in. Congress had already changed the law so these cases could be heard locally. The orders had been written a few days too early. They still said Philadelphia.
 
 On July 15, someone fired at the two men as they made their rounds.
 
@@ -120,11 +114,9 @@ Jefferson became president in 1801. In April 1802 he signed a law that ended the
 
 ## [SLIDE 14] Pour 3 of 4: Wigle Pennsylvania Straight Rye
 
-_Pour glass 3. If you have Wigle, uncover the label and pass the bottle around._
+_Pour glass 3. If you have Wigle, uncover the label. If you substituted another Pennsylvania rye, introduce it here._
 
-Recognize that name? Philip Wigle came close to being hanged for his part in the rebellion. Washington pardoned him. Today you can walk into a distillery named after him in Pittsburgh’s Strip District. That’s the neighborhood in the picture.
-
-_If you substituted another Pennsylvania rye, introduce your bottle instead. Point out the name on the slide and ask who remembers what happened to Wigle._
+Washington pardoned Philip Wigle in 1795. There’s a distillery named after him in Pittsburgh today. That’s Pittsburgh’s Strip District in the picture.
 
 Our first two ryes had old East Coast names, but the whiskey came from Kentucky. This one was distilled in Pennsylvania. Try it beside the Overholt. What would you say they have in common?
 

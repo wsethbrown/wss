@@ -132,9 +132,7 @@ That’s where the 95 percent rye recipe came from. The other five percent is ma
 
 ## [SLIDE 15] Rye brands built on Indiana whiskey
 
-If you wanted to start a rye brand in the mid-2000s, Lawrenceburg had something you didn’t. Barrels of whiskey that were already old enough to sell.
-
-Templeton bought some and marketed it with a story about Iowa bootleggers. Customers sued in 2014. As part of a settlement, Templeton added “Distilled in Indiana” to the label. They’ve since opened a distillery in Iowa.
+Templeton bought whiskey from Lawrenceburg and marketed it with a story about Iowa bootleggers. Customers sued in 2014. As part of a settlement, Templeton added “Distilled in Indiana” to the label. They’ve since opened a distillery in Iowa.
 
 _Hand the Bulleit to someone at the table. Ask them to find the distilling state._
 
@@ -148,12 +146,10 @@ Which glass smells more like the rye you expected when you came in?
 
 ## [SLIDE 17] Reading a rye label
 
-Beam sells a whiskey called A. Overholt Monongahela Mash. After the two bottles we started with, where would you guess they make it?
-
-_Give people a moment._
-
-Kentucky. A regional name can tell you where a recipe came from. For the location of the still, look for “distilled in.”
+Beam makes A. Overholt Monongahela Mash in Kentucky, too. A regional name can tell you where a recipe came from. For the location of the still, look for “distilled in.”
 
 ## [SLIDE 18] Sláinte
 
-Which rye would you take home? Sláinte.
+_Raise your glass._
+
+Sláinte.

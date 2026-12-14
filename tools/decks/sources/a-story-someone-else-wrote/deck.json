@@ -5,7 +5,7 @@
   "category": "Blind Tasting",
   "difficulty": "Beginner",
   "duration": "60 min",
-  "description": "Pick your favorite whiskey with the labels hidden. Once you know the prices, would you still take home the same bottle?",
+  "description": "Six whiskeys served blind. Compare the scores with the prices once everyone has tasted all six.",
   "tags": "blind tasting, bourbon, rye, value, price, bottled in bond, barrel proof, buffalo trace",
   "pours": [
     {
@@ -64,7 +64,7 @@
     },
     {
       "title": "Add the prices",
-      "text": "Vote for a favorite, then ask who would buy it. Compare the votes with the scores."
+      "text": "Compare your favorite with the bottle you’d buy at its shelf price."
     }
   ],
   "sections": []

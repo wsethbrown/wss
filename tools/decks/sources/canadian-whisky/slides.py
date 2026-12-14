@@ -326,7 +326,7 @@ pour_slide(16, 'Pour 4 of 4', ['Forty Creek', 'Copper Pot Reserve'],
            two_line_name=True, widths=(3.35, 2.6, 0.85),
            photo='forty-creek-barrels.jpg',
            credit='Barrels at Forty Creek. Gogerr, CC BY-SA 4.0.',
-           question='Which of the four would you recognize in a blind tasting?')
+           question='Forty Creek blends after aging. Canadian Club blends before.')
 
 # ---------------------------------------------------------------- 17 reading the label
 s = new_slide()

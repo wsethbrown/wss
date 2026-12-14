@@ -14,7 +14,7 @@ Single malt from India and Taiwan. Four pours, 17 slides, about 45 minutes.
 
 Amrut Fusion, Paul John Brilliance, Kavalan Classic, Glenfiddich 12.
 
-Amrut Fusion is 50% alcohol and the rest are 40 to 46%, so put water and a dropper on the table. Keep the Glenfiddich covered until pour four if you can. It is there for comparison, and that works better if people have not been looking at the 12 on its label all night.
+Amrut Fusion is 50% alcohol and the rest are 40 to 46%, so put water and a dropper on the table. Save the Glenfiddich for the last comparison.
 
 ---
 
@@ -22,11 +22,7 @@ Amrut Fusion is 50% alcohol and the rest are 40 to 46%, so put water and a dropp
 
 ## [SLIDE 1] Hot Climate Whisky
 
-_Keep the fourth bottle covered._
-
-If you left a cask in Scotland for twelve years, how long would you give that same cask in Goa?
-
-We’ve got Amrut from Bangalore, Paul John from Goa and Kavalan from Taiwan. None gives an age on the label. Let’s see if we can put them in order before we find out what’s under that cover.
+We’ve got Amrut from Bangalore, Paul John from Goa and Kavalan from Taiwan. All three mature in warm warehouses. None of the labels gives an age. We’ll finish with a twelve-year-old Scotch.
 
 ## [SLIDE 2] Amrut was founded in Bangalore in 1948.
 
@@ -70,9 +66,7 @@ Heat also makes the whisky take flavor from the wood faster. Amrut's master blen
 
 _Point to the bottom row._
 
-Say you’ve promised a customer a hundred bottles of twelve-year-old whisky. In Scotland you’d still have about three quarters of your cask left to bottle. At a steady ten percent loss each year, you’d be down to just over a quarter.
-
-You’d have to start with nearly three times as much whisky to fill that order. And you’d better like what twelve years of oak does to it.
+After twelve years at a steady two percent loss a year, you’d have about three quarters of the whisky left. At ten percent a year, you’d have just over a quarter.
 
 ## [SLIDE 9] Paul John: malt from Goa, first sold in 2012
 
@@ -84,9 +78,7 @@ _Pour glass 2 now._
 
 Paul John Brilliance spends its time in old bourbon barrels. All the barley is Indian and none of it is peated.
 
-_Pass the bottles around._
-
-Neither label gives us an age. If you had to put these two in order, which would you put first? What tipped you off?
+Try the Paul John next to the Amrut. See how dry your mouth feels after each sip.
 
 ## [SLIDE 11] Kavalan: private distilling in Taiwan from 2002
 
@@ -104,25 +96,21 @@ To give it a fair shot, the organisers kept the whole field young. Four judges s
 
 _Pour glass 3 now._
 
-This is Kavalan Classic. The strength varies by market, so check our bottle. Where would you slot this one in the order you picked a few minutes ago?
+This is Kavalan Classic. The strength varies by market, so check our bottle. Taste it beside the Paul John.
 
 ## [SLIDE 14] Why these labels carry no age
 
-Imagine putting “four years old” in big type on the front of this bottle. Would you pay the same price for it?
-
-Kavalan’s Ian Chang has compared a year in Taiwan to four or five years in a cooler climate. There’s no reliable conversion, and leaving the age off the bottle also makes it easier to sell young whisky. We’ve got one glass left to see what a number does to our expectations.
+Kavalan’s Ian Chang has compared a year in Taiwan to four or five in a cooler climate. There’s no reliable way to convert one into the other.
 
 ## [SLIDE 15] Pour 4 of 4: Glenfiddich 12 Year Old
 
-_Uncover the last bottle and pour glass 4._
+_Pour the Glenfiddich 12._
 
-It’s Glenfiddich 12. Even the youngest whisky in here spent twelve years in Scotland. Try it alongside the Kavalan first, then go back to your oldest pick from the first three. Would you have picked the Glenfiddich as the twelve-year-old blind?
+We know the Glenfiddich spent at least twelve years in a cask. These three labels don’t give us an age. Try the Glenfiddich alongside the Kavalan and compare how much oak you taste in each.
 
 ## [SLIDE 16] Reading a world whisky label
 
-We know a minimum age for exactly one of these bottles. For the other three we’ve got our guesses.
-
-_Ask which glass people would go back for. Give someone who picked a younger-tasting whisky a chance to say why._
+The age on a bottle tells us how long the youngest whisky spent in wood. Temperature affects how quickly the whisky picks up flavor from the cask.
 
 ## [SLIDE 17] Sláinte
 

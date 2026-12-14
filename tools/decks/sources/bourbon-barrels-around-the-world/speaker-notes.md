@@ -24,15 +24,11 @@ Put water on the table. The Laphroaig is very smoky. Pour it into fresh glasses,
 
 _Hold up the Maker’s Mark and the Laphroaig._
 
-Suppose you’ve just emptied a warehouse full of bourbon barrels. Who’s going to buy all that used wood?
-
-One answer is a distillery on a Scottish island that makes this very smoky whisky. By the last glass we’ll meet a buyer who orders the barrel before there’s even any bourbon in it.
+A lot of the barrels that leave Maker’s Mark in Kentucky go to Laphroaig on Islay.
 
 ## [SLIDE 2] The barrel starts as an American white oak
 
-Imagine trying to build a watertight barrel out of a tree. The trick starts with the pores in the wood. In white oak, little plugs called tyloses close them up as the tree grows. In red oak they stay open, and the barrel leaks.
-
-There’s another advantage. Heat a white oak board and you can bend it into the curve of a barrel.
+A barrel made of red oak would leak. In white oak, little plugs called tyloses seal the pores as the tree grows. Heat a white oak board and you can bend it into the curve of a barrel.
 
 ## [SLIDE 3] A cooper builds it with no glue or nails
 
@@ -60,11 +56,7 @@ There’s a story that the timber trade pushed for the word “new” to protect
 
 _Pour Maker’s Mark._
 
-Look at the color of this bourbon. It went into the barrel clear.
-
-Take a sip and pick out one smell you’d recognize again. Even a little of it. We’re going to look for it in a pretty unlikely place.
-
-Maker’s Mark and Laphroaig have the same owner. Many of the barrels that leave this Kentucky distillery end up on the island of Islay.
+Look at the color of this bourbon. It went into the barrel clear. Save a little for the Laphroaig.
 
 ## [SLIDE 7] Years in a Kentucky rickhouse
 
@@ -98,7 +90,7 @@ _Pour Laphroaig 10._
 
 Before you taste it, smell the Laphroaig beside the Maker’s. Can you find anything in common?
 
-The smoke comes from drying barley over peat. Try a small sip, let the smoke fade and see whether that smell you picked out in the Maker’s comes back.
+The smoke comes from drying barley over peat. Try a small sip, let the smoke fade and see whether you can pick out any of the same aromas in the Maker’s.
 
 We know where Laphroaig gets many of its barrels. We can’t trace this particular glass to a particular batch of bourbon.
 
@@ -120,7 +112,7 @@ How easy is it to pick out the oak now that we’ve left the peat smoke behind?
 
 ## [SLIDE 14] Glenmorangie buys the tree and lends the barrel
 
-Remember our buyer who put the order in before the bourbon went into the barrel? Glenmorangie says it selects oak in Missouri and has barrels made to order. An American distiller gets to use them first. A few years later the empty barrels head to Scotland.
+Glenmorangie says it selects oak in Missouri and has barrels made to order. An American distiller gets to use them first. A few years later the empty barrels head to Scotland.
 
 For that stretch of time, the American distiller gets new oak and Glenmorangie gets someone else to season it. The company doesn’t say what share of its whisky goes into those particular casks.
 
@@ -142,6 +134,6 @@ See if either bottle tells you how many times the casks were filled. That’s a 
 
 ## [SLIDE 17] Sláinte
 
-_Ask the group which two glasses they’d have guessed shared a barrel supplier before tonight._
+_Raise your glass._
 
 Sláinte.

@@ -1,7 +1,7 @@
 {
   "bourbon-basics": {
     "title": "Bourbon Basics",
-    "intro": "Pass around four bottles. What does “bonded” promise you? Does “small batch” promise anything at all?",
+    "intro": "Four bourbons, from Maker’s Mark to Wild Turkey Rare Breed. In the middle, Old Grand-Dad Bonded and Knob Creek 9 Year have the same proof and very different labels.",
     "steps": [
       {
         "title": "Start with the first sip",
@@ -13,7 +13,7 @@
       },
       {
         "title": "Try a few drops of water",
-        "text": "Finish with Rare Breed. Taste it again with water and decide which words you’ll look for next time."
+        "text": "Finish with Rare Breed. Compare it neat and with a few drops of water."
       }
     ]
   },
@@ -37,7 +37,7 @@
   },
   "whisky-from-japan": {
     "title": "Whisky From Japan",
-    "intro": "“Whisky from Japan” or “Japanese whisky”? Taste the first glass before you see the bottle. Then decide how you’d label it.",
+    "intro": "Three whiskies from Hikari Distillery in Fukuoka. The label on each one reads “whisky from Japan.”",
     "steps": [
       {
         "title": "Taste first",
@@ -55,7 +55,7 @@
   },
   "a-story-someone-else-wrote": {
     "title": "A Story Someone Else Wrote",
-    "intro": "Pick your favorite whiskey with the labels hidden. Once you know the prices, would you still take home the same bottle?",
+    "intro": "Six whiskeys served blind. Compare the scores with the prices once everyone has tasted all six.",
     "steps": [
       {
         "title": "Score first",
@@ -67,13 +67,13 @@
       },
       {
         "title": "Add the prices",
-        "text": "Vote for a favorite, then ask who would buy it. Compare the votes with the scores."
+        "text": "Compare your favorite with the bottle you’d buy at its shelf price."
       }
     ]
   },
   "mint-julep": {
     "title": "Mint Julep",
-    "intro": "Ask your friends what goes in a mint julep. If they say bourbon, hand them Glass A.",
+    "intro": "Two mint juleps, about eighty years apart. Try the Virginia recipe and the Kentucky version side by side.",
     "steps": [
       {
         "title": "First pour",

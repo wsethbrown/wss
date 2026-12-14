@@ -48,17 +48,13 @@ Only slides 16 and 17 name the spirits, as recipes. If you change a measure, cha
 
 ## Part Two: the script
 
-_SET UP: crushed ice in a cooler, the Virginia julep's spirits batched, mint and glasses ready. One empty julep cup to hold up at slide 1._
+_SET UP: crushed ice in a cooler, the Virginia julep's spirits batched, mint and glasses ready._
 
 ## [SLIDE 1] Mint Julep
 
-_Hold up an empty julep cup._
+_Keep both bottles out of sight._
 
-If I handed you this cup and asked you to make me a mint julep, which bottle would you reach for?
-
-_Wait for a few answers. Keep the bottles out of sight._
-
-Remember what you picked. I’ve got two juleps for you, and I want to see if you can tell me what’s in the first one.
+Try the one marked A first. I’ll bring the bottles out once you’ve had both.
 
 ## [SLIDE 2] What’s in Glass A?
 
@@ -158,7 +154,7 @@ Roosevelt won the suit and asked for the smallest damages the law allowed. Six c
 
 _Serve the Kentucky julep. Leave the first glass within reach._
 
-Try B. What do you think I changed?
+Try B alongside A.
 
 There’s a reason a bartender in Kentucky could afford to put a local whiskey in a julep. Corn whiskey was plentiful, and Kentucky distillers had spent years resisting the federal whiskey tax. Even the grand juries refused to indict them.
 
@@ -192,8 +188,6 @@ _Leave the measurements on screen for anyone who wants a photo._
 
 ## [SLIDE 18] Sláinte
 
-When you get home, which bottle are you reaching for now?
-
-_Compare the answers with the guesses people made when you held up the empty cup._
+_Leave the recipes up for anyone who wants a copy._
 
 Sláinte.

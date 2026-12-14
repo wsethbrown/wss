@@ -6,7 +6,7 @@ The Whiskey Share Society
 
 ## Part One: before the night
 
-Put the bottles in order from lowest to highest proof. Read the labels before guests arrive, especially the age on the third bottle. On slide 2, pass the first bottle around so everyone can find the word “bourbon.”
+Put the bottles in order from lowest to highest proof. Read the labels before guests arrive, especially the age on the third bottle. Pour the Maker’s Mark on slide 2.
 
 ### Pouring order
 
@@ -76,21 +76,15 @@ _SET UP: four empty glasses in front of everyone, marked 1 to 4. Water on the ta
 
 ## [SLIDE 1] Bourbon Basics
 
-_Set the four bottles where everyone can read the labels._
-
-Find the one that says “bonded.” What do you think that promises you?
-
-_Take a couple of guesses._
-
-We’ll come back to it with the second glass. First, pass the Maker’s Mark. Can someone read the whole line that ends with “Whisky”?
+We’ll start with Maker’s Mark. Save a little so you can try it next to the Old Grand-Dad.
 
 ## [SLIDE 2] Glass 1: Maker's Mark
 
 _Pour half an ounce of Maker’s Mark for each person._
 
-There are four words on that line. “Kentucky Straight Bourbon Whisky.” We’ll work our way through them, but first, give it a smell.
+The label says “Kentucky Straight Bourbon Whisky.” Maker’s spells whisky without the e.
 
-_Leave time for a few answers. Ask everyone to save a little for the next glass._
+Give it a smell before you taste it.
 
 ## [SLIDE 3] How to taste it
 
@@ -131,15 +125,11 @@ People talk about wheat tasting sweet and rye tasting peppery. Let’s see how w
 
 ## [SLIDE 7] Glass 2: Old Grand-Dad Bonded
 
-_Pour the Old Grand-Dad Bonded. Give people a moment to smell both glasses._
+_Pour the Old Grand-Dad Bonded._
 
-Try the Maker’s first, then the Old Grand-Dad. What changed?
+Try the Maker’s first, then the Old Grand-Dad. We’ve switched from wheat to rye and gone up ten proof points. That makes it hard to say how much of the difference comes from the grain.
 
-_Listen for a difference in heat or spice._
-
-There’s a catch. We switched from wheat to rye, but we also went from 90 to 100 proof. It’s hard to tell which one you’re picking up.
-
-That word “bonded” we started with explains why this one is exactly 100.
+Old Grand-Dad is 100 proof. With “Bonded” on the label, it has to be.
 
 ## [SLIDE 8] Before the rules
 
@@ -187,8 +177,6 @@ We’ve got two Jim Beam bourbons at 100 proof. Try them side by side. Which one
 
 The 9 on the Knob Creek tells us the youngest whiskey in it is nine years old. We only know a minimum for the Old Grand-Dad. It could be quite a bit older than four.
 
-Knob Creek took that number off the label in 2016. Four years later they put it back.
-
 ## [SLIDE 12] What the barrel does
 
 Whiskey comes off the still clear. Bourbon cannot have color added, so all of the color in these four glasses came from the wood.
@@ -204,11 +192,9 @@ The proof changes in the barrel too. On the hot upper floors of a Kentucky wareh
 
 ## [SLIDE 13] Words with rules, and words without
 
-Run a finger over the glass on the Knob Creek bottle. Can you feel the words “Small Batch”?
+Knob Creek tells us the age right on the front. It also says “Small Batch.” There’s no barrel count on the label.
 
-The 9 tells us the age of the youngest whiskey. “Small Batch” leaves us guessing how many barrels they used. There’s no federal number for that.
-
-Now look at the Rare Breed. “Barrel Proof” sounds like another sales pitch, but there’s a rule for that one.
+Rare Breed says “Barrel Proof.” There’s a rule for that one.
 
 ## [SLIDE 14] Glass 4: Wild Turkey Rare Breed
 
@@ -229,14 +215,12 @@ _Ask: "What changed when you added the water?"_
 
 ## [SLIDE 15] What the four labels say
 
-_Pass the bottles around again._
+_Hold up the Knob Creek._
 
-Suppose I pull that 9 off the Knob Creek label. What can you still tell me about the bourbon inside?
-
-_Give people a moment to find “straight.” If the group wants a hint, point to the first bottle and read the same word on the Maker’s._
+For four years, Knob Creek actually took the 9 off this bottle. It came back in 2020.
 
 ## [SLIDE 16] Sláinte
 
-_Let someone pick the bottle they’d buy. Ask which words on the label, if any, helped them decide._
+_Raise your glass._
 
 Sláinte.

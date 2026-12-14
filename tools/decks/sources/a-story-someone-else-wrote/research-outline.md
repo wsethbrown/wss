@@ -2,7 +2,7 @@
 
 Research outline: running a blind tasting
 
-Keep the price list folded up until everyone has scored the last sample. Even if the most expensive whiskey wins, ask who would pay for a bottle. Those two votes can be surprisingly different.
+Keep the price list folded up until everyone has scored the last sample. Show the prices alongside the group scores.
 
 ## Choose a lineup
 
@@ -60,7 +60,7 @@ Checked November 2026. "Shelf" prices are North Carolina's state retail prices f
 
 ### Evidence
 
-- **A. Buffalo Trace.** Buffalo Trace Distillery, Frankfort, Kentucky. 90 proof, no age statement, the distillery's low-rye Mash Bill #1 (the distillery does not publish the recipe; writers estimate under 10% rye). NC shelf $32.95. The distillery calls itself "the world's most award-winning distillery"; it has been named Distillery of the Year in competition several times, but award counts quoted vary from 500 to over 1,000.
+- **A. Buffalo Trace.** Buffalo Trace Distillery, Frankfort, Kentucky. 90 proof, no age statement, the distillery's low-rye Mash Bill #1 (the distillery does not publish the recipe; writers estimate under 10% rye). NC shelf $32.95.
 - **B. Blanton's Original Single Barrel.** Buffalo Trace Distillery, Mash Bill #2 (higher rye), 93 proof. Introduced in 1984 by Elmer T. Lee as the first modern bourbon marketed as single barrel; barrels come from Warehouse H, the distillery's metal-clad rickhouse. Eight stoppers, each a horse and jockey in a different pose, with letters spelling B-L-A-N-T-O-N-S. Launched at about $24 (VinePair). NC shelf $82.95; well over $100 is common in practice.
 - **C. Evan Williams Bottled-in-Bond (white label).** Heaven Hill, 100 proof, at least four years old by law. NC shelf $21.95; Total Wine lists about $18. Heaven Hill is based in Bardstown, where it ages and bottles, but since 1999 it has distilled at the Bernheim distillery in Louisville; the label's DSP-KY-1 is the distilling plant.
 - **D. Four Roses Small Batch Select.** Four Roses Distillery, Lawrenceburg, Kentucky. 104 proof, non-chill-filtered, six of the distillery's ten recipes (OBSV, OBSK, OBSF, OESV, OESK, OESF), aged six to seven years. The ten recipes are two mash bills (B, about 60% corn, 35% rye; E, about 75% corn, 20% rye) crossed with five yeast strains (V, K, O, Q, F). NC shelf $54.95.
@@ -84,7 +84,7 @@ Checked November 2026. "Shelf" prices are North Carolina's state retail prices f
 
 ## The close
 
-Ask for two shows of hands. Which bottle would you like another taste of? Which would you buy at the price on the board? Ask someone who switched to explain why.
+On the scorecard, circle your favorite and mark the one you’d buy with a star.
 
 ## Claims that don't hold up
 

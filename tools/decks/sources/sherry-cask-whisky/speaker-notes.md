@@ -22,9 +22,7 @@ Pour a little more of the Original than the others, because the script compares 
 
 ## [SLIDE 1] Sherry Cask Whisky
 
-Imagine you’re a British wine merchant. You’ve just bottled 500 litres of sherry. What do you do with the empty cask?
-
-For years you could sell it to a Scotch distiller. In the 1980s the sherry stopped coming in those casks. Scottish distillers still wanted them, though. We’ll taste four examples of what they do with the wood.
+Shipping empty sherry casks back to Spain cost money. British wine merchants could sell them to local distillers instead. In the 1980s the sherry stopped coming in those casks. Scottish distillers still wanted them, though. We’ll taste four examples of what they do with the wood.
 
 ## [SLIDE 2] Scotch is aged in casks that held something else first
 
@@ -80,7 +78,7 @@ Take a sip now and pick out a smell you think you’ll remember.
 
 ## [SLIDE 9] Sherry must be bottled in the Jerez region
 
-Remember the merchant with the empty sherry cask? In the 1980s, sherry producers started having to bottle the wine in the Jerez region. By the time the sherry got to Britain it was already in glass.
+In the 1980s, sherry producers started having to bottle the wine in the Jerez region. By the time the sherry got to Britain it was already in glass.
 
 The merchant had no more casks to sell. And the bodegas back in Spain wanted to keep the old ones they used to age their wine.
 
@@ -154,6 +152,6 @@ And look out for “finished.” That tells you the distiller moved the whisky i
 
 ## [SLIDE 19] Sláinte
 
-_Ask which bottle the group would open again. If both Glenmorangies have fans, let them compare notes._
+_Raise your glass._
 
 Sláinte.

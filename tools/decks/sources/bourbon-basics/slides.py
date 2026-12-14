@@ -257,4 +257,4 @@ for i, (name, words, means) in enumerate(rows):
 footer(s, 15)
 
 # ---------------------------------------------------------------- 16 Sláinte
-slainte_slide('Which label will you read differently next time?')
+slainte_slide('')

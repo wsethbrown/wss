@@ -118,7 +118,7 @@ _Pour Crown Royal Fine Deluxe._
 
 Crown Royal stayed in Canada until 1964. Today Diageo makes it on the shore of Lake Winnipeg in Manitoba.
 
-We’ve got two big Canadian blends on the table now. If you tasted this and Canadian Club blind, what would give the Crown Royal away?
+We’ve got two big Canadian blends on the table now. Try the Crown Royal next to the Canadian Club.
 
 ## [SLIDE 13] Three names for one product in Canadian law
 
@@ -142,18 +142,16 @@ But the distilleries were making flavouring whisky the whole time. Nearly all of
 
 _Pour Forty Creek Copper Pot Reserve. Some bottles say Copper Bold._
 
-John Hall was a winemaker when he took over this distillery in Grimsby on the Niagara Peninsula in 1992. He kept the rye, barley and corn apart through distillation and aging. Only then did he put the blend together.
-
-Of the four glasses, which one do you think you could pick out again without seeing the bottle?
+John Hall was a winemaker when he took over this distillery in Grimsby on the Niagara Peninsula in 1992. He kept the rye, barley and corn apart through distillation and aging. Only then did he put the blend together. Canadian Club mixes its whiskies before they go into the barrel.
 
 ## [SLIDE 17] Reading a Canadian whisky label
 
-_Pass the Lot No. 40 around once more._
+_Show the Lot No. 40 label._
 
-If I’m shopping for a whisky made entirely from rye, what am I looking for on a Canadian label?
-
-“Rye” by itself leaves a lot open. It’s the number on this one that settles it. A hundred percent.
+A Canadian bottle can say “rye” without telling us how much rye went into it. Lot No. 40 gives us the number. It’s 100 percent rye.
 
 ## [SLIDE 18] Sláinte
 
-Which one would you pour for someone who only knows Canadian Club? Sláinte.
+_Raise your glass._
+
+Sláinte.

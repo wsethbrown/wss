@@ -43,15 +43,11 @@ Mark the glasses with letters. Make yourself a key with each bottle’s letter a
 
 _Keep the bottles hidden. Hand out scorecards._
 
-Six whiskeys tonight. Before we start, a show of hands. Who thinks the most expensive one will win?
-
-_Keep a count for the end._
+We’ve got six whiskeys to try. Each glass has a letter, A through F.
 
 ## [SLIDE 2] The premise
 
-Say a friend opens a bottle you’ve spent a year trying to find. Would you give it the same score if I handed it to you in a glass marked B?
-
-That’s how we’ll try these. You’ll see all six labels once the scores are in. Prices come last.
+Give each whiskey a score before we compare notes. Once everyone’s finished, I’ll bring out the bottles. Prices come last.
 
 ## [SLIDE 3] Tips on tasting
 
@@ -91,9 +87,7 @@ Which came out ahead on your card?
 
 ## [SLIDE 8] Sample E: Barrell Seagrass
 
-Who had E down as a rye?
-
-_Listen for a fruit note before naming the casks._
+_Before showing this slide, give everyone a moment to check their notes for E._
 
 It’s Barrell Seagrass. They finish portions of American and Canadian rye in casks that held rum from Martinique, Madeira and apricot brandy.
 
@@ -123,10 +117,8 @@ Find Evan Williams. That’s the least expensive bottle on the table. How many o
 
 Circle your favorite. Now put a star beside the one you’d spend your own money on.
 
-_If someone chose two different bottles, ask what made the difference._
-
 ## [SLIDE 13] Sláinte
 
-_Tell everyone how many people backed the most expensive bottle at the start. Read out where it actually finished._
+_Read out where the most expensive bottle finished in the group scores._
 
 Sláinte.

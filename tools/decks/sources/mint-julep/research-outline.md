@@ -247,7 +247,7 @@ _Can the room actually taste the history? (This is the point of the whole evenin
 
 ### Further questions
 
-- Run it blind and ask the room which one is "the real mint julep" before revealing. It's the same shape as a label-blind tasting, with two centuries standing in for two price tags.
+- Keep the bottles out of sight until everyone has tried both drinks. Show the recipes side by side.
 - Try a third glass: rum, per the 1787 and 1793 descriptions. That's the oldest recipe on record.
 
 > **TRAPS**

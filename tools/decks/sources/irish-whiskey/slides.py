@@ -253,7 +253,7 @@ pour_slide(13, 'Pour 3 of 4', 'Powers Gold Label',
            ['Irish Distillers,', 'Midleton'], ['Blended', 'Irish whiskey'], '43.2%',
            photo='powers-glass.jpg',
            credit='Powers Gold Label glass. Amber DeGrace, CC BY 2.0.',
-           question='Can you taste a family resemblance to Redbreast?')
+           question='John Power and Son fought against calling column-still spirit whiskey. Today it goes into Powers Gold Label.')
 
 # ---------------------------------------------------------------- 14 the revival
 s = new_slide()

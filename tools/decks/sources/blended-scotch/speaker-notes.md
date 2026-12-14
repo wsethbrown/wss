@@ -86,8 +86,6 @@ The Act also meant a blender could mix cheap grain whisky with expensive malt an
 
 ## [SLIDE 9] The first big blenders were grocers
 
-Read down the names of these four shopkeepers. How many have you seen on a whisky bottle?
-
 John Walker opened his grocery in Kilmarnock in 1820. His son Alexander built up the whisky business. In Aberdeen, the Chivas brothers sold groceries too.
 
 People like to say they learned to blend whisky by blending tea. We do know they had regular customers, credit with the distillers and somewhere to sell the whisky.
@@ -154,11 +152,7 @@ The malt distillers wanted to reserve the word “whisky” for the second glass
 
 ## [SLIDE 17] Reading a Scotch label
 
-The first two labels both say “single.” One distillery apiece. The last two are blends of grain and malt.
-
-If I showed you a bottle that said “blended malt,” which of the first two glasses would you leave out?
-
-_Wait for someone to point to the grain whisky. A blended malt combines single malts from different distilleries._
+The first two labels both say “single.” One distillery apiece. The last two are blends of grain and malt. A blended malt brings together single malts from several distilleries. There’s no grain whisky in it.
 
 ## [SLIDE 18] Sláinte
 

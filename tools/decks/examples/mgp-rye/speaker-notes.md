@@ -76,9 +76,7 @@ Look at the names on the front. You’ve got brands from Kentucky, Tennessee and
 
 _Pour Bulleit 95 Rye._
 
-What do you think the 95 means? Have a look at the proof. It’s 90.
-
-The 95 tells you how much rye went into the recipe. The other five percent is malted barley. A lot of American ryes are just over half rye.
+Bulleit 95 is 90 proof. The 95 is how much of the grain was rye. The other five percent is malted barley. A lot of American ryes are just over half rye.
 
 Save a little. You’ll want this glass when we get to the Dickel.
 
@@ -138,9 +136,7 @@ In December 2011 MGP Ingredients, a Kansas company, bought the distillery for ab
 
 ## [SLIDE 9] The brands that bottled it
 
-Say you want to launch a rye brand next year. Even if you start distilling tomorrow, where are you going to get four-year-old whiskey?
-
-Lawrenceburg had barrels ready to sell. Templeton bought some. So did Bulleit and George Dickel. Each buyer could choose when to bottle it, how strong to make it and what to do with it after aging.
+Bulleit, Dickel and Templeton could sell aged rye right away. Lawrenceburg already had it in barrels. Each buyer could choose when to bottle it, how strong to make it and what to do with it after aging.
 
 ## [SLIDE 10] Glass 1 again: Bulleit 95 Rye
 
@@ -197,7 +193,5 @@ Templeton has its distillery in Iowa. High West blends its own Utah rye with rye
 The owner has changed its name too. On the 2nd of November 2026, MGP Ingredients became Sempreon.
 
 ## [SLIDE 16] Sláinte
-
-_Ask everyone to point to the glass they’d keep. If two people picked different glasses, ask what each of them liked._
 
 To the people making rye in Lawrenceburg. Sláinte.

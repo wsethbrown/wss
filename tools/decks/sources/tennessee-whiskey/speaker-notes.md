@@ -122,9 +122,10 @@ One reader, Fawn Weaver, started looking into Green’s life and tracking down h
 
 ## [SLIDE 16] What is known about Nearest Green
 
-There’s a question I’d love to be able to answer. Was running the spirit through maple charcoal one of the things Green taught Daniel?
+Green taught Jack Daniel how to distill. We don’t know whether he also taught him the charcoal process.
 
-We know he taught him to distil. Nobody left us a record of those lessons. If you want to read more about what Weaver found, her book is called _Love & Whiskey_.
+> **Further reading**
+> Fawn Weaver, _Love & Whiskey_.
 
 ## [SLIDE 17] Pour 4 of 4: Jack Daniel's Bonded
 
@@ -132,17 +133,11 @@ _Pour glass 4 now._
 
 The last pour is from Jack Daniel's, the distillery that now calls Green its first master distiller. This is Jack Daniel's Bonded. "Bottled in bond" means the whiskey was made at one distillery in one season, aged at least four years in a warehouse supervised by the government, and bottled at exactly 100 proof. It is the strongest of the four. Taste it neat, then add a few drops of water. Then compare it with the first pour.
 
-When you're done, go back over all four.
-
-_Ask for a show of hands: "Which one would you buy?"_
-
 ## [SLIDE 18] Reading a Tennessee whiskey label
 
 _Put the two Jack Daniel’s bottles together._
 
 There’s one more phrase on the black label that’s easy to miss. “Sour mash” means they carry some of the spent mash from one batch into the next. That’s common in Kentucky, too.
-
-Now that we’ve tried both bottles from Lynchburg, which would you pour for a friend who only knows Jack and Coke?
 
 ## [SLIDE 19] Sláinte
 

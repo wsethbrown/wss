@@ -150,11 +150,7 @@ Go back to your Cardhu. Do the two have a smell in common?
 
 ## [SLIDE 13] In 2003 Diageo sold Cardhu Pure Malt
 
-Look at the word “single” on the Cardhu bottle. Suppose you went back to the shop next week and the same bottle said “pure” instead. Would you notice?
-
-In the 1990s sales in Spain and Portugal went from 30,000 cases a year to 280,000. The distillery was running short of twelve-year-old whisky. In July 2003 Diageo started selling Cardhu Pure Malt. The bottle looked almost the same, but inside was a mix of malts from several Speyside distilleries.
-
-One of the loudest objections came from the family that bought Elizabeth’s old stills. William Grant & Sons wanted customers to be able to tell the two whiskies apart.
+In 2003 Cardhu ran short of twelve-year-old whisky. Diageo put a blend of Speyside malts in almost the same bottle and changed “single” to “pure.” One of the loudest objections came from the family that bought Elizabeth’s old stills. William Grant & Sons wanted customers to be able to tell the two whiskies apart.
 
 In December Diageo agreed to use a green bottle for Pure Malt. By the following March they’d dropped it altogether.
 

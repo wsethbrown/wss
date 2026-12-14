@@ -22,21 +22,13 @@ Put water and a dropper on the table. All four are 100 proof, so keep the pours 
 
 ## [SLIDE 1] Bottled in Bond
 
-_Give each person a bottle to inspect._
+_Set the four bottles together._
 
-Call out the proof on yours.
-
-_Once you’ve heard all four numbers, put the bottles together._
-
-Four different whiskeys, right down to a rye in the middle of the bourbons, and every one is exactly 100 proof. There’s a reason for that.
+Three bourbons and a rye, all exactly 100 proof. That’s one of the rules for bottling in bond.
 
 ## [SLIDE 2] In the 1870s, whiskey was sold from the barrel
 
-Say I sell you a jug of whiskey in the 1870s. You know the distiller. You trust him. But his barrel has been through a wholesaler’s storeroom and then sat behind my bar for a month.
-
-How would you know if I’d topped it up with water?
-
-_Give the table a chance to suggest a way to check. Keep the bottles handy for the next part._
+A barrel could pass through a wholesaler and a saloon before anyone poured a glass. Either one could water it down.
 
 ## [SLIDE 3] Straight whiskey and rectified whiskey
 
@@ -86,23 +78,19 @@ Grover Cleveland signed the bill on his last full day in office, March 3, 1897. 
 
 ## [SLIDE 9] What a bonded label guarantees
 
-Suppose you’ve got two barrels from the same distiller at the same place. You filled one on June 30 and the other on July 1. Can you put them together in a bonded bottle?
+June 30 and July 1 are a day apart. For bonded whiskey, they’re in different distilling seasons. They can’t go into the same bonded bottle.
 
-_Give people a moment to check the dates on the slide._
-
-No. They’re only a day apart, but they fall in different distilling seasons. That’s how specific “one season” is.
-
-Both barrels also need at least four years in a bonded warehouse. You can add water to bring the whiskey to exactly 100 proof. That’s why everybody called out the same number at the start.
+Both barrels also need at least four years in a bonded warehouse. You can add water to bring the whiskey to exactly 100 proof.
 
 ## [SLIDE 10] Pour 2 of 4: Old Grand-Dad Bonded
 
 _Pour Old Grand-Dad Bonded._
 
-We found “bonded” and “100 proof” pretty quickly. Now for the small print. Can somebody find the letters DSP?
+The small print includes the letters DSP.
 
 That stands for Distilled Spirits Plant. The number next to those letters identifies the plant. Look for the one marked “distilled at.”
 
-Now taste the two bourbons together. If I took the labels off, how would you tell them apart?
+Now taste the two bourbons together.
 
 ## [SLIDE 11] 1906: The Pure Food and Drug Act starts an argument: what is whisky?
 
@@ -142,20 +130,14 @@ In the 2010s, bartenders started reaching for bonded whiskey again. It was affor
 
 _Pour Old Forester 1897._
 
-Remember George Garvin Brown? He argued against the Bottled-in-Bond Act. Now his company sells a bonded bourbon named for the year it passed.
-
-Try this next to the first bourbon. If you didn’t know what either one cost, which would you take home?
+George Garvin Brown argued against the Bottled-in-Bond Act. Now his company sells a bonded bourbon named for the year it passed.
 
 ## [SLIDE 16] Reading an American whiskey label
 
-_Read a few words from the labels, or let someone pick a bottle._
-
-“Small batch” sounds pretty specific. Can anybody tell from those words how many barrels they used?
-
-There’s no set number. With “bonded,” you could tell me the proof before I even turned the bottle around.
+“Small batch” leaves the barrel count up to the distiller. “Bonded” gives us an exact proof, even before we turn the bottle around.
 
 ## [SLIDE 17] Sláinte
 
-_If anyone wants to know the prices, share what you paid. See if anyone’s choice changes._
+_Raise your glass._
 
 Sláinte.

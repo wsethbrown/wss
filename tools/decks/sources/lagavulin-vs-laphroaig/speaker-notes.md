@@ -80,7 +80,7 @@ Years later, the writer Bruce Lockhart described him as “one third genius, one
 
 ## [SLIDE 3] Glass 1: Craigellachie 13
 
-You might wonder why we’re starting a tasting about Islay with a whisky from Speyside. Mackie invested in Craigellachie when it was built. Much of the whisky went into his blends, and we’re trying one of those next.
+Mackie invested in Craigellachie when it was built. Much of the whisky went into his blends, and we’re trying one of those next.
 
 Craigellachie cools the spirit in coils of copper pipe sitting in cold water. They call those worm tubs.
 

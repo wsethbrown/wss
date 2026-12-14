@@ -127,7 +127,7 @@ _What was in the glass before a label had to tell the truth, and how much of the
 
 ## Module 4. 1897: bottled in bond
 
-_What exactly did the 1897 Act put on the bottle, who wanted it, and what does "bonded" promise now?_
+_The 1897 Act, its supporters and the rules for bonded whiskey today_
 
 ### Evidence
 

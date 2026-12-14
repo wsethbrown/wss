@@ -84,15 +84,11 @@ There’s one more requirement. You have to use malted grain. Remember that when
 
 ## [SLIDE 6] The boom
 
-In 2001 a Nikka single cask won a Whisky Magazine award. By 2015, Yamazaki was making headlines too.
-
-Suppose you were running a distillery in 2005. How many casks would you have set aside for a ten-year-old whisky? Whatever you decided that year, that’s all you’d have to sell when the orders poured in ten years later.
+In 2001 a Nikka single cask won a Whisky Magazine award. By 2015, Yamazaki was making headlines too. By the time orders took off in 2015, it was ten years too late to make more ten-year-old whisky.
 
 ## [SLIDE 7] Malting
 
 To malt barley you soak it, let it start to sprout, then dry it. During mashing, enzymes from the malt turn starch into sugars. Yeast can then turn those sugars into alcohol.
-
-Can you think of another way to get those enzymes?
 
 ## [SLIDE 8] Climate
 
@@ -110,13 +106,13 @@ People often describe a sandalwood or incense smell in whisky aged in mizunara. 
 
 ## [SLIDE 10] What’s in the first glass?
 
-_Show the Hakata 10 Year. Ask someone to read the front label._
+_Show the Hakata 10 Year._
 
-Hikari Distillery in Fukuoka made this from barley. Remember the line about malted grain in the 2021 standard? There’s no malted barley in this glass.
+The label says “whisky from Japan.” Hikari Distillery in Fukuoka made this whisky entirely from barley. None of it was malted.
 
-Hikari grows koji on part of the barley. If you’ve had miso or sake, you’ve had something made with koji. It’s a mold that supplies the enzymes that turn starch into sugar.
+Hikari grows koji on some of the barley. It supplies the enzymes you’d usually get from malt. If you’ve had miso or sake, you’ve had something made with koji.
 
-Look back at the title. Now how would you explain the difference between “Japanese whisky” and “whisky from Japan”?
+Try the first glass again.
 
 ## [SLIDE 11] A second taste
 

@@ -52,7 +52,7 @@ What really changed things at Glenmorangie was buying malt from somebody else. B
 
 _Pour glass 1 now._
 
-Here’s Glenmorangie as they make it today. What’s the first thing you smell? Pick a word you’ll remember. We’ll come back to it after the Ardbeg, so keep a little in the glass.
+Here’s Glenmorangie as they make it today. What’s the first thing you smell? We’ll come back to it after the Ardbeg, so keep a little in the glass.
 
 ## [SLIDE 6] Islay kept burning peat
 
@@ -136,8 +136,6 @@ How closely did your three glasses follow the numbers on that chart? A maltster 
 
 ## [SLIDE 18] Sláinte
 
-Remember the word you picked for Glenmorangie? Smell it again now. Would you use the same word?
-
-_Wait for a few answers._
+Smell the Glenmorangie again while you’ve still got the Ardbeg in front of you.
 
 Sláinte.

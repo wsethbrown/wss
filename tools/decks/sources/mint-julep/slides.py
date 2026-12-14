@@ -80,7 +80,7 @@ picture(s, LOGO_CREAM, 0.85, 0.75, 2.2, 2.2 * LOGO_RATIO)
 text(s, 0.85, 2.95, 6.2, 1.0, 'Mint Julep', size=60, font=SANS, bold=True, color=CREAM, ls=0.9)
 rect(s, 0.88, 4.12, 0.9, 0.045, fill=MARK)
 text(s, 0.85, 4.35, 6.45, 1.5,
-     'Two juleps, about eighty years apart. Which would you make at home?',
+     'Two juleps, about eighty years apart.',
      size=20, italic=True, color=CREAM_MUTE, ls=1.2)
 text(s, 0.85, 6.3, 6.2, 0.35, 'Cocktails, Chapter One  ·  The Whiskey Share Society',
      size=11, font=SANS, color=CREAM_MUTE)

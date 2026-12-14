@@ -37,7 +37,7 @@ Prices are rough US shelf prices for 750 ml, checked on 22 November 2026 at onli
 
 - **Glen Moray 12.** About $35 to $40. 80 proof.
 - **Tomintoul 10.** About $50. 80 proof. Built in the 1960s. Its company is still called Tomintoul Glenlivet Distillery.
-- **A Cadenhead's bottle with "-Glenlivet" on the label.** Price varies. Cadenhead's is an independent bottler that still prints the old names. Buy one if you see it.
+- **A Cadenhead’s bottle with “-Glenlivet” on the label** shows how the two names fit together. Price varies.
 
 ### How to order them
 
@@ -104,8 +104,6 @@ Smith sold most of his whisky through an agent in Edinburgh, Andrew Usher. By 18
 Other people were using the word too. In 1862 the American bartender Jerry Thomas wrote that the whisky for a Scotch punch "should be Glenlivet or Islay". He was using Glenlivet as a type of Scotch.
 
 Usher also made a blend called Old Vatted Glenlivet. By the 1880s about 12 percent of it was Smith's whisky and about two-thirds was grain whisky.
-
-_Ask: "Can you think of another name on a label that started as a place and turned into a style?"_
 
 ## [SLIDE 6] 1868: the Smiths warn the trade
 
@@ -196,8 +194,6 @@ It is still in use in a few places. Glen Moray and Tomintoul both have companies
 
 ## [SLIDE 16] Sláinte
 
-If you’d asked for a Glenlivet in 1900, which of these four would you have hoped the barman reached for?
-
-_To finish, raise your glass._
+_Return to the two advertisements on slide 12 for the toast._
 
 To the Smiths and their neighbours. Sláinte.

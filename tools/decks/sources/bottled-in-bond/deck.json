@@ -6,7 +6,7 @@
   "category": "Bourbon",
   "difficulty": "Beginner",
   "duration": "45 min",
-  "description": "Who could you trust to bottle your whiskey in 1897? Test the rules on three bourbons and a rye, all at 100 proof.",
+  "description": "Three bourbons and a rye, all at 100 proof. The 1897 Bottled-in-Bond Act explains what else they have in common.",
   "pours": [
     {
       "name": "Evan Williams Bottled-in-Bond",
@@ -41,8 +41,8 @@
   "price": "16.99",
   "takeaways": [
     {
-      "title": "Test two barrels a day apart",
-      "text": "One was filled on June 30, the other on July 1. Could a distiller put both into the same bonded bottle?"
+      "title": "Two barrels a day apart",
+      "text": "June 30 and July 1 fall in different distilling seasons. Whiskey from those two days can’t go into the same bonded bottle."
     },
     {
       "title": "Try two bonded bourbons",
