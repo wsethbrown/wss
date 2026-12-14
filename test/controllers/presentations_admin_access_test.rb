@@ -34,7 +34,7 @@ class PresentationsAdminAccessTest < ActionDispatch::IntegrationTest
     assert_select "#deck-news-email[value=?]", users(:limited_admin).email, count: 0
     get presentation_path(@deck)
     assert_owner_tools
-    assert_select "#deck-story", text: /Owners only/
+    assert_no_match "Owners only.", response.body
     sign_out :user
     get presentation_path(@deck, preview: "buyer")
     assert_response :not_found
@@ -49,7 +49,7 @@ class PresentationsAdminAccessTest < ActionDispatch::IntegrationTest
     assert_select "#deck-downloads"
     download_hrefs.each { |href| assert_select "a[href=?]", href }
     assert_select "a[href=?]", full_presentation_presentation_downloads_path(@deck), text: /Open the deck/
-    assert_select "a[href='#deck-story']", text: /Read the story/
+    assert_select "#deck-story, a[href='#deck-story']", count: 0
   end
 
   def assert_no_owner_tools

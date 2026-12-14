@@ -18,13 +18,12 @@
             <%= link_to "Present", present_presentation_path(deck), class: "guide-main" %>
           <% end %>
           <a href="#deck-downloads" data-turbo="false">Downloads</a>
-          <a href="#deck-story" data-turbo="false">Read the story</a>
         <% elsif deck.free? %>
           <%= link_to get_label, get_path, class: "guide-main" %>
         <% elsif viewer_can_credit || @deck_viewer&.subscription_active? %>
           <%= link_to viewer_can_credit ? "Use a credit or buy for #{deck.formatted_price}" : "Buy for #{deck.formatted_price}", get_path, class: "guide-main" %>
         <% else %>
-          <%= link_to with_arrow("Start a society"), @buyer_preview ? "#buyer-preview" : membership_path(anchor: "pricing"), class: "guide-main" %>
+          <%= link_to with_arrow("Start a society"), @buyer_preview ? "#buyer-preview" : membership_path(deck: deck.id, anchor: "pricing"), class: "guide-main" %>
           <%= link_to "Buy for #{deck.formatted_price}", get_path %>
         <% end %>
       </div>
@@ -60,7 +59,6 @@
         <p><%= [("Presentation file" if deck.pdf_file.attached?), ("host script" if deck.speaker_notes.attached?),
                  ("research outline" if deck.outline_file.attached?), ("scorecard" if deck.scorecard.attached?),
                  ("printable bottle list" if deck.recommendations_sheet.attached?)].compact.to_sentence %></p>
-        <% if deck.content.present? %><p>The story takes about <%= deck.reading_time %> minutes to read.</p><% end %>
         <p>By <%= link_to deck.author.full_name, profile_path(deck.author) %></p>
       </details>
     </div>

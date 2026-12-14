@@ -1,9 +1,16 @@
   <!-- What you'll learn -->
   <%= render "presentations/what_youll_learn", presentation: @presentation %>
 
-  <!-- The story, narrative deck content, rendered from Markdown -->
-  <%= render "presentations/story_section", presentation: @presentation, full_story: @full_story,
-             get_label: get_label, get_path: get_path %>
+  <%# Older decks may have their only copy of the notes in the text field. %>
+  <% if @full_story && !@presentation.speaker_notes.attached? && @presentation.content.present? %>
+    <details class="guide-more">
+      <summary>Speaker notes</summary>
+      <div class="prose-deck"><%= render_markdown(@presentation.content) %></div>
+    </details>
+  <% elsif !@full_story %>
+    <%= render "presentations/story_section", presentation: @presentation, full_story: false,
+               get_label: get_label, get_path: get_path %>
+  <% end %>
 
   <%# The page's one photograph, a wide band after the story (interim stock,
       see docs/redesign/IMAGE_CREDITS.md), in the heavy two-ink duotone.

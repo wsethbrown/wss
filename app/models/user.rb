@@ -516,6 +516,10 @@ class User < ApplicationRecord
     has_active_subscription?
   end
 
+  def hosted_tasting?
+    Event.where(society_id: societies.select(:id)).exists?
+  end
+
   # Presentation access logic
   def owns_presentation?(presentation_id)
     user_presentations.exists?(presentation_id: presentation_id)

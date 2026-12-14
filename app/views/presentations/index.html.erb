@@ -26,18 +26,21 @@
 <div class="mx-auto w-full max-w-6xl px-4 pb-20">
   <%= render "shared/page_header", clear_nav: true,
         title: "Pick <em>a deck</em>".html_safe,
-        lede: "Check the bottle list and preview the slides before you choose a tasting.",
+        lede: "Search for a bottle you have, or pick the kind of night you want to host.",
         actions: (current_user&.admin? ? link_to("Manage decks in the admin panel", admin_presentations_path, class: "btn btn-secondary") : nil) %>
 
+  <div class="mb-4"><%= render "presentations/picks" %></div>
   <!-- Filters -->
-  <%= form_with url: presentations_path, method: :get, local: true, id: "deck-filters", data: { controller: "filter-form" }, class: "flex flex-col gap-3 md:flex-row md:items-center" do |form| %>
+  <%= form_with url: presentations_path, method: :get, local: true, id: "deck-filters", data: { controller: "filter-form" }, class: "flex flex-col gap-3 lg:flex-row lg:items-center" do |form| %>
+    <%= hidden_field_tag :pick, params[:pick] if DeckCatalog::PICKS.key?(params[:pick]) %>
+    <%= hidden_field_tag :tag, params[:tag] if params[:tag].present? %>
     <%= hidden_field_tag :design, "next" if @guide_preview %>
     <div class="relative min-w-0 flex-1">
       <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path>
       </svg>
       <%= form.label :search, "Search decks", class: "sr-only" %>
-      <%= form.search_field :search, value: params[:search], placeholder: "Search decks...",
+      <%= form.search_field :search, value: params[:search], placeholder: "Deck, bottle or distillery",
           data: { filter_form_target: "search", action: "input->filter-form#queue" },
           class: "w-full rounded-2xl border border-hairline bg-white py-3 pl-12 pr-4 text-gray-900 focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
     </div>
@@ -63,6 +66,8 @@
       <%= form.label :sort, "Sort", class: "sr-only" %>
       <%= form.select :sort,
           options_for_select([
+            ['Featured first', ''],
+            ['Fewest pours', 'fewest'],
             ['Most popular', 'popular'],
             ['Newest', 'newest'],
             ['Price: low to high', 'price_low'],
@@ -76,20 +81,7 @@
     </div>
   <% end %>
 
-  <%# Popular tags as one quiet clickable row. %>
-  <% if @popular_tags.any? %>
-    <div class="scroll-row -mx-4 mt-3 flex items-center gap-2 overflow-x-auto px-4 md:mx-0 md:mt-5 md:flex-wrap md:overflow-visible md:px-0" data-controller="scroll-fade">
-      <span class="mr-1 shrink-0 text-sm font-medium text-mute">Tags</span>
-      <% @popular_tags.each do |tag| %>
-        <% active = params[:tag] == tag.name %>
-        <%= link_to tag.name,
-            presentations_path(request.query_parameters.except('tag', 'page').merge(active ? {} : { tag: tag.name })),
-            class: "chip shrink-0", "aria-current": (active ? "true" : nil) %>
-      <% end %>
-    </div>
-  <% end %>
-
-  <% filtering = params[:search].present? || params[:category].present? || params[:difficulty].present? || params[:tag].present? %>
+  <% filtering = DeckCatalog::PICKS.key?(params[:pick]) || params[:search].present? || params[:category].present? || params[:difficulty].present? || params[:tag].present? %>
   <%# Landing here from a deck's "Filed under" link must not feel like being
       teleported to a random shelf: the header names the active filter, and
       each filter chip carries its own ×. %>
@@ -97,12 +89,13 @@
     <div class="flex flex-wrap items-center gap-2 text-mute">
       <span class="tabular-nums"><%= pluralize(@presentations.total_count, 'deck') %></span>
       <% {
+        pick:       ->(v) { DeckCatalog::PICKS[v] },
         tag:        ->(v) { %(tagged “#{v}”) },
         category:   ->(v) { v },
         difficulty: ->(v) { v },
         search:     ->(v) { %(matching “#{v}”) }
       }.each do |param, label| %>
-        <% next if params[param].blank? %>
+        <% next if params[param].blank? || (param == :pick && !DeckCatalog::PICKS.key?(params[:pick])) %>
         <span class="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-ink py-1 pl-3.5 pr-1.5 text-sm font-medium text-white">
           <%= label.call(params[param]) %>
           <%= link_to presentations_path(request.query_parameters.except(param.to_s, 'page')),
@@ -122,7 +115,7 @@
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       <%# The first row (3 columns at lg) is above the fold: eager covers. %>
       <% decks.each_with_index do |deck, i| %>
-        <%= render 'presentations/deck_card', deck: deck, heading: :h2, owned: owned_ids.include?(deck.id), loading: (i < 3 ? "eager" : "lazy") %>
+        <%= render 'presentations/deck_card', deck: deck, heading: :h2, catalog: true, owned: owned_ids.include?(deck.id), loading: (i < 3 ? "eager" : "lazy") %>
       <% end %>
     </div>
     <div class="mt-12">

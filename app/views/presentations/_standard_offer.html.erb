@@ -36,9 +36,8 @@
           <% end %>
           <%= link_to "Open the deck", full_presentation_presentation_downloads_path(@presentation),
               class: "btn #{slide_list.any? ? 'btn-secondary' : 'btn-primary'} min-h-12" %>
-          <a href="#deck-story" data-turbo="false" class="btn btn-secondary min-h-12">Read the story</a>
         <% else %>
-          <a href="#deck-story" data-turbo="false" class="btn btn-primary min-h-12">Read the story</a>
+          <a href="#deck-downloads" data-turbo="false" class="btn btn-primary min-h-12">Downloads</a>
         <% end %>
       <% else %>
         <%# One button. The credit-vs-card choice happens on the checkout screen. %>
@@ -54,7 +53,6 @@
     <%# What you get, an honest manifest built ONLY from what exists. %>
     <% manifest = [
       (slide_list.any? ? "The full deck, #{slide_list.size} slides" : (@presentation.pdf_file.attached? ? "The full presentation file" : nil)),
-      ("The story, #{@presentation.reading_time} min read" if @presentation.content.present?),
       ("Speaker script" if @presentation.speaker_notes.attached?),
       ("Presentation outline" if @presentation.outline_file.attached?),
       ("Printable whiskey list" if @presentation.recommendations_sheet.attached?),

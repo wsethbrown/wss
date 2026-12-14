@@ -1,3 +1,4 @@
+<% guided = creating && @draft&.first_tasting? %>
 <% field = "mt-2 w-full rounded-xl border border-hairline bg-white p-3" %>
 <%= form_with model: [society, event], class: "space-y-5" do |form| %>
   <% if event.errors.any? %>
@@ -11,7 +12,7 @@
     <% end %>
   <% end %>
   <section class="space-y-5 <%= "card p-5 sm:p-7" if creating %>">
-    <% if creating %><h2 class="text-xl font-semibold">1. The basics</h2><% end %>
+    <% if creating && !guided %><h2 class="text-xl font-semibold">1. The basics</h2><% end %>
     <div>
       <%= form.label :title, "Event title", class: "font-semibold" %>
       <%= form.text_field :title, class: field, placeholder: "Friday’s first flight", maxlength: 200 %>
@@ -48,6 +49,10 @@
       <% if society.public? %><p class="mt-1 text-sm text-mute">Anyone can see this event and its location.</p><% end %>
     </div>
     <% if creating %>
+      <% if guided %>
+        <details <%= "open" if event.host_id || event.host_name.present? %>>
+          <summary class="cursor-pointer font-semibold">Add another host or presenter</summary>
+      <% end %>
       <div>
         <%= label_tag :event_member_host, "Member host", class: "font-semibold" %>
         <%= select_tag "event[member_host]", options_from_collection_for_select(society.members.where(society_memberships: { status: "active" }).order(:first_name, :last_name), :id, :full_name, event.host_id),
@@ -59,13 +64,21 @@
         <%= text_field_tag "event[guest_presenter]", event.host_name, class: field, placeholder: "Guest name", aria: { label: "Guest presenter" } %>
         <p class="mt-1 text-sm text-mute">Choose Organizer only above to use a guest name. Guests have no host permissions.</p>
       </details>
+      <% if guided %></details><% end %>
     <% end %>
   </section>
   <% if creating %>
-    <%= render "events/lineup", form: form, event: event, field: field %>
+    <% if guided %>
+      <details class="card p-5" <%= "open" if event.errors.any? %>>
+        <summary class="cursor-pointer font-semibold">Deck and bottle list</summary>
+        <%= render "events/lineup", form: form, event: event, field: field %>
+      </details>
+    <% else %>
+      <%= render "events/lineup", form: form, event: event, field: field %>
+    <% end %>
   <% end %>
   <section class="space-y-4 <%= "card p-5 sm:p-7" if creating %>">
-    <% if creating %><h2 class="text-xl font-semibold">3. The invitation</h2><% end %>
+    <% if creating %><h2 class="text-xl font-semibold"><%= guided ? "Invitation" : "3. The invitation" %></h2><% end %>
     <div>
       <%= form.label :description, "Description and special instructions (optional)", class: "font-semibold" %>
       <%= form.text_area :description, rows: 3, class: field, maxlength: 2000, placeholder: "What should friends bring?" %>

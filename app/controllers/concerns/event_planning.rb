@@ -43,7 +43,7 @@ module EventPlanning
     if @event.presentation && params[:lineup_edited] != "1"
       @lineup = (@event.presentation.presentation_bottles.linked.ordered.pluck(:bottle_id) + @lineup).uniq
     end
-    @draft.plan = { event: @event.attributes.slice(*plan_fields), lineup: @lineup }
+    @draft.plan = @draft.plan.slice("first_tasting").merge(event: @event.attributes.slice(*plan_fields), lineup: @lineup)
     @draft.save!
     Rails.logger.info "Draft #{@draft.id} saved by user #{current_user.id} for society #{@society.id}"
     return redirect_to @society, notice: "Draft saved. No invitations sent." if params[:intent] == "draft"
@@ -87,7 +87,11 @@ module EventPlanning
       @draft.destroy!
       announce_event
     end
-    redirect_to @event, notice: "Event published."
+    if @draft.first_tasting?
+      redirect_to society_event_path(@society, @event, invite: 1), notice: "Your first tasting is on the calendar."
+    else
+      redirect_to @event, notice: "Event published."
+    end
   end
 
   def announce_event

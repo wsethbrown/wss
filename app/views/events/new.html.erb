@@ -1,5 +1,10 @@
 <% content_for :title, "Plan a tasting - Whiskey Share Society" %>
 <div class="mx-auto max-w-3xl">
-  <%= render "shared/page_header", title: "Plan a tasting", back: [@society.name, society_path(@society)] %>
+  <% if @draft&.first_tasting? %>
+    <%= render "first_tastings/progress", step: 3 %>
+    <%= render "shared/page_header", title: "Set a date", lede: "Your draft is saved for #{@society.name}. Preview the invitation before publishing." %>
+  <% else %>
+    <%= render "shared/page_header", title: "Plan a tasting", back: [@society.name, society_path(@society)] %>
+  <% end %>
   <%= render "form", event: @event, society: @society, creating: true, cancel_path: society_path(@society) %>
 </div>

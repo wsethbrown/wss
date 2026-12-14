@@ -10,7 +10,12 @@
 <% heading = local_assigns.fetch(:heading, :h3) %>
 <%# A deck included with membership reads as included for an active member (no purchase row). %>
 <% included = !local_assigns[:guest_preview] && !owned && user_signed_in? && deck.included_for?(current_user) %>
-<% meta = meta_line(deck_meta_parts(deck), deck.duration_label) %>
+<% catalog = local_assigns[:catalog] %>
+<% meta = if catalog
+            meta_line(deck.difficulty, (pluralize(deck.pours_count, "pour") if deck.pours_count.positive?), deck.duration_label)
+          else
+            meta_line(deck_meta_parts(deck), deck.duration_label)
+          end %>
 <%# The card reveals as it first scrolls in (the appear controller on <main>). %>
 <%= link_to (local_assigns[:listing_sample] ? "#" : presentation_path(deck, design: ("next" if @guide_preview))), class: 'group block h-full', data: { appear_target: 'item' } do %>
   <article class="card-hover flex h-full flex-col p-3">
@@ -26,12 +31,18 @@
       <% end %>
     </div>
     <div class="flex flex-1 flex-col px-2 pb-2 pt-4">
+      <% if catalog && deck.category.present? %>
+        <p class="mb-1 text-sm font-semibold text-mute"><%= deck.category %></p>
+      <% end %>
       <%= content_tag heading, deck.title, class: "font-display text-xl font-semibold text-ink" %>
       <% if meta.present? %>
         <p class="mt-1 text-sm text-mute"><%= meta %></p>
       <% end %>
+      <% if catalog && deck.subtitle.present? %>
+        <p class="mt-3 text-[15px] leading-snug text-ink"><%= deck.subtitle %></p>
+      <% end %>
       <div class="mt-auto flex items-center justify-between gap-3 pt-4">
-        <span class="font-semibold tabular-nums text-ink"><%= if owned then 'In your library' elsif included then 'Included with your membership' elsif deck.price.nil? then "Set a price" else deck.formatted_price end %></span>
+        <span class="font-semibold tabular-nums text-ink"><%= if owned then 'In your library' elsif included then 'Included with your membership' elsif catalog && deck.included_with_membership? then "#{deck.formatted_price} or included with membership" elsif deck.price.nil? then "Set a price" else deck.formatted_price end %></span>
         <%# A rating only when there are real reviews. %>
         <% if deck.reviewed? %>
           <span class="flex shrink-0 items-baseline gap-1 whitespace-nowrap"

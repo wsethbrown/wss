@@ -14,23 +14,21 @@ class PresentationsController < ApplicationController
     # automatically and an empty one never renders a dead filter.
     @categories = Presentation.published.where.not(category: [ nil, "" ])
                               .distinct.order(:category).pluck(:category)
-    @popular_tags = Tag.joins(:presentation_tags).group("tags.id")
-                       .order(Arel.sql("COUNT(presentation_tags.id) DESC")).limit(12)
     @difficulties = %w[Beginner Intermediate Advanced] &
                     Presentation.published.distinct.pluck(:difficulty).compact
 
-    @presentations = Presentation.published.includes(:author)
-    @presentations = @presentations.search(params[:search])
-    @presentations = @presentations.by_category(params[:category])
-    @presentations = @presentations.by_difficulty(params[:difficulty])
-    @presentations = @presentations.by_tag(params[:tag])
-
+    @presentations = DeckCatalog.new(Presentation.published, params, current_user).results
+                                .includes(:author).preload(:presentation_bottles)
     @presentations = case params[:sort]
     when "newest"     then @presentations.recent
     when "price_low"  then @presentations.order(:price)
     when "price_high" then @presentations.order(price: :desc)
-    # Default view pins featured decks to the top, then popularity.
-    else                   @presentations.order(featured: :desc).popular
+    when "popular"    then @presentations.popular
+    when "fewest"
+      @presentations.order(Arel.sql("(SELECT NULLIF(COUNT(*), 0) FROM presentation_bottles WHERE presentation_id = presentations.id) ASC NULLS LAST"), :title)
+    else
+      # Keep editor features first. Give the next places to contrasting formats.
+      @presentations.order(featured: :desc).in_order_of(:tasting_guide, %w[bourbon-basics mint-julep a-story-someone-else-wrote], filter: false).popular
     end
 
     @presentations = @presentations.page(params[:page]).per(12)

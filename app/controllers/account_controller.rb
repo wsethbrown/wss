@@ -21,7 +21,13 @@ class AccountController < ApplicationController
     # ?subscription param, flash makes the banner one-shot instead of
     # immortal across refreshes.
     if params[:subscription].present?
-      ensure_welcome_credit_after_checkout if params[:subscription] == "success"
+      if params[:subscription] == "success"
+        ensure_welcome_credit_after_checkout
+        if params[:setup] == "first" && !current_user.societies.exists?
+          deck_id = params[:deck] if params[:deck].to_s.match?(/\A[0-9]{1,18}\z/)
+          return redirect_to first_tasting_path(deck: deck_id)
+        end
+      end
       flash[:checkout_result] = params[:subscription]
       return redirect_to account_path(anchor: "subscription")
     end

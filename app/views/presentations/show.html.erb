@@ -19,7 +19,7 @@
       Sell: the cover (its first real slide), title and meta, one action bar, the
             story teaser, the first slides, the extra sections, pours, reviews.
       Own:  the same page for an owner swaps the offer for Present, the downloads
-            and the whole story.
+            and the speaker notes.
     Access is decided in the controller (@full_story) and by the ownership row
     below; this template only chooses what to show from those two facts.
     The page is full-bleed in the layout, so it sets its own width and clears the
@@ -130,10 +130,6 @@
 
   <div class="mt-12">
     <% if @guide %>
-      <% if @full_story %>
-        <%= render "presentations/story_section", presentation: @presentation, full_story: true,
-                   get_label: get_label, get_path: get_path %>
-      <% end %>
       <% if @presentation.sections.present? %>
         <details class="guide-more">
           <summary>More from the host</summary>
