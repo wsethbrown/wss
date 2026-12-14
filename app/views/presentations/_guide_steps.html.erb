@@ -1,0 +1,8 @@
+<% if steps.present? %>
+  <details name="guide-info">
+    <summary>How the night unfolds</summary>
+    <% steps.each do |step| %>
+      <p><b><%= step["title"] %></b><%= step["text"] %></p>
+    <% end %>
+  </details>
+<% end %>

@@ -194,7 +194,7 @@ year_cards(s, 2.05, [
     ('1884', 'Settled out of court. There is no ruling.'),
 ], h=3.3)
 rrect(s, X, 5.6, CW, 0.8, r=0.2, fill=W100)
-text(s, X + 0.3, 5.6, CW - 0.6, 0.8, 'Dates of 1880 and 1886, and talk of a court ruling, are not supported.',
+text(s, X + 0.3, 5.6, CW - 0.6, 0.8, 'The two sides agreed on where the name could go on a label.',
      size=19, color=INK, anchor=MSO_ANCHOR.MIDDLE)
 footer(s, 9)
 
@@ -259,7 +259,7 @@ pour_slide(13, 'Pour 4 of 4', 'Glen Moray 12',
 
 # ---------------------------------------------------------------- 14 distances
 s = new_slide()
-heading(s, 0.85, 'Miles from The Glenlivet, in a straight line', size=40, w=CW, h=0.9)
+heading(s, 0.85, 'How far were they from The Glenlivet?', size=40, w=CW, h=0.9)
 bars = [('The Glenlivet', 0, 'in the glen'), ('Glenfarclas', 5.9, 'about 6'), ('Aberlour', 9.5, 'about 9½'),
         ('Glen Moray', 20.8, 'about 21')]
 bx, scale, rh = 4.0, 6.3 / 20.8, 0.95
@@ -282,7 +282,7 @@ footer(s, 14)
 
 # ---------------------------------------------------------------- 15 the suffix now
 s = new_slide()
-heading(s, 0.85, 'Where the suffix is in 2026', size=40, w=CW, h=0.9)
+heading(s, 0.85, 'Who still uses the name?', size=40, w=CW, h=0.9)
 rows_card(s, X, 1.95, CW, [
     ('1980s', '28 distilleries registered as, trading as or labelled “-Glenlivet”.'),
     ('Dropped', 'Macallan; Aberlour’s company, in 2007; most of the rest.'),

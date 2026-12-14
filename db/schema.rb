@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_023000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_230000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -362,6 +362,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_023000) do
     t.jsonb "sections", default: [], null: false
     t.string "subtitle"
     t.boolean "included_with_membership", default: false, null: false
+    t.string "tasting_guide"
     t.index ["author_id"], name: "index_presentations_on_author_id"
     t.index ["category"], name: "index_presentations_on_category"
     t.index ["download_count"], name: "index_presentations_on_download_count"

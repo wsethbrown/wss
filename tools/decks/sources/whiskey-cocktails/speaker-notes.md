@@ -8,9 +8,15 @@ The Whiskey Share Society
 
 The Old Fashioned, the Manhattan and the Sazerac. Four drinks, 18 slides, about 45 minutes.
 
-**Running order:** slides 1–3 (7 min) · drink one (5 min) · slides 5–7 (8 min) · drink two (5 min) · slides 9–10 (5 min) · drink three (5 min) · slides 12–13 (4 min) · drink four (5 min) · slides 15–17 (4 min) · close (1 min).
+**Running order:** slides 1–3 (5 min) · drink 1 (5 min) · slides 5–7 (6 min) · drink 2 (5 min) · slides 9–10 (4 min) · drink 3 (5 min) · slides 12–13 (5 min) · drink 4 (5 min) · slides 15–18 (5 min).
 
-**Before people arrive:** this is a Cocktails Chapter night, so the four pours are four drinks the room makes. Set up one station with a mixing glass, a bar spoon, a strainer, a jigger, a small knife or peeler, and plenty of ice. Put out the four whiskeys in order: Old Overholt Rye, Old Forester 86 Proof, Wild Turkey 101 Rye, Sazerac Rye. You also need white sugar cubes or simple syrup (one part sugar to one part water), Angostura bitters, Peychaud's bitters, a bottle of sweet vermouth (keep it in the fridge once open), a small bottle of absinthe or Herbsaint, an orange and a lemon. Each recipe below makes one full drink. Split each one between two or three people so nobody drinks four full cocktails.
+### Set up the bar
+
+You’ll make four drinks together. Set up one station with a mixing glass, a bar spoon, a strainer, a jigger, a small knife or peeler, and plenty of ice. Put out the four whiskeys in order: Old Overholt Rye, Old Forester 86 Proof, Wild Turkey 101 Rye, Sazerac Rye.
+
+You also need white sugar cubes or simple syrup (one part sugar to one part water), Angostura bitters, Peychaud's bitters, a bottle of sweet vermouth (keep it in the fridge once open), a small bottle of absinthe or Herbsaint, an orange and a lemon.
+
+Each recipe below makes one full drink. Split each one between two or three people so nobody drinks four full cocktails.
 
 ---
 
@@ -18,17 +24,15 @@ The Old Fashioned, the Manhattan and the Sazerac. Four drinks, 18 slides, about 
 
 ## [SLIDE 1] Whiskey Cocktails
 
-Thanks for coming. Tonight is a Cocktails Chapter night. We are going to make four drinks and taste them: the plain whiskey cocktail, the Old Fashioned, the Manhattan and the Sazerac.
+If you’d ordered a whiskey cocktail in 1806, what would you have expected to find in the glass?
 
-They are in the order they first appeared in print, from 1806 to about 1900. Some of the best-known stories about where these drinks came from are not true.
+We’ll make one from the first printed definition we have, then try an Old Fashioned, a Manhattan and a Sazerac. Keep a little of the first drink to compare with the second.
 
 ## [SLIDE 2] The first printed definition, 1806
 
-The word "cock-tail" shows up in print around 1800. A London paper used it in 1798. A New Hampshire paper used it in 1803, but it didn't say what was in the drink.
+We owe this definition to a curious newspaper reader. A newspaper in Hudson, New York, printed a list of the drinks a losing candidate had supposedly paid for during an election. A reader wanted to know what on earth a “cock-tail” was.
 
-The first definition is from the 13th of May 1806. It was in a paper called the Balance and Columbian Repository, in Hudson, New York. The week before, the paper had printed a joke list of what a losing candidate had spent on drinks in a local election. "Cock-tail" was on the list. A reader wrote in to ask what a cock-tail was, and the editor, Harry Croswell, answered. He wrote that a cock-tail is "a stimulating liquor, composed of spirits of any kind, sugar, water and bitters". He also said it was a good drink for elections, because it "renders the heart stout and bold, at the same time that it fuddles the head".
-
-That is four ingredients: spirit, sugar, water and bitters. All four of tonight's drinks start from that recipe. Nobody knows where the name came from.
+The editor gave him the four ingredients on the screen. Then he explained why it was such a useful election drink. It “renders the heart stout and bold, at the same time that it fuddles the head.”
 
 ## [SLIDE 3] American whiskey in 1806 was young.
 
@@ -42,79 +46,65 @@ People often say the cocktail was invented to make bad whiskey drinkable. It may
 
 ## [SLIDE 4] Pour 1 of 4: Plain whiskey cocktail
 
-Let's make the first one. This is as close to the 1806 drink as we can get.
+_Make one drink to share. Dissolve a sugar cube or a teaspoon of sugar in ¼ oz water with 2 dashes of Angostura. Stir in 2 oz Old Overholt Rye. Leave out the ice for now._
 
-**Recipe:** put 1 sugar cube (or 1 teaspoon of white sugar) in a small tumbler with ¼ oz of water and 2 dashes of Angostura bitters. Stir or crush until the sugar has dissolved. Add 2 oz of Old Overholt Rye and stir. No ice, no garnish.
+Our rye has spent years in a barrel, and Angostura bitters came along in 1824. We’re following the editor’s definition with what we have on the bar today.
 
-Taste it at room temperature first. Then drop in one ice cube and taste it again a minute later.
-
-Two things in this glass are newer than 1806. Angostura bitters went on sale in Venezuela in 1824, as a stomach medicine. And Old Overholt is a four-year-old straight rye at 86 proof, which is much older than most whiskey was in 1806. Abraham Overholt started making rye to sell at West Overton, Pennsylvania, in 1810. Beam makes Old Overholt in Kentucky now.
+_Taste it at room temperature. Add one ice cube, wait a minute and taste again. Keep a little for the next round._
 
 ## [SLIDE 5] 1862: Jerry Thomas prints the recipe.
 
-For the next fifty years bartenders made cocktails but nobody printed the recipes. In 1862 a New York bartender called Jerry Thomas published a book called How to Mix Drinks. It is usually called the first American bartender's guide, and it has a short section of cocktails.
+How easily did that sugar dissolve? Now imagine starting with a glass full of ice. You can see why Jerry Thomas kept gum syrup handy.
 
-His Whiskey Cocktail is on the slide. It is three or four dashes of gum syrup, two dashes of bitters, a wine glass of whiskey and a piece of lemon peel. You fill the glass one-third full of fine ice, shake it, and strain it into what he calls "a fancy red wine-glass".
-
-Compare that with 1806. He uses syrup where the 1806 drink had loose sugar, because syrup mixes into a cold drink. He adds lemon peel. And he uses ice, which the 1806 definition doesn't mention.
+In 1862 he printed a recipe with lemon peel and fine ice. He shook the whole thing and strained it into what he called “a fancy red wine-glass.”
 
 ## [SLIDE 6] Improved cocktails, and the old-fashioned way
 
-The 1876 edition of Thomas's book adds an "Improved Whiskey Cocktail". It has two dashes of maraschino liqueur and one of absinthe.
+By 1876 you could order an “Improved Whiskey Cocktail” with maraschino liqueur and absinthe. And if you liked the drink the way it was before all those improvements? You could ask for it the old-fashioned way.
 
-In February 1880 the Chicago Tribune mentions "old-fashioned" cocktails. In 1882 a Chicago bartender told the same paper that old-fashioned cocktails were in fashion. He said they were made with whiskey, and that rye was more popular than bourbon. "Old-fashioned" meant the plain recipe, with sugar, bitters, whiskey and peel and nothing else. In 1895 a New York bartender, George Kappeler, printed a recipe for an Old-Fashioned Whiskey Cocktail. It is a small lump of sugar dissolved in a little water, Angostura bitters, ice, a piece of lemon peel and whiskey.
+By 1882 a Chicago bartender was telling the Tribune that old-fashioned cocktails were back in fashion.
 
-The whiskey had changed by then too. In Kentucky it had become normal to age bourbon for several years in charred barrels. Some of it was sold in sealed bottles with a brand name on them. Brown-Forman says its Old Forester was the first bourbon sold only in sealed bottles, starting in 1870.
+## [SLIDE 7] Did the Pendennis Club invent it?
 
-## [SLIDE 7] The Pendennis Club claim is weak.
+Louisville’s Pendennis Club gets credit in a story about a bourbon distiller named James E. Pepper. Supposedly he liked the drink so much he took it to the Waldorf in New York.
 
-A common story is that the Old Fashioned was invented at the Pendennis Club in Louisville. The Pendennis is a gentlemen's club that was founded in 1881. The story is that a bartender there made the drink for Colonel James E. Pepper, who was a bourbon distiller. Pepper then took it to the bar of the Waldorf hotel in New York.
-
-That story first appears in a book about the Waldorf bar from 1931, and even that book only says the drink "was said to have been" invented at the Pendennis. The Chicago paper was writing about old-fashioned cocktails in 1880, a year before the club was founded. And the drink is the 1806 cocktail with ice in it. There is no evidence the club made the first one.
+There’s a snag with the dates. The Chicago Tribune had already mentioned old-fashioned cocktails a year before the club opened. We can at least give Louisville credit for the whiskey in our next glass.
 
 ## [SLIDE 8] Pour 2 of 4: Old Fashioned
 
-Second drink. I've used Old Forester because it is a Louisville bourbon, from the same city as the Pendennis Club, and because it was sold in those early sealed bottles.
+_Dissolve a sugar cube in a barspoon of water with 2 dashes of Angostura, or use ¼ oz simple syrup with the bitters. Add 2 oz Old Forester 86 Proof and a large ice cube. Stir for 20 seconds._
 
-**Recipe:** in a rocks glass, dissolve 1 sugar cube (or ¼ oz simple syrup) in a barspoon of water with 2 dashes of Angostura bitters. Add 2 oz of Old Forester 86 Proof and one large piece of ice, or a few cubes. Stir for about twenty seconds. Cut a strip of orange peel, twist it over the glass so the oil goes on the surface, and drop it in.
+Smell it now, before the orange goes in.
 
-No muddled fruit and no cherry. An orange slice and a cherry first show up in Old Fashioned recipes in 1933.
+_Twist a strip of orange peel over the surface and drop it in._
 
-Taste it next to the first one. This one is cold, it has more water in it from the ice, and it is made with bourbon where the first was made with rye.
+What did that little bit of oil do? Try it alongside the first drink. We’ve also switched from rye to bourbon.
 
 ## [SLIDE 9] The Manhattan is printed in a bartenders' guide.
 
-The Manhattan adds one ingredient to the cocktail, and that is vermouth. Vermouth is wine with spirit added to it, flavored with herbs.
+Here’s where the sweet vermouth comes in. It’s wine fortified with spirit and flavoured with herbs. In one Manhattan recipe from 1884 there was twice as much vermouth as whiskey. In another the two got equal billing. We’re going to turn that first ratio upside down.
 
-The earliest mention of a Manhattan cocktail that anyone has found is from 1882. It was in a New York gossip column that was printed in small-town papers that summer. The first printed recipes came two years later, in The Modern Bartenders' Guide by O. H. Byron. He gives two. The first has twice as much vermouth as whiskey, with Angostura bitters and gum syrup. The second is equal parts whiskey and vermouth, with curaçao and Angostura. Both are sweeter than a Manhattan is today.
+## [SLIDE 10] Where was Jennie Jerome?
 
-The whiskey was usually rye. For most of the 1800s the East Coast drank rye from Pennsylvania and Maryland. A Boston paper in 1883 does describe one made with bourbon.
+The Manhattan Club in New York is supposed to have served this at a party for the newly elected governor, Samuel Tilden. The hostess, according to the story, was Jennie Jerome.
 
-## [SLIDE 10] The Jennie Jerome story is wrong.
+She had a pretty good reason to miss a party in New York that November. She was in England giving birth to Winston Churchill.
 
-The most common story is that the Manhattan was invented for a party at the Manhattan Club in New York in late 1874. The party is supposed to have been given by Jennie Jerome. She was a New Yorker who had married Lord Randolph Churchill in Paris that April. The party was to celebrate Samuel Tilden being elected governor of New York.
-
-The dates don't work. Tilden was elected on the 3rd of November 1874. Jennie Jerome was in England, and on the 30th of November she gave birth to Winston Churchill at Blenheim Palace. She was not giving a party in New York that month.
-
-There are other stories. In 1923 a man who had been a bartender at the Hoffman House in New York wrote that the Manhattan was invented in the 1860s by a man called Black, who had a bar on Broadway. Nobody has been able to back that up. We know the drink was being made in New York by 1882. We don't know who made it first.
+Another bartender later credited a man named Black who ran a bar on Broadway. We’ve got better records of what went into the drink than who made it first.
 
 ## [SLIDE 11] Pour 3 of 4: Manhattan
 
-Third drink. This is Wild Turkey 101 Rye. It is a Kentucky straight rye at 101 proof. The higher proof stands up to the vermouth.
+_Stir 2 oz Wild Turkey 101 Rye, 1 oz sweet vermouth and 2 dashes of Angostura with plenty of ice for about 30 seconds. Strain into a chilled coupe. Add a cocktail cherry or lemon twist if you like._
 
-**Recipe:** in a mixing glass with plenty of ice, put 2 oz of Wild Turkey 101 Rye, 1 oz of sweet vermouth and 2 dashes of Angostura bitters. Stir for about thirty seconds, until the glass is very cold. Strain into a chilled coupe or cocktail glass. Garnish with a cocktail cherry, or a strip of lemon peel if you'd rather.
-
-If anyone wants to try something closer to Byron's second recipe, make one with 1½ oz each of rye and sweet vermouth and pass both round.
+There’s twice as much rye as vermouth in this one. Which comes through first? Would you go back to equal parts?
 
 ## [SLIDE 12] Peychaud's bitters and the Sazerac House
 
-The Sazerac comes from New Orleans. Antoine Peychaud was a pharmacist on Royal Street. He was born around 1803, and most accounts say he came from what is now Haiti. He sold his own bitters. They are redder than Angostura and taste more of anise.
+_Pass around the Peychaud’s bitters alongside the Angostura._
 
-On the same street was a bar called the Merchants Exchange Coffee House, with a back door on Exchange Alley. A man called Sewell Taylor ran it. Taylor later went into importing a French cognac called Sazerac. In the 1850s the next owner renamed the bar the Sazerac Coffee House. Around 1870 Thomas Handy, who had worked for Taylor, took over the bar. A few years later he bought the rights to Peychaud's bitters.
+What smells different? Antoine Peychaud sold his bitters in a pharmacy on Royal Street in New Orleans. Down the street you could get a drink at a place called the Sazerac Coffee House. The name came from a French cognac a former owner imported.
 
-The Sazerac cocktail is first named in print in 1899.
-
-Another story is that Peychaud invented the cocktail. The story is that he served brandy in egg cups, that the French for egg cup is "coquetier", and that "coquetier" turned into "cocktail". It isn't true. The word was in print in New Hampshire and New York years before Peychaud was selling bitters.
+By the 1870s the man running the bar had bought the rights to the bitters, too. So how did a whiskey drink end up with a cognac’s name?
 
 ## [SLIDE 13] Cognac or rye: the printed record starts with whiskey.
 
@@ -126,11 +116,13 @@ The other ingredient is absinthe. You use it to coat the inside of the glass. Th
 
 ## [SLIDE 14] Pour 4 of 4: Sazerac
 
-Last drink. This one has the most steps. Sazerac Rye is a straight rye at 90 proof. It is made at Buffalo Trace in Frankfort, Kentucky. The company that makes it now owns the Sazerac name and Peychaud's bitters.
+_Chill a rocks glass with ice and water. In a mixing glass, dissolve a sugar cube in a few drops of water or use ¼ oz simple syrup. Add 3 dashes of Peychaud’s and 2 oz Sazerac Rye. Stir with ice for 30 seconds._
 
-**Recipe:** chill a rocks glass with ice and water. In a mixing glass, dissolve 1 sugar cube (or ¼ oz simple syrup) with a few drops of water, add 3 dashes of Peychaud's bitters (and 1 dash of Angostura if you like), then 2 oz of Sazerac Rye. Fill with ice and stir for about thirty seconds. Empty the chilled glass, pour in about ¼ teaspoon of absinthe or Herbsaint, swirl it round to coat the inside and tip out the excess. Strain the drink into the glass, with no ice. Twist a strip of lemon peel over the top and throw the peel away.
+Watch how little absinthe makes it into the drink.
 
-Smell it before you drink it. You should smell the absinthe more than you taste it.
+_Empty the rocks glass. Swirl ¼ teaspoon of absinthe or Herbsaint around the inside and tip out the excess. Strain the drink into the glass without ice. Twist lemon peel over it and discard the peel._
+
+Smell it before you take a sip. How much of that rinse can you pick up?
 
 ## [SLIDE 15] Where the muddled fruit came from
 
@@ -140,14 +132,14 @@ An orange slice and a cherry show up in Old Fashioned recipes in 1933, as a garn
 
 ## [SLIDE 16] The origin stories were written down later.
 
-Tonight's three origin stories were written down long after the drinks were first made. The man called Black is from 1923. The Pendennis Club story is from 1931. The cognac Sazerac is from 1937. The recipes are older. Thomas printed his in 1862, Byron in 1884 and Kappeler in 1895, and the first Sazerac recipe is from 1908.
+I like that we can argue all night about who invented the Manhattan and still know the proportions a bartender recommended in 1884.
 
-After Prohibition ended there was not much straight whiskey, so distillers stretched it by selling blends. Rye lost ground to bourbon. These drinks came back when bartenders started reading the old books again. In 2007 David Wondrich published a book called Imbibe!, which reprinted Jerry Thomas's recipes with the history behind them.
+If you want to try more drinks from the old bar books, David Wondrich’s _Imbibe!_ is a good place to start. He takes you through Jerry Thomas’s recipes, right down to the measures.
 
 ## [SLIDE 17] The four recipes, for home
 
-The plain whiskey cocktail is 2 oz of whiskey, a teaspoon of sugar, a splash of water and 2 dashes of Angostura. The Old Fashioned is the same drink stirred over ice, with orange peel. The Manhattan uses 1 oz of sweet vermouth where the others use sugar, and it is served with no ice. The Sazerac uses rye, Peychaud's bitters and a glass rinsed with absinthe, and you throw the lemon peel away.
+_Leave the recipes up for anyone who wants a photo. Give everyone time to finish comparing the drinks._
 
 ## [SLIDE 18] Sláinte.
 
-That's everything from me. Thanks for listening, and thanks to whoever is doing the washing up. Sláinte.
+Which one would you order at a bar, and which would you make at home? Sláinte.

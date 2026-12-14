@@ -1,25 +1,14 @@
 # Lagavulin vs Laphroaig
 
-Research outline: Peter Mackie, Laphroaig and Malt Mill
+Research outline
 
-_This is the other half of the speaker notes. It does not tell you what to say; it tells you where to look, what is settled, what is still argued over, and which repeated stories rest on one telling. Facts were checked in November 2026. Prices, stock, owners and bottle strengths move quickly and should be checked again before the night._
-
-> **THE SPINE OF THE STORY**
-> 1815 to 1816: Laphroaig and Lagavulin are licensed two miles apart on Islay's south coast. → 1847: Laphroaig's owner dies and the Lagavulin firm runs Laphroaig until his son comes of age. → 1857 to 1907: the Lagavulin firm, later Mackie & Co, sells Laphroaig's whisky as its agent. → 1878: Peter Mackie arrives at Lagavulin; by 1890 he is registering White Horse and investing in Craigellachie. → 1907: Laphroaig's new owners go to court to end the agency; the water to Laphroaig is cut and a court has it restored. → 1908: Mackie builds Malt Mill inside Lagavulin to make a Laphroaig of his own, with copied stills and Laphroaig's brewer. → about 1960 to 1962: Malt Mill stops without ever having made Laphroaig.
-
-## How to use this
-
-Each module is one chapter of the night. "What's established" lists facts found in the sources named under it, with the year first. "Go to the source" says where to read more and how far each source was read for this outline. "Traps" are the claims that trip people up.
-
-The standard of proof: a claim with two independent sources is stated as fact. A claim with only one source, or only the distillery's own account, is said aloud as "Laphroaig's own history says" or "the story goes". Most of the feud rests on two company histories (Laphroaig's website and a 1995 history issued by Laphroaig's then owner, Allied Distillers) and on writers who repeat them. The court papers have not been read by anyone working on this deck.
-
----
+Laphroaig tells two stories about its neighbor, one about the water supply and one about a pair of stills. Keep track of who tells each story and what the records show.
 
 ## Module 1. Two distilleries two miles apart
 
 _How close were they, and how did one firm end up running both?_
 
-### What's established
+### Evidence
 
 - **1815.** Laphroaig's own history dates the distillery to 1815, founded by the brothers Donald and Alexander Johnston on land leased from the laird. The 1995 Allied Distillers history says only that they started farming at Laphroaig "some time between 1810 and 1816", and that Donald Johnston is entered with the Excise as distiller in 1826. Barnard, in 1887, was told 1820.
 - **1816.** Legal distilling starts at Lagavulin under John Johnston (scotchwhisky.com; Wikipedia, citing Diageo). Barnard was told the business went back to 1742, when "ten small and separate smuggling bothys" worked on the site.
@@ -29,14 +18,14 @@ _How close were they, and how did one firm end up running both?_
 - **1857.** Dugald Johnston takes over Laphroaig, and "the Lagavulin people continued as agents until 1907" (Allied history).
 - **Distance.** scotchwhisky.com puts the two distilleries two miles apart. Barnard gives Laphroaig as one mile from Port Ellen and Lagavulin as three, along the same road.
 
-### Go to the source
+### Sources to consult
 
 - › _Alfred Barnard, The Whisky Distilleries of the United Kingdom (1887), entries for Lagavulin and Laphroaig. Public domain. Read in full in the Whiskipedia transcription: whiskipedia.com/barnard/lagavulin/ and whiskipedia.com/barnard/laphroaig/._
 - › _"Laphroaig: History", Allied Distillers, 1995, scanned on the University of Edinburgh whisky pages: dcs.ed.ac.uk/home/jhb/whisky/smws/laphroa2.html. Read in full. This is the distillery owner's own history._
 - › _Laphroaig, "Our Heritage": laphroaig.com/heritage. Read in full. The distillery's own telling._
 - › _scotchwhisky.com Whiskypedia, Lagavulin and Laphroaig entries. Read in full._
 
-### Threads worth pulling
+### Further questions
 
 - Lagavulin's founder and Laphroaig's founders share the Johnston name. None of the sources read says whether they were related.
 - A blog account (Noel on Whisky, 2024) describes an earlier water dispute in the 1830s and 1840s between Laphroaig and the neighbouring Ardenistiel distillery. No primary source was found for it in this research; Neil Wilson's _Scotch and Water_ (1985) may have it.
@@ -51,13 +40,13 @@ _How close were they, and how did one firm end up running both?_
 
 _What did the two distilleries look like before the feud, in the words of someone who walked through both?_
 
-### What's established
+### Evidence
 
 - **Lagavulin, about 1886.** Resident partner Mr J. C. Graham. Water from two lochs on the hill of Solan, said to give the whisky its flavour. Peat only in the kiln. Two pot stills. Annual output 75,000 gallons. Sold as a single whisky as well as for blending, which Barnard calls unusual.
 - **Laphroaig, about 1886.** Mr Johnston in charge. Water from a burn running through the property. Peat only in the kiln. Two old pot stills. Annual output 23,000 gallons, "all of which has for the last sixty years been supplied and sold by Messrs. Mackie & Co., of Glasgow". The whisky is "largely sought after for blending purposes".
 - **Barnard's comparison.** He closes the Laphroaig entry with the two distilleries as his example of how locality, water and position fix a whisky's character: although they stand a short distance apart, "each produce Whisky of a distinct and varied type". He adds that the proprietors would not change Laphroaig's arrangements in case the character were lost.
 
-### Go to the source
+### Sources to consult
 
 - › _Barnard (1887), as above. The Laphroaig entry is short; read it in one sitting._
 
@@ -71,7 +60,7 @@ _What did the two distilleries look like before the feud, in the words of someon
 
 _Who was the man who held both whiskies, and what did he want them for?_
 
-### What's established
+### Evidence
 
 - **1855.** Peter Mackie born at Corsepatrick, St Ninians, near Stirling (Bruce-Gardyne); SMWS names his father as Alexander Mackie, a farmer and grain merchant.
 - **1878.** Aged 23, he joins his uncle James Logan Mackie's Glasgow whisky firm, which was in partnership with John Graham of Lagavulin, and is sent to Lagavulin to learn distilling (Bruce-Gardyne; SMWS; scotchwhisky.com).
@@ -83,13 +72,13 @@ _Who was the man who held both whiskies, and what did he want them for?_
 - **Lagavulin's water.** Mackie "always maintained" that Lagavulin's flavour came from the water of the Solan (Solum) lochs running over peat and moss (Bruce-Gardyne); Barnard was told the same.
 - **1924.** Mackie dies in September; the firm becomes White Horse Distillers, and in 1927 it joins the Distillers Company (Bruce-Gardyne; SMWS; scotchwhisky.com).
 
-### Go to the source
+### Sources to consult
 
 - › _Tom Bruce-Gardyne, "Peter the great", Whisky Magazine issue 9, 16 April 2000: whiskymag.com/articles/peter-the-great/. Read in full. The best single account of Mackie._
 - › _SMWS Unfiltered, "Unsung hero: Craigellachie distillery": smws.com/unfiltered/unsung-hero-craigellachie-distillery. Read in full._
 - › _Difford's Guide, Craigellachie history. Read in part (the bottlings section)._
 
-### Threads worth pulling
+### Further questions
 
 - SMWS says Mackie commissioned Barnard to write a pamphlet, _How to Blend Whisky_, in the early 1900s, and quotes it on Craigellachie's "pineapple flavour". The pamphlet itself was not found.
 
@@ -103,20 +92,20 @@ _Who was the man who held both whiskies, and what did he want them for?_
 
 _What happened when Laphroaig's owners dropped Mackie as their agent?_
 
-### What's established
+### Evidence
 
 - **1907.** Alexander Johnston, who ran Laphroaig, dies. After a court case the distillery passes to his two sisters and his nephew (Allied history).
 - **1907.** The new owners, feeling they were not getting a fair deal, take Mackie to court and end his agency (Allied history; Bruce-Gardyne). scotchwhisky.com instead puts the change of agent in 1908, credited to Ian Hunter.
 - **The water.** Every account says Mackie stopped the water reaching Laphroaig and was made by a court to restore it. The details differ. The Allied history says he "gave instructions to his men to pull out the stones at the lade". Bruce-Gardyne says he "ordered stones to be ripped up from the lade". Laphroaig's website now says that in 1907 he tried "blocking it up with rocks", that this cut off its only source of cooling water, and that "the courts quickly waded in".
 - **1908.** Ian Hunter, son of one of the sisters and trained as an engineer, is sent to Islay to look after the family's interest (Allied history).
 
-### Go to the source
+### Sources to consult
 
 - › _Allied Distillers history (1995), as above. Read in full._
 - › _Laphroaig, "Our Heritage", section "Water wars (1887 to 1908)". Read in full._
 - › _Bruce-Gardyne (2000), as above._
 
-### Threads worth pulling
+### Further questions
 
 - The court papers: the agency case and the water case should be in the Court of Session records (National Records of Scotland) or in the Session Cases or Scottish Law Reporter for 1907 to 1909. A search of the Internet Archive's full texts did not find them. They would settle the year, the order of the cases and what Mackie did to the lade.
 
@@ -130,7 +119,7 @@ _What happened when Laphroaig's owners dropped Mackie as their agent?_
 
 _What did Mackie build, and why did it fail?_
 
-### What's established
+### Evidence
 
 - **1908.** Mackie builds a small distillery inside Lagavulin, called Malt Mill, to make whisky like Laphroaig (scotchwhisky.com; Bruce-Gardyne; Allied history; Laphroaig's website).
 - **The copy.** He used stills the same as Laphroaig's and hired Laphroaig's brewer (Allied history; Bruce-Gardyne; Laphroaig's website, which says "head brewer" and "an exact copy of our still house").
@@ -139,7 +128,7 @@ _What did Mackie build, and why did it fail?_
 - **The end.** Whiskyfun (2018) says it was dismantled in 1960, and that a 1962 "Malt Mill last filling" sample at Lagavulin was in fact distilled at Lagavulin, into which Malt Mill's equipment and stills had been absorbed. scotchwhisky.com gives 1962. Bruce-Gardyne says it was demolished in the 1960s and that its stills briefly joined Lagavulin's.
 - **No bottle.** No authenticated bottle or cask of Malt Mill is known (Whiskyfun). A fictional cask of it is the centre of Ken Loach's film _The Angel's Share_ (2012) (scotchwhisky.com; Whiskyfun).
 
-### Go to the source
+### Sources to consult
 
 - › _Whiskyfun, "Malt Mill for Christmas Eve", 24 December 2018: whiskyfun.com/2018/Malt-Mill-for-Christmas-Eve.html. Read in part (the history section)._
 - › _scotchwhisky.com Whiskypedia, Lagavulin and Mackie's entries. Read in full._
@@ -155,7 +144,7 @@ _What did Mackie build, and why did it fail?_
 
 _How did Laphroaig manage once it sold its own whisky?_
 
-### What's established
+### Evidence
 
 - **1908 onward.** Money was short because of the court cases, and Mackie & Co put in a higher offer to rent Laphroaig when its lease came up (Allied history).
 - **1921.** The Ramsay estate sells its land, offering the distilleries first refusal; Laphroaig buys its land, and Mackie again tries and fails to outbid it (Allied history).
@@ -164,7 +153,7 @@ _How did Laphroaig manage once it sold its own whisky?_
 - **1954.** Hunter dies and Bessie Williamson, his secretary and a director, becomes managing director (Allied history; Laphroaig's website; scotchwhisky.com). Laphroaig passes to Long John / Seager Evans in 1967 (Allied history; scotchwhisky.com; Laphroaig's website).
 - **Today.** Laphroaig still malts about 20% of its barley on its own floor; it has seven stills; it is owned by Suntory, which bought Beam in 2014 (scotchwhisky.com). Lagavulin's floor maltings closed in 1974; it has four stills, takes its water from Lochan Sholum, and is owned by Diageo (scotchwhisky.com; Wikipedia). Lagavulin 16 was chosen in 1988 as one of the six Classic Malts (scotchwhisky.com) and is the standard bottling (Wikipedia). Laphroaig's website names its water as the Kilbride stream; whether this is the burn Barnard describes is not stated anywhere read.
 
-### Go to the source
+### Sources to consult
 
 - › _Allied Distillers history (1995), as above._
 - › _scotchwhisky.com Whiskypedia, Laphroaig entry, history, timeline and facts. Read in full._

@@ -1,11 +1,12 @@
 {
   "slug": "Canadian-Whisky",
+  "tasting_guide": "canadian-whisky",
   "title": "Canadian Whisky",
   "subtitle": "Canadian whisky and the American market",
   "category": "Canadian Whisky",
   "difficulty": "Beginner",
   "duration": "45 min",
-  "description": "How Canadian whisky is made, and how distillers in Ontario and Quebec came to sell so much of it in the United States. Four pours.",
+  "description": "Taste four Canadian whiskies and follow the trade across the Detroit River, from the Civil War to Prohibition.",
   "pours": [
     {
       "name": "Canadian Club 1858",
@@ -36,5 +37,20 @@
       "notes": "Made on the Niagara Peninsula at a distillery a winemaker took over in 1992. The grains are distilled and aged apart, then blended."
     }
   ],
-  "tags": "canadian, history, blending, prohibition"
+  "tags": "canadian, history, blending, prohibition",
+  "price": "16.99",
+  "takeaways": [
+    {
+      "title": "Look across the river",
+      "text": "Follow the route from Windsor to Detroit and see how the American market shaped Canadian whisky."
+    },
+    {
+      "title": "Compare two kinds of rye",
+      "text": "Try Canadian Club beside Lot No. 40. How much can you tell about the grain from the word “rye”?"
+    },
+    {
+      "title": "Taste the blends",
+      "text": "Compare Crown Royal with Forty Creek. Which would you recognize in a second round?"
+    }
+  ]
 }

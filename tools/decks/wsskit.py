@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 
 from lxml import etree
+from PIL import Image
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
@@ -195,13 +196,24 @@ def bottle_placeholder(slide, x, y, w, h):
     rrect(slide, cx - nw * 0.62, by - nh - 0.12, nw * 1.24, 0.2, r=0.05, fill=W200)
 
 
-def bottle_panel(slide, photo, x=0.85, y=0.8, w=3.4, h=5.3, credit=None):
-    """The left panel of a pour slide: the bottle's photograph, or the placeholder card when
-    there is none. photo is a file name in the package's assets/ folder, cropped to the slot
-    with crop_bottle.py. credit is one line under the photo: who took it, the license, where
-    it is from, and "Pictured: ..." first if it is not exactly the bottle being poured."""
+def bottle_panel(slide, photo, x=0.85, y=0.8, w=3.4, h=5.3, credit=None, question=None):
+    """Fit unaltered photographs without stretching. A short comparison question
+    fits below wider pictures. Older packages use pre-cropped portraits."""
     if photo:
-        picture(slide, A / photo, x, y, w, h, radius_in=0.26)
+        path = A / photo
+        with Image.open(path) as im:
+            ratio = im.width / im.height
+        pw = min(w, h * ratio)
+        ph = min(h, pw / ratio)
+        extra = h - ph
+        show_question = question and extra >= 1.5
+        top = y if show_question else y + extra / 2
+        picture(slide, path, x + (w - pw) / 2, top, pw, ph,
+                radius_in=None if question or abs(ratio - w / h) > 0.01 else 0.26)
+        if show_question:
+            rect(slide, x, y + ph + 0.24, 0.55, 0.04, fill=MARK)
+            text(slide, x, y + ph + 0.47, w, extra - 0.47, question, size=17,
+                 italic=True, color=INK, ls=1.1)
     else:
         bottle_placeholder(slide, x, y, w, h)
     if credit:
@@ -233,21 +245,16 @@ def slainte_slide(toast, word='Sláinte'):
     return s
 
 
-def glass_slide(n, glass, name, meta, body, facts, ask=None, photo=None, credit=None):
+def glass_slide(n, glass, name, meta, body, facts, ask=None, photo=None, credit=None, question=None):
     """One pour: photo (or placeholder) at left, the glass line ("Glass 1", nothing more),
     name, meta line, two short paragraphs and a white card of three short facts.
     Nothing addressed to the host goes on the slide: when to pour and what to ask the room
     are stage directions in speaker-notes.md. `ask` is accepted and ignored so older
     sources still build; do not pass it in new ones.
-    photo is a file name in the package's assets/ folder, cropped to about 3.4 x 5.3."""
+    Photo filenames are relative to assets/. A question is for guests to read."""
     s = new_slide()
     px, py, pw, ph = 0.85, 0.8, 3.4, 5.3
-    if photo:
-        picture(s, A / photo, px, py, pw, ph, radius_in=0.26)
-    else:
-        bottle_placeholder(s, px, py, pw, ph)
-    if credit:
-        text(s, px, py + ph + 0.1, pw, 0.45, credit, size=9.5, font=SANS, color=MUTE, ls=1.05)
+    bottle_panel(s, photo, px, py, pw, ph, credit, question=question)
     x = 4.85
     text(s, x, 0.8, 7.5, 0.4, [[('●  ', {'color': MARK_DEEP, 'size': 12}), (glass, {})]], size=15,
          font=SANS, bold=True, color=INK)

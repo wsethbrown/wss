@@ -1,0 +1,20 @@
+<% pours_count = local_assigns.fetch(:pours_count) { deck.pours_count } %>
+<div class="guide-kind">
+  <% if deck.category.present? %>
+    <%= link_to deck.category, presentations_path(category: deck.category, design: ("next" if @guide_preview)) %>
+  <% end %>
+  <% if deck.difficulty.present? %><span><%= deck.difficulty %></span><% end %>
+</div>
+<h1 class="<%= 'long' if deck.title.to_s.size > 21 %>"><%= deck.title %></h1>
+<p class="guide-intro"><%= intro %></p>
+<ul class="guide-meta">
+  <% if deck.duration_label.present? %>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><%= deck.duration_label %></li>
+  <% end %>
+  <% if pours_count.positive? %>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-2 15H5ZM5 13q3-2 7 0t7 0"/></svg><%= pluralize(pours_count,"pour") %></li>
+  <% end %>
+  <% if slides_count.positive? %>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h5M7 13h9"/></svg><%= pluralize(slides_count,"slide") %></li>
+  <% end %>
+</ul>

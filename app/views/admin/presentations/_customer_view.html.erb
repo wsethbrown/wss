@@ -7,6 +7,23 @@
     Rendered inside the preview frame (_preview_document) on the Listing tab,
     and on its own by Admin::PresentationsController#preview as the admin types.
     Locals: presentation (possibly unsaved), cover_image (or nil), slides_count %>
+<h2 class="mb-3 text-sm font-semibold text-mute">In the library</h2>
+<div class="max-w-sm">
+  <%= render "presentations/deck_card", deck: presentation, cover_image: cover_image,
+             listing_sample: true, guest_preview: true, loading: "eager" %>
+</div>
+<h2 class="mb-4 mt-8 border-t border-hairline pt-6 text-sm font-semibold text-mute">On the deck page</h2>
+<% if presentation.guide %>
+  <div class="guide">
+    <%= render "presentations/guide_art", guide: presentation.guide %>
+    <div>
+      <%= render "presentations/guide_title", deck: presentation, slides_count: slides_count, intro: presentation.description,
+                 pours_count: local_assigns.fetch(:pours_count) { presentation.pours_count } %>
+      <%= render "presentations/guide_steps", steps: presentation.takeaways %>
+    </div>
+  </div>
+  <%= render "presentations/extra_sections", presentation: presentation %>
+<% else %>
 <%= render "presentations/deck_top", presentation: presentation, cover_image: cover_image, slides_count: slides_count %>
 <div class="mt-12">
   <%= render "presentations/what_youll_learn", presentation: presentation %>
@@ -14,3 +31,4 @@
              get_label: "Sign in to get this deck", get_path: "#" %>
   <%= render "presentations/extra_sections", presentation: presentation %>
 </div>
+<% end %>

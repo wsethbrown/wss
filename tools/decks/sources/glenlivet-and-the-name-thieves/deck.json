@@ -1,11 +1,11 @@
 {
   "slug": "Glenlivet-and-the-Name-Thieves",
   "title": "Glenlivet and the Name Thieves",
-  "subtitle": "",
+  "subtitle": "The 1884 settlement",
   "category": "Scotch Whisky",
   "difficulty": "Intermediate",
   "duration": "45 min",
-  "description": "How the Smith family of The Glenlivet took legal action in the 1880s to stop other distilleries using the name Glenlivet, why the 1884 settlement let their neighbours keep it, and where the suffix survives. Four pours.",
+  "description": "How far from Glenlivet could you make whisky and still put “Glenlivet” on the bottle? Taste four Speyside malts and decide where you’d draw the line.",
   "pours": [
     {
       "name": "The Glenlivet 12 Year Old",
@@ -36,5 +36,22 @@
       "notes": "Built in 1897, after the settlement, and took the suffix anyway. A company named Glen Moray-Glenlivet Distillery Co. is still registered."
     }
   ],
-  "tags": "scotch, speyside, single malt, glenlivet, history"
+  "tags": "scotch, speyside, single malt, glenlivet, history",
+  "tasting_guide": "glenlivet-and-the-name-thieves",
+  "price": "16.99",
+  "takeaways": [
+    {
+      "title": "Start with the name",
+      "text": "Pass around The Glenlivet 12. Ask what someone buying a bottle would expect the word Glenlivet to mean."
+    },
+    {
+      "title": "Hear both sides",
+      "text": "Pour Glenfarclas and Aberlour as you follow the Smith family’s complaint and the settlement in 1884."
+    },
+    {
+      "title": "Check the map",
+      "text": "Finish with Glen Moray. Look at how far each distillery sits from The Glenlivet. Which names would you have allowed?"
+    }
+  ],
+  "sections": []
 }

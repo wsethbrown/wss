@@ -1,11 +1,12 @@
 {
   "slug": "Cardhu",
+  "tasting_guide": "cardhu",
   "title": "Cardhu: The Women Behind Johnnie Walker's Malt",
   "subtitle": "",
   "category": "Scotch Whisky",
   "difficulty": "Intermediate",
   "duration": "45 min",
-  "description": "The Cumming family made whisky without a licence on a Speyside hill farm, and one account says Helen Cumming did the distilling. Her daughter-in-law Elizabeth built a new distillery and sold the old stills to the man starting Glenfiddich. In 1893 the family sold the distillery to John Walker & Sons. Four pours.",
+  "description": "Follow two generations of the Cumming family from a farm at Cardow to the sale of their distillery. Try two malts and two Walker blends.",
   "pours": [
     {
       "name": "Cardhu 12 Year Old",
@@ -26,7 +27,7 @@
       "origin": "John Walker & Sons (Diageo)",
       "style": "Blended Scotch whisky, 12 years",
       "strength": "40% ABV",
-      "notes": "The firm that bought Cardow in 1893, its first distillery. Go back to glass 1 and look for the Cardhu in it."
+      "notes": "The firm that bought Cardow in 1893, its first distillery. What does it have in common with glass 1?"
     },
     {
       "name": "Johnnie Walker Green Label",
@@ -36,5 +37,20 @@
       "notes": "Malts from several distilleries and no grain, the same kind of whisky as the 2003 Cardhu Pure Malt. Sold as Johnnie Walker Pure Malt until 2004."
     }
   ],
-  "tags": "scotch, speyside, single malt, blended malt, johnnie walker, women in whisky"
+  "tags": "scotch, speyside, single malt, blended malt, johnnie walker, women in whisky",
+  "price": "16.99",
+  "takeaways": [
+    {
+      "title": "Start at Cardow",
+      "text": "Taste Cardhu as you follow Helen and Elizabeth Cumming through two generations of the distillery."
+    },
+    {
+      "title": "Track the old stills",
+      "text": "Find out why Glenfiddich belongs next to Cardhu, then compare the two malts."
+    },
+    {
+      "title": "Read the Walker labels",
+      "text": "Compare Black Label with Green Label. What does the word “malt” tell you about the blend?"
+    }
+  ]
 }

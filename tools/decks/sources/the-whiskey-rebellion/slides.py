@@ -62,12 +62,12 @@ def strip(s, y, h, t, size=19):
 
 
 def pour_slide(n, pour, name, note, maker, style, proof, two_line_name=True,
-               widths=(2.85, 3.35, 0.6), val_size=18, photo=None, credit=None):
-    """One pour: the bottle's photograph (or the placeholder card when there is none), the pour line,
+               widths=(2.85, 3.35, 0.6), val_size=18, photo=None, credit=None, question=None):
+    """One pour: a bottle photograph or tasting question, the pour line,
     the name, the old slide's note, and Maker / Style / Proof
     (the old card's labels)."""
     s = new_slide()
-    bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit)
+    bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit, question=question)
     x, w = 4.85, 7.63
     kicker(s, pour, x=x)
     name_h = 1.55 if two_line_name else 0.85
@@ -256,7 +256,10 @@ footer(s, 9)
 pour_slide(10, 'Pour 2 of 4', ['Pikesville', 'Straight Rye'],
            ['Pikesville was a Maryland rye. Maryland was one of the four states that sent militia west in 1794.',
             'It is 110 proof.'],
-           'Heaven Hill, Kentucky', 'Straight rye whiskey', '110')
+           'Heaven Hill, Kentucky', 'Straight rye whiskey', '110',
+           photo='heaven-hill.jpg',
+           credit='Heaven Hill, Bardstown, Kentucky. Stephen Sullivan, CC BY 2.0.',
+           question='Which rye tastes sweeter, Pikesville or Old Overholt?')
 
 # ---------------------------------------------------------------- 11 13,000 (big number, on paper)
 s = new_slide()
@@ -295,12 +298,12 @@ rows_card(s, X, 2.25, lw, [
 footer(s, 13)
 
 # ---------------------------------------------------------------- 14 pour 3
-pour_slide(14, 'Pour 3 of 4', ['Michter’s US*1', 'Straight Rye'],
-           ['The name comes from an old distillery in Lebanon County, Pennsylvania.',
-            'The company now distills in Louisville.'],
-           'Michter’s, Kentucky', 'Single barrel straight rye', '84.8',
-           photo='michters-us1-rye.jpg',
-           credit='Photograph: Deehamma83, CC BY-SA 4.0, via Wikimedia Commons. Cropped.')
+pour_slide(14, 'Pour 3 of 4', ['Wigle Pennsylvania', 'Straight Rye'],
+           'Philip Wigle was one of the two men Washington pardoned. A Pittsburgh distillery now bears his name.',
+           'Wigle, Pittsburgh', 'Pennsylvania straight rye', '84',
+           photo='strip-district.jpg',
+           credit='Pittsburgh’s Strip District. Perry Quan, CC BY-SA 2.0.',
+           question='Which of the first two ryes does this remind you of?')
 
 # ---------------------------------------------------------------- 15 the legend
 s = new_slide()

@@ -136,9 +136,9 @@
             <% if @circle_feed_reviews.any? %>
               <div class="space-y-3"><%= render partial: "reviews/circle_row", collection: @circle_feed_reviews, as: :review %></div>
             <% elsif @in_circle %>
-              <p class="text-sm text-mute">No pours from your circle yet, their next tastings will land here.</p>
+              <p class="text-sm text-mute">No reviews yet from people or societies you follow.</p>
             <% else %>
-              <p class="text-sm text-mute">Favorite a society or a fellow taster to see their pours here.</p>
+              <p class="text-sm text-mute">Follow a taster or society to see their reviews here.</p>
             <% end %>
             <%= link_to "← Back to all tastings", reviews_path, class: "mt-4 block text-sm font-semibold text-ink hover:underline" %>
           </div>

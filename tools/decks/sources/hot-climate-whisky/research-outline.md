@@ -1,18 +1,14 @@
 # Hot Climate Whisky
 
-Research outline: Single malt from India and Taiwan
+Research outline
 
-Single malt from India and Taiwan. A guide for anyone who wants to research the subject and build a talk of their own.
-
----
-
-**Sources.** The facts in this deck were checked in November 2026 against the sources listed under each module. The legal definitions were checked against the regulations' published texts; most other sources are secondary (trade press, newspapers, reference works and the distilleries' own statements). What could not be confirmed is listed under "Not confirmed" near the end, with what would settle it.
+Compare the ages on the Indian, Taiwanese and Scottish bottles. Check what each producer reports about evaporation before drawing conclusions about the effect of heat.
 
 ## Module 1. What India calls whisky
 
-**The question.** Why is so much Indian whisky not whisky in Europe, and what is in the bottles?
+Why is so much Indian whisky not whisky in Europe, and what is in the bottles?
 
-### Nailed down
+### Evidence
 
 - India is the world's largest whisky market by consumption volume (IWSR, as reported); most of it is Indian whisky. India is also the largest export market for Scotch by volume (SWA, 2024 and 2025 figures).
 - Most Indian whisky is made from molasses-based neutral spirit, blended with a proportion of malt or grain whisky and colored.
@@ -25,7 +21,7 @@ Single malt from India and Taiwan. A guide for anyone who wants to research the 
 - Annual market reports from IWSR or the Scotch Whisky Association on volume by country.
 - Company annual reports of the large Indian producers (United Spirits, Allied Blenders, John Distilleries).
 
-### Traps
+### Points to check
 
 - Volume and value tell different stories. India is usually said to lead on volume; it does not lead on money spent.
 - "Indian whisky is fake" is a common sneer. It is whisky under Indian rules, which are a legitimate local definition.
@@ -44,9 +40,9 @@ Single malt from India and Taiwan. A guide for anyone who wants to research the 
 
 ## Module 2. The European definition
 
-**The question.** Why can most Indian whisky not be sold as whisky in the European Union?
+Why can most Indian whisky not be sold as whisky in the European Union?
 
-### Nailed down
+### Evidence
 
 - Regulation (EU) 2019/787, Annex I, point 2: whisky is produced by distilling a mash made from malted cereals, with or without whole grains of unmalted cereals; the final distillate is matured at least three years in wooden casks of no more than 700 liters; minimum strength 40%; no added alcohol. It replaced Regulation (EC) No 110/2008.
 - "Single malt" may be used only for whisky distilled exclusively from malted barley at a single distillery.
@@ -67,16 +63,16 @@ Single malt from India and Taiwan. A guide for anyone who wants to research the 
 - Regulation (EU) 2019/787, Annex I, category 2 (free, EUR-Lex).
 - The Scotch Whisky Regulations 2009 (UK), for the Scottish definition of single malt and age statements.
 
-### Traps
+### Points to check
 
 - The UK left the EU in 2020. Check the current UK instrument before saying "EU" about a British shelf.
 - The Scotch Whisky Association's interest is commercial as well as definitional. Say so.
 
 ## Module 3. Amrut and the Glasgow launch, 2004
 
-**The question.** Why did an Indian distiller launch its single malt in Scotland?
+Why did an Indian distiller launch its single malt in Scotland?
 
-### Nailed down
+### Evidence
 
 - Amrut Distilleries was founded in Bangalore in 1948 by J. N. Radhakrishna Rao Jagdale. One account dates an earlier family firm, Amrut Laboratories, to 1947.
 - His son Neelakanta Rao Jagdale joined in 1972 and became chairman and managing director after Radhakrishna's death in 1976.
@@ -91,7 +87,7 @@ Single malt from India and Taiwan. A guide for anyone who wants to research the 
 - Trade press coverage from 2004 to 2010 (_Whisky Magazine_, _The Spirits Business_).
 - Jim Murray, _Whisky Bible 2010_.
 
-### Traps
+### Points to check
 
 - The story of bottles first going to Indian restaurants in Britain is widely repeated and thinly documented. Present it as company lore.
 - Murray's ratings are one critic's opinions. Do not present them as an award.
@@ -108,9 +104,9 @@ Single malt from India and Taiwan. A guide for anyone who wants to research the 
 
 ## Module 4. Heat, evaporation and maturation
 
-**The question.** What does a hot warehouse do to a cask, and what does it cost?
+What does a hot warehouse do to a cask, and what does it cost?
 
-### Nailed down
+### Evidence
 
 - The Scotch Whisky Association puts average losses from Scottish casks at around 2% a year. Losses are higher in a cask's first years (The Glenlivet gives 3.5–4%).
 - Amrut's own figures for Bangalore: a Jagdale (given only as "Amrut's founder" in the source) quoted at "about 12 per cent"; Rakshit Jagdale more recently at 9–10%, with 13–15% on the coast and in north India.
@@ -124,7 +120,7 @@ Single malt from India and Taiwan. A guide for anyone who wants to research the 
 - Distillery statements (Amrut, Paul John, Kavalan) on their own losses. These are the only figures available; treat them as company figures.
 - Scientific literature on cask maturation and temperature (for example, the _Journal of the Institute of Brewing_).
 
-### Traps
+### Points to check
 
 - Loss is not constant from year to year; the compounding on slide 8 is an illustration.
 - In dry heat alcohol tends to stay strong as water evaporates; in humid heat strength can fall. The direction depends on the warehouse.
@@ -142,9 +138,9 @@ Single malt from India and Taiwan. A guide for anyone who wants to research the 
 
 ## Module 5. Paul John, Goa
 
-**The question.** How did a second Indian mass-market whisky company come to make malt?
+How did a second Indian mass-market whisky company come to make malt?
 
-### Nailed down
+### Evidence
 
 - Paul John single malt is made by John Distilleries, the company of Paul P. John, based in Bangalore. Its best-known brand is Original Choice, which the company calls the world's sixth-largest whisky brand.
 - The company began making malt in Goa in 2008. Its first single malt, Single Cask 161, was launched at the Capital Hotel, Knightsbridge, London, on 4 October 2012, before release in India.
@@ -157,7 +153,7 @@ Single malt from India and Taiwan. A guide for anyone who wants to research the 
 - John Distilleries' corporate history.
 - Trade press from 2012 onward.
 
-### Traps
+### Points to check
 
 - The founding year is disputed: 1992 in several sources, 1996 on the company's own site.
 - Claims about what Indian six-row barley tastes of are hard to separate from climate and casks. Avoid them.
@@ -175,9 +171,9 @@ Single malt from India and Taiwan. A guide for anyone who wants to research the 
 
 ## Module 6. Kavalan, Taiwan
 
-**The question.** How did a private whisky distillery come to exist in Taiwan, and how did it become known so fast?
+How did a private whisky distillery come to exist in Taiwan, and how did it become known so fast?
 
-### Nailed down
+### Evidence
 
 - Taiwan's alcohol market was de-monopolized in 2002, when Taiwan joined the World Trade Organization.
 - King Car Group was founded in 1979 by Lee Tien-tsai. Its plan to enter the alcohol business in 1995 was refused by the government.
@@ -195,7 +191,7 @@ Single malt from India and Taiwan. A guide for anyone who wants to research the 
 - _The Times_, January 2010, report of the Leith blind tasting.
 - World Whiskies Awards results, 2015.
 
-### Traps
+### Points to check
 
 - The Leith tasting was small and set up for a newspaper story. Its field was deliberately very young.
 - Kavalan's later awards are numerous. Quote one or two with sources rather than a total.
@@ -217,9 +213,9 @@ Single malt from India and Taiwan. A guide for anyone who wants to research the 
 
 ## Module 7. Age statements
 
-**The question.** Why do these distilleries not put an age on their standard bottles?
+Why do these distilleries not put an age on their standard bottles?
 
-### Nailed down
+### Evidence
 
 - The standard bottlings of Amrut, Paul John and Kavalan in this flight carry no age statement.
 - Under Scotch and EU rules a stated age refers to the youngest whisky in the bottle (see Module 2).
@@ -230,7 +226,7 @@ Single malt from India and Taiwan. A guide for anyone who wants to research the 
 - The Scotch Whisky Regulations 2009, on age statements.
 - Interviews with Kavalan and Amrut staff on no-age-statement policy (trade press).
 
-### Traps
+### Points to check
 
 - The companies' argument is reasonable and also self-serving. Present both.
 - "No age statement" does not mean young in every case, and stated ages are not a measure of quality.
@@ -288,4 +284,14 @@ Pour-slide photographs, added 23 November 2026. These are not public domain.
 
 - **Slide 13.** "Kavalan single malt whiskey.jpg", by othree, 19 February 2010, from Flickr (flickr.com/photos/othree/4372477599) via Wikimedia Commons (commons.wikimedia.org/wiki/File:Kavalan_single_malt_whiskey.jpg). CC BY 2.0. Cropped. It shows a 2010 bottle; the label reads "Kavalan Single Malt Whisky, 40% Vol., 700ML" and does not carry the word "Classic". It is taken to be the Classic because that was the distillery's standard single malt in 2010; this was not confirmed. The licence was read on the file's Commons page on 23 November 2026.
 - **Slide 15.** "Bottle of Glenfiddich 12yo.jpg", by Blueye, 3 September 2008, Wikimedia Commons. CC BY-SA 3.0 and GFDL. Cropped. It shows the 2008 label. This is the photograph the owner chose for the Cardhu deck; the file was copied from that deck and the licence was not read again.
-- **Slides 6 and 10.** No usable freely licensed photograph of Amrut Fusion or Paul John Brilliance was found, so both slides keep the bottle placeholder. Searched on 23 November 2026: Wikimedia Commons, Flickr (CC BY, CC BY-SA, CC0 and public-domain photos), Openverse, and a web search of Pexels. Commons has "A 50ml bottle of Amrut Fusion single malt whisky.jpg" (Matt Wunderle, CC BY 2.0), which is a miniature at 612 × 612 pixels and too small for the slot, and "Amrut singlemalt whisky 2013-06-11 18-39.jpg", which is the standard Amrut single malt and not Fusion. Commons also has "Brilliance Single Malt Whisky from Paul John.png", uploaded by the account DigitalJDL with John Distilleries named as author, under CC BY-SA 4.0; it is the brand's own product image with no permission ticket on the page, so it was not used. Unsplash could not be reached from the build machine.
+- **Slide 6.** Amrut Fusion, 50 ml miniature. “A 50ml bottle of Amrut Fusion single malt whisky.jpg” by Matt Wunderle. CC BY 2.0. Shown in full.
+
+  https://commons.wikimedia.org/wiki/File:A_50ml_bottle_of_Amrut_Fusion_single_malt_whisky.jpg
+
+  https://creativecommons.org/licenses/by/2.0/
+
+- **Slide 10.** Paul John Brilliance. “Paul John Brilliance.png” by John Distilleries. CC BY-SA 4.0. Shown in full.
+
+  https://commons.wikimedia.org/wiki/File:Paul_John_Brilliance.png
+
+  https://creativecommons.org/licenses/by-sa/4.0/

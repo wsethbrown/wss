@@ -1,11 +1,12 @@
 {
   "slug": "Lagavulin-vs-Laphroaig",
+  "tasting_guide": "lagavulin-vs-laphroaig",
   "title": "Lagavulin vs Laphroaig",
   "subtitle": "Two Islay distilleries and the firm that sold both",
   "category": "Scotch Whisky",
   "difficulty": "Intermediate",
   "duration": "45 min",
-  "description": "For sixty years the firm that ran Lagavulin also sold Laphroaig's whisky. When Laphroaig ended the agency in 1907, Peter Mackie built a small distillery inside Lagavulin to make whisky like Laphroaig. Four pours.",
+  "description": "When Laphroaig stopped selling through its neighbor, Lagavulin’s owner tried to copy it. Taste the two Islay malts side by side.",
   "pours": [
     {
       "name": "Craigellachie 13",
@@ -36,5 +37,20 @@
       "notes": "The whisky Mackie sold for years and then tried to copy. Same strength as the Lagavulin. Made two miles away."
     }
   ],
-  "tags": "scotch, islay, peat, single malt, blended scotch"
+  "tags": "scotch, islay, peat, single malt, blended scotch",
+  "price": "16.99",
+  "takeaways": [
+    {
+      "title": "Meet the merchant",
+      "text": "Start with Craigellachie and White Horse, two different routes into Peter Mackie’s business."
+    },
+    {
+      "title": "Follow the split",
+      "text": "See what Mackie tried after he lost the right to sell his neighbor’s whisky."
+    },
+    {
+      "title": "Taste the rivals",
+      "text": "Put Lagavulin 16 and Laphroaig 10 side by side. What would you have to copy to fool someone?"
+    }
+  ]
 }

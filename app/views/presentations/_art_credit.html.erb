@@ -1,0 +1,6 @@
+<%= art.source ? link_to(art.author, art.source, class: "underline underline-offset-2") : art.author %>
+<% if art.license_url %>
+  (<%= link_to art.license, art.license_url, rel: "license", class: "underline underline-offset-2" %>, cropped)
+<% elsif art.license %>
+  (<%= art.license %>)
+<% end %>

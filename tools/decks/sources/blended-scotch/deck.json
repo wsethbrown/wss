@@ -1,40 +1,56 @@
 {
   "slug": "Blended-Scotch",
+  "tasting_guide": "blended-scotch",
   "title": "Blended Scotch",
   "subtitle": "1830 to 1910",
   "category": "Scotch Whisky",
   "difficulty": "Intermediate",
   "duration": "45 min",
-  "description": "How Scotch went from casks of malt whisky to blends sold around the world, between 1830 and 1910. Four pours.",
+  "description": "Try a grain whisky and a malt on their own before you taste what a blender can do with both.",
   "pours": [
     {
       "name": "Haig Club Clubman",
       "origin": "Diageo, Cameronbridge, Fife",
       "style": "Single grain Scotch whisky",
       "strength": "40% ABV",
-      "notes": "Grain whisky on its own, which few people taste. Notice how light it is."
+      "notes": "Grain whisky on its own, which few people taste. Take a sip before you try the malt."
     },
     {
       "name": "The Glenlivet 12 Year Old",
       "origin": "Chivas Brothers, Speyside",
       "style": "Single malt Scotch whisky",
       "strength": "40% ABV",
-      "notes": "The malt Usher vatted. Taste it against the grain whisky: heavier, with more fruit and cereal."
+      "notes": "The malt Usher vatted. How does it feel beside the grain whisky?"
     },
     {
       "name": "Johnnie Walker Black Label",
       "origin": "Diageo, Scotland",
       "style": "Blended Scotch, 12 years",
       "strength": "40% ABV",
-      "notes": "Malt and grain together. Look for the fruit of the malt and the lightness of the grain."
+      "notes": "Malt and grain together. What do you recognise from the first two glasses?"
     },
     {
       "name": "Dewar’s White Label",
       "origin": "John Dewar & Sons, Perth",
       "style": "Blended Scotch whisky",
       "strength": "40% ABV",
-      "notes": "Taste a little neat, then try it in a tall glass with ice and soda water, as London drank it in the 1890s."
+      "notes": "Taste a little neat, then add ice and soda water. What can you smell now?"
     }
   ],
-  "tags": "scotch, blends, history, grain whisky"
+  "tags": "scotch, blends, history, grain whisky",
+  "price": "16.99",
+  "takeaways": [
+    {
+      "title": "Taste the two ingredients",
+      "text": "Try Haig Club Clubman and Glenlivet separately. What could each bring to a blend?"
+    },
+    {
+      "title": "Build a grocer’s shelf",
+      "text": "Follow the merchants who tried to keep their whisky tasting the same from cask to cask."
+    },
+    {
+      "title": "Put the blends side by side",
+      "text": "Which of the first two glasses does Black Label remind you of? Does your answer change with White Label?"
+    }
+  ]
 }

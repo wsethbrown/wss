@@ -60,11 +60,11 @@ def strip(s, y, h, t, size=20, x=X, w=CW):
 
 
 def pour_slide(n, pour, name, note, maker, style, strength, strength_label='ABV', two_line_name=False,
-               note_size=21, widths=(2.55, 3.15, 1.15), photo=None, credit=None):
-    """One pour: the bottle's photograph (or the placeholder card when there is none), the pour
+               note_size=21, widths=(2.55, 3.15, 1.15), photo=None, credit=None, question=None):
+    """One pour: a bottle photograph or tasting question, the pour
     line, the name, the old slide's note, and Maker / Style / ABV (or Proof, as the old slide had it)."""
     s = new_slide()
-    bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit)
+    bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit, question=question)
     x, w = 4.85, 7.63
     kicker(s, pour, x=x)
     name_h = 1.55 if two_line_name else 0.85
@@ -163,7 +163,7 @@ footer(s, 5, dark=True)
 
 # ---------------------------------------------------------------- 6 pour 1
 pour_slide(6, 'Pour 1 of 4', 'Maker’s Mark',
-           'Nothing may be added to bourbon but water, so all of this color came out of one new charred barrel.',
+           'The spirit went into new charred oak clear. The wood gave it this color.',
            'Maker’s Mark, Kentucky', ['Kentucky straight', 'bourbon, wheated'], '90', strength_label='Proof',
            widths=(2.95, 3.05, 0.6),
            photo='makers-mark-crop.jpg',
@@ -260,7 +260,9 @@ pour_slide(13, 'Pour 3 of 4', 'Slane Irish Whiskey',
            'Brown-Forman owns Slane and Jack Daniel’s and builds its own barrels. Part of this whiskey aged in '
            'casks that held Tennessee whiskey and bourbon.',
            'Slane, County Meath', ['Blended Irish whiskey,', 'three cask types'], '40%', note_size=20,
-           widths=(2.55, 3.4, 0.85))
+           widths=(2.55, 3.4, 0.85),
+           photo='slane-gate.jpg',
+           credit='Gate at Slane Castle. Jimmy Harris, CC BY 2.0.')
 
 # ---------------------------------------------------------------- 14 Glenmorangie lends the barrel
 s = new_slide()

@@ -82,7 +82,7 @@ rect(s, X + 0.03, 3.98, 0.9, 0.045, fill=MARK)
 text(s, X, 4.18, 6.2, 0.75, ['The Old Fashioned, the Manhattan and the Sazerac', 'Four pours'],
      size=17, font=SANS, bold=True, color=CREAM, ls=1.1)
 text(s, X, 5.05, 5.9, 1.5,
-     'Four drinks, made in the order they first appeared in print.', size=20, italic=True, color=CREAM_MUTE, ls=1.2)
+     'From a reader’s question in 1806 to a glass rinsed with absinthe.', size=20, italic=True, color=CREAM_MUTE, ls=1.2)
 tw = 5.0
 th = tw * 1285 / 1104
 picture(s, A / 'jerry-thomas-blue-blazer.jpg', R - tw, 0.55, tw, th, radius_in=0.26)
@@ -176,7 +176,7 @@ footer(s, 6)
 
 # ---------------------------------------------------------------- 7 the Pendennis Club
 s = new_slide()
-heading(s, 0.85, 'The Pendennis Club claim is weak.', size=40, w=CW, h=0.9)
+heading(s, 0.85, 'Did the Pendennis Club invent it?', size=40, w=CW, h=0.9)
 rows_card(s, X, 2.1, CW, [
     ('The story', 'A bartender at the Louisville club, founded 1881, made it for the distiller James E. Pepper, '
                   'who introduced it at the Waldorf in New York.'),
@@ -206,7 +206,7 @@ footer(s, 9, dark=True)
 
 # ---------------------------------------------------------------- 10 the Jennie Jerome story
 s = new_slide()
-heading(s, 0.75, ['The Jennie Jerome', 'story is wrong.'], size=36, w=6.6, h=1.3)
+heading(s, 0.75, ['Where was', 'Jennie Jerome?'], size=36, w=6.6, h=1.3)
 rows_card(s, X, 2.3, 7.0, [
     ('3 Nov 1874', ['Samuel Tilden is elected', 'governor of New York.']),
     ('Late 1874', 'Jennie Jerome gives a party for him at the Manhattan Club, the story says.'),

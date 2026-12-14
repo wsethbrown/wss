@@ -1,0 +1,61 @@
+<div hidden class="guide-stage" data-guide-target="stage">
+  <div class="guide-projection">
+    <button aria-label="Enlarge slide" data-guide-target="zoom" data-action="guide#enlarge"><img data-guide-target="projected" alt=""></button>
+    <div class="guide-fade" data-guide-target="fade" hidden>
+      <p><%= pluralize(total - frames.size, "more slide") %> in the full deck.</p>
+      <button data-action="guide#options">See options</button>
+    </div>
+  </div>
+  <div class="guide-rail">
+    <button data-action="guide#reset">Back to artwork</button>
+    <div>
+      <button aria-label="Previous slide" data-guide-target="back" data-action="guide#back">←</button>
+      <span data-guide-target="counter" role="status"></span>
+      <button aria-label="Next slide" data-guide-target="forward" data-action="guide#forward"><span class="arrow">→</span></button>
+    </div>
+  </div>
+</div>
+<div class="guide-film">
+  <div class="guide-rail">
+    <h2>Inside the deck</h2>
+    <% if samples.any? %>
+      <button data-action="guide#read" aria-haspopup="dialog"><%= with_arrow("Read the host script") %></button>
+    <% end %>
+  </div>
+  <div class="guide-frames">
+    <% frames.each_with_index do |slide, i| %>
+      <% teaser = i == frames.size - 1 && total > frames.size %>
+      <button data-guide-target="frame" data-action="guide#select" aria-pressed="false"
+              class="<%= 'teaser' if teaser %>" aria-label="Show slide <%= i + 1 %><%= ' teaser' if teaser %>">
+        <%= image_tag image_variant(slide, :hero), alt: "Slide #{i + 1}" %>
+      </button>
+    <% end %>
+  </div>
+</div>
+<dialog class="guide-reader" data-guide-target="reader" aria-label="Host script"
+        data-action="keydown.left->guide#prevScript keydown.right->guide#nextScript">
+  <div class="guide-rail">
+    <strong><%= deck.title %></strong>
+    <button aria-label="Close preview" data-action="guide#close">×</button>
+  </div>
+  <div class="guide-spread">
+    <div>
+      <button data-action="guide#enlarge" class="guide-slide" aria-label="Enlarge slide"><img data-guide-target="slide" alt=""></button>
+      <div class="guide-rail">
+        <button aria-label="Previous script" data-guide-target="prev" data-action="guide#prevScript">←</button>
+        <span role="status" data-guide-target="progress"></span>
+        <button aria-label="Next script" data-guide-target="next" data-action="guide#nextScript"><span class="arrow">→</span></button>
+      </div>
+    </div>
+    <article>
+      <h3>Host script</h3>
+      <% samples.each do |script| %>
+        <div data-guide-target="script" hidden><%= render_markdown(script) %></div>
+      <% end %>
+    </article>
+  </div>
+</dialog>
+<dialog class="guide-large" data-guide-target="large" aria-label="Enlarged slide">
+  <button aria-label="Close enlarged slide" data-action="guide#shrink">×</button>
+  <img alt="" data-guide-target="full">
+</dialog>

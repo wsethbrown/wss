@@ -1,25 +1,16 @@
 # Bourbon Basics
 
-Research outline: what the words on a bourbon label promise
+Research outline
 
-_This is the other half of the speaker notes. It does not tell you what to say; it tells you where to look, what is settled, what is still argued about, and which widely repeated claims will trip you up. Facts were checked in November 2026 against the documents listed at the end, each marked with how much of it was read. Prices, proofs, label wording and who owns which brand move quickly: re-check anything about a current bottle against the bottle in your hand._
+Pick a label from your shelf. Underline each word you think the distiller had to earn. Use the sections below to check your guesses.
 
-> **THE SPINE OF THE STORY**
-> Whiskey leaves the distillery in barrels and reaches the drinker through wholesalers and licensed rectifiers, who stretch, color and flavor it; trade manuals print the recipes (1853, 1885) → Congress lets a distiller bottle under government supervision and seal the bottle with a stamp naming the maker, the season and the proof (Bottled-in-Bond Act, 3 March 1897) → the Food and Drugs Act (30 June 1906) starts a fight over what may be called whisky: Roosevelt sides with the straight distillers (10 April 1907), Taft widens "whisky" again but keeps "straight", "bourbon" and "rye" for the unmixed article (27 December 1909) → after Prohibition, federal regulations tie "straight" and age claims to charred new oak (whiskey made from 1 July 1936) and then the word "bourbon" itself, with 51 percent corn and 160 proof (1 March 1938) → Congress resolves that bourbon is "a distinctive product of the United States" (4 May 1964) → the 1897 Act is repealed (1979) and "bonded" survives as a labeling rule; "barrel proof" is defined by ruling (79-9) and then by regulation (2022) → today each word is a line in 27 CFR part 5, and some words on the same label are in no rule at all.
-
-## How to use this
-
-Each module gives the question worth answering, the facts that are nailed down, the sources, threads worth pulling, and the traps. Modules 1 and 2 cover the first pour, 3 and 4 the second, 5 and 6 the third, 7 the fourth; Module 8 is the bottles. The current law is quoted from the regulation as it stood on 19 November 2026. The history comes from the statutes, two rectifiers' manuals, the 1906 hearings, Taft's decision and the Federal Register of the 1930s, all free online, with named historians as the second source. Bottle facts come from the makers' pages and front labels, named reviewers, and two readable price lists.
-
-One caution about the story itself. "These rules exist because whiskey used to be faked" is well supported for "bonded" and "straight". It is weaker for the rest: the regulator's stated reason for new charred oak was uniform quality, the 1964 resolution was about imports and exports, and "barrel proof" was settled by a 1979 ruling. Where a claim rests on one secondary source, or on a source that could not be read, it is in **Not confirmed** at the end, with how a script should carry it.
-
----
+The history of adulterated whiskey helps explain “bonded” and “straight.” The rules for oak, origin and barrel proof came about for different reasons. See the dates and sources under each term.
 
 ## Module 1. What "bourbon" promises
 
 _What does the law make a distiller do before the word "bourbon" can go on a label, and what does it leave out?_
 
-### What's established
+### Evidence
 
 - **Where the rule is.** 27 CFR 5.143, "Whisky". Paragraph (a) defines the class; the table in paragraph (c), row (2), defines the type "Bourbon Whisky". Until 11 March 2022 the bourbon standard was 27 CFR 5.22(b)(1)(i).
 - **Whisky, the class.** A distillate "from a fermented mash of any grain distilled at less than 95 percent alcohol by volume (190° proof)", "stored in oak barrels" and "bottled at not less than 40 percent alcohol by volume (80° proof)". The 80 proof floor comes from here.
@@ -39,14 +30,14 @@ _What does the law make a distiller do before the word "bourbon" can go on a lab
 - **Who moved it.** Rep. John C. Watts of Kentucky introduced the House version on 24 January 1963; Sen. Thruston Morton of Kentucky reported the Senate's. Reid Mitenbuler's account (Slate, 2015, from his book): the force behind it was Lewis Rosenstiel of Schenley, who had overproduced for a Korean War shortage that never came, formed the Bourbon Institute, won the 1958 Forand Act (tax due at 20 years in bond, not eight) and wanted export markets.
 - **"America's Native Spirit".** The phrase is in Senate Resolution 294 of 2 August 2007 (National Bourbon Heritage Month), which says Congress declared it in 1964. The 1964 text does not.
 
-### Go to the source
+### Sources to consult
 
 - › _27 CFR 5.143, 5.1, 5.66 and 5.155 on ecfr.gov: the whole standard is one table row and a few paragraphs. Free._
 - › _S. Con. Res. 19, 78 Stat. 1208, on govinfo.gov: one page. Read it before saying what Congress did in 1964._
 - › _Senate Report 88-496, 12 September 1963, finance.senate.gov: three pages on why. The scan's OCR is rough; check any quotation against the page image._
 - › _Reid Mitenbuler, "How Bourbon Became 'America's Native Spirit'", Slate, 12 May 2015: Rosenstiel and the Bourbon Institute._
 
-### Threads worth pulling
+### Further questions
 
 - Who spoke for and against the resolution on the floor? The Congressional Record for 1963 and 4 May 1964 was not read. Mitenbuler mentions a New York opponent acting for two heiresses with royalties from a Mexican "bourbon".
 - Look at the back label of each bottle on the table and find the state of distillation: which of the four ways did the bottler use?
@@ -60,7 +51,7 @@ _What does the law make a distiller do before the word "bourbon" can go on a lab
 
 _After the corn, what does the second grain do, and who actually tells you the recipe?_
 
-### What's established
+### Evidence
 
 - **The law only counts the corn.** At least 51 percent. The rest is the distiller's choice, and no rule requires the recipe to be published. Whisky Advocate notes that wheated bourbon is not an officially defined style. Bernie Lubbers calls rye and wheat the flavoring grains.
 - **How wheat is described.** Maker's Mark: a soft, rounded character, fresh bread, sweetness at the front of the palate. Heaven Hill: wheat in place of rye makes a rounder, less spicy bourbon. Whisky Advocate: softer, slightly sweeter, less peppery. Lubbers adds the careful version: wheat is not a sweeter grain; it is less assertive than rye, so more of the corn and the vanilla shows through.
@@ -74,14 +65,14 @@ _After the corn, what does the second grain do, and who actually tells you the r
 - **The Maker's Mark wheat story, as the company tells it.** Bill Samuels, Sr. wanted a whisky that was never bitter or sharp, chose wheat instead of the usual rye, and tested recipes by baking bread rather than distilling and aging each one. The company's timeline: the distillery started at its present site in 1952; in 1953 he burned the old family recipe and Margie Samuels created the name and the bottle design; the first bottle was finished and hand-dipped in 1958.
 - **The Old Grand-Dad rye story, as the company tells it.** The brand is named for Basil Hayden Sr. by his grandson, Colonel R. B. Hayden, and was first bottled in 1882. The maker's own wording on the rye is hedged: he "perhaps may have preferred rye". The link is the brand's tradition, not a documented recipe.
 
-### Go to the source
+### Sources to consult
 
 - › _Maker's Mark, "How It's Made" and "Our Story", makersmark.com: the only maker in the lineup that publishes its recipe._
 - › _Bernie Lubbers, "The Master Distiller's 'Rule of Thumb' on Flavor", Distillery Trail, 19 October 2015: the plainest account of what the small grains do._
 - › _Nick Beiter, "Old Grand-Dad Bonded Bourbon", Breaking Bourbon, 5 March 2020, and Michael Veach, "Tasting Notes: Old Grand Dad Bonded", 9 August 2017: the source of the 27 percent._
 - › _Chuck Cowdery, "That Old Story About Pappy, Maker's Mark And Old Fitzgerald", 27 September 2019: a writer tracing a story back to himself._
 
-### Threads worth pulling
+### Further questions
 
 - Taste pours 1 and 2 side by side before anyone is told which is which. The words to listen for are soft, sweet and bready on one side, pepper, cinnamon and spice on the other.
 - Did Pappy Van Winkle give Bill Samuels Sr. the Old Fitzgerald recipe? Cowdery heard it from a friend who had worked at Stitzel-Weller, says Bill Samuels Jr. largely confirmed it, and says he himself may be the story's only original source.
@@ -95,7 +86,7 @@ _After the corn, what does the second grain do, and who actually tells you the r
 
 _What was in the glass before a label had to tell the truth, and how much of the horror story is documented?_
 
-### What's established
+### Evidence
 
 - **1853.** Pierre Lacour's trade manual, "The Manufacture of Liquors, Wines and Cordials Without the Aid of Distillation", prints recipes for "Old Bourbon Whiskey" with no bourbon in it. One (p. 107): "Starch filtered clean spirit, one hundred gallons; water, twenty-five gallons; strong tea, one gallon; tincture grains of paradise, one gallon; thirty drops wintergreen oil, dissolved in one ounce alcohol." "Old Bourbon for Bottling" adds honey, peach juice, "sulphuric acid, one ounce", and is colored with cochineal and burnt sugar.
 - **1853, creosote.** Lacour documents it for imitation Scotch and Irish: "Oil of tar, or creasote, is used for flavoring malt whiskey, or well cleaned corn whiskey, in imitation of Irish or Scotch whiskeys" (p. 46).
@@ -116,7 +107,7 @@ _What was in the glass before a label had to tell the truth, and how much of the
 - **Catherine Carpenter.** Minnick: Catherine Spears Carpenter Frye wrote the earliest known sour mash recipe, dated 1818 and held at the Kentucky Historical Society, where her family's tax lists include an enslaved man, "Little Bob", valued at $350. The earliest known written sour mash recipe is a woman's, and her household held a man as property.
 - **Nearest Green** belongs to Tennessee whiskey, not bourbon: an enslaved distiller in Lincoln County who taught Jack Daniel, by History.com's summary of later research. Known here at second hand only.
 
-### Go to the source
+### Sources to consult
 
 - › _Pierre Lacour, The Manufacture of Liquors, Wines and Cordials Without the Aid of Distillation (New York, 1853), pp. 46 to 48, 103 to 108, 198. Free on the Internet Archive._
 - › _Joseph Fleischman, The Art of Blending and Compounding Liquors and Wines (New York, 1885), pp. 7 to 28. Free on the Internet Archive. An evening's reading._
@@ -124,7 +115,7 @@ _What was in the glass before a label had to tell the truth, and how much of the
 - › _Fred Minnick, "Slavery in American Whiskey", fredminnick.com, 21 February 2017._
 - › _Michael Veach, "The Fight For Bottled-In-Bond", bourbonveach.com, 10 August 2020._
 
-### Threads worth pulling
+### Further questions
 
 - Kentucky newspaper advertisements naming enslaved distillers: a search found none in the time available. The Kentucky Historical Society's Carpenter papers are the place to start.
 - "A Plot Against the People" (1911) is the rectifiers' side at book length, on the Internet Archive. It was not read.
@@ -138,7 +129,7 @@ _What was in the glass before a label had to tell the truth, and how much of the
 
 _What exactly did the 1897 Act put on the bottle, who wanted it, and what does "bonded" promise now?_
 
-### What's established
+### Evidence
 
 - **3 March 1897.** "An Act To allow the bottling of distilled spirits in bond", chapter 379, 29 Stat. 626 to 628. "Approved, March 3, 1897."
 - **Supervised bottling.** Tax-stamped spirits in a distillery's bonded warehouse could be bottled there "under the supervision of a United States storekeeper". A named federal employee stood in the room.
@@ -157,14 +148,14 @@ _What exactly did the 1897 Act put on the bottle, who wanted it, and what does "
 - **What the label must carry.** The "real name of the distillery or the trade name under which the distiller distilled and warehoused the spirits", and the numbers of the distilled spirits plants where it was distilled and bottled (5.88(c)).
 - **Not only whiskey.** Section 5.88 speaks of "distilled spirits" and has storage rules for vodka and gin.
 
-### Go to the source
+### Sources to consult
 
 - › _Act of March 3, 1897, 29 Stat. 626 to 628, on Wikisource page scans: three pages._
 - › _Hearings on the Pure-Food Bills, House Committee on Interstate and Foreign Commerce, 1906, Internet Archive: Hough on what a bonded bottle does and does not tell you._
 - › _Chuck Cowdery, "Happy Birthday, Bottled-in-Bond Act", 3 March 2020, and "Bottled-in-Bond: An Old Law for Modern Times", 25 January 2023._
 - › _27 CFR 5.88 on ecfr.gov: the rule as it stands._
 
-### Threads worth pulling
+### Further questions
 
 - Find the DSP numbers on the back of pour 2. They say which plant distilled it and which bottled it, which nothing else on the bottle does.
 - The Congressional Record for the 54th Congress and the Louisville Courier-Journal of March 1897 would show who sponsored the bill and whether anyone then called it consumer protection.
@@ -178,7 +169,7 @@ _What exactly did the 1897 Act put on the bottle, who wanted it, and what does "
 
 _How did "straight" become a protected word, and when were today's rules first written down?_
 
-### What's established
+### Evidence
 
 - **February 1906.** At the House hearings on the pure-food bills Dr. Harvey Wiley mixed an "aged" whisky from alcohol, caramel and flavoring in front of the committee: "I am a rectifier now; I have taken out my license". He also said that many people prefer such goods "and they ought to have them". His demand was about the name on the label.
 - **30 June 1906.** The Food and Drugs Act. It makes a food misbranded if offered "under the distinctive name of another article", with an exception for labeled compounds, imitations and blends. It does not mention whisky.
@@ -199,14 +190,14 @@ _How did "straight" become a protected word, and when were today's rules first w
 - **"Straight" is optional.** "The use of the word 'straight' is a further designation of a type, and is optional." Before the 2020 rule, policy required it on whiskies aged more than two years.
 - **Age statements, 27 CFR 5.74.** Any whisky "aged less than 4 years" must carry one, unless it is bottled in bond. The age is "the age of the youngest whisky in the product". "it is permissible to understate the age of a product, but overstatements of age are prohibited." For bourbon, age means time in charred new oak barrels (5.1); time in a finishing cask does not count.
 
-### Go to the source
+### Sources to consult
 
 - › _"Decision by President Taft", in USDA, Food and Drugs Act, June 30, 1906 (GPO, 1914), pp. 831 to 835, Internet Archive; the same text in the Louisville Courier-Journal, 27 December 1909. Five pages._
 - › _Federal Register, 5 October 1937 (vol. 2, pp. 2079 to 2080) and 2 March 1938 (vol. 3, pp. 561 to 563), Internet Archive: the regulator explaining new oak in its own words._
 - › _Harvey W. Wiley, Beverages and Their Adulteration (1919), pp. 285 to 289: the loser's account._
 - › _27 CFR 5.143 and 5.74 on ecfr.gov, and TTB's Distilled Spirits FAQs, section S11, on age statements._
 
-### Threads worth pulling
+### Further questions
 
 - Who asked for the new-barrel rule? The transcripts of the Federal Alcohol Administration's hearings (1935 to 1937) were not found online; they are the only place the question can be settled.
 - Read a label for age without an age statement: no number and no "bonded" means at least four years.
@@ -220,7 +211,7 @@ _How did "straight" become a protected word, and when were today's rules first w
 
 _What does the barrel do to clear spirit, and what does a number of years on the label cost the distiller?_
 
-### What's established
+### Evidence
 
 - **New make is clear.** Heaven Hill: the raw distillate gets its flavor, color, character and aroma from years in a charred barrel, and charring creates the compounds that turn clear distillate brown. Wild Turkey: the longer in the barrel, the darker.
 - **The color is all barrel.** Nothing may be added to bourbon (Module 1), so the color in every glass on the table came from wood.
@@ -233,7 +224,7 @@ _What does the barrel do to clear spirit, and what does a number of years on the
 - **What an age statement costs: Knob Creek.** The 9 year statement was on the label from 1992 to late 2016. Cowdery, 22 September 2016, quoting master distiller Fred Noe: with demand growing, the number would come off so the taste could stay the same. Cowdery, 13 June 2019: the statement would return on a new label early the next year. The Whiskey Wash, 29 June 2020: the 9 year is back, with the age on the front label. With the number on, every drop must be at least that old (Module 5).
 - **"70 percent of the flavour comes from the barrel."** No one was found who measured it. Wild Turkey's site says "up to 70%", crediting unnamed experts. Bernie Lubbers's rule of thumb from talking to distillers is 50 percent for maturation. Michael Veach puts it at 55 to 60 percent and says 70 is true of very old whiskey.
 
-### Go to the source
+### Sources to consult
 
 - › _Heaven Hill, "Our Barrels" and "Our Rickhouses", heavenhilldistillery.com: a distiller's own numbers for loss and for proof by floor._
 - › _Charles K. Cowdery, "How Charring and Toasting Wood Impacts Whiskey Flavor", Whisky Advocate, 6 June 2018._
@@ -241,7 +232,7 @@ _What does the barrel do to clear spirit, and what does a number of years on the
 - › _Paul Hughes, "Whiskey Science: Looking at the Angels' Share", The Whiskey Wash: why proof moves._
 - › _Chuck Cowdery on Knob Creek, 22 September 2016 and 13 June 2019, republished by The Whiskey Wash: the number going and coming back._
 
-### Threads worth pulling
+### Further questions
 
 - Line the four glasses up by color before tasting. Ask what the order tracks: age, proof, or neither.
 - Rare Breed is 116.8 proof, and the last published entry proof for Wild Turkey is 115. On average, that blend got stronger in the warehouse.
@@ -255,7 +246,7 @@ _What does the barrel do to clear spirit, and what does a number of years on the
 
 _Which words on the label are defined in law, which are only bound by the rule against lying, and what does a few drops of water do?_
 
-### What's established
+### Evidence
 
 - **Proof.** "The ethyl alcohol content of a liquid at 60 degrees Fahrenheit, stated as twice the percentage of ethyl alcohol by volume" (5.1). Alcohol by volume is the mandatory statement; proof "may be stated" beside it (5.65).
 - **Barrel proof, 27 CFR 5.87(a).** "The term 'barrel proof' or 'cask strength' may be used to refer to distilled spirits stored in wood barrels only when the bottling proof is not more than two degrees lower than the proof of the spirits when the spirits are dumped from the barrels."
@@ -276,13 +267,13 @@ _Which words on the label are defined in law, which are only bound by the rule a
 - If it is too hot, or gives little aroma, add a few drops of water and swirl.
 - **Other voices.** Heaven Hill's guide: taste from lowest proof to highest, which this lineup already does. Wild Turkey's guide: roll the glass rather than swirl hard, let the first sip temper the palate, use room-temperature water. Whisky Advocate: try it neat first; cask strength often benefits from water.
 
-### Go to the source
+### Sources to consult
 
 - › _27 CFR 5.87, 5.102 and 5.122 on ecfr.gov, and ATF Ruling 79-9 on ttb.gov: the defined words and the rule that covers the rest._
 - › _Karlsson and Friedman, "Dilution of whisky - the molecular perspective", Scientific Reports 7, 6489 (2017), open access on nature.com. Read the abstract and the discussion before quoting it._
 - › _Lew Bryson, "The Fundamentals of Tasting Whisky", Whisky Advocate, 1 June 2016._
 
-### Threads worth pulling
+### Further questions
 
 - Taste pour 4 neat, then with a few drops, then with a few more. Ask the table what changed, and leave the molecule out of it until someone asks why.
 - A written question to TTB's Advertising, Labeling and Formulation Division on "single barrel" and "small batch" would settle how firm "undefined" is.
@@ -342,7 +333,7 @@ Prices are approximate US shelf prices, checked November 2026, from two sources:
 - The honest floor is about $115 to $125. The barrel-proof pour sets it: no bourbon genuinely bottled at barrel proof was found below about $45.
 - A night under $100 is possible only with Benchmark Full Proof in the fourth glass, and then the lesson changes to "full proof, a different promise".
 
-### Go to the source
+### Sources to consult
 
 - › _The makers' product pages and the bottle in your hand: makersmark.com, beamdistilling.com, knobcreek.com, wildturkeybourbon.com._
 - › _Breaking Bourbon's reviews of each bottle: the spec boxes are where the unpublished recipes come from._

@@ -1,0 +1,182 @@
+{
+  "Bourbon Basics": {
+    "image": "covers/bourbon-basics.webp",
+    "alt": "Oak barrels in a rickhouse at Woodford Reserve",
+    "position": 50,
+    "author": "Ken Thomas",
+    "source": "https://commons.wikimedia.org/wiki/File:Woodford_Reserve_Distillery-27527-6.jpg",
+    "license": "Public domain",
+    "license_url": null
+  },
+  "Glenlivet and the Name Thieves": {
+    "image": "covers/glenlivet-and-the-name-thieves.webp",
+    "alt": "The Glenlivet distillery’s stone gable",
+    "position": 54,
+    "author": "Kkonstan",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Glenlivet_distillery.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "Cardhu: The Women Behind Johnnie Walker's Malt": {
+    "image": "covers/cardhu.webp",
+    "alt": "The courtyard and pagoda roofs at Cardhu distillery",
+    "position": 39,
+    "author": "Cls With Attitude",
+    "source": "https://commons.wikimedia.org/wiki/File:Cardhu.jpg",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  "Lagavulin vs Laphroaig": {
+    "image": "covers/lagavulin-vs-laphroaig.webp",
+    "alt": "Laphroaig and its reflection in the bay on Islay",
+    "position": 51,
+    "author": "John Allan",
+    "source": "https://www.geograph.org.uk/photo/2531274",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "Tennessee Whiskey": {
+    "image": "covers/tennessee-whiskey.webp",
+    "alt": "Making charcoal at the Jack Daniel’s distillery in Lynchburg, Tennessee",
+    "position": 52,
+    "author": "Jack Daniel Distillery postcard, K-14912",
+    "source": null,
+    "license": "Public domain",
+    "license_url": null
+  },
+  "Hot Climate Whisky": {
+    "image": "covers/hot-climate-whisky.webp",
+    "alt": "A school trip to Zhuangwei Beach in Yilan, Taiwan, in the 1930s",
+    "position": 59,
+    "author": "Formosa Vintage Museum",
+    "source": "https://commons.wikimedia.org/wiki/File:At_beach_in_Tsuyoshi,_Giran,_Formosa_1930s.jpg",
+    "license": "Public domain",
+    "license_url": null
+  },
+  "The Whiskey Rebellion": {
+    "image": "covers/the-whiskey-rebellion.webp",
+    "alt": "Washington reviewing the Western Army at Fort Cumberland",
+    "position": 50,
+    "author": "Attributed to Frederick Kemmelmeyer, The Met",
+    "source": "https://www.metmuseum.org/art/collection/search/11302",
+    "license": "Public domain",
+    "license_url": null
+  },
+  "Bourbon Barrels Around the World": {
+    "image": "covers/bourbon-barrels-around-the-world.webp",
+    "alt": "Flames charring the inside of a barrel at Old Forester",
+    "position": 50,
+    "author": "King of Hearts",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_Forester_Distilling_Co_Louisville_September_2026_003.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "Irish Whiskey": {
+    "image": "covers/irish-whiskey.webp",
+    "alt": "Kilbeggan Distillery in the late 19th century",
+    "position": 60,
+    "author": "Robert French, National Library of Ireland (L_ROY_08269)",
+    "source": null,
+    "license": "Public domain",
+    "license_url": null
+  },
+  "Bottled in Bond": {
+    "image": "covers/bottled-in-bond.webp",
+    "alt": "Inside a saloon in Black Hawk, Colorado, in 1897",
+    "position": 54,
+    "author": "Library of Congress",
+    "source": null,
+    "license": "Public domain",
+    "license_url": null
+  },
+  "Canadian Whisky": {
+    "image": "covers/canadian-whisky.webp",
+    "alt": "The Walkerville distillery as seen from the Detroit River",
+    "position": 55,
+    "author": "Detroit Publishing Co., Library of Congress",
+    "source": "https://commons.wikimedia.org/wiki/File:Walkerville_Ontario_Distillery_LOC_det.4a21202.jpg",
+    "license": "Public domain",
+    "license_url": null
+  },
+  "Whiskey Cocktails": {
+    "image": "covers/whiskey-cocktails.webp",
+    "alt": "Jerry Thomas pouring a Blue Blazer",
+    "position": 0,
+    "author": "Museum of the American Cocktail",
+    "source": "https://commons.wikimedia.org/wiki/File:JerryThomas01.jpg",
+    "license": "Public domain",
+    "license_url": null
+  },
+  "Sherry Cask Whisky": {
+    "image": "covers/sherry-cask-whisky.webp",
+    "alt": "Workers moving a cask in a Spanish bodega",
+    "position": 70,
+    "author": "Wild Spain, Abel Chapman and Walter J. Buck, 1893",
+    "source": "https://commons.wikimedia.org/wiki/File:Wild_Spain_records_of_sport_with_rifle,_rod,_and_gun,_natural_history_and_exploration_(1893)_(14751909382).jpg",
+    "license": "Public domain",
+    "license_url": null
+  },
+  "American Rye": {
+    "image": "covers/american-rye.webp",
+    "alt": "Golden heads of rye in a field",
+    "position": 48,
+    "author": "Ivan Radic",
+    "source": "https://www.flickr.com/photos/26344495@N05/51372377212",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "Blended Scotch": {
+    "image": "covers/blended-scotch.webp",
+    "alt": "The Illicit Highland Whisky Still, painted in 1829",
+    "position": 48,
+    "author": "Edwin Landseer, Apsley House",
+    "source": "https://commons.wikimedia.org/wiki/File:Edwin_Henry_Landseer_(1802-1873)_-_The_Illicit_Highland_Whisky_Still_-_WM.1532-1948_-_Apsley_House.jpg",
+    "license": "Public domain",
+    "license_url": null
+  },
+  "Peated Scotch": {
+    "image": "covers/peated-scotch.webp",
+    "alt": "Peat smoke rising above Port Ellen on Islay",
+    "position": 46,
+    "author": "Nigel_Brown",
+    "source": "https://www.flickr.com/photos/68310663@N03/9614052974",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "MGP Rye": {
+    "image": "covers/mgp-rye.webp",
+    "alt": "Seagram’s distillery on Ridge Avenue in Lawrenceburg, printed in green and cream",
+    "position": 52,
+    "author": "Indiana Landmarks, via IUPUI University Library",
+    "source": "https://commons.wikimedia.org/wiki/File:Seagrams_Distillers,_Ridge_Avenue_(Lawrenceburg,_Ind.)_-_DPLA_-_8e5749164388f5e4505d3f3fbe6329a3.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Whisky From Japan": {
+    "image": "covers/whisky-from-japan.webp",
+    "alt": "The Great Wave off Kanagawa",
+    "position": 50,
+    "author": "Katsushika Hokusai",
+    "source": null,
+    "license": "Public domain",
+    "license_url": null
+  },
+  "A Story Someone Else Wrote": {
+    "image": "guides/a-story-someone-else-wrote.svg",
+    "alt": "Six glasses on a blind tasting mat marked A to F",
+    "position": 50,
+    "author": "Whiskey Share Society",
+    "source": null,
+    "license": null,
+    "license_url": null
+  },
+  "Mint Julep": {
+    "image": "covers/mint-julep.webp",
+    "alt": "Spearmint leaves and flowers from an 1887 botanical plate",
+    "position": 34,
+    "author": "W. Müller, 1887",
+    "source": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_66)_BHL303698.jpg",
+    "license": "Public domain",
+    "license_url": null
+  }
+}

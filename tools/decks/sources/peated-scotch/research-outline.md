@@ -1,20 +1,14 @@
 # Peated Scotch
 
-Research outline: Peat smoke in Scotch whisky
+Research outline
 
-Peat smoke in Scotch whisky. A guide for anyone who wants to research the subject and build a talk of their own.
-
----
-
-**Sources.** The facts in this deck were checked in November 2026 against the sources listed under each module: distillery and owner histories, whisky reference works and magazines, railway and archaeological records. What could not be confirmed is listed under "Not confirmed" near the end; the deck leaves it off the slides or says in the script that it is uncertain.
-
----
+What does a smoke measurement on a bag of malt tell you about the whisky in your glass? Follow the peat from the bog to the kiln and compare the figures each distiller publishes.
 
 ## Module 1. What peat is, and how it was cut
 
-**The question.** What is peat, how fast does it form, and how did people in the Highlands and islands get it out of the ground?
+What is peat, how fast does it form, and how did people in the Highlands and islands get it out of the ground?
 
-### Nailed down
+### Evidence
 
 - Peat is partly decayed plant matter that builds up in waterlogged, acid, low-oxygen ground.
 - NatureScot gives an average accumulation rate of about 1 mm a year; some of Scotland's deepest bogs are around 10,000 years old. A study of 28 European peatlands found a mean of about 1.2 mm a year with a wide range (0.05–4.5 mm).
@@ -25,7 +19,7 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 - The _Statistical Account of Scotland_ (1790s) and _New Statistical Account_ (1830s–40s), parish by parish, which describe fuel and peat-cutting (free, online).
 - NatureScot and James Hutton Institute publications on Scottish peatlands.
 
-### Traps
+### Points to check
 
 - Growth rates vary widely by site and depth. Give an average, not a precise rate.
 - The seasonal calendar (cut in spring, dry over summer) is widely repeated but was not confirmed; the deck does not give seasons.
@@ -40,9 +34,9 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 
 ## Module 2. Kilning and phenols
 
-**The question.** How does peat smoke get into malt, and why only at a certain stage?
+How does peat smoke get into malt, and why only at a certain stage?
 
-### Nailed down
+### Evidence
 
 - Malting is steeping, germination and kilning; the kiln dries the green malt to stop germination.
 - Peat is burned at the start of kilning, before the "break", because green malt takes up phenols while its surface is wet. Uptake falls off as the grain dries; sources put the threshold variously between about 15% and 25% moisture.
@@ -52,7 +46,7 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 
 - Maltsters' technical literature (for example the Institute of Brewing & Distilling's publications on malting).
 
-### Traps
+### Points to check
 
 - Do not quote a single moisture cut-off; sources disagree.
 - Do not claim that every Scotch was smoky before 1850. Say "across the Highlands and islands".
@@ -66,9 +60,9 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 
 ## Module 3. Glenmorangie, railways and the blenders
 
-**The question.** Why did mainland distilleries stop peating, when, and where does Glenmorangie fit?
+Why did mainland distilleries stop peating, when, and where does Glenmorangie fit?
 
-### Nailed down
+### Evidence
 
 - William Matheson, a farmer, founded Glenmorangie at Tain in 1843 (licence application that year); production began in November 1849. A brewery is recorded on the site in the eighteenth century.
 - The railway reached Tain on 1 June 1864, opened by the Inverness and Aberdeen Junction Railway (which had absorbed the Inverness and Ross-shire Railway in 1862).
@@ -83,7 +77,7 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 - G. N. Bathgate, "The influence of malt and wort processing on spirit character: the lost styles of Scotch malt whisky", _Journal of the Institute of Brewing_ 125 (2019), 200–213.
 - The Excise on Spirits Act 1860 (statute text).
 
-### Traps
+### Points to check
 
 - "The railway killed peat on the mainland" is too simple: Barnard found peat in mainland kilns twenty years after the railway reached Tain. The bigger break is the post-war closure of floor maltings.
 - Several sources call Glenmorangie "very lightly peated"; the specification is 2 ppm or less. Say what the number is.
@@ -108,9 +102,9 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 
 ## Module 4. Islay and Bowmore
 
-**The question.** Why did Islay keep peating, and who still malts there?
+Why did Islay keep peating, and who still malts there?
 
-### Nailed down
+### Evidence
 
 - Bowmore's first recorded mention is 1779; it is the oldest working distillery on Islay. The founder's name is given variously as John or David Simson (or Simpson).
 - Bowmore keeps a working floor maltings and kiln and makes part of its own malt; published estimates run from about 25% to nearly half, the rest bought from a commercial maltster (Simpsons has been named) to the same specification.
@@ -122,7 +116,7 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 - Barnard (1887) on Bowmore and the other Islay distilleries.
 - Company histories, read as company histories.
 
-### Traps
+### Points to check
 
 - The claim that Islay peat tastes of seaweed or iodine because of sea spray is a marketing staple. Call it a story.
 - "Islay" is not a synonym for "peated": the Port Ellen maltings supply unpeated as well as peated malt.
@@ -139,9 +133,9 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 
 ## Module 5. ppm
 
-**The question.** What does a ppm figure measure, and why is the glass different?
+What does a ppm figure measure, and why is the glass different?
 
-### Nailed down
+### Evidence
 
 - ppm is phenols in the malt, in parts per million, measured before distillation. It tells you how much peat went in, not what comes out.
 - Many peat phenols have high boiling points and come off late in the spirit run; an earlier cut keeps fewer of them, a later cut more, and a good share is lost to the feints. Benromach makes its smokier Peat Smoke by moving the cut point alone.
@@ -151,7 +145,7 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 
 - Scotch Whisky Research Institute publications on phenol measurement.
 
-### Traps
+### Points to check
 
 - Do not quote a fixed percentage lost in distillation.
 - Published peating levels are widely repeated figures, not guarantees, and many come from retailers.
@@ -166,9 +160,9 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 
 ## Module 6. Port Ellen maltings and Caol Ila
 
-**The question.** How did one maltings come to supply most of Islay?
+How did one maltings come to supply most of Islay?
 
-### Nailed down
+### Evidence
 
 - The Distillers Company Limited built drum maltings beside Port Ellen distillery, built 1972 and commissioned 1973 (one source gives 1974 for full production), to supply heavily peated malt to its Islay distilleries. The maltings now supply peated and unpeated malt to most of the island's distilleries.
 - Caol Ila and Lagavulin take much or all of their malt from Port Ellen (one source: all; another: over half for Caol Ila).
@@ -180,7 +174,7 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 - DCL annual reports, 1970s.
 - Diageo's distillery histories.
 
-### Traps
+### Points to check
 
 - DCL became part of Guinness in 1986 and then Diageo in 1997. Use the owner's name for the date you're talking about.
 
@@ -199,9 +193,9 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 
 ## Module 7. Closures and Ardbeg
 
-**The question.** What happened in the 1980s, and how did Ardbeg come back?
+What happened in the 1980s, and how did Ardbeg come back?
 
-### Nailed down
+### Evidence
 
 - Production in the 1960s and early 1970s ran far ahead of demand (the "whisky loch"). In 1983 DCL closed eleven of its 45 malt distilleries, including Port Ellen (May 1983) and Brora; Glenesk and Millburn followed in 1985. Counts differ slightly between sources (eleven or twelve in 1983).
 - The Port Ellen maltings continued; the 1987 Concordat of Islay Distillers committed the island's distilleries to take malt from them.
@@ -215,7 +209,7 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 - DCL annual reports and press coverage of the 1983 and 1985 closures.
 - Campbeltown Courier, 7 March 1997, on the sale.
 
-### Traps
+### Points to check
 
 - Some sources call the 1981 shutdown mothballing; there were still people on site and casks in the warehouses.
 
@@ -232,9 +226,9 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 
 ## Module 8. The peated revival
 
-**The question.** When did drinkers start seeking out heavy peat, and how high did the numbers go?
+When did drinkers start seeking out heavy peat, and how high did the numbers go?
 
-### Nailed down
+### Evidence
 
 - Bruichladdich was bought in December 2000 by investors led by Mark Reynier and Simon Coughlin and ran its first spirit on 29 May 2001.
 - Bruichladdich released the first Octomore, edition 01.1, in 2008, at 131 ppm (distilled 2001 or 2002; sources differ).
@@ -246,7 +240,7 @@ Peat smoke in Scotch whisky. A guide for anyone who wants to research the subjec
 
 - Producers' release notes and press releases.
 
-### Traps
+### Points to check
 
 - Very high malt ppm does not mean proportionally smokier whisky in the glass. See Module 5.
 

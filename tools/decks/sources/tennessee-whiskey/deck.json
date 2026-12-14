@@ -1,18 +1,19 @@
 {
   "slug": "Tennessee-Whiskey",
+  "tasting_guide": "tennessee-whiskey",
   "title": "Tennessee Whiskey",
   "subtitle": "Tennessee whiskey and Nearest Green",
   "category": "American Whiskey",
   "difficulty": "Beginner",
   "duration": "45 min",
-  "description": "How Tennessee whiskey is made, and Nearest Green, the enslaved distiller who taught Jack Daniel. Four pours.",
+  "description": "Meet Nearest Green, the distiller who taught Jack Daniel. Compare three Tennessee whiskeys with a Kentucky bourbon.",
   "pours": [
     {
       "name": "Jack Daniel’s Old No. 7",
       "origin": "Jack Daniel Distillery, Lynchburg",
       "style": "Tennessee whiskey",
       "strength": "80 proof",
-      "notes": "Before anything else, notice the weight of it in your mouth. The charcoal is meant to make it lighter."
+      "notes": "How does the first sip feel? Save some to compare with the last pour."
     },
     {
       "name": "George Dickel Signature Recipe",
@@ -36,5 +37,20 @@
       "notes": "Jack Daniel’s again, this time at 100 proof. Compare it with the first pour, then try it with a few drops of water."
     }
   ],
-  "tags": "tennessee, american whiskey, history"
+  "tags": "tennessee, american whiskey, history",
+  "price": "16.99",
+  "takeaways": [
+    {
+      "title": "Follow the charcoal",
+      "text": "Find out where the maple charcoal comes in between the still and the barrel."
+    },
+    {
+      "title": "Hear Nearest Green’s story",
+      "text": "Compare what the records say about his work with what his family passed down."
+    },
+    {
+      "title": "Taste across the state line",
+      "text": "Compare Dickel and Buffalo Trace, then return to Jack Daniel’s with the bonded bottle."
+    }
+  ]
 }

@@ -1,5 +1,7 @@
 class PresentationsController < ApplicationController
   include ActivityLogger
+  include DesignPreview
+  before_action :set_guide_preview, only: [ :index, :show ]
 
   before_action :set_presentation, only: [ :show, :present ]
 
@@ -45,7 +47,18 @@ class PresentationsController < ApplicationController
 
     # Reading access: owners (with valid access) and admins read the whole
     # story; everyone else gets a teaser that fades into the purchase CTA.
-    @full_story = user_signed_in? && @presentation.can_download_full_presentation?(current_user)
+    # The visibility check above still uses the real account. Only the deck
+    # switches to a guest view. Never change Devise or the admin's session.
+    @buyer_preview = current_user&.admin? && params[:preview] == "buyer"
+    @deck_viewer = current_user unless @buyer_preview
+    @full_story = @presentation.can_download_full_presentation?(@deck_viewer)
+
+    @guide_key = @presentation.tasting_guide.presence
+    if @guide_preview && !@guide_key
+      @guide_key = TastingGuide.sample_key(@presentation.title)
+      @guide_sample = TastingGuide::SAMPLES[@guide_key]
+    end
+    @guide = TastingGuide::EDITIONS[@guide_key]
 
     @more_decks = Presentation.published.where.not(id: @presentation.id).recent.limit(3)
   end
@@ -97,6 +110,10 @@ class PresentationsController < ApplicationController
     Rails.logger.warn "Checkout return: user #{current_user.id} has no purchase row yet for presentation #{@presentation.id}; webhook pending"
     redirect_to presentation_path(@presentation),
                 alert: "Payment received. Your deck is still unlocking, refresh in a moment and it will be here." and return true
+  end
+
+  def set_guide_preview
+    @guide_preview = params[:design] == "next" && design_preview_allowed?
   end
 
   def set_presentation

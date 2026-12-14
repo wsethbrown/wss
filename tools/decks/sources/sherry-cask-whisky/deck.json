@@ -1,11 +1,12 @@
 {
   "slug": "Sherry-Cask-Whisky",
+  "tasting_guide": "sherry-cask-whisky",
   "title": "Sherry Cask Whisky",
   "subtitle": "Sherry casks and Scotch, 1800s to now",
   "category": "Scotch Whisky",
   "difficulty": "Intermediate",
   "duration": "45 min",
-  "description": "How the British sherry trade put Spanish wine casks into Scottish distilleries, and how distillers kept getting them after Spain stopped shipping sherry in cask. Four pours.",
+  "description": "What happens when the sherry casks stop arriving from Spain? Try four Scotches with different amounts of time in sherry wood.",
   "pours": [
     {
       "name": "Glenmorangie The Original",
@@ -36,5 +37,20 @@
       "notes": "Aged in Pedro Ximénez and oloroso casks. Put it next to the Macallan."
     }
   ],
-  "tags": "scotch, casks, sherry, single malt"
+  "tags": "scotch, casks, sherry, single malt",
+  "price": "16.99",
+  "takeaways": [
+    {
+      "title": "Taste a finish",
+      "text": "Put Glenmorangie Original beside Lasanta. Which aromas change between the two?"
+    },
+    {
+      "title": "Follow a sherry cask",
+      "text": "Trace the trip from Jerez to Scotland and see why distillers began ordering casks specially prepared for whisky."
+    },
+    {
+      "title": "Read two labels",
+      "text": "Compare Macallan Sherry Oak with GlenDronach. What does each bottle tell you about the sherry?"
+    }
+  ]
 }

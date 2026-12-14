@@ -1,0 +1,5 @@
+<figure class="guide-art guide-<%= guide.mode %>" data-guide-target="art">
+  <%= image_tag guide.art.image, alt: guide.art.alt, fetchpriority: "high",
+                style: "object-position: 50% #{guide.art.position}%" %>
+  <figcaption><%= render "presentations/art_credit", art: guide.art %></figcaption>
+</figure>

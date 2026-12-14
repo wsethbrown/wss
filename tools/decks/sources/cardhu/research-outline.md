@@ -1,35 +1,26 @@
 # Cardhu: The Women Behind Johnnie Walker's Malt
 
-Research outline: Helen and Elizabeth Cumming, Cardow, and the malt John Walker & Sons bought in 1893
+Research outline
 
-_This is the other half of the speaker notes. It does not tell you what to say; it tells you where to look, what is settled, what rests on a single account or on family tradition, and which repeated claims will trip you up. Facts were checked in November 2026 against the documents listed at the end, each marked with how much of it was read. Prices, stock and what Diageo says about its blends move quickly: re-check them before the night._
-
-> **THE SPINE OF THE STORY**
-> John and Helen Cumming take a 19-year lease on Cardow farm, Knockando, and make whisky there without a licence (from 1811) → after the Excise Act of 1823 John Cumming takes out a licence (1824) and their son Lewis runs the distillery for most of the next fifty years → Lewis dies (February 1872) and his widow Elizabeth takes over the farm and the distillery → she builds a new, larger distillery beside the old one (1884–85), which Alfred Barnard describes on his tour (published 1887) → the old plant, stills included, is sold for about £120 to William Grant, who uses it to start Glenfiddich (1886–87) → the Cummings sell Cardow to John Walker & Sons for £20,500, with Walker shares and a board seat for Elizabeth's son John (19 September 1893); Elizabeth dies the next May → Cardhu becomes Walker's, and later Diageo's, Speyside malt → Diageo sells a blend of malts under the Cardhu name as "Cardhu Pure Malt" (from mid-2003), the industry objects, Diageo changes the packaging (4 December 2003) and then drops the pure malt (March 2004) → the Scotch Whisky Regulations 2009 ban the phrase "pure malt" and reserve listed distillery names, Cardhu among them, for whisky wholly distilled at that distillery.
-
-## How to use this
-
-Each module gives the question worth answering, what is established (with dates), the sources, threads worth pulling, and the traps. The nineteenth-century story rests mainly on Gavin D. Smith's article for the Scotch Malt Whisky Society (2022), which quotes family letters and local newspapers, and on Alfred Barnard's own account of his visit. The 2003 chapter rests on BBC News, the Guardian and the trade press of the time, and the 2009 chapter on the regulations themselves. Where a claim rests on one account, on the distillery's own marketing, or on family tradition, it is listed in **Not confirmed** and said aloud as "the story goes" or "one account says".
-
----
+Start with Helen Cumming’s farm at Cardow. Which details about Helen and her daughter-in-law Elizabeth come from records, and which come from stories the family passed down?
 
 ## Module 1. John and Helen Cumming at Cardow
 
 _Who were the Cummings, and what is known about Helen's part before the licence?_
 
-### What's established
+### Evidence
 
 - **1811.** "On Whitsunday 1811, one John Cumming took on a 19-year lease on Cardow Farm in the parish of Knockando" (Smith, SMWS Unfiltered, 2022). Diageo's brand site and the Aberdeenshire Historic Environment Record both date the distillery's beginnings to 1811, as an illicit still.
 - **The work.** Smith: John's wife Helen "became adept at producing good quality spirit". Diageo's site calls John and Helen its founders.
 - **1816.** John Cumming was convicted three times of illicit distilling; only nominal fines were paid (Smith only; see Not confirmed).
 - **Where.** Cardow is on the north side of the Spey above Knockando, "in a wild and desolate district" 4½ miles from Carron station (Barnard, 1887). Cardhu is the Gaelic spelling of the place name; Cardow the anglicised one.
 
-### Go to the source
+### Sources to consult
 
 - › _Gavin D. Smith, "For the love of Cardhu", Unfiltered (Scotch Malt Whisky Society), February 2022: the family history, with dates, quotations from letters and local newspapers. Read via the Wayback Machine._
 - › _Alfred Barnard, The Whisky Distilleries of the United Kingdom (1887), the Cardow entry: the only eyewitness description of the old and new distilleries. A transcription is on Whiskipedia._
 
-### Threads worth pulling
+### Further questions
 
 - John Cumming's 1816 convictions should be in the records of the local justices; Smith gives no reference.
 
@@ -40,14 +31,14 @@ _Who were the Cummings, and what is known about Helen's part before the licence?
 
 _Which of the Helen stories have a document behind them?_
 
-### What's established
+### Evidence
 
 - **The flour.** Told by Smith: warned that excise officers were coming, Helen hid the still and smeared flour on her arms, saying she had been baking, so the smell of mashing passed for bread. Michael Jackson (1994) tells a version with the smell of her baking covering the still.
 - **The flag.** Smith: excise officers sometimes lodged at the farm, as there was no inn, and while they ate Helen raised a red flag on the barn to warn neighbours who were distilling. Diageo's 2021 visitor experience tells the same story and now flies a red flag beside a statue of Helen (STV News, 2021).
 - **Elgin.** Smith gives this one explicitly as tradition: she walked barefoot over the hills to Elgin to deliver whisky.
 - **Her age.** Smith says Helen lived to 97; other accounts say 98. John died in March 1846, aged 72 (Smith).
 
-### Go to the source
+### Sources to consult
 
 - › _Smith (2022), as above: the fullest telling, with the hedges in place._
 - › _STV News, "Distillery shines a light on the important women in its past", 17 June 2021: Diageo's version, including the flag, the 1811 date and the statue._
@@ -59,7 +50,7 @@ _Which of the Helen stories have a document behind them?_
 
 _What changed in 1824, and who ran Cardow for the next fifty years?_
 
-### What's established
+### Evidence
 
 - **1823–24.** After the Excise Act of 1823, which lowered duty to draw illicit distillers into the legal trade, John Cumming took out a licence for Cardow (Smith). Barnard: "Cardow was established as a licensed Distillery in 1824, previous to which date illicit distillation was carried on both there and in other places in the neighbourhood." Some reference works give 1823.
 - **Lewis.** John and Helen's eldest son Lewis was 21 when the licence was granted and went on to run the distillery, with the licence later in his name (Smith).
@@ -73,7 +64,7 @@ _What changed in 1824, and who ran Cardow for the next fifty years?_
 
 _What did Elizabeth inherit in 1872, and what did she build?_
 
-### What's established
+### Evidence
 
 - **1872.** Elizabeth, Lewis's widow, 24 years younger than him and the daughter of a local farmer, was pregnant with her fourth child when he died; a five-year-old daughter died three days after her father (Smith). She ran the farm and the distillery.
 - **The old distillery.** Barnard: the works had been built on the farm "without any title to the buildings, beyond the currency of the lease, which periodically expired at the end of every 19 years". When he saw them "the buildings were of the most straggling and primitive description, and although water power existed, a great part of the work was done by manual labour."
@@ -82,12 +73,12 @@ _What did Elizabeth inherit in 1872, and what did she build?_
 - **4 January 1886.** Approached through her brother-in-law about selling, Elizabeth wrote: "I could not possibly entertain such an idea, being that I have three sons to provide for… it would not be justice to my family." Smith says the approach was for the Distillers Company (Smith only).
 - **1886.** Her eldest son Lewis died; his brother John left medical school at Aberdeen to run the distillery for her (Smith).
 
-### Go to the source
+### Sources to consult
 
 - › _Barnard (1887), the Cardow entry, transcribed on Whiskipedia: read the whole page. Smith quotes the same passages, so two transcriptions agree._
 - › _Smith (2022): the letter of 4 January 1886 and the family deaths._
 
-### Threads worth pulling
+### Further questions
 
 - Several writers quote a passage, attributed to Barnard in 1893, praising "Mrs Lewis Cumming" as bookkeeper and correspondent and crediting her alone with the 1884 enlargement. The 1887 Cardow entry does not contain it. Where it was first printed was not found.
 
@@ -98,14 +89,14 @@ _What did Elizabeth inherit in 1872, and what did she build?_
 
 _Is it true that Glenfiddich started on Cardow's equipment?_
 
-### What's established
+### Evidence
 
 - **1886–87.** Smith: the equipment from the old Cardow, "including a rather worn pair of stills", was sold to William Grant, then building Glenfiddich at Dufftown. The International Directory of Company Histories (via company-histories.com): Grant "acquired a secondhand still and other equipment from the Cardhu Distillery" for a little less than £120. The Single Cask's distillery guide gives £120, bought from Elizabeth Cumming in autumn 1886.
 - **The builder.** Grant had worked twenty years at Mortlach distillery (The Single Cask) and built Glenfiddich with his sons and a stonemason (company-histories.com; The Single Cask). William Grant & Sons is still owned by his descendants, now the fifth generation (both sources).
 - **Christmas Day 1887.** The first spirit ran at Glenfiddich (company-histories.com; The Single Cask).
 - Several older books seen only in search fragments (Lockhart 1951, McDowall 1967, Craig 1994) give £120; Craig adds £9 for carting. Gavin Smith's 1999 book apparently cites a payment of £102 9s 1d to Mrs Cumming for distilling equipment. Those books are lending-only and were not read.
 
-### Go to the source
+### Sources to consult
 
 - › _Smith (2022) and the company history, above._
 
@@ -116,7 +107,7 @@ _Is it true that Glenfiddich started on Cardow's equipment?_
 
 _What did the Cummings get in 1893, and why did Walker want Cardow?_
 
-### What's established
+### Evidence
 
 - **19 September 1893.** The Cummings sell Cardow to John Walker & Sons for £20,500, exclusive of stock. John Cumming is to manage the distillery; Elizabeth sees to it that he gets 100 Walker shares, worth £5,000, and a seat on the board (Smith). STV's 2021 report, from Diageo, gives the same figures.
 - **The first.** It was the first distillery John Walker & Sons owned (Diageo, quoted in Whisky Magazine, 2019; Aberdeenshire HER). Diageo's reason: "to secure the supply of its fine single malt".
@@ -131,7 +122,7 @@ _What did the Cummings get in 1893, and why did Walker want Cardow?_
 
 _How far does the record support calling Cardhu "Johnnie Walker's malt"?_
 
-### What's established
+### Evidence
 
 - **Ownership.** Cardhu belongs to Diageo, which owns Johnnie Walker. Diageo's site: Cardhu is "a key component of Johnnie Walker blended whisky".
 - **2019.** Diageo, announcing its £150 million tourism plan, called Cardhu "the first distillery to be acquired by John Walker & Sons in 1893 to secure the supply of its fine single malt, and remains a key single malt in Johnnie Walker today" (Whisky Magazine, 8 August 2019). Cardhu is one of the four distilleries Diageo presents as the "four corners" homes of Johnnie Walker, with Glenkinchie, Caol Ila and Clynelish.
@@ -145,7 +136,7 @@ _How far does the record support calling Cardhu "Johnnie Walker's malt"?_
 
 _What did Diageo do with the Cardhu name in 2003, and how did it end?_
 
-### What's established
+### Evidence
 
 - **The demand.** Cardhu had become a top seller in Spain and Portugal, rising from 30,000 to 280,000 cases a year over a decade (BBC News, 4 December 2003). Diageo: "We cannot deliver any more Cardhu 12-year-old single malt than we do at present… it would be another 12 years before the additional product became available" (Jonathan Driver, quoted in the Guardian, 4 December 2003).
 - **The change.** From July 2003 Diageo sold "Cardhu Pure Malt", a mix of malts from several of its Speyside distilleries, in a bottle almost identical to the single malt's, with "single" changed to "pure" (Fraser, Sunday Herald, 2 November 2003; BBC). Fraser reported Diageo was renaming the distillery Cardow; the Guardian says Diageo withdrew Cardhu from the UK to avoid confusion.
@@ -153,7 +144,7 @@ _What did Diageo do with the Cardhu name in 2003, and how did it end?_
 - **4 December 2003.** At the Scotch Whisky Association council Diageo agreed to change the bottle from brown to green, explain the product to consumers, and not reformulate any other single malt this way; it said "for that we are sorry" (Guardian; BBC; FoodNavigator, 5 December 2003).
 - **March 2004.** Diageo agreed to stop making Cardhu Pure Malt and to reintroduce the single malt in all its European markets (Morning Advertiser, 10 March 2004; the IPKat, 9 March 2004, reporting the BBC).
 
-### Go to the source
+### Sources to consult
 
 - › _BBC News Online: "Whisky's reputation 'under threat'" (30 November 2003) and "Whisky branding deal reached" (4 December 2003)._
 - › _Mark Tran, "Whisky industry settles on strict malt definitions", the Guardian, 4 December 2003._
@@ -166,7 +157,7 @@ _What did Diageo do with the Cardhu name in 2003, and how did it end?_
 
 _What do the rules say now?_
 
-### What's established
+### Evidence
 
 - **23 November 2009.** The Scotch Whisky Regulations 2009 (SI 2009/2890) come into force. They define five categories, including "Blended Malt Scotch Whisky", "a blend of two or more Single Malt Scotch Whiskies that have been distilled at more than one distillery".
 - **Regulation 9(1).** The name of a distillery in Schedule 1 "must not be used as a brand name, or as part of a brand name of a Scotch Whisky… unless the whisky has been wholly distilled at that distillery." Cardhu is in Schedule 1.
@@ -180,7 +171,7 @@ _What do the rules say now?_
 
 _What is poured, and what can stand in?_
 
-### What's established
+### Evidence
 
 Prices are approximate US shelf prices for 750 ml, checked on 22 November 2026.
 
@@ -267,7 +258,7 @@ Each is marked with how much of it was read for this outline.
 - **Slide 7.** "Cardhu Distillery - geograph.org.uk - 5736669.jpg", by Anne Burgess, 12 April 2018, Geograph Britain and Ireland via Wikimedia Commons. CC BY-SA 2.0. Cropped.
 - **Slide 8.** "Glenfiddich Distillery stills.jpg", by Colin Smith, 4 April 2003, Geograph Britain and Ireland via Wikimedia Commons. CC BY-SA 2.0. Cropped.
 
-No free photograph of any of the four bottles was used; the pour slides use a plain bottle placeholder. No photograph of Helen or Elizabeth Cumming with a clear licence was found.
+No photograph of Helen or Elizabeth Cumming with a clear licence was found.
 - **Slide 2.** "CARDHU Bottle and Box.jpg", by Grap, 23 May 2010, Wikimedia Commons. CC BY-SA 3.0. Cropped. It shows the 2010 label ("Aged 12 Years", 40% vol, 70cl), not the bottle now on sale.
 - **Slide 9.** "Bottle of Glenfiddich 12yo.jpg", by Blueye, 3 September 2008, Wikimedia Commons. CC BY-SA 3.0 and GFDL. Cropped. It shows the 2008 label.
 - **Slide 12.** "Whisky in Glass and Bottle", by Marcelo Verfe, Pexels photo 15724170 (pexels.com/photo/whisky-in-glass-and-bottle-15724170). Pexels license. Cropped. The photographer's name is also in the file's own data. The Pexels page could not be opened from the build machine, so the license was not read there; the owner chose the photo.

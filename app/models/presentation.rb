@@ -57,6 +57,26 @@ class Presentation < ApplicationRecord
 
   # Validations
   validates :title, presence: true, length: { minimum: 2, maximum: 200 }
+  validates :tasting_guide, inclusion: { in: TastingGuide::EDITIONS.keys }, allow_blank: true
+
+  def guide
+    TastingGuide::EDITIONS[tasting_guide]
+  end
+
+  # No script from a partial import, legacy deck or the faded slide. The public
+  # sample is capped independently of the editor's visual preview count.
+  def public_script_samples(design_preview: false)
+    return [] unless guide || design_preview
+    return [] unless slide_script.is_a?(Array) && slide_script.length == slide_images.size
+
+    count = (effective_preview_slide_count - 1).clamp(0, 2)
+    slide_script.first(count).map do |entry|
+      return [] unless entry.is_a?(Hash) && entry["body"].is_a?(String) && entry["body"].present?
+
+      entry["body"]
+    end
+  end
+
   validates :description, length: { maximum: 1000 }
   SUBTITLE_MAX = 140
   validates :subtitle, length: { maximum: SUBTITLE_MAX, message: "can be at most #{SUBTITLE_MAX} characters" }
@@ -364,9 +384,7 @@ class Presentation < ApplicationRecord
 
   # Who can open the deck page, present it and download its files. A published
   # deck is open to everyone (downloads still check access). Unpublishing only
-  # takes a deck out of the library, search and new purchases: anyone whose
-  # ownership grants access today (can_download_full_presentation?: admins,
-  # direct and credit owners) keeps it.
+  # takes a deck out of discovery and new purchases. Owners and admins keep access.
   def visible_to?(user)
     published? || can_download_full_presentation?(user)
   end

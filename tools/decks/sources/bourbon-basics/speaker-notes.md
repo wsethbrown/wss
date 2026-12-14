@@ -4,32 +4,18 @@ Speaker's notes
 
 The Whiskey Share Society
 
-_READ THIS FIRST. Pour the first glass at slide 2 and keep talking. Before the night, read the front label of each bottle you bought. The night is about the words on those labels, and labels change._
-
 ## Part One: before the night
 
-### The short version
+Put the bottles in order from lowest to highest proof. Read the labels before guests arrive, especially the age on the third bottle. On slide 2, pass the first bottle around so everyone can find the word “bourbon.”
 
-Most of the words on a bourbon label have a legal meaning, and a few have none. Tonight's four bourbons each carry one of the words that matter: bourbon, bonded, straight with an age, and barrel proof. The rules behind "bonded" and "straight" were written because a lot of nineteenth-century whiskey was not what its label said.
-
-### What the night is
-
-A night for beginners. Nobody needs to know anything about whiskey before they sit down. You pour four bourbons one at a time, lowest proof first. For each one you explain one term on its label and where the rule behind it came from.
-
-All four are good bourbons at ordinary prices. The night does not rank them.
-
-### How many bottles
-
-Four.
-
-### Cast the roles, then find the bottles
+### Pouring order
 
 - **Glass 1: a standard bourbon made with wheat as its second grain.** You use it to explain the word "bourbon". Suggested bottle: Maker's Mark.
 - **Glass 2: a bottled-in-bond bourbon made with a lot of rye.** You use it to explain "bonded", and the room compares rye with wheat. Suggested bottle: Old Grand-Dad Bonded.
 - **Glass 3: a straight bourbon with its age printed on the label.** Suggested bottle: Knob Creek 9 Year.
 - **Glass 4: a barrel proof bourbon.** It is bottled at the strength it came out of the barrel. Suggested bottle: Wild Turkey Rare Breed.
 
-### Bottle ideas by role
+### Buying the bottles
 
 Prices are rough US shelf prices checked in November 2026 from a state price list and two online shops. They vary by state. Buy what you can find.
 
@@ -70,7 +56,7 @@ Lowest proof first: 90, 100, 100, then 116.8. Glasses 2 and 3 are the same proof
 
 ### Match the deck to your lineup
 
-There is one slide per glass: 2, 7, 11 and 14. Slide 6 gives the recipes of glasses 1 and 2, and slide 15 lists all four labels. If you swap a bottle, change those slides. Nothing else depends on the exact four.
+Pour on slides 2, 7, 11 and 14. Slide 6 gives the recipes of glasses 1 and 2, and slide 15 lists all four labels. If you swap a bottle, change those slides. Nothing else depends on the exact four.
 
 ### Set-up
 
@@ -90,82 +76,70 @@ _SET UP: four empty glasses in front of everyone, marked 1 to 4. Water on the ta
 
 ## [SLIDE 1] Bourbon Basics
 
-Good evening, and welcome.
+_Set the four bottles where everyone can read the labels._
 
-Tonight is four bourbons and the words printed on their labels. Most of those words have a legal meaning. A distiller who prints "bourbon" or "straight" or "bonded" has to meet a federal rule to do it. A few other words on a label have no rule behind them.
+Find the one that says “bonded.” What do you think that promises you?
 
-You do not need to know anything about whiskey to follow this.
+_Take a couple of guesses._
+
+We’ll come back to it with the second glass. First, pass the Maker’s Mark. Can someone read the whole line that ends with “Whisky”?
 
 ## [SLIDE 2] Glass 1: Maker's Mark
 
-_Pour glass 1 now. Half an ounce each is plenty. Keep talking while you pour._
+_Pour half an ounce of Maker’s Mark for each person._
 
-This is Maker's Mark, from Loretto, Kentucky. It is 90 proof, which is 45% alcohol.
+There are four words on that line. “Kentucky Straight Bourbon Whisky.” We’ll work our way through them, but first, give it a smell.
 
-Have a look at the front label. It says "Kentucky Straight Bourbon Whisky".
-
-Don't drink it all. Keep some to compare with glass 2.
-
-_Ask: "Before I tell you anything about it, what do you smell?" Take two or three answers, then move on._
+_Leave time for a few answers. Ask everyone to save a little for the next glass._
 
 ## [SLIDE 3] How to taste it
 
-There is no wrong answer when you say what you smell or taste. You have been smelling and tasting food all your life.
+Bring the glass up slowly. Stop when you can smell the bourbon. Does it remind you of anything in your kitchen?
 
-Here is a simple way to do it. Lift the glass slowly until you can smell the whiskey, and stop there. Breathe normally. Ask yourself what else smells like this.
+Take a small sip. Give it a few seconds, then try it again. What did you pick up the second time?
 
-Take a small sip and hold it on your tongue for a few seconds before you swallow. Then take a second sip. The first sip gets your mouth used to the strength. The second one gives you more detail.
-
-If it is too hot, add a few drops of water. People who blend whiskey for a living add water too.
-
-_Give them a minute to try it with glass 1._
+_Leave water on the table. Give everyone a minute with the first glass._
 
 ## [SLIDE 4] What "bourbon" means
 
-"Bourbon" is defined in federal regulations. To print the word on a label, the whiskey has to meet all of these.
+Hold the Maker’s up to the light. It was clear when it went into the barrel. Every bit of that color came from the wood.
 
-_Walk the list on the slide. Take it slowly._
+The word “bourbon” tells you quite a bit. It was made in the US from at least 51 percent corn. It came off the still at 160 proof or less and went into a new, charred oak barrel at 125 proof or less. The bottle has to be at least 80 proof. Nobody gets to add coloring or flavoring.
 
-It is made in the United States. The grain is at least 51% corn. It comes off the still at no more than 160 proof. It goes into new, charred oak barrels at no more than 125 proof. It is bottled at 80 proof or more. And nothing is added for color or flavor.
+See anything on that list about how long it has to stay in the barrel?
 
-The color in your glass came from the barrel. The whiskey was clear when it went in.
+_Pause._
 
-There is no minimum age on that list. A whiskey can meet every one of those rules without spending any set time in the barrel. A label says something about age only when it carries another word, "straight" or "bonded", or prints an age such as "Aged Nine Years".
+For that, we need another word on the label.
 
 ## [SLIDE 5] It does not have to come from Kentucky
 
-Nothing in the federal rule mentions Kentucky. Bourbon can be made in any state. The regulation's own example of a label is "New York Bourbon Whisky".
+“New York Bourbon Whisky.” That’s an example straight out of the federal regulations. You can make bourbon in any state.
 
-When a state's name is printed beside the word "bourbon", the whiskey was distilled and aged in that state. Kentucky's own law adds that it must be aged there at least a year before it can use the name.
+When Maker’s puts “Kentucky” beside “bourbon,” it tells us where they distilled and aged it. Kentucky also requires at least a year of aging there to use that name.
 
-In 1964 Congress passed a resolution calling bourbon "a distinctive product of the United States". Its purpose was to stop imported whiskey being sold as bourbon. The resolution changed no rule. The definition of bourbon was already in the regulations.
-
-> **IF SOMEONE ASKS WHERE THE NAME COMES FROM**
-> Nobody knows for sure. Some historians say it comes from Bourbon County, Kentucky. Another theory is Bourbon Street in New Orleans. It has not been settled.
+> **Where does “bourbon” come from?**
+> Bourbon County in Kentucky and Bourbon Street in New Orleans are two popular guesses. Nobody knows for sure.
 
 ## [SLIDE 6] The second grain
 
-The rule says at least 51% corn. The rest is the distiller's choice. There is nearly always some malted barley, and then a second grain, which is rye in most bourbons and wheat in a few.
+Maker’s Mark publishes its recipe. For every hundred pounds of grain, they use seventy pounds of corn, sixteen of wheat and fourteen of malted barley.
 
-Distillers describe the difference like this. Wheat makes a softer, sweeter bourbon. Rye adds spice: pepper and cinnamon.
+Now take a look at the Old Grand-Dad. Right there on the label it says “High Rye Mash Bill.” Beam keeps the exact proportions to itself. You’ll often see estimates of about 27 percent rye.
 
-Maker's Mark publishes its recipe: 70% corn, 16% wheat, 14% malted barley, and no rye.
-
-Glass 2 is Old Grand-Dad Bonded, and its second grain is rye. Its maker does not publish the recipe. It is usually reported as about 27% rye, and the label says "High Rye Mash Bill".
+People talk about wheat tasting sweet and rye tasting peppery. Let’s see how well that holds up in these two glasses.
 
 ## [SLIDE 7] Glass 2: Old Grand-Dad Bonded
 
-_Pour glass 2 now._
+_Pour the Old Grand-Dad Bonded. Give people a moment to smell both glasses._
 
-This is Old Grand-Dad Bonded. It is made by Jim Beam in Kentucky and it is 100 proof.
+Try the Maker’s first, then the Old Grand-Dad. What changed?
 
-Smell it next to glass 1 before you taste it. Then taste glass 1, then glass 2.
+_Listen for a difference in heat or spice._
 
-_Ask: "What is different about the second one?" Let them answer before you say anything about rye or proof._
+There’s a catch. We switched from wheat to rye, but we also went from 90 to 100 proof. It’s hard to tell which one you’re picking up.
 
-Two things changed between the glasses. The second grain went from wheat to rye, and the proof went up by ten.
-
-The label says "Bonded". The rule behind that word dates from 1897.
+That word “bonded” we started with explains why this one is exactly 100.
 
 ## [SLIDE 8] Before the rules
 
@@ -177,21 +151,21 @@ Another, from 1885, lists eleven grades of whiskey by price. The cheapest is spi
 
 Its author was Joseph Fleischman. He wrote that a man who takes a glass of whiskey, even at a first-class bar, "does not know what he drinks".
 
-> **DO NOT OVERSELL IT**
+> **Were all rectifiers dishonest?**
 > Not every rectifier was a fraud. The best grade in the 1885 manual is a blend of good straight whiskeys. And the stories about tobacco in the barrel were called "a popular error" by the 1853 manual itself.
 
 ## [SLIDE 9] 1897: bottled in bond
 
-On the 3rd of March 1897 Congress passed "An Act to allow the bottling of distilled spirits in bond". A Kentucky distiller, Colonel Edmund Haynes Taylor Junior, usually gets the credit for pushing it, along with the Treasury Secretary, John G. Carlisle.
+Imagine buying a bottle at that saloon. How would you know what was in it?
 
-A distiller who wanted to use it had to follow these rules. The whiskey came from one distillery and one distilling season. Nothing went into it except water, to bring it to 100 proof. It was at least four years old. It was bottled at the distillery with a government officer watching. And a stamp was pasted over the cork, giving the real name of the distiller.
+In 1897 Congress gave distillers a way to show you. Colonel E. H. Taylor, a Kentucky distiller, helped push it through. A government officer watched the bottling, and a stamp over the cork told you who made the whiskey.
 
-A drinker who bought a bonded bottle knew who made the whiskey, how old it was and how strong it was.
+_Pass the Old Grand-Dad back around._
 
-The Act was repealed in 1979, but the rule is still in the regulations. A label that says "bonded" or "bottled in bond" today means one distillery, one season, at least four years old, and exactly 100 proof.
+“Bonded” still tells you the whiskey came from one distiller at one distillery in one distilling season. It spent at least four years aging and went into the bottle at exactly 100 proof.
 
-> **IF SOMEONE ASKS**
-> The Act said nothing about whether the whiskey was good. It only covered what was on the label. The rectifiers' lawyer made that point in 1906. He said a bonded bottle tells you who made the whiskey and how old it is, and does not tell you whether it is fit to drink.
+> **Did the government taste it?**
+> A lawyer for the rectifiers argued that you could know all that and still have no idea whether the whiskey was fit to drink.
 
 ## [SLIDE 10] What "straight" means
 
@@ -207,15 +181,13 @@ Today "straight" on a bourbon label means at least two years in the barrel. If t
 
 ## [SLIDE 11] Glass 3: Knob Creek 9 Year
 
-_Pour glass 3 now._
+_Pour Knob Creek 9 Year._
 
-This is Knob Creek. It says "Kentucky Straight Bourbon Whiskey", and it has a large 9 on the front: "Aged Nine Years". Every drop in the bottle is at least nine years old.
+We’ve got two Jim Beam bourbons at 100 proof. Try them side by side. Which one tastes oakier to you?
 
-It is 100 proof, the same as glass 2, and it is made by the same company, Jim Beam, in Clermont, Kentucky. Glass 2 is at least four years old. This one is at least nine.
+The 9 on the Knob Creek tells us the youngest whiskey in it is nine years old. We only know a minimum for the Old Grand-Dad. It could be quite a bit older than four.
 
-_Ask: "Same proof as the last one. What did five more years do?" Let them compare glasses 2 and 3._
-
-A straight bourbon over four years old does not have to print its age, so the number is the distiller's choice. Knob Creek took the 9 off the label in 2016 and put it back in 2020. Maker's Mark has no age on its label.
+Knob Creek took that number off the label in 2016. Four years later they put it back.
 
 ## [SLIDE 12] What the barrel does
 
@@ -227,18 +199,16 @@ Some whiskey is lost every year. Heaven Hill, a Kentucky distillery, puts it at 
 
 The proof changes in the barrel too. On the hot upper floors of a Kentucky warehouse, water leaves faster than alcohol and the proof goes up. On the cool lower floors it goes down.
 
-> **DO NOT OVERSELL IT**
-> A figure often quoted is that 70% of the flavor comes from the barrel. Nobody has measured it. The estimates from people in the trade run from half to 70%. "Most of it" is safe.
+> **How much flavor comes from the barrel?**
+> A figure often quoted is that 70% of the flavor comes from the barrel. That’s an estimate. The people who make whiskey give different answers.
 
 ## [SLIDE 13] Words with rules, and words without
 
-Bourbon, straight, bonded and a printed age each have a federal rule behind them.
+Run a finger over the glass on the Knob Creek bottle. Can you feel the words “Small Batch”?
 
-Some words on a label have no federal definition. "Small batch" is one. So are "reserve" and "handmade". "Single barrel" is not defined either. A label is not allowed to mislead, but no rule says how small a small batch is.
+The 9 tells us the age of the youngest whiskey. “Small Batch” leaves us guessing how many barrels they used. There’s no federal number for that.
 
-Pick up the Knob Creek. "Small Batch" is molded into the glass. No regulation says what that means.
-
-"Barrel proof" does have a rule. It is on the label of glass 4.
+Now look at the Rare Breed. “Barrel Proof” sounds like another sales pitch, but there’s a rule for that one.
 
 ## [SLIDE 14] Glass 4: Wild Turkey Rare Breed
 
@@ -254,25 +224,19 @@ Take a small sip as it is. Then add three or four drops of water, give it a mome
 
 _Ask: "What changed when you added the water?"_
 
-> **DO NOT OVERSELL IT**
-> A 2017 study is often quoted as proof that water improves whiskey. It was a computer simulation of one flavor molecule in alcohol and water. Nobody tasted anything. Go by what the room tastes.
+> **Does water improve whiskey?**
+> A 2017 study is often quoted as proof that water improves whiskey. The researchers modeled a single flavor molecule in alcohol and water. They didn’t ask anyone which glass they preferred.
 
 ## [SLIDE 15] What the four labels say
 
-Put the four bottles side by side and read them again.
+_Pass the bottles around again._
 
-Maker's Mark: "Kentucky Straight Bourbon Whisky". Made and aged in Kentucky, at least 51% corn, new charred oak, at least two years old, nothing added.
+Suppose I pull that 9 off the Knob Creek label. What can you still tell me about the bourbon inside?
 
-Old Grand-Dad: "Bonded". One distillery, one season, at least four years old, 100 proof.
-
-Knob Creek: "Aged Nine Years". Nothing in the bottle is younger than nine.
-
-Rare Breed: "Barrel Proof". The strength it came out of the barrel.
-
-_Ask: "Which of the four would you buy again?" Let this one run._
+_Give people a moment to find “straight.” If the group wants a hint, point to the first bottle and read the same word on the Maker’s._
 
 ## [SLIDE 16] Sláinte
 
-Raise whichever glass you liked best.
+_Let someone pick the bottle they’d buy. Ask which words on the label, if any, helped them decide._
 
-To the people who made these four bourbons. Sláinte.
+Sláinte.

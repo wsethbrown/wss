@@ -20,6 +20,26 @@ class PresentationsAdminAccessTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "buyer preview hides paid content on a saved draft without changing admin access" do
+    @deck.update_columns(published: false, content: ("Opening line.\n" * 24) + "Owners only.")
+    sign_in users(:limited_admin)
+    get presentation_path(@deck, preview: "buyer")
+    assert_response :success
+    assert_select "#buyer-preview"
+    assert_select "#deck-actions", text: /Sign in to get this deck/
+    assert_select "#deck-actions", text: /\$17\.99/
+    assert_select "#deck-story", text: /Opening line/
+    assert_no_match "Owners only.", response.body
+    assert_no_owner_tools
+    assert_select "#deck-news-email[value=?]", users(:limited_admin).email, count: 0
+    get presentation_path(@deck)
+    assert_owner_tools
+    assert_select "#deck-story", text: /Owners only/
+    sign_out :user
+    get presentation_path(@deck, preview: "buyer")
+    assert_response :not_found
+  end
+
   def download_hrefs
     FILES.keys.map { |a| public_send("#{a}_presentation_downloads_path", @deck) } +
       [ blank_scorecard_presentation_downloads_path(@deck) ]
