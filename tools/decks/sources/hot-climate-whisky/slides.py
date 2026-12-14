@@ -60,11 +60,11 @@ def strip(s, y, h, t, size=19):
 
 def pour_slide(n, pour, name, note, maker, style, abv, two_line_name=False,
                widths=(2.6, 3.3, 0.75), val_size=18, note_size=21,
-               photo=None, credit=None):
-    """One pour: the bottle's photograph (or the placeholder card when there is none),
+               photo=None, credit=None, question=None):
+    """One pour: a bottle photograph or tasting question,
     the pour line, the name, the old slide's note, and Maker / Style / ABV."""
     s = new_slide()
-    bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit)
+    bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit, question=question)
     x, w = 4.85, 7.63
     kicker(s, pour, x=x)
     name_h = 1.55 if two_line_name else 0.85
@@ -118,7 +118,7 @@ cy = 1.8
 # left: Indian whisky, a white card, and the engraving under it
 lh = 2.72
 rrect(s, X, cy, pw, lh, r=0.3, fill=WHITE, line=HAIR)
-text(s, X + 0.4, cy + 0.2, pw - 0.8, 0.6, 'Indian whisky', size=28, font=SANS, bold=True, color=INK)
+text(s, X + 0.4, cy + 0.2, pw - 0.8, 0.6, 'A common Indian blend', size=26, font=SANS, bold=True, color=INK)
 rows_l = ['Molasses from sugar cane', 'Neutral spirit, some malt added',
           [('Whisky in India, ', {}), ('not', {'bold': True}), (' in the EU', {})]]
 yy = cy + 0.88
@@ -137,7 +137,7 @@ gh = lh + 0.15 + ph
 rrect(s, gx, cy, pw, gh, r=0.3, fill=OAK, line=OAK_EDGE)
 text(s, gx + 0.4, cy + 0.2, pw - 0.8, 0.6, 'Single malt', size=28, font=SANS, bold=True, color=CREAM)
 rect(s, gx + 0.42, cy + 0.8, 0.9, 0.045, fill=MARK)
-rows_r = ['Malted barley only', 'One distillery, pot stills',
+rows_r = ['Malted barley only', 'One distillery',
           [('Whisky in India ', {}), ('and', {'bold': True}), (' the EU', {})]]
 yy = cy + 0.88
 for ln in rows_r:
@@ -186,7 +186,10 @@ footer(s, 5)
 # ---------------------------------------------------------------- 6 pour 1
 pour_slide(6, 'Pour 1 of 4', 'Amrut Fusion',
            ['About three-quarters Indian barley with no peat, and about a quarter peated barley from Scotland.'],
-           ['Amrut Distilleries,', 'Bangalore'], ['Indian single malt,', 'partly peated'], '50%')
+           ['Amrut Distilleries,', 'Bangalore'], ['Indian single malt,', 'partly peated'], '50%',
+           photo='amrut-miniature.jpg',
+           credit='Amrut Fusion, 50 ml miniature. Matt Wunderle, CC BY 2.0.',
+           question='How much smoke do you smell after a few drops of water?')
 
 # ---------------------------------------------------------------- 7 a year in the warehouse
 s = new_slide()
@@ -252,7 +255,9 @@ footer(s, 9)
 pour_slide(10, 'Pour 2 of 4', ['Paul John', 'Brilliance'],
            ['Indian six-row barley and ex-bourbon casks, with no peat.'],
            ['John Distilleries,', 'Goa'], ['Indian single malt,', 'unpeated'], '46%', two_line_name=True,
-           note_size=20)
+           note_size=20,
+           photo='paul-john-brilliance.png',
+           credit='Paul John Brilliance. John Distilleries, CC BY-SA 4.0.')
 
 # ---------------------------------------------------------------- 11 Kavalan
 s = new_slide()

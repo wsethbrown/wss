@@ -1,18 +1,19 @@
 {
   "slug": "Hot-Climate-Whisky",
+  "tasting_guide": "hot-climate-whisky",
   "title": "Hot Climate Whisky",
   "subtitle": "Single malt from India and Taiwan",
   "category": "World Whisky",
   "difficulty": "Intermediate",
   "duration": "45 min",
-  "description": "Amrut, Paul John and Kavalan make single malt in India and Taiwan. Casks lose far more to evaporation in the heat, so none of them puts an age on its standard bottle. Four pours: three of their malts and a 12-year-old Scotch.",
+  "description": "Three single malts from India and Taiwan leave the age off the label. Taste them beside a 12-year-old Scotch.",
   "pours": [
     {
       "name": "Amrut Fusion",
       "origin": "Amrut Distilleries, Bangalore",
       "style": "Indian single malt, partly peated",
       "strength": "50% ABV",
-      "notes": "Neat first, then a few drops of water. Notice how early the oak comes through."
+      "notes": "Neat first, then a few drops of water. Does the smoke change?"
     },
     {
       "name": "Paul John Brilliance",
@@ -26,7 +27,7 @@
       "origin": "Kavalan (King Car), Yilan, Taiwan",
       "style": "Taiwanese single malt",
       "strength": "43% (US) ABV",
-      "notes": "The distillery’s first single malt, released in 2008. Look at the color from a distillery that began in 2006."
+      "notes": "The distillery’s first single malt, released in 2008. Where would you put it in order of age?"
     },
     {
       "name": "Glenfiddich 12 Year Old",
@@ -36,5 +37,20 @@
       "notes": "Twelve years in Speyside, losing about 2% a year. Compare it with the Kavalan."
     }
   ],
-  "tags": "world whisky, india, taiwan, single malt"
+  "tags": "world whisky, india, taiwan, single malt",
+  "price": "16.99",
+  "takeaways": [
+    {
+      "title": "Compare two Indian malts",
+      "text": "Taste Amrut Fusion alongside Paul John Brilliance. Which aromas stay with you after the first sip?"
+    },
+    {
+      "title": "Count what evaporates",
+      "text": "See how much whisky a warm warehouse can lose while a cask matures."
+    },
+    {
+      "title": "Try an age statement last",
+      "text": "Taste Kavalan beside Glenfiddich 12. Which one would you have guessed was older?"
+    }
+  ]
 }

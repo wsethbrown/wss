@@ -1,20 +1,14 @@
 # Bottled in Bond
 
-Research outline: 1897
+Research outline
 
-1897. A guide for anyone who wants to research the subject and build a talk of their own.
-
----
-
-**How this was checked.** The facts in the deck, the script and this outline were checked in November 2026 against the sources listed under each module: the statute and federal regulations, court records, the American Presidency Project, FDA and TTB history pages, the producers' own pages, and established whiskey writers. Where a source is only the company's own account, the script says so. What could not be confirmed is listed under "Not confirmed" near the end, with what would settle it.
-
----
+Who handled the whiskey between the still and the shop? Start with a barrel sold to a merchant, then follow a sealed bottle through the same sale.
 
 ## Module 1. The trust problem before 1897
 
-**The question.** How did Americans buy whiskey in the 1870s and 1880s, and what could a buyer actually know about it?
+How did Americans buy whiskey in the 1870s and 1880s, and what could a buyer actually know about it?
 
-### Nailed down
+### Evidence
 
 - In 1870 selling whiskey from the barrel, not in sealed bottles, was the norm; that is the point of the Old Forester story.
 - Rectifiers made "whiskey" from neutral spirit, colored and flavored; straight-whiskey makers and rectifiers were opposing interests in the fights of 1897 and 1906–1909.
@@ -32,16 +26,16 @@ Research outline: 1897
 - High and Coppin, "Wiley and the Whiskey Industry: Strategic Behavior in the Passage of the Pure Food Act", _Business History Review_ (Cambridge): https://www.cambridge.org/core/journals/business-history-review/article/wiley-and-the-whiskey-industry-strategic-behavior-in-the-passage-of-the-pure-food-act/FE8D17CE997C0D3AE353AAA31F1F7C18
 - Cato Institute, _Regulation_, "Straight whiskey, bad regulation" (Fall 2023): https://www.cato.org/regulation/fall-2023/straight-whiskey-bad-regulation
 
-### Traps
+### Points to check
 
 - The lurid ingredient lists (tobacco, creosote, acid) are mostly sourced to the rectifiers' opponents. The manuals are the better evidence, and no specific additive is named in the deck.
 - "Rectified" did not always mean bad or dangerous. Many blends were consistent and popular.
 
 ## Module 2. The sealed bottle, 1870
 
-**The question.** Who first tried to solve the trust problem with packaging, and why?
+Who first tried to solve the trust problem with packaging, and why?
 
-### Nailed down
+### Evidence
 
 - George Garvin Brown, a Louisville pharmaceutical salesman, launched Old Forester in 1870 in sealed glass bottles.
 - Each bottle carried Brown's signature as a guarantee; current labels still quote "There is nothing better in the market."
@@ -60,16 +54,16 @@ Research outline: 1897
 - Kentucky Historical Society, ExploreKYHistory, "Bottled Bourbon": https://explorekyhistory.ky.gov/items/show/416
 - Wikipedia, "Old Forester" (for the blending and pharmacy-sale summary, with its citations): https://en.wikipedia.org/wiki/Old_Forester
 
-### Traps
+### Points to check
 
 - The doctors' complaint is the company's origin story. Treat it as such.
 - The spelling of the brand name changed over time, and the usual story about the doctor it was named for is company tradition.
 
 ## Module 3. The bonded warehouse
 
-**The question.** Why was a federal officer already standing in the warehouse?
+Why was a federal officer already standing in the warehouse?
 
-### Nailed down
+### Evidence
 
 - The internal revenue act of 20 July 1868 (15 Stat. 125) required each distiller to provide a warehouse which, once approved, became a bonded warehouse under the collector's control with an internal revenue storekeeper assigned to it. Tax was due on withdrawal.
 - Storekeepers held custody of the warehouse; the Supreme Court treated their duties as continuous (_United States v. Powell_, 1871).
@@ -88,15 +82,15 @@ Research outline: 1897
 - Distilled Spirits Council, American Whiskey Trail, "American Whiskey History": https://americanwhiskeytrail.distilledspirits.org/american-whiskey-history
 - Senate Finance Committee, report on extension of the bonding period (1954): https://www.finance.senate.gov/download/1954/07/28/extension-of-bonding-period-for-certain-distilled-spirits-report-83-1990&download=1
 
-### Traps
+### Points to check
 
 - The system existed to protect tax revenue. Consumer protection was a later use of the same machinery.
 
 ## Module 4. The Act of 3 March 1897
 
-**The question.** What exactly did the law require, and who wanted it?
+What exactly did the law require, and who wanted it?
 
-### Nailed down
+### Evidence
 
 - "An Act to allow the bottling of distilled spirits in bond", chapter 379, 29 Stat. 626, approved 3 March 1897 and signed by Grover Cleveland, the day before William McKinley's inauguration.
 - Voluntary: it allowed bottling under government supervision for distillers who met the conditions.
@@ -131,7 +125,7 @@ Research outline: 1897
 - FDA, "The long struggle for the law": https://www.fda.gov/about-fda/fdas-evolving-regulatory-powers/long-struggle-law
 - USP, Drug Importation Act of 1848: https://usp.org/sites/default/files/fda-exhibit/legislation/1848.html
 
-### Traps
+### Points to check
 
 - Compare the 1897 text with the modern regulation rather than assuming they match word for word.
 - Taylor was a commercial competitor of the rectifiers. His advocacy and his interest pointed the same way.
@@ -139,9 +133,9 @@ Research outline: 1897
 
 ## Module 5. "What is whisky?", 1906–1909
 
-**The question.** How did the argument continue after 1897, and how did it end?
+How did the argument continue after 1897, and how did it end?
 
-### Nailed down
+### Evidence
 
 - Pure Food and Drug Act, passed and signed 30 June 1906; enforced at first by the Bureau of Chemistry under Harvey W. Wiley.
 - Wiley held that whisky made from neutral spirit should not pass as whisky without qualification.
@@ -161,7 +155,7 @@ Research outline: 1897
 - Distillery Trail, "What is Whisky? The Taft Decision of 1909": https://www.distillerytrail.com/blog/what-is-whisky-the-taft-decision-of-1909/
 - Wiley, "The History of a Crime Against the Food Law" (reprint): http://www.whale.to/a/wiley_b.html
 
-### Traps
+### Points to check
 
 - Wiley is usually cast as the hero. On whiskey, Taft overruled him.
 - One newspaper-derived source dates the decision 26 December; the Presidency Project gives the 27th.
@@ -169,9 +163,9 @@ Research outline: 1897
 
 ## Module 6. Decline and return
 
-**The question.** Why did bonded whiskey go from the top shelf to the bottom, and why did it come back?
+Why did bonded whiskey go from the top shelf to the bottom, and why did it come back?
 
-### Nailed down
+### Evidence
 
 - During national Prohibition (January 1920 to December 1933) six companies were licensed to sell medicinal whiskey, dispensed on prescription through pharmacies as bonded, 100-proof pints. Sources note it did not always meet every condition of the 1897 Act.
 - From the 1960s bonded whiskey lost share to vodka; 1970s inflation pushed distillers to lower proofs. Whiskey's share of the US liquor market fell from 74% to 54% between 1960 and 1975.
@@ -194,7 +188,7 @@ Research outline: 1897
 - Fortune, "The billion-dollar bourbon boom" (2014): https://www.fortune.com/2014/02/06/the-billion-dollar-bourbon-boom/
 - Paste, bottled-in-bond history and craft distillers: https://www.pastemagazine.com/drink/whiskey/best-bottled-in-bond-bourbon-whiskey-definition
 
-### Traps
+### Points to check
 
 - Exact dates for "decline" and "revival" are a matter of interpretation. Sales figures by year are the evidence.
 - Not every 100-proof whiskey is bonded, and not every old bottle marked "bonded" met today's wording.
@@ -246,4 +240,14 @@ Image dates and descriptions are as given on their Commons pages; no conflicting
 - **Slide 12.** "William Howard Taft 1909". Public domain (published before 1929).
 - **Slide 14.** "Prohibition prescription front", U.S. Treasury Department form. Public domain (U.S. government work).
 - **Slide 4.** "Evan Williams white label and black label whiskey bottles", 12 July 2020. Kenneth C. Zirkel (Commons user Kzirkel). CC BY-SA 4.0. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Evan_Williams_white_label_and_black_label_whiskey_bottles.jpg. Cropped. The photo shows two bottles: on the left the one poured, whose label reads "Evan Williams Bottled-in-Bond, 100 proof, Kentucky Straight Bourbon Whiskey", and on the right a larger bottle of Evan Williams Black Label. The slide says which is which. The license was read on the file's Commons page on 23 November 2026.
-- **No free photograph found:** Rittenhouse Rye Bottled-in-Bond (slide 13) and Old Forester 1897 (slide 15). Those slides keep the bottle-shaped placeholder. Looked for on Wikimedia Commons (search and brand categories), Openverse (which timed out on most queries) and by web search for Pexels, Unsplash and Flickr pages; Flickr and Unsplash could not be opened from the build machine. Commons has a photo of Old Forester 86 and 100 proof, which are different bottlings, so it was not used.
+- **Slide 13.** Rittenhouse, earlier label. “Rittenhouse Rye Bottled in Bond” by Ethan Prater. CC BY 2.0. Shown in full.
+
+  https://www.flickr.com/photos/21729155@N00/4188484371
+
+  https://creativecommons.org/licenses/by/2.0/
+
+- **Slide 15.** Old Forester 1897 at left. “Old Forester Flight” by reivax. CC BY-SA 2.0. Shown in full.
+
+  https://www.flickr.com/photos/84539227@N00/52429517246
+
+  https://creativecommons.org/licenses/by-sa/2.0/

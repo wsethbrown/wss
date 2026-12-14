@@ -1,11 +1,12 @@
 {
   "slug": "Whiskey-Cocktails",
+  "tasting_guide": "whiskey-cocktails",
   "title": "Whiskey Cocktails",
   "subtitle": "The Old Fashioned, the Manhattan and the Sazerac",
   "category": "Cocktails",
   "difficulty": "Beginner",
   "duration": "45 min",
-  "description": "How the 1806 cocktail of spirit, sugar, water and bitters became the Old Fashioned, the Manhattan and the Sazerac. Four drinks to make and taste.",
+  "description": "Mix a drink from the 1806 definition of a cocktail, then try an Old Fashioned, a Manhattan and a Sazerac.",
   "pours": [
     {
       "name": "Plain whiskey cocktail",
@@ -32,5 +33,20 @@
       "notes": "Rinse the glass with absinthe, strain in the drink with no ice, and throw away the lemon peel."
     }
   ],
-  "tags": "cocktails, rye, bourbon, history"
+  "tags": "cocktails, rye, bourbon, history",
+  "price": "16.99",
+  "takeaways": [
+    {
+      "title": "Try the first cocktail twice",
+      "text": "Taste it at room temperature, add one ice cube and give it a minute. What changed?"
+    },
+    {
+      "title": "Mix an Old Fashioned and a Manhattan",
+      "text": "Follow the recipes as the sweetener changes from sugar to vermouth."
+    },
+    {
+      "title": "Finish with a Sazerac",
+      "text": "Rinse the glass with absinthe and tip out the excess. How much of it can you still smell?"
+    }
+  ]
 }

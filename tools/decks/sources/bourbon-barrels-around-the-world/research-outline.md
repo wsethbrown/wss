@@ -1,18 +1,14 @@
 # Bourbon Barrels Around the World
 
-Research outline: The bourbon barrel abroad
+Research outline
 
-The bourbon barrel abroad. A guide for anyone who wants to research the subject and build a talk of their own.
-
----
-
-**A note on confidence.** The facts in the deck were checked in November 2026 against the sources listed under each module. Where sources disagree, the module says so and the deck uses the better-supported version. What could not be confirmed is listed under "Not confirmed".
+Where does an empty bourbon barrel go? Follow the wood from an American cooperage to a second filling in Scotland or Ireland. Check which producers actually name their suppliers.
 
 ## Module 1. The tree
 
-**The question.** Why are whiskey barrels made from white oak, and where does the wood come from?
+Why are whiskey barrels made from white oak, and where does the wood come from?
 
-### Nailed down
+### Evidence
 
 - American white oak (_Quercus alba_) is the standard bourbon barrel wood. Much of the stave timber comes from Missouri and the Ozarks; Independent Stave, the largest barrel maker, is in Lebanon, Missouri.
 - White oak's vessels are blocked by tyloses; a 2024 X-ray study found about seven times the tylose volume of northern red oak. Red oak barrels leak.
@@ -24,7 +20,7 @@ The bourbon barrel abroad. A guide for anyone who wants to research the subject 
 - U.S. Forest Service, Forest Products Laboratory, _Wood Handbook_ (free).
 - Kim et al., _Scientific Reports_, 2024, on tyloses in oak species.
 
-### Traps
+### Points to check
 
 - The age of trees felled for staves (often given as 60 to 100 years) was not confirmed; the deck gives no figure.
 - University of Missouri Extension and the Missouri Department of Conservation give different annual barrel counts (1.5 million and 2.5 million). Neither is in the deck.
@@ -39,9 +35,9 @@ The bourbon barrel abroad. A guide for anyone who wants to research the subject 
 
 ## Module 2. The cooper and the char
 
-**The question.** How is a barrel built, and what does fire do to the inside of it?
+How is a barrel built, and what does fire do to the inside of it?
 
-### Nailed down
+### Evidence
 
 - A barrel is held together by hoops and the swelling of wet wood. Brown-Forman's cooperage aims for 29 to 33 staves; a 53-gallon barrel carries six hoops.
 - Staves are raised inside a hoop, heated, drawn together, hooped, and the heads are set into a groove (the croze).
@@ -53,7 +49,7 @@ The bourbon barrel abroad. A guide for anyone who wants to research the subject 
 - Independent Stave Company and Brown-Forman Cooperage published specifications.
 - Peer-reviewed reviews of oak-derived flavor compounds in aged spirits.
 
-### Traps
+### Points to check
 
 - "Red layer" is used two ways: by coopers for the caramelized band behind the char, and in a 2018 _Scientific Reports_ paper for the line showing how far spirit has soaked in. The deck uses the coopers' sense.
 - Claims such as "60 to 70 percent of the flavour comes from the barrel" cannot be measured cleanly. Avoid them.
@@ -69,9 +65,9 @@ The bourbon barrel abroad. A guide for anyone who wants to research the subject 
 
 ## Module 3. The new-barrel rule
 
-**The question.** Why must bourbon use a new barrel, and who wanted that?
+Why must bourbon use a new barrel, and who wanted that?
 
-### Nailed down
+### Evidence
 
 - National Prohibition ended in December 1933. The Federal Alcohol Administration Act was approved on 29 August 1935 (49 Stat. 977).
 - Standards of identity were published under it. An April 1936 Federal Register notice defined bourbon without the word "new"; the 1938 regulations required storage in charred new oak containers (Lazar, _In the American Grain_, from the Federal Register texts).
@@ -85,7 +81,7 @@ The bourbon barrel abroad. A guide for anyone who wants to research the subject 
 - Federal Register, 1936–1938, standards of identity for distilled spirits.
 - 27 CFR Part 5 (ecfr.gov).
 
-### Traps
+### Points to check
 
 - The coopers' and timber lobby story is repeated everywhere and no one has produced the papers. The version crediting Wilbur Mills of Arkansas cannot be right: Mills entered Congress on 3 January 1939.
 - The law says "containers", not barrels, and sets no size.
@@ -103,9 +99,9 @@ The bourbon barrel abroad. A guide for anyone who wants to research the subject 
 
 ## Module 4. The first fill
 
-**The question.** What happens to the barrel during its years as bourbon?
+What happens to the barrel during its years as bourbon?
 
-### Nailed down
+### Evidence
 
 - The standard American whiskey barrel holds 53 US gallons, about 200 liters. The size is custom, not law.
 - Temperature swings push spirit into and out of the wood. Upper floors of a rickhouse are hotter and drier; there proof usually rises because water escapes faster than alcohol. In Scotland's cool, damp warehouses strength falls.
@@ -118,7 +114,7 @@ The bourbon barrel abroad. A guide for anyone who wants to research the subject 
 - Maker's Mark's own published account of its process.
 - Jim Beam's 2011 launch release for Devil's Cut.
 
-### Traps
+### Points to check
 
 - The change from 48 to 53 gallons during the Second World War is told by Angel's Envy, Lew Bryson and others; one of them doubts the details. The deck calls it trade lore.
 - One 2024 Veach post describes the floors the other way round; the other sources and the mechanism support hot, dry upper floors.
@@ -135,9 +131,9 @@ The bourbon barrel abroad. A guide for anyone who wants to research the subject 
 
 ## Module 5. Export and the second fill
 
-**The question.** Where do used bourbon barrels go, and how do they get there?
+Where do used bourbon barrels go, and how do they get there?
 
-### Nailed down
+### Evidence
 
 - Scotch whisky must be matured in an excise warehouse in Scotland, in oak casks of no more than 700 liters, for at least three years; only water and plain caramel coloring (E150A) may be added. New wood is not required. Estimates of the share matured at least partly in ex-bourbon casks cluster around 90%.
 - Irish whiskey must be matured for at least three years in wooden casks in the Republic, Northern Ireland or both; the technical file sets a 700-liter limit.
@@ -153,7 +149,7 @@ The bourbon barrel abroad. A guide for anyone who wants to research the subject 
 - The Scotch Whisky Regulations 2009 (legislation.gov.uk).
 - Irish Whiskey Act 1980 (irishstatutebook.ie) and the Irish whiskey technical file.
 
-### Traps
+### Points to check
 
 - Rum and tequila regulations do not require ex-bourbon wood; it is common practice, not law.
 
@@ -175,9 +171,9 @@ The bourbon barrel abroad. A guide for anyone who wants to research the subject 
 
 ## Module 6. Ireland, and the barrel built for Scotland
 
-**The question.** How do other producers treat the ex-bourbon barrel, and has anyone reversed the arrangement?
+How do other producers treat the ex-bourbon barrel, and has anyone reversed the arrangement?
 
-### Nailed down
+### Evidence
 
 - Slane Irish Whiskey (Slane Castle, County Meath) is owned by Brown-Forman, which also owns Jack Daniel's and Woodford Reserve and has its own cooperages. Brown-Forman bought the business in 2015 and built a distillery at the castle.
 - Slane is "triple casked": virgin American oak, "seasoned" casks that previously held Tennessee whiskey and bourbon, and Oloroso sherry casks, blended before bottling. 40% ABV, sold in the US in 750 ml.
@@ -189,7 +185,7 @@ The bourbon barrel abroad. A guide for anyone who wants to research the subject 
 - Glenmorangie's own published accounts of its wood program, and interviews with its director of whisky creation, Bill Lumsden.
 - Brown-Forman's brand page for Slane.
 
-### Traps
+### Points to check
 
 - Reports that Slane's seasoned casks are mostly ex-Jack Daniel's rest on press coverage and inference from ownership; the company says "Tennessee whiskey and bourbon" without proportions.
 - How much of The Original comes from designer casks rather than casks bought on the open market is not disclosed. Retailers describe the 10-year-old as first- and second-fill ex-bourbon; this was not confirmed for the 12, so the deck says only "ex-bourbon".
@@ -240,5 +236,9 @@ Bottle photographs on the pour slides, added 23 November 2026. For the two Scotc
 
 - **Slide 6.** "Lincoln Heritage Scenic Highway - Maker's Mark Bottle - NARA - 7720075", U.S. National Archives and Records Administration, photographer not recorded, dated 9 July 2007 in the file's data. Marked public domain on Wikimedia Commons, file of that name. Cropped. The National Archives catalog record itself was not opened. The same photograph as in the Bourbon Basics deck; the owner chose it.
 - **Slide 11.** "Laphroaig - 10 years old - Scotch Whisky.JPG", by Datenralfi, 31 January 2021, Wikimedia Commons. CC BY-SA 3.0 Germany. Cropped. It shows the bottle and tube labeled "Aged 10 Years, 70cl, 40% vol", the bottling sold in Europe, not the 43% bottle sold in the United States.
-- **Slide 13.** A plain bottle placeholder. No freely licensed photograph of a Slane Irish Whiskey bottle was found on Wikimedia Commons or through Openverse.
+- **Slide 13.** Gate at Slane Castle. “Slane Castle, County Meath” by Jimmy Harris. CC BY 2.0. Shown in full.
+
+  https://www.flickr.com/photos/50216172@N00/2259440230
+
+  https://creativecommons.org/licenses/by/2.0/
 - **Slide 15.** "Glenmorangie - 10 years old -Scotch Whisky.JPG", by Datenralfi, 31 January 2021, Wikimedia Commons. CC BY-SA 3.0 Germany. Cropped. It shows the bottle and box labeled "Glenmorangie The Original, Highland Single Malt Scotch Whisky, Aged Ten Years": the 10 year old sold until 2024, not the 12 year old poured.

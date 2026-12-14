@@ -1,18 +1,14 @@
 # Irish Whiskey
 
-Research outline: 1880 to now
+Research outline
 
-1880 to now. A guide for anyone who wants to research the subject and build a talk of their own.
-
----
-
-**A note on sources.** The facts in this deck were checked against the sources listed under each module in November 2026, and corrected where they were wrong. Where sources disagree, the outline says so. What could not be confirmed is listed under "Not confirmed" near the end.
+Why would four Dublin distillers publish a book attacking a still? Read their complaint, then see how much of the whiskey on your table they would have recognized.
 
 ## Module 1. The Dublin pot-still houses
 
-**The question.** Who made Irish whiskey at its height, and how was it sold?
+Who made Irish whiskey at its height, and how was it sold?
 
-### Nailed down
+### Evidence
 
 - Four Dublin firms led the trade in the later nineteenth century: John Jameson (Bow Street), William Jameson (Marrowbone Lane), John Power (John's Lane) and George Roe (Thomas Street). The four published _Truths about Whisky_ together in 1878.
 - Alfred Barnard, a journalist commissioned by _Harper's Weekly Gazette_, toured the distilleries of the United Kingdom between 1885 and 1887 (29 in Ireland by one count) and published _The Whisky Distilleries of the United Kingdom_ in 1887.
@@ -34,16 +30,16 @@ Research outline: 1880 to now
 - Parliamentary returns of spirits charged with duty, by country, for output and exports.
 - Company records of John Jameson & Son and John Power & Son, now held by Irish Distillers.
 
-### Traps
+### Points to check
 
 - "Irish whiskey was the most popular in the world" is repeated everywhere. It is a fair summary of reputation, but find export and output figures before claiming a market share.
 - The founding dates on bottles are company dates, not licence records.
 
 ## Module 2. Single pot still and the malt tax
 
-**The question.** Why did Irish distillers mash unmalted barley with malt?
+Why did Irish distillers mash unmalted barley with malt?
 
-### Nailed down
+### Evidence
 
 - The traditional Irish pot still mash combined malted and unmalted barley, sometimes with small amounts of oats or other grain.
 - A duty on malted barley was introduced in Ireland in 1785 and is the usual explanation for the unmalted share. Historians such as Fionnán O'Connor argue that the use of unmalted grain was already known, so the tax was a catalyst rather than the origin.
@@ -64,16 +60,16 @@ Research outline: 1880 to now
 - The Irish Whiskey Technical File, published by the Department of Agriculture, Food and the Marine.
 - The malt duty statutes for Ireland (1785, repealed 1880).
 
-### Traps
+### Points to check
 
 - The malt-tax explanation is the standard one and may be only part of the story. Raw grain was cheaper whatever the tax. Present it as the usual explanation.
 - Triple distillation is common in Irish whiskey but is not a legal requirement, and not every Irish distillery does it.
 
 ## Module 3. The Coffey still and the blenders
 
-**The question.** Why did the Dublin houses refuse the patent still, and what did it cost them?
+Why did the Dublin houses refuse the patent still, and what did it cost them?
 
-### Nailed down
+### Evidence
 
 - Aeneas Coffey rose to the head of the excise service in Ireland, left it in 1824 and distilled in Dublin (the Dock Distillery, Grand Canal Street). He applied for his patent in 1830; it was granted on 5 February 1831 (no. 5974). He later moved his business to London and died in 1852.
 - _Truths about Whisky_ (Dublin distillers, 1878) called patent still spirit "pure alcohol and water, or nearly so, without distinctive flavour or quality".
@@ -95,16 +91,16 @@ Research outline: 1880 to now
 - _Truths about Whisky_ (Dublin, 1878; second edition London, 1879).
 - Final report of the Royal Commission, 1909 (Parliamentary Papers, Cd. 4796).
 
-### Traps
+### Points to check
 
 - Coffey is sometimes called the inventor of the column still. He improved and patented a design; others had continuous stills earlier.
 - The Commission's exact definition of whisky is often quoted from secondary sources. Read the Command Paper before quoting it.
 
 ## Module 4. Partition, Prohibition and the trade war
 
-**The question.** Which blows of the 1920s and 1930s did the most damage?
+Which blows of the 1920s and 1930s did the most damage?
 
-### Nailed down
+### Evidence
 
 - US national Prohibition took effect in January 1920 (sources give the 16th or 17th) and ended with the ratification of the Twenty-first Amendment on 5 December 1933.
 - The Irish Free State was established on 6 December 1922 for 26 counties. Northern Ireland, created under the Government of Ireland Act 1920, opted out the next day and remained in the United Kingdom.
@@ -126,7 +122,7 @@ Research outline: 1880 to now
 - Irish Free State trade statistics for spirits exports, 1920s and 1930s.
 - Annual reports of the Revenue Commissioners.
 
-### Traps
+### Points to check
 
 - The claim that Irish distillers refused to sell to bootleggers while the Scots supplied them is widely told and thinly sourced. Name it as a story; the sources that repeat it are popular retellings.
 - The claim that the Irish government restricted whiskey exports during the Second World War is also commonly told. Check Irish government records before using it.
@@ -134,9 +130,9 @@ Research outline: 1880 to now
 
 ## Module 5. Consolidation: Irish Distillers and Midleton
 
-**The question.** How did the industry end up as one company with two distilleries?
+How did the industry end up as one company with two distilleries?
 
-### Nailed down
+### Evidence
 
 - In 1966 John Jameson & Son, John Power & Son and the Cork Distilleries Company merged. Most accounts call the group Irish Distillers from the start; a 1966 launch booklet reproduced on the Irish Whiskey Society forum uses the name United Distillers of Ireland, so the name seems to have changed soon after.
 - Bow Street stopped distilling in 1971 (Jameson's own timeline says 1972), and its production moved to John's Lane. New Midleton took over production in July 1975. John's Lane closed in 1976.
@@ -170,15 +166,15 @@ Research outline: 1880 to now
 
 - Irish Distillers annual reports and press coverage of the 1966 merger (Irish Times archive).
 
-### Traps
+### Points to check
 
 - "Two distilleries" means whiskey distilleries in working order. Old stock from closed distilleries was still bottled after they stopped, so "every whiskey in the shops came from two distilleries" overstates it; "all new whiskey was distilled at two" is accurate.
 
 ## Module 6. The revival from Cooley
 
-**The question.** Who broke the monopoly, and how did the industry grow again?
+Who broke the monopoly, and how did the industry grow again?
 
-### Nailed down
+### Evidence
 
 - In 1987 John Teeling bought Ceimici Teoranta, a former state-owned potato-alcohol plant at Riverstown on the Cooley peninsula, County Louth, and added pot stills to its column stills. (Some sources give 1985 or 1989; 1987 is the most common.)
 - Cooley took over the Locke's name and the Kilbeggan site, in 1987 or 1988 (sources differ). Distilling restarted at Kilbeggan in 2007.
@@ -214,7 +210,7 @@ Research outline: 1880 to now
 - Competition Authority decision on notification CA/62/93.
 - Irish Whiskey Association figures for the number of operating distilleries.
 
-### Traps
+### Points to check
 
 - Count of distilleries today varies with definitions (licensed, operating, with whiskey of age). Cite a dated source.
 - Many young brands sell whiskey bought from Midleton, Bushmills or Cooley. That is legitimate, but it means a brand's founding date says little about the age of its stock.
@@ -263,4 +259,14 @@ Pour-slide photographs, added 23 November 2026. These are not public domain unle
 
 - **Slide 4.** "Redbreast12.jpg", by Tasma3197, 4 June 2011, Wikimedia Commons (commons.wikimedia.org/wiki/File:Redbreast12.jpg). CC BY-SA 3.0. Cropped. It shows an older bottle and its box; the label reads "Redbreast, Pure Pot Still Irish Whiskey, Aged 12 Years, Irish Distillers Ltd., Bow Street Distillery, Dublin 7, 700ml", and the box "40% vol". The bottle now on sale says "Single Pot Still". The licence was read on the file's Commons page on 23 November 2026.
 - **Slide 15.** "Connemara Bottle.jpg", by Kantonicity, 18 September 2024, Wikimedia Commons (commons.wikimedia.org/wiki/File:Connemara_Bottle.jpg). CC0 1.0. Not cropped: the photograph is narrower than the slot, so it is shown whole with a plain margin in the card colour at each side. Commons describes it as an empty bottle from 2023. The label reads "Connemara, Peated Single Malt Irish Whiskey, Original, Kilbeggan Co Distilling". The original is 670 × 1,600 pixels. The licence was read on the file's Commons page on 23 November 2026.
-- **Slides 8 and 13.** No freely licensed photograph of Bushmills 10 Year Old or Powers Gold Label was found, so both slides keep the bottle placeholder. Searched on 23 November 2026: Wikimedia Commons, Flickr (CC BY, CC BY-SA, CC0 and public-domain photos), Openverse, and a web search of Pexels. Commons has Bushmills Original ("Bushmills whiskey.jpg"), a Bushmills 12 Year Old Caribbean rum cask ("Bushmills.JPG") and Powers John's Lane Release, which are different whiskeys and were not used. Unsplash could not be reached from the build machine.
+- **Slide 8.** Bushmills 10 and gift box. “Bushmills 10 Years Old Single Malt.JPG” by Datenralfi. CC BY-SA 3.0. Shown in full.
+
+  https://commons.wikimedia.org/wiki/File:Bushmills_10_Years_Old_Single_Malt.JPG
+
+  https://creativecommons.org/licenses/by-sa/3.0/
+
+- **Slide 13.** Powers Gold Label glass. “Powers whiskey in my glass bought in Dublin” by Amber DeGrace. CC BY 2.0. Shown in full.
+
+  https://www.flickr.com/photos/34823437@N04/6373956699
+
+  https://creativecommons.org/licenses/by/2.0/

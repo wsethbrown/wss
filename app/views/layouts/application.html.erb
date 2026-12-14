@@ -22,7 +22,7 @@
         "- Whiskey Share Society" suffix that og:site_name already shows. %>
     <% og_title = content_for(:og_title).presence || content_for(:title) || "Whiskey Share Society" %>
     <% og_description = content_for(:og_description).presence ||
-         "Narrative tasting decks for whiskey nights that hold together, the research done, the script written, the bottles picked." %>
+         "Host a whiskey tasting with friends. Choose a deck with slides, a host script and a shopping list." %>
     <% og_image_override = content_for(:og_image).present? %>
     <%# The default card's source is tools/og-card/ (README there). A new card
         ships under a new filename: Cloudflare caches the old one. %>
@@ -102,6 +102,7 @@
 
     <%# Smooth scrolling and the sticky footer: app/assets/stylesheets/layout.css
         (no inline <style>: the CSP, issue #46). %>
+    <%= stylesheet_link_tag "tasting_guide", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "layout", "data-turbo-track": "reload" %>
   </head>
 
@@ -242,8 +243,7 @@
             </div>
             <p class="eyebrow text-mark-soft mb-3">Discover &middot; Share &middot; Savor</p>
             <p class="text-cream/60 max-w-md leading-relaxed">
-              Narrative tasting decks and the societies that gather around them.
-              Born from a monthly ritual among friends, est. 2019.
+              We started taking turns hosting whiskey tastings in 2019. These are the decks we use.
             </p>
           </div>
           <div>

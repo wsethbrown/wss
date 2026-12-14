@@ -1,18 +1,14 @@
 # The Whiskey Rebellion
 
-Research outline: Western Pennsylvania, 1791–1794
+Research outline
 
-Western Pennsylvania, 1791–1794. A guide for anyone who wants to research the subject and build a talk of their own.
-
----
-
-**A note on sources.** The facts in this deck were checked in November 2026 against the sources listed under each module: the statutes, Founders Online, George Washington's Mount Vernon, the Encyclopedia of Greater Philadelphia and published historians. What could not be confirmed is listed under "Not confirmed" near the end, with what would settle it.
+Work out what a trip to court in Philadelphia would have cost a farmer in western Pennsylvania. That distance helps explain why a summons could bring armed neighbors to a tax collector’s house.
 
 ## Module 1. The debt and the excise
 
-**The question.** Why did the new federal government tax whiskey in 1791?
+Why did the new federal government tax whiskey in 1791?
 
-### Nailed down
+### Evidence
 
 - In 1790 Congress, at Hamilton's urging, funded the national debt and assumed the states' Revolutionary War debts. Import duties were the main federal revenue.
 - The Excise Act was approved on 3 March 1791 (1 Stat. 199, chapter 15).
@@ -32,7 +28,7 @@ Western Pennsylvania, 1791–1794. A guide for anyone who wants to research the 
 - Hamilton's _Report on Public Credit_ (January 1790), Founders Online.
 - The acts of 3 March 1791 and 8 May 1792, above.
 
-### Traps
+### Points to check
 
 - The effective rates often quoted (about 6 cents a gallon for a large distiller against 9 for a small one) come from secondary accounts and were not confirmed against the statutes. The deck states the statutory rates instead.
 - In the 1791 act the capacity option was for country stills only. Do not describe it as an option that favored town distillers.
@@ -40,9 +36,9 @@ Western Pennsylvania, 1791–1794. A guide for anyone who wants to research the 
 
 ## Module 2. Why the west distilled
 
-**The question.** Why did the tax fall so heavily on the four western counties of Pennsylvania?
+Why did the tax fall so heavily on the four western counties of Pennsylvania?
 
-### Nailed down
+### Evidence
 
 - Washington, Allegheny, Westmoreland and Fayette counties lay west of the Alleghenies, with poor roads east. Whiskey was the usual way to carry surplus grain to market, and the tax was due in money in a region short of coin.
 - Pinckney's Treaty (Treaty of San Lorenzo), concluded with Spain on 27 October 1795, gave Americans free navigation of the Mississippi and the right of deposit at New Orleans.
@@ -59,15 +55,15 @@ Western Pennsylvania, 1791–1794. A guide for anyone who wants to research the 
 - Hugh Henry Brackenridge, _Incidents of the Insurrection in the Western Parts of Pennsylvania_ (1795). A participant's account, written partly in self-defense.
 - William Findley, _History of the Insurrection in the Four Western Counties of Pennsylvania_ (1796). Findley was the region's congressman.
 
-### Traps
+### Points to check
 
 - The packhorse ratio (four bushels as grain against twenty-four as whiskey) is widely repeated and untraced. The script presents it as an illustration only.
 
 ## Module 3. Resistance, 1791–1794
 
-**The question.** How did the opposition move from petitions to violence?
+How did the opposition move from petitions to violence?
 
-### Nailed down
+### Evidence
 
 - Robert Johnson, collector for Washington and Allegheny counties, was tarred and feathered by disguised men on Pigeon Creek in September 1791. Sources split between 6 and 11 September.
 - A meeting at Pittsburgh on 21–22 August 1792, with John Cannon in the chair and Albert Gallatin as clerk, resolved that the tax was unjust and oppressive and that collectors should be refused all help and treated with contempt.
@@ -85,16 +81,16 @@ Western Pennsylvania, 1791–1794. A guide for anyone who wants to research the 
 - Explore PA History, "An Exciseman, anonymous, 1792": https://explorepahistory.com/displayimage.php?imgId=1-2-70E
 - Teaching American History, "An Exciseman": https://teachingamericanhistory.org/document/an-exciseman/
 
-### Traps
+### Points to check
 
 - Accounts by both sides were written to justify themselves afterwards. Hamilton's and Brackenridge's are both partisan.
 - Where "An Exciseman" was drawn is not known. Do not call it western Pennsylvanian.
 
 ## Module 4. Bower Hill and Braddock's Field, July–August 1794
 
-**The question.** What turned resistance into an insurrection?
+What turned resistance into an insurrection?
 
-### Nailed down
+### Evidence
 
 - U.S. district attorney William Rawle obtained writs against more than sixty western distillers, entered on 31 May 1794 and returnable in the federal court at Philadelphia. An act of 5 June 1794 allowed such cases to be tried in state courts, too late for these writs.
 - In July 1794 the marshal David Lenox, with the inspector John Neville, served the writs, and shots were fired at them.
@@ -118,7 +114,7 @@ Western Pennsylvania, 1791–1794. A guide for anyone who wants to research the 
 - Neville's and Lenox's reports, July 1794.
 - Brackenridge's _Incidents_, for Braddock's Field and Pittsburgh's response.
 
-### Traps
+### Points to check
 
 - Crowd sizes are contemporary estimates. Give a range.
 - Fort Pitt was no longer the garrison in 1794: say Fort Fayette, or "the fort at Pittsburgh".
@@ -126,9 +122,9 @@ Western Pennsylvania, 1791–1794. A guide for anyone who wants to research the 
 
 ## Module 5. The army, the arrests and the pardons
 
-**The question.** How did the government end it, and how harsh was it?
+How did the government end it, and how harsh was it?
 
-### Nailed down
+### Evidence
 
 - Justice James Wilson certified on 4 August 1794 that the courts could not enforce the law, as the Militia Act of 2 May 1792 required. Washington's proclamation of 7 August ordered the insurgents to disperse; three commissioners (James Ross, Jasper Yeates and Attorney General William Bradford) were sent west.
 - Militia came from New Jersey, Pennsylvania, Maryland and Virginia: 12,950 men by Mount Vernon's count, about 13,000.
@@ -151,7 +147,7 @@ Western Pennsylvania, 1791–1794. A guide for anyone who wants to research the 
 - Washington's Sixth Annual Message to Congress, 19 November 1794, and his diary of the expedition (Founders Online).
 - Trial reports in Francis Wharton, _State Trials of the United States_ (1849).
 
-### Traps
+### Points to check
 
 - How many were tried is reported differently (ten; twenty-four indicted). The deck gives only "about 20 taken to Philadelphia" and the two convictions.
 - A general amnesty proclamation of 10 July 1795 is sometimes confused with the individual pardons of 2 November 1795.
@@ -159,9 +155,9 @@ Western Pennsylvania, 1791–1794. A guide for anyone who wants to research the 
 
 ## Module 6. Repeal and the Kentucky legend
 
-**The question.** What happened to the tax, and where does the bourbon story come from?
+What happened to the tax, and where does the bourbon story come from?
 
-### Nailed down
+### Evidence
 
 - A federal spirits tax returned briefly during the War of 1812 and again in 1862: the Revenue Act signed by Lincoln on 1 July 1862 taxed spirits at 20 cents a proof gallon, and the tax has continued since.
 - Commercial distilling in Kentucky is dated to at least 1783 (Evan Williams, Louisville, by the state marker; the "first distiller" title is a later claim). Kentucky became a state in 1792. Kentucky distillers largely refused to pay the excise and the Treasury could not force collection; some were later prosecuted.
@@ -193,7 +189,7 @@ Western Pennsylvania, 1791–1794. A guide for anyone who wants to research the 
 - Internal Revenue records of collections by district, 1790s, for Kentucky.
 - Early uses of "bourbon" for whiskey in newspaper advertising (Chronicling America and state newspaper archives).
 
-### Traps
+### Points to check
 
 - "The rebels fled to Kentucky and invented bourbon" is a legend with weak evidence. Present it as such.
 - The Elijah Craig "first bourbon" claim appears long after his death and has no contemporary support.
@@ -202,16 +198,16 @@ Western Pennsylvania, 1791–1794. A guide for anyone who wants to research the 
 
 - **Pour 1. Old Overholt Straight Rye.** A brand from Westmoreland County, one of the four counties of the rebellion
 - **Pour 2. Pikesville Straight Rye.** Maryland rye; Maryland sent militia west in 1794; 110 proof
-- **Pour 3. Michter's US*1 Straight Rye.** A name from an old eastern Pennsylvania distillery
+- **Pour 3. Wigle Pennsylvania Straight Rye.** The Pittsburgh distillery takes its name from Philip Wigle, pardoned by Washington in 1795.
 - **Pour 4. Elijah Craig Small Batch.** A bourbon, named for the subject of another legend
 
 Producers, proofs and availability change. Check each bottle's own label. Prices vary too much by region to quote.
 
-### Nailed down
+### Evidence
 
 - Old Overholt Straight Rye: 86 proof, four years old (Beam's own page), made by James B. Beam Distilling Co. in Kentucky. Abraham Overholt, a Mennonite farmer, began distilling at West Overton, Westmoreland County, in 1810; the West Overton distillery never reopened after production moved away.
 - Pikesville Straight Rye: 110 proof, at least six years old, made by Heaven Hill at its Bernheim distillery in Louisville. A Maryland brand from 1895 that Heaven Hill bought as Maryland rye distilling ended; it has been made in Kentucky since.
-- Michter's US*1 Kentucky Straight Rye: single barrel, 84.8 proof. The Michter's distillery at Schaefferstown, Lebanon County (earlier Shenk's, then Bomberger's) closed in 1989 after bankruptcy (one source dates the final closing to February 1990). Chatham Imports bought the lapsed name in the 1990s and has distilled in Shively, Louisville, since about 2015, with a second distillery at Fort Nelson downtown.
+- Wigle Pennsylvania Straight Rye is listed at 84 proof. Look for the standard bottling. Other releases carry different strengths. A rye distilled in Pennsylvania can stand in if the bottle is hard to find.
 - Elijah Craig Small Batch: Kentucky straight bourbon, 94 proof, made by Heaven Hill; no age statement since 2016.
 
 ### Sources
@@ -221,15 +217,14 @@ Producers, proofs and availability change. Check each bottle's own label. Prices
 - Whisky Advocate, "The True Story of Old Overholt Rye": https://whiskyadvocate.com/true-story-old-overholt-rye/
 - Heaven Hill, Pikesville Straight Rye: https://heavenhilldistillery.com/pikesville-straight-rye.php
 - BevNET launch release (2015): https://www.bevnet.com/spirits/2015/heaven-hill-brands-launches-super-premium-pikesville-rye
-- Chatham Imports, Michter's: https://www.chathamimports.com/brands/michters/
-- Wikipedia, "Bomberger's Distillery": https://en.wikipedia.org/wiki/Bomberger%27s_Distillery
-- Whisky Advocate, "The Story of the Great Michter's Revival": https://whiskyadvocate.com/michters-distillery-kentucky-bourbon-rye
+- Wigle Whiskey, bottle list: https://wiglewhiskey.com/wigle-bottle-list/
+- Wigle Whiskey, the distillery’s namesake: https://wiglewhiskey.com/1794-files/
 - Heaven Hill, Elijah Craig Small Batch: https://heavenhilldistillery.com/elijah-craig-small-batch.php
 - Wikipedia, "Elijah Craig (bourbon)": https://en.wikipedia.org/wiki/Elijah_Craig_(bourbon)
 
 ## Module 7. The rye label
 
-### Nailed down
+### Evidence
 
 - Rye whisky: at least 51% rye, distilled at 160 proof or less, stored in charred new oak. Straight: at least two years in those containers. Whisky under four years old must carry an age statement. Bottled in bond: one distiller, one distilling season, at least four years, 100 proof.
 
@@ -259,6 +254,11 @@ All images were taken from Wikimedia Commons. All are in the public domain excep
 - **Slide 6.** "An Exciseman, carrying off two kegs of Whiskey, is pursued by two farmers, intending to tar and feather him". Anonymous hand-drawn satire; its verse is dated 13 August 1792. Atwater Kent Museum, Philadelphia (per Explore PA History). Public domain (PD-old).
 - **Slide 13.** "Rembrandt Peale - Thomas Jefferson - Google Art Project". Painting by Rembrandt Peale, 1800. Public domain (PD-old-100-expired).
 - **Slide 5.** "A bottle of Old Overholt Straight Rye Whiskey", 11 April 2017. Kenneth C. Zirkel (Commons user Kzirkel). CC0 1.0. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:A_bottle_of_Old_Overholt_Straight_Rye_Whiskey.jpg. Cropped; the photo is narrower than the slot, so its blurred background was extended at both sides. The label in the photo reads "Old Overholt Straight Rye Whiskey", "Since 1810", "40% alc/vol (80 proof)": it is the older label, not the current 86-proof bottle poured, and the slide says so. The license was read on the file's Commons page on 23 November 2026.
-- **Slide 14.** "Michter's US*1 Kentucky Straight Rye", 4 March 2021. Deehamma83. CC BY-SA 4.0. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Michter%27s_US*1_Kentucky_Straight_Rye.jpg. Cropped. The label reads "Michter's US*1 Single Barrel Kentucky Straight Rye Whiskey". The bottle in the photo is nearly empty. The license was read on the file's Commons page on 23 November 2026.
+- **Slide 14.** “Strip District, Pittsburgh.jpg” by Perry Quan, 2011. Shown in full. CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Strip_District,_Pittsburgh.jpg
+  https://creativecommons.org/licenses/by-sa/2.0/
 - **Slide 16.** "Elijah Craig Small Batch Kentucky Straight Bourbon Whiskey", 14 May 2022. David (Flickr: brokentaco). CC BY 2.0. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Elijah_Craig_Small_Batch_Kentucky_Straight_Bourbon_Whiskey_(52089679615).jpg. Cropped. The label reads "Elijah Craig Small Batch, Kentucky Straight Bourbon Whiskey, 94 proof". The license was read on the file's Commons page on 23 November 2026. The Flickr page it came from could not be opened.
-- **No free photograph found:** Pikesville Straight Rye (slide 10). The slide keeps the bottle-shaped placeholder. Looked for on Wikimedia Commons (search and brand categories), Openverse (which timed out on most queries) and by web search for Pexels, Unsplash and Flickr pages; Flickr and Unsplash could not be opened from the build machine.
+- **Slide 10.** Heaven Hill, Bardstown, Kentucky. “Bourbon0038” by Stephen Sullivan. CC BY 2.0. Shown in full.
+
+  https://www.flickr.com/photos/71915576@N00/3627617
+
+  https://creativecommons.org/licenses/by/2.0/

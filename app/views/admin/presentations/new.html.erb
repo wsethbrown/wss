@@ -1,7 +1,7 @@
 <% content_for :title, "New deck - Admin" %>
 
 <%= render "admin/shared/page_header", title: "New deck",
-           lede: "Create a new whiskey presentation for the platform.",
+           lede: "Import a single file or fill in the listing below.",
            back: [ "Decks", admin_presentations_path ] %>
 
 <%# Import from a deck file: parses the .pptx/.ppt/.pdf into a pre-filled draft.
@@ -10,8 +10,8 @@
 <section class="card mb-6 p-5 sm:p-7">
   <h2 class="text-xl font-semibold text-ink">Start from your deck file</h2>
   <p class="mt-1 max-w-3xl text-sm text-mute">
-    Upload the .pptx, .ppt, or .pdf and we'll draft the title, story skeleton, and cover
-    image from it, and render every slide for the buyer preview, then you polish and publish.
+    A PowerPoint or PDF gives you slides and a draft from the slide text. Check the title, description and price before publishing.
+    Have a ZIP with a script and pour list? <%= link_to "Upload a package", new_admin_deck_package_path, class: "font-semibold underline" %>
   </p>
   <%= form_with url: import_admin_presentations_path, method: :post, multipart: true, data: { turbo: false },
         class: "mt-5 flex flex-col gap-3 sm:flex-row sm:items-center" do |f| %>

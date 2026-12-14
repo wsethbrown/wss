@@ -8,9 +8,13 @@ The Whiskey Share Society
 
 1790s to now. Four pours, 18 slides, about 45 minutes.
 
-**Running order:** slides 1–5 (11 min) · pour one (5 min) · slide 7 (3 min) · pour two (5 min) · slides 9–12 (10 min) · pour three (5 min) · slides 14–15 (5 min) · pour four (5 min) · close (2 min).
+**Running order:** slides 1–5 (9 min) · pour 1 (5 min) · slide 7 (2 min) · pour 2 (5 min) · slides 9–12 (8 min) · pour 3 (5 min) · slides 14–15 (4 min) · pour 4 (5 min) · slides 17–18 (2 min).
 
-**Before people arrive:** put the four bottles out in the order you will pour them. Old Overholt, Pikesville, Old Forester Rye, Bulleit 95 Rye. Pikesville is 110 proof, so keep the pours small and put water and a dropper on the table. Turn the Bulleit so its back label faces the room. You will need it for the last pour.
+**Pouring order**
+
+Old Overholt, Pikesville, Old Forester Rye, Bulleit 95 Rye.
+
+Pikesville is 110 proof, so keep the pours small and put water and a dropper on the table. Turn the Bulleit so its back label faces the room. You will need it for the last pour.
 
 ---
 
@@ -18,9 +22,9 @@ The Whiskey Share Society
 
 ## [SLIDE 1] American Rye
 
-Thanks for coming. Tonight is about American rye whiskey.
+_Pass around the Old Overholt and the Pikesville._
 
-In the early United States, rye was the whiskey of Pennsylvania and Maryland. By the late 1900s there were only a few rye brands left in the shops. The old eastern names were still on some of them, but the whiskey was made in Kentucky by bourbon companies. Now there are hundreds of ryes. There are four to taste tonight: Old Overholt, Pikesville, Old Forester Rye and Bulleit 95 Rye.
+One of these names comes from Pennsylvania, the other from Maryland. Look on the back. How did both of them end up in Kentucky?
 
 ## [SLIDE 2] Why mid-Atlantic farmers grew rye
 
@@ -32,13 +36,11 @@ The other reason is transport. In the 1790s a farm west of the Allegheny mountai
 
 ## [SLIDE 3] 1799: Washington's distillery at Mount Vernon makes almost 11,000 gallons
 
-The rye distillery we know most about from that time belonged to George Washington. In 1797 he hired a Scottish farm manager called James Anderson. Anderson had made whiskey before, and he talked Washington into making it next to the mill at Mount Vernon. They started that February with two stills. It went well, so Washington built a stone still house big enough for five stills. It was working by 1798.
+We know what went into George Washington’s rye because the people at Mount Vernon kept the books. For every hundred pounds of grain, about sixty were rye, thirty-five were corn and five were malted barley.
 
-The account books for 1799 show sales of 10,942 gallons of whiskey, worth $7,674. Mount Vernon says it was the largest distillery in America at the time.
+The whole operation started beside the mill with two stills and a suggestion from James Anderson, Washington’s Scottish farm manager. Within two years they were selling nearly eleven thousand gallons a year.
 
-The same books show what grain the distillery used. It works out at 60 percent rye, 35 percent corn and 5 percent malted barley.
-
-Washington died in December 1799. His family ran the distillery until about 1808, and it burned down in 1814. Mount Vernon rebuilt it on the original foundations and opened it in 2007. It makes small batches of rye to that recipe and sells most of it at Mount Vernon.
+If you go to Mount Vernon today, you can buy rye made from that recipe.
 
 ## [SLIDE 4] Pennsylvania and Maryland
 
@@ -52,11 +54,13 @@ Most of those descriptions were written much later, and very few recipes from th
 
 ## [SLIDE 5] Overholt: West Overton, then Broad Ford
 
-Abraham Overholt was born in 1784 and died in 1870. He came from a Mennonite farming family in Westmoreland County, south-east of Pittsburgh. The Overholt brand dates itself to 1810, when the family was making whiskey at West Overton. It used that date in its advertising, and the advertisement on the slide is from 1897. Later the family built a much bigger distillery at Broad Ford, on the Youghiogheny River.
+_Point to the man on the Old Overholt label._
 
-Abraham's grandson was Henry Clay Frick, who got rich from coke and steel. Frick took over the business in the 1880s and brought in his friend Andrew Mellon as a partner. The whiskey was named Old Overholt in 1888. When Frick died in December 1919, he left his share to Mellon. Mellon was Secretary of the Treasury for most of Prohibition, and he was criticized for owning part of a distillery. He sold his share in 1925.
+That’s Abraham Overholt. His family made whiskey at West Overton, southeast of Pittsburgh. His grandson became better known for steel than whiskey. That was Henry Clay Frick.
 
-Broad Ford reopened after Prohibition and made whiskey until 1951. For the next thirty years or so it was probably made somewhere else in Pennsylvania. In 1987 Beam bought the brand and moved it to Kentucky, and it is still made there.
+Frick brought his friend Andrew Mellon into the business. When Frick died in 1919, Mellon inherited his share too. Within a couple of years, Mellon was Secretary of the Treasury, helping enforce Prohibition while he still owned a stake in a distillery.
+
+Mellon sold out in 1925. The family’s big distillery at Broad Ford stopped making whiskey in 1951. Beam bought the brand in 1987 and moved production to Kentucky.
 
 ## [SLIDE 6] Pour 1 of 4: Old Overholt
 
@@ -76,13 +80,13 @@ The one still on sale is Pikesville. It is named after a town just north-west of
 
 ## [SLIDE 8] Pour 2 of 4: Pikesville Straight Rye
 
-_Pour glass 2 now._
+_Pour Pikesville. Set out water._
 
-This is Pikesville Straight Rye. Heaven Hill brought it back in 2015 at six years old and 110 proof. Heaven Hill doesn't print the recipe. It is widely reported as 51 percent rye, 39 percent corn and 10 percent malted barley. Fifty-one percent is the least rye the law allows.
+This one’s 110 proof. Take a small sip, add a few drops of water and try it again. What changed?
 
-Take a small sip neat. Then add a few drops of water and taste it again. There is a lot of corn in this one, so see if you get some sweetness under the spice.
+Heaven Hill brought Pikesville back in 2015 as a six-year-old rye. You’ll often see its recipe given as 51 percent rye, just enough to qualify. Heaven Hill hasn’t published the exact mix, so that number is an estimate.
 
-Both of the first two pours have old eastern names. Both are made in Kentucky now.
+Remember the old description of Maryland rye as soft and sweet? Does that sound like this glass to you?
 
 ## [SLIDE 9] 1920: Prohibition shuts the distilleries for almost fourteen years
 
@@ -94,70 +98,62 @@ Every other distillery closed, and the stills were sold or scrapped. When Prohib
 
 ## [SLIDE 10] Rye leaves the east after Repeal
 
-Rye came back after Prohibition, but it didn't last in the east.
+Think about what it took to get back into business in 1933. Even if your stills survived, you needed years to build up a supply of aged whiskey. Then the war came and the government needed industrial alcohol. By the time distillers got back to making whiskey, a lot of drinkers were moving on to lighter blends.
 
-In 1933 there was almost no aged whiskey in the country. Distillers sold young whiskey, or mixed it with neutral spirit. Then in 1942 the government ordered distilleries to stop making whiskey and make industrial alcohol for the war. They did not get fully back to whiskey until 1945 or 1946.
+_Indicate the photograph._
 
-After the war, the usual explanation is that people moved to lighter drinks: blended whiskey, Canadian whisky and later vodka. Bourbon held on. In May 1964 Congress passed a resolution calling bourbon a distinctive product of the United States. Nothing like that was done for rye.
-
-The eastern distilleries closed one by one. Overholt stopped making whiskey at Broad Ford in 1951. Pikesville was last made in Maryland in 1972, and the name went to Kentucky in 1982. The photograph is Bomberger's distillery at Schaefferstown, Pennsylvania. It made a whiskey called Michter's until the company went bankrupt and the distillery closed in 1989. The Michter's sold today is made in Kentucky and has nothing to do with the old distillery.
-
-Rye started to come back in the 2000s. Bartenders began making the old cocktails again, and the old recipes called for rye.
+That’s Bomberger’s in Pennsylvania. They made Michter’s there until 1989. Today you’ll find that name on whiskey from Kentucky, just like the two bottles we’ve opened.
 
 ## [SLIDE 11] The rye shelf before the revival
 
-Before that, the ryes you could buy came from four Kentucky bourbon distillers. Beam had Old Overholt and Jim Beam Rye. Heaven Hill had Pikesville from 1982, and in 1999 it bought Rittenhouse, a Philadelphia brand that started in 1934. Wild Turkey made a rye. Buffalo Trace had Sazerac Rye. Where a recipe has been reported, it is at or close to 51 percent rye.
+Take a look at the companies that kept making rye. Beam, Heaven Hill, Wild Turkey, Buffalo Trace. What would you usually expect to find on the shelf under those names?
 
-These ryes were cheap, and not much was sold. One report says that in the 1990s Heaven Hill made rye on only one or two days a year.
+They all made bourbon. Rye was a tiny part of the business. One account says that in the 1990s Heaven Hill could make a year’s supply in a day or two.
 
 ## [SLIDE 12] What the law requires of rye whisky
 
-This is what American law says. To be called rye whisky, at least 51 percent of the grain has to be rye. It can come off the still at no more than 160 proof. It has to go into the barrel at no more than 125 proof. The barrel has to be new charred oak. If it is aged for at least two years with nothing added, it can be called straight rye. If it is under four years old, the label has to give the age.
+Rye only has to account for 51 percent of the grain. That leaves room for a lot of corn. So two bottles that both say “straight rye” can have very different recipes.
 
-One rye can be 51 percent rye and nearly 40 percent corn. Another can be 95 percent rye. The first is closer to a bourbon with a lot of rye in it than it is to the second, and both are sold as rye. Pikesville is reported to be 51 percent rye. Old Forester Rye is 65 percent and Bulleit 95 Rye is 95 percent.
+We’ve got a good way to try that. Our next two distillers tell us how much rye they use.
 
 ## [SLIDE 13] Pour 3 of 4: Old Forester Rye
 
-_Pour glass 3 now._
+_Pour Old Forester Rye._
 
-This is Old Forester Rye, from Brown-Forman in Louisville. It came out in 2019. Brown-Forman publishes the recipe: 65 percent rye, 20 percent malted barley and 15 percent corn. The label calls it Kentucky Straight Rye Whisky, and it is 100 proof.
+Brown-Forman gives us the whole recipe. It’s 65 percent rye, 20 percent malted barley and 15 percent corn.
 
-Taste it next to the Pikesville. See if you get less of the corn sweetness and more of the rye. People say rye tastes peppery, or like rye bread, and sometimes grassy or minty.
+Try it beside the Pikesville. Which one tastes sweeter to you?
 
 ## [SLIDE 14] 95%: Seagram's old distillery at Lawrenceburg, Indiana, makes a rye that is almost all rye
 
-A lot of today's rye comes from one distillery in Indiana.
+Our last rye comes from Lawrenceburg, Indiana, just down the Ohio River from Cincinnati. Seagram bought the distillery in 1933. Years later it wanted a whiskey you could still taste in a blend, even if you used very little of it.
 
-It is in Lawrenceburg, on the Ohio River just west of Cincinnati. It was founded in 1847. Seagram, the Canadian company, bought it in 1933 and used it to make whiskey for its blends. One of those whiskeys was a rye made from 95 percent rye and 5 percent malted barley. It was made for blending.
-
-Seagram was broken up, and the distillery went to Pernod Ricard in 2001. In 2007 it was sold to the company that owns Angostura, and it was known as LDI. A company called MGP bought it in December 2011. It now goes by the name Ross and Squibb. A big part of its business is making whiskey and selling it to other brands.
+That’s where the 95 percent rye recipe came from. The other five percent is malted barley. MGP bought the plant in 2011.
 
 ## [SLIDE 15] Rye brands built on Indiana whiskey
 
-Many of the rye brands that appeared from the mid-2000s did not make their own whiskey, at least at first. They bought rye from Lawrenceburg, bottled it and put their own name on it. Bulleit 95 Rye and George Dickel Rye are two of them. High West used Lawrenceburg rye in its blends.
+If you wanted to start a rye brand in the mid-2000s, Lawrenceburg had something you didn’t. Barrels of whiskey that were already old enough to sell.
 
-Templeton Rye, from Iowa, got into trouble over this. It was sold with a story about a local recipe from Prohibition and a link to Al Capone. The whiskey was made in Lawrenceburg. Buyers sued in 2014. Templeton denied doing anything wrong, but it settled in 2015. It offered refunds of up to $2.5 million. It added "distilled in Indiana" to the label and took off "Prohibition Era Recipe" and "small batch". The Capone story is a legend. Templeton opened its own distillery in Iowa in 2018. The first whiskey it made entirely in Iowa came out in 2024, and it was a bourbon.
+Templeton bought some and marketed it with a story about Iowa bootleggers. Customers sued in 2014. As part of a settlement, Templeton added “Distilled in Indiana” to the label. They’ve since opened a distillery in Iowa.
 
-The law says a whiskey label has to name the state where it was distilled if that is not the state in the bottler's address. So if the back of a rye says "Distilled in Indiana", it very likely came from Lawrenceburg.
+_Hand the Bulleit to someone at the table. Ask them to find the distilling state._
 
 ## [SLIDE 16] Pour 4 of 4: Bulleit 95 Rye
 
-_Pour glass 4 now._
+_Pour Bulleit 95 Rye._
 
-This is Bulleit 95 Rye. Bulleit says it is 95 percent rye and 5 percent malted barley, which is the Lawrenceburg recipe. It is a straight rye at 90 proof, and it came out in 2011.
+Here’s the Lawrenceburg recipe on its own. Go back to the Pikesville, then try the Bulleit. We’ve gone from roughly half rye to almost all rye, and down twenty proof.
 
-Turn the bottle round and find where it was distilled. Diageo owns Bulleit and makes the bourbon in Kentucky. The rye still comes from MGP in Indiana. In 2026 Bulleit launched a blend of bourbon and rye, and the rye in that was made and aged in Lawrenceburg too.
-
-Taste it next to the Pikesville. One is about half rye and the other is almost all rye. The 95 percent recipe is usually described as drier and more herbal, with less sweetness. Some people get dill or mint. Then go back to whichever of the four you liked best.
-
-_Ask for a show of hands for each of the four._
+Which glass smells more like the rye you expected when you came in?
 
 ## [SLIDE 17] Reading a rye label
 
-"Rye whisky" means at least 51 percent rye, aged in new charred oak. "Straight" means at least two years old with nothing added. If it is under four years old, the label gives the age. "Distilled in", followed by a state, tells you where it was made when that is different from where it was bottled.
+Beam sells a whiskey called A. Overholt Monongahela Mash. After the two bottles we started with, where would you guess they make it?
 
-The label does not have to give the recipe. Words like "Monongahela" and "Maryland style" have no legal meaning today. Beam sells a rye called A. Overholt Monongahela Mash, and it is made in Kentucky.
+_Give people a moment._
+
+Kentucky. A regional name can tell you where a recipe came from. For the location of the still, look for “distilled in.”
 
 ## [SLIDE 18] Sláinte
 
-That's everything from me. Thanks for listening, and thanks to everyone who brought a bottle. Sláinte.
+Which rye would you take home? Sláinte.

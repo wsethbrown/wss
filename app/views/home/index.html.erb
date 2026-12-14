@@ -16,18 +16,18 @@
   # The reel's length names its keyframes in home/index.css (.reel--3).
   reel = [ showcase_slides.size, 1 ].max
   rules = [
-    "One presenter a month, everyone takes a turn.",
-    "Research your topic like you mean it.",
-    "Choose the bottles that belong to the story.",
-    "No dry fact sheets. Follow the narrative threads."
+    "Take turns hosting each month.",
+    "Pick a question worth looking into.",
+    "Choose bottles you can compare.",
+    "Leave time to talk between pours."
   ]
   faqs = [
-    [ "What if I'm a complete whiskey beginner?", "Perfect. The decks are written for every experience level. Each one covers the fundamentals and makes you sound like you've done this before." ],
+    [ "What if I'm a complete whiskey beginner?", "Try Bourbon Basics. The script walks you through the first sip and explains the words on each label." ],
     [ "How long is a deck?", "Check the running time on each deck. Bourbon Basics takes about 45 minutes. Allow extra time if you want to compare notes between pours." ],
-    [ "What equipment do I need?", "Glasses, water for rinsing, and the bottles from the deck's list. Tasting mats and notes come as downloadable PDFs. Nothing fancy required." ],
-    [ "Can I customize a deck?", "Yes. Swap bottles for budget or availability, skip sections, or add a chapter of your own. The deck is a starting point." ],
-    [ "How much do the whiskeys cost?", "Every deck recommends bottles across price ranges. You can host a full tasting for $60–80 total, or go deep with bottles north of $200, there's a version of the night for both." ],
-    [ "What's the Century badge?", "The amber star beside certain tasters and societies. It marks anyone followed by 100 or more members, a signal that the room trusts their palate. There's no fee and no application: reach a hundred followers and it appears." ]
+    [ "What equipment do I need?", "Bring glasses, water and the bottles on the list. Use a laptop or TV to show the slides." ],
+    [ "Can I customize a deck?", "Yes. You can substitute a similar bottle or skip slides. If you change a pour, check the tasting notes before you read them aloud." ],
+    [ "How much do the whiskeys cost?", "It depends on the bottles. Check the list before buying a deck. You can split the cost or ask each guest to bring a bottle." ],
+    [ "What's the Century badge?", "The amber star appears when a taster or society reaches 100 followers." ]
   ]
 %>
 
@@ -300,8 +300,8 @@
 
       <!-- The close: the end of the three steps, in the same column -->
       <div class="beat beat--close" data-story-frame-target="beat">
-        <h2>Start your own <em>ritual.</em></h2>
-        <p class="lede">Pick your first deck and set a date. The deck recommends some bottles to buy.</p>
+        <h2>Host your first <em>tasting.</em></h2>
+        <p class="lede">Pick a deck, check the bottle list and send your friends a date.</p>
         <div class="acts"><%= link_to "Browse the decks", presentations_path, class: "btn2" %></div>
       </div>
     </div>
@@ -346,7 +346,7 @@
         <div class="panel-body">
           <div class="panel-story" data-appear-target="item">
             <h2>Born from a <em>real society.</em></h2>
-            <p class="lede">The first Whiskey Share Society started as a circle of friends in 2019. Each month one of us drew a topic, did the research, bought the bottles, and told its story over a deck of slides and a glass of whiskey.</p>
+            <p class="lede">In 2019 a few of us started a whiskey club. Each month one friend drew a topic, picked the bottles and made slides for the rest of us.</p>
             <div class="acts"><%= link_to "Find your society", societies_path, class: "btn2 btn2--light" %></div>
           </div>
           <div class="panel-charter" data-appear-target="item">

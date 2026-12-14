@@ -58,8 +58,8 @@ def strip(s, y, h, t, size=19):
 
 
 def pour_slide(n, pour, name, note, card=None, two_line_name=False, left=None, widths=(2.95, 3.15, 0.6),
-               photo=None, credit=None):
-    """One pour: the bottle's photograph (or the placeholder card when there is none), the pour line,
+               photo=None, credit=None, question=None):
+    """One pour: a bottle photograph or tasting question, the pour line,
     the name, the old slide's note, and Maker / Style / Proof.
     card: (maker, style, proof), or None where the old slide had no such card (pour 2).
     left: draws something else in the placeholder's place (pour 2's label)."""
@@ -67,7 +67,7 @@ def pour_slide(n, pour, name, note, card=None, two_line_name=False, left=None, w
     if left:
         left(s)
     else:
-        bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit)
+        bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit, question=question)
     x, w = 4.85, 7.63
     kicker(s, pour, x=x)
     name_h = 1.55 if two_line_name else 0.85
@@ -169,8 +169,8 @@ pour_slide(4, 'Pour 1 of 4', ['Evan Williams', 'Bottled-in-Bond'],
 
 # ---------------------------------------------------------------- 5 1870 (green story slide)
 year_slide(5, '1870', ['Old Forester goes on sale', 'in sealed bottles.'],
-           'George Garvin Brown sold medicines to doctors, who also prescribed whiskey and wanted a '
-           'brand they could rely on.',
+           'Brown sold medicines to doctors. His company says they wanted a whiskey '
+           'they could trust.',
            'Each bottle carried his signed guarantee.',
            'brown-forman-louisville.jpg', 1255 / 1056,
            'Brown-Forman in Louisville. Brown founded the company. Photo: Nyttend, public domain.',
@@ -280,7 +280,7 @@ rows_card(s, X, 2.4, 7.4, [
     ('Straight', 'Grain spirit aged in oak, nothing added.'),
     ('Blended', ['Straight whiskey mixed with', 'neutral-spirit whiskey,', 'labeled as a blend.']),
 ], label_w=1.7, row_h=1.25, mark=0, label_size=26, size=18.5)
-text(s, X, 5.25, 7.3, 1.0, 'A bonded bourbon or rye is also a straight whiskey: four years in wood, nothing added.',
+text(s, X, 5.25, 7.3, 1.0, 'A bonded bourbon or rye is also a straight whiskey: at least four years in wood, nothing added.',
      size=20, color=INK, ls=1.2)
 fh = 5.6
 fw = fh * 864 / 1285
@@ -291,7 +291,9 @@ footer(s, 12)
 # ---------------------------------------------------------------- 13 pour 3
 pour_slide(13, 'Pour 3 of 4', ['Rittenhouse Rye', 'Bottled-in-Bond'],
            'The Act covers distilled spirits of any kind.',
-           card=('Heaven Hill, Kentucky', 'Straight rye whisky', '100'), two_line_name=True)
+           card=('Heaven Hill, Kentucky', 'Straight rye whisky', '100'), two_line_name=True,
+           photo='rittenhouse.jpg',
+           credit='Rittenhouse, earlier label. Ethan Prater, CC BY 2.0.')
 
 # ---------------------------------------------------------------- 14 what happened to bonded whiskey
 s = new_slide()
@@ -317,13 +319,15 @@ footer(s, 14)
 # ---------------------------------------------------------------- 15 pour 4
 pour_slide(15, 'Pour 4 of 4', ['Old Forester', '1897'],
            'Old Forester was George Garvin Brown’s brand. This bottling is named after the year of the Act.',
-           card=('Brown-Forman, Kentucky', 'Kentucky straight bourbon', '100'), two_line_name=True)
+           card=('Brown-Forman, Kentucky', 'Kentucky straight bourbon', '100'), two_line_name=True,
+           photo='forester-flight.jpg',
+           credit='Old Forester 1897 at left. reivax, CC BY-SA 2.0.')
 
 # ---------------------------------------------------------------- 16 reading the label
 s = new_slide()
 heading(s, 0.85, 'Reading an American whiskey label', size=40, w=CW, h=0.9)
 rows_card(s, X, 1.9, CW, [
-    ('Bottled in bond', 'Defined by law since 1897. One distillery, one season, four years, 100 proof.'),
+    ('Bottled in bond', 'Defined by law since 1897. One distillery, one season, at least four years, 100 proof.'),
     ('Straight', 'Defined by law. Bourbon or rye aged at least two years in new charred oak.'),
     ('Age statement', 'Defined by law. The age of the youngest whiskey in the bottle.'),
     (['Small batch, reserve,', 'handcrafted'], 'No legal definition.'),

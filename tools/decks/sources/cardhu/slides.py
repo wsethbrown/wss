@@ -179,7 +179,7 @@ pour_slide(9, 'Glass 2 of 4', 'Glenfiddich 12 Year Old',
            ['William Grant started Glenfiddich with Cardow’s old stills.',
             'Glass 1 and this one are both 12 years old.'],
            'Glenfiddich, Dufftown', 'Speyside single malt, 12 years', '40%',
-           photo='glenfiddich-12.jpg',
+           two_line_name=True, photo='glenfiddich-12.jpg',
            credit='Pictured: an older label. Photograph: Blueye, CC BY-SA 3.0, via Wikimedia Commons. Cropped.')
 
 # ---------------------------------------------------------------- 10 the sale
@@ -246,7 +246,7 @@ footer(s, 13)
 
 # ---------------------------------------------------------------- 14 2009
 s = new_slide()
-heading(s, 0.85, 'Since 2009 the law bans “pure malt”', size=40, w=CW, h=0.9)
+heading(s, 0.85, 'What replaced “pure malt” on the label?', size=40, w=CW, h=0.9)
 text(s, X, 1.75, CW, 0.5, 'The Scotch Whisky Regulations 2009, in force from 23 November 2009.',
      size=20, italic=True, color=MUTE)
 rules = [('Blended malt', 'The name for single malts from more than one distillery.'),

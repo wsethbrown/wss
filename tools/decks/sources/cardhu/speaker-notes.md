@@ -4,32 +4,18 @@ Speaker's notes
 
 The Whiskey Share Society
 
-_READ THIS FIRST. Buy the Cardhu 12 before anything else. US shops list it, but in November 2026 several had it sold out. If you cannot find it, read the other bottle ideas below before you buy the other three._
-
 ## Part One: before the night
 
-### The one-sentence version
+Find the Cardhu 12 before you buy the other three whiskies. If it’s sold out, check the alternatives below. Keep the bottles visible as you follow the Cumming family from the farm at Cardow to the sale of the distillery.
 
-Cardhu is a Speyside distillery that began on a farm in 1811. Two women in the Cumming family, Helen and her daughter-in-law Elizabeth, are the best-known people in its history. The family sold it to John Walker & Sons in 1893. In 2003 its owner put malts from other distilleries in the Cardhu bottle, and other distillers protested.
-
-### What the night is
-
-Four whiskies, poured in the order of the story. The story starts on a farm in 1811 and ends with new labelling rules in 2009. This is not a blind tasting. The bottles are on the table from the start.
-
-Diageo and William Grant & Sons were on opposite sides in 2003. The script gives what each of them did and does not take a side.
-
-### How many bottles
-
-Four. Three are 40 percent and one is 43 percent.
-
-### Cast the roles, then find the bottles
+### Pouring order
 
 - **Glass 1: Cardhu's own single malt.** Suggested bottle: Cardhu 12 Year Old.
 - **Glass 2: the distillery that started with Cardhu's old stills.** Suggested bottle: Glenfiddich 12 Year Old.
 - **Glass 3: a Johnnie Walker blend.** John Walker & Sons bought the distillery in 1893. Suggested bottle: Johnnie Walker Black Label 12 Year Old.
 - **Glass 4: a blended malt.** This is malt whisky from several distilleries, with no grain whisky. Cardhu Pure Malt was this kind of whisky. Suggested bottle: Johnnie Walker Green Label 15 Year Old.
 
-### Bottle ideas by role
+### Buying the bottles
 
 Prices are rough US shelf prices for 750 ml, checked on 22 November 2026, mostly at a Kentucky shop. They vary by state. Buy what you can find.
 
@@ -75,44 +61,29 @@ _SET UP: glass 1, Cardhu 12, poured or ready to pour. The other three bottles on
 
 ## [SLIDE 1] Cardhu: The Women Behind Johnnie Walker's Malt
 
-Welcome, and thanks for coming.
+When Elizabeth Cumming built a new distillery, she found a buyer for her old stills. He was starting Glenfiddich.
 
-Tonight is about one Speyside distillery. It is called Cardhu now. For most of its history it was called Cardow. The two best-known people in its story are Helen Cumming and her daughter-in-law, Elizabeth Cumming. In 1893 the family sold it to John Walker & Sons, the company that makes Johnnie Walker. It was the first distillery that company owned.
-
-We have four whiskies tonight.
+We’ve got whisky from both places here. The first glass is from the family distillery, the one Elizabeth’s mother-in-law Helen knew as Cardow. On the bottle today it says Cardhu.
 
 ## [SLIDE 2] Glass 1: Cardhu 12 Year Old
 
-_Pour glass 1 now if it is not already poured. Keep talking while you pour._
+_Pour Cardhu 12. Ask everyone to keep a little for the Johnnie Walker later._
 
-This is Cardhu 12. It is a single malt, so all of it was made at Cardhu. It is bottled at 40 percent.
-
-Diageo owns Cardhu and Johnnie Walker, and it says Cardhu is one of the main malts in Johnnie Walker.
-
-_Ask: "What do you taste first? Is there any smoke in it?"_
+Try this one before anybody describes it. Pick one smell you think you could recognize again, even in a blend.
 
 ## [SLIDE 3] John and Helen Cumming leased Cardow in 1811
 
-In 1811 a farmer called John Cumming took a nineteen-year lease on a farm called Cardow. It is on a hill above the River Spey, in the parish of Knockando. A writer called Alfred Barnard went there in the 1880s. He called it "a wild and desolate district".
+John and Helen Cumming leased a hill farm above the River Spey in 1811. The lease was in John’s name. So were the three convictions for illegal distilling that one account records in 1816.
 
-John was married to Helen. The family made whisky on the farm without a licence. One account says Helen made the whisky and was good at it. The same account says John was convicted of illegal distilling three times in 1816 and paid small fines.
-
-The distillery counts 1811 as the year it started. It names John and Helen as its founders.
+According to the same account, Helen was the one making the whisky.
 
 ## [SLIDE 4] The stories told about Helen Cumming
 
-The distillery tells three stories about Helen. They come from the family and the distillery, and there is no written record from the time.
+There’s a red flag at Cardhu today, beside a statue of Helen. The family has a story about that flag.
 
-In the first one, Helen hears that the excise officers are coming. They were the tax men who looked for illegal stills. She hides the still, rubs flour on her arms and tells them she has been baking.
+When the excise officers came looking for illegal stills, there was no inn nearby, so sometimes they stayed at the farm. Helen cooked them supper. While they ate, she slipped out to the barn and raised a red flag so the neighbours would know to hide their stills.
 
-In the second one, the officers are staying at the farm, because there was no inn nearby. While they eat the supper Helen has cooked, she goes out to the barn and puts up a red flag. The neighbours were making whisky too, and the flag told them to hide their stills.
-
-In the third one, she walks barefoot over the hills to Elgin to deliver whisky.
-
-The distillery flies a red flag today, next to a statue of Helen.
-
-> **IF SOMEONE ASKS**
-> None of the three stories is in a record from the time. Helen lived into her late nineties. Some accounts say 97 and some say 98.
+The stories about the flour and the barefoot deliveries come down the same way, through the family and the distillery. We don’t have a written account from Helen’s time.
 
 ## [SLIDE 5] Cardow was licensed in 1824
 
@@ -128,13 +99,11 @@ Elizabeth took over the farm and the distillery. In the 1870s and 1880s blended 
 
 ## [SLIDE 7] Elizabeth built a new distillery in 1884
 
-The old distillery stood on leased land. The Cummings did not own the ground it was built on.
+Alfred Barnard visited Cardow while he was writing a book about distilleries. He saw both buildings. He called the old one “straggling and primitive.” It made about 25,000 gallons a year.
 
-Alfred Barnard was going round the distilleries of Britain and Ireland for a book. He saw the old Cardow and called the buildings "straggling and primitive". He said a lot of the work was done by hand.
+Elizabeth built the second one right next door, on land she owned. It could turn out 60,000 gallons a year.
 
-Elizabeth got a piece of land of her own next to the old distillery. In 1884 and 1885 she built a new distillery on it. Barnard said the old one made 25,000 gallons a year and the new one could make 60,000. In his book he does not give her first name. He calls her "Mrs. Cumming, the proprietress".
-
-Barnard also wrote down what he was told about the whisky. It was thick and rich, and one gallon of it was enough to flavour ten gallons of plain spirit. That is what the blending companies wanted from a malt.
+Barnard found room in his book for a claim that a gallon of Cardow could flavour ten gallons of plain spirit. He never once gave Elizabeth’s first name. To his readers she was “Mrs. Cumming, the proprietress.”
 
 ## [SLIDE 8] The old stills went to Glenfiddich
 
@@ -146,18 +115,16 @@ The new distillery had new equipment, so the old equipment was for sale. A man c
 
 Grant's distillery was Glenfiddich. It made its first spirit on Christmas Day 1887.
 
-> **DO NOT OVERSELL IT**
+> **Where did the stills go?**
 > The price is "about £120". The stills at Glenfiddich today are not the Cardow pair, and nobody says they are copies of them.
 
 ## [SLIDE 9] Glass 2: Glenfiddich 12 Year Old
 
-_Pour glass 2 now._
+_Pour Glenfiddich 12._
 
-This is Glenfiddich 12, from William Grant's distillery at Dufftown. It is bottled at 40 percent. Grant's family still owns the company.
+So here’s the whisky from the place that bought Elizabeth’s stills. Those original stills are long gone, but we can make a pretty close comparison. Both glasses are Speyside malts, twelve years old and 40 percent alcohol.
 
-Glenfiddich and Cardhu are both Speyside single malts, and these two are both 12 years old.
-
-_Ask: "Taste it next to glass 1. What is different?"_
+Smell them side by side. Is the smell you picked out in Cardhu in the Glenfiddich too?
 
 ## [SLIDE 10] In 1893 the Cummings sold Cardow to John Walker & Sons
 
@@ -171,30 +138,25 @@ Elizabeth died suddenly the next May. She was 67. A local newspaper called her "
 
 ## [SLIDE 11] Cardhu in Johnnie Walker
 
-Today Diageo owns both Cardhu and Johnnie Walker. In 2019 it called Cardhu "a key single malt in Johnnie Walker today". It named Cardhu as one of four distilleries that are homes of Johnnie Walker. The other three are Glenkinchie, Caol Ila and Clynelish.
-
-Diageo does not publish the recipe for any of its blends. Whisky guides say Black Label has Cardhu in it, along with Caol Ila, Clynelish, Lagavulin and Talisker. Black Label also has a lot of grain whisky in it. So Cardhu is one of many whiskies in Black Label, and nobody outside the company knows how much.
+Diageo calls Cardhu a key malt in Johnnie Walker. Whisky guides usually put it in Black Label. We don’t have the recipe, so we can’t say how much goes in, or even be sure about a particular batch.
 
 ## [SLIDE 12] Glass 3: Johnnie Walker Black Label
 
-_Pour glass 3 now._
+_Pour Johnnie Walker Black Label._
 
-This is Johnnie Walker Black Label. It is a blend of malt whiskies and grain whiskies, all at least 12 years old. It is bottled at 40 percent.
+This time there’s grain whisky in the glass along with the malt. Everything in the blend is at least twelve years old.
 
-_Ask: "Go back to glass 1. Can you taste the Cardhu in this one?"_
+Go back to your Cardhu. Do the two have a smell in common?
 
 ## [SLIDE 13] In 2003 Diageo sold Cardhu Pure Malt
 
-In the 1990s Cardhu started selling very well in Spain and Portugal. Sales there went from 30,000 cases a year to 280,000. Diageo said the distillery could not make any more 12-year-old Cardhu than it already did, and that any new whisky would take twelve years to be ready.
+Look at the word “single” on the Cardhu bottle. Suppose you went back to the shop next week and the same bottle said “pure” instead. Would you notice?
 
-In the summer of 2003 Diageo started selling a whisky called Cardhu Pure Malt. It was Cardhu mixed with malt from other Speyside distilleries. The bottle looked almost the same as before. The word "single" on the label was changed to "pure".
+In the 1990s sales in Spain and Portugal went from 30,000 cases a year to 280,000. The distillery was running short of twelve-year-old whisky. In July 2003 Diageo started selling Cardhu Pure Malt. The bottle looked almost the same, but inside was a mix of malts from several Speyside distilleries.
 
-Other whisky companies protested. One of the loudest was William Grant & Sons, the owners of Glenfiddich. One of its senior managers wrote that the industry was "united and outraged". The row was raised in Parliament in London and in the Scottish Parliament.
+One of the loudest objections came from the family that bought Elizabeth’s old stills. William Grant & Sons wanted customers to be able to tell the two whiskies apart.
 
-On 4 December 2003 Diageo agreed to change the Pure Malt bottle from brown to green. It promised not to do the same thing to any other single malt, and it said sorry. In March 2004 it stopped making Cardhu Pure Malt and said the single malt would come back.
-
-> **GET THE DATES RIGHT**
-> A lot of summaries say Cardhu Pure Malt came out in December 2003. It went on sale in July. December is when Diageo agreed to change the bottle.
+In December Diageo agreed to use a green bottle for Pure Malt. By the following March they’d dropped it altogether.
 
 ## [SLIDE 14] Since 2009 the law bans "pure malt"
 
@@ -206,16 +168,12 @@ The rules came six years after the row over Cardhu Pure Malt. They do not mentio
 
 ## [SLIDE 15] Glass 4: Johnnie Walker Green Label
 
-_Pour glass 4 now._
+_Pour Johnnie Walker Green Label._
 
-This is Johnnie Walker Green Label. It is 15 years old and bottled at 43 percent. It is a blended malt, so it is malt whisky from several distilleries with no grain whisky. Cardhu Pure Malt was the same kind of whisky.
+Green Label used to be called Johnnie Walker Pure Malt. Today it says “blended malt.” Everything in here comes from a malt distillery. Black Label, the glass beside it, includes grain whisky too.
 
-Green Label came out in 1997 and was called Johnnie Walker Pure Malt. It got its present name in 2004. The malts usually named for it are Talisker, Linkwood, Cragganmore and Caol Ila. Cardhu is not one of them.
-
-_Ask: "Taste glass 1 again. If this one had said Cardhu on the label, would you have noticed the difference?"_
+Which of the two Walkers is closer to the Cardhu you started with?
 
 ## [SLIDE 16] Sláinte
 
-Raise a glass to Helen and Elizabeth Cumming. Sláinte.
-
-_Leave the bottles out for anyone who wants to go back to glass 1._
+To Helen and Elizabeth Cumming. Sláinte.

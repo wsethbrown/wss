@@ -31,7 +31,7 @@ text(s, 0.85, 0.85, 6.6, 0.4, [[('●  ', {'color': MARK_DEEP, 'size': 12}), ('G
      size=15, font=SANS, bold=True, color=INK)
 heading(s, 1.35, 'Bulleit 95 Rye', size=34, w=7.0, h=0.9)
 text(s, 0.85, 2.55, 6.5, 3.6, [
-    'Distilled in Lawrenceburg, Indiana, like every glass tonight.',
+    'Distilled in Lawrenceburg, Indiana.',
     'The recipe is 95% rye. Most of the spice and the grassy, herbal notes come from that.',
 ], size=19, ls=1.25, space_after=12)
 rrect(s, 7.95, 0.85, 4.53, 5.65, r=0.36, fill=WHITE, line=HAIR)
@@ -93,7 +93,7 @@ footer(s, 5, dark=True)
 s = new_slide()
 text(s, 0.75, 0.9, 6.0, 2.2, '1933', size=150, font=SANS, bold=True, color=INK, ls=0.9)
 rect(s, 0.88, 3.25, 1.2, 0.045, fill=MARK_DEEP)
-text(s, 0.85, 3.55, 5.4, 0.6, 'Seagram buys the distillery the day after repeal.', size=24, font=SANS, bold=True,
+text(s, 0.85, 3.55, 5.4, 0.6, 'The news breaks the day after repeal.', size=24, font=SANS, bold=True,
      color=INK, ls=1.0)
 text(s, 0.85, 4.45, 5.3, 2.1,
      'The price was $2.4 million plus Seagram shares. It was the Canadian company’s entry into the United States, and it kept the plant for nearly seventy years. Much of the whiskey went into blends.',
@@ -176,7 +176,7 @@ rrect(s, cx - pw / 2, cy - ph / 2, pw, ph, r=0.3, fill=INK)
 dot(s, cx - pw / 2 + 0.38, cy - 0.17, 0.13, MARK)
 text(s, cx - pw / 2 + 0.55, cy - 0.38, pw - 0.7, 0.42, 'Lawrenceburg', size=20, font=SANS, bold=True, color=CREAM)
 text(s, cx - pw / 2 + 0.55, cy + 0.04, pw - 0.7, 0.36, 'Indiana, 95% rye', size=14, font=SANS, color=CREAM_MUTE)
-text(s, 0.85, 6.4, 11.6, 0.3, 'Some of the brands reported to have bottled Lawrenceburg rye. The list is not complete.',
+text(s, 0.85, 6.4, 11.6, 0.3, 'Brands that have bottled Lawrenceburg rye.',
      size=11, font=SANS, color=MUTE)
 footer(s, 9)
 
@@ -196,7 +196,10 @@ glass_slide(11, 'Glass 2', 'George Dickel Rye',
             ['The same 95% rye as glass 1.',
              'After aging it is chilled and filtered through sugar-maple charcoal from the Dickel distillery. In 2012 Dickel’s master distiller said this was done at a bottling plant in Plainfield, Illinois.'],
             [('Distilled', 'Lawrenceburg, Indiana'), ('The brand', 'Chill and sugar-maple charcoal'),
-             ('Filtered', 'After the barrel')])
+             ('Filtered', 'After the barrel')],
+           photo='dickel-rye.jpg',
+           credit='George Dickel Rye. Kristian Bjornard, CC BY-SA 2.0.',
+           question='Which rye feels softer, Dickel or Bulleit?')
 
 glass_slide(12, 'Glass 3', 'Templeton Straight Rye',
             'Sourced rye, 95% recipe  ·  bottled in Iowa  ·  90 proof  ·  about $30',
@@ -237,7 +240,10 @@ glass_slide(14, 'Glass 4', 'Rossville Union Straight Rye',
             ['In 2018 the distillery released its first rye under its own label, named for the 1847 Rossville distillery and the 1933 company, Rossville Union.',
              'It is a blend of the 95% rye and a 51% rye. The plant was called Ross & Squibb from 2021 and has been MGP Distillery since September 2026.'],
             [('Distilled', 'Lawrenceburg, Indiana'), ('The brand', 'The house blend: 95% and 51% rye'),
-             ('The name', 'Rossville, 1847')])
+             ('The name', 'Rossville, 1847')],
+           photo='seagram-2010.jpg',
+           credit='Lawrenceburg, Indiana, 2010. joannapoe, CC BY-SA 2.0.',
+           question='Can you pick out the lower-rye recipe in this blend?')
 
 # ---------------------------------------------------------------- 13 what came next
 s = new_slide()
@@ -262,4 +268,4 @@ for i, (k, v) in enumerate(items):
 footer(s, 15)
 
 # ---------------------------------------------------------------- 14 Sláinte
-slainte_slide('To George Ross and his partners, Larry Ebersold, and the people making rye in Lawrenceburg now.')
+slainte_slide('To the people making rye in Lawrenceburg.')

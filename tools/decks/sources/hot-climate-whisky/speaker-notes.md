@@ -8,9 +8,13 @@ The Whiskey Share Society
 
 Single malt from India and Taiwan. Four pours, 17 slides, about 45 minutes.
 
-**Running order:** slides 1 to 5 (10 min), pour one (5 min), slides 7 to 9 (7 min), pour two (5 min), slides 11 and 12 (6 min), pour three (4 min), slide 14 (3 min), pour four (5 min), close (2 min).
+**Running order:** slides 1–5 (9 min) · pour 1 (5 min) · slides 7–9 (7 min) · pour 2 (5 min) · slides 11–12 (5 min) · pour 3 (4 min) · slide 14 (3 min) · pour 4 (5 min) · slides 16–17 (2 min).
 
-**Before people arrive:** put the four bottles out in pouring order. Amrut Fusion, Paul John Brilliance, Kavalan Classic, Glenfiddich 12. Amrut Fusion is 50% alcohol and the rest are 40 to 46%, so put water and a dropper on the table. Keep the Glenfiddich covered until pour four if you can. It is there for comparison, and that works better if people have not been looking at the 12 on its label all night.
+**Pouring order**
+
+Amrut Fusion, Paul John Brilliance, Kavalan Classic, Glenfiddich 12.
+
+Amrut Fusion is 50% alcohol and the rest are 40 to 46%, so put water and a dropper on the table. Keep the Glenfiddich covered until pour four if you can. It is there for comparison, and that works better if people have not been looking at the 12 on its label all night.
 
 ---
 
@@ -18,33 +22,27 @@ Single malt from India and Taiwan. Four pours, 17 slides, about 45 minutes.
 
 ## [SLIDE 1] Hot Climate Whisky
 
-Thanks for coming. Tonight is about three distilleries that make single malt in hot places. Amrut is in Bangalore, in India. Paul John is in Goa, also in India. Kavalan is in the north-east of Taiwan.
+_Keep the fourth bottle covered._
 
-Whisky ages differently in the heat. A cask in a hot warehouse loses more whisky each year, and the whisky takes flavor from the wood faster. None of the three distilleries' standard bottles has an age on the label. The fourth whisky tonight is a 12-year-old Scotch, for comparison.
+If you left a cask in Scotland for twelve years, how long would you give that same cask in Goa?
+
+We’ve got Amrut from Bangalore, Paul John from Goa and Kavalan from Taiwan. None gives an age on the label. Let’s see if we can put them in order before we find out what’s under that cover.
 
 ## [SLIDE 2] Amrut was founded in Bangalore in 1948.
 
-Amrut was founded in Bangalore in 1948, the year after India became independent. The founder was J. N. Radhakrishna Rao Jagdale. For about fifty years Amrut made what nearly every other Indian distiller made, which was the everyday spirits most Indians buy.
-
-India drinks more whisky than any other country. Some of the best-selling whisky brands in the world are Indian.
+When Amrut opened in Bangalore in 1948, there was plenty of business for a local distiller. India drinks more whisky than any other country. But the bottle you’d find in most shops there had a surprising ingredient.
 
 ## [SLIDE 3] What India calls whisky
 
-Most whisky sold in India starts with molasses. Molasses is the thick syrup left over when sugar is made from sugar cane. India grows a lot of cane, so molasses is cheap.
+Sugar cane. Once you’ve taken the sugar out, you’re left with a thick syrup called molasses. Distil that, blend in a little malt whisky for flavour, and in India you can sell the blend as whisky.
 
-The usual Indian whisky is spirit made from molasses, with some malt whisky mixed in for flavor, and coloring. The Indian trade calls this kind of drink Indian-made foreign liquor. The name is left over from colonial times.
-
-Under Indian law this is whisky. A blended whisky there can be mostly molasses spirit, with as little as 2 percent malt or grain whisky. Europe has a different rule. In the European Union whisky has to be made from grain, and it has to spend at least three years in wooden casks. So most Indian whisky cannot be sold in Europe as whisky.
-
-Single malt is different. It is made only from malted barley, at one distillery. It counts as whisky in India and in Europe.
+Take the same bottle to Europe and you’d have to call it something else. The European rules require grain and at least three years in wood. Amrut already had a supply of malt whisky for its blends. What if they bottled that part on its own?
 
 ## [SLIDE 4] 2004: Amrut launches its single malt in Glasgow
 
-Amrut had been making some malt whisky from Indian barley to mix into its everyday brands. By then the founder's son, Neelakanta Rao Jagdale, ran the company. He had joined in 1972 and took over when his father died in 1976. In the early 2000s the family decided to bottle some of the malt on its own, as a single malt.
+The Jagdale family had a problem. At the price they’d have to charge for their single malt, they figured their customers would buy Scotch. So they took it to Scotland.
 
-They launched it on the 24th of August 2004, at an Indian restaurant in Glasgow.
-
-The company says it launched in Scotland because it could not sell the whisky at home. An Indian single malt would cost several times as much as ordinary Indian whisky, and Indians who could afford that bought Scotch. Amrut thought Indians would only take an Indian malt seriously once whisky drinkers abroad had.
+In August 2004 they launched Amrut single malt at an Indian restaurant in Glasgow.
 
 ## [SLIDE 5] Selling an Indian malt in Britain
 
@@ -58,13 +56,9 @@ The critic Jim Murray publishes a guide called the _Whisky Bible_. In the 2010 e
 
 _Pour glass 1 now._
 
-This is Amrut Fusion. It is called Fusion because it is made from two kinds of barley. About three-quarters is Indian barley with no peat. About a quarter is peated barley from Scotland. It is bottled at 50 percent, so it is the strongest of tonight's four.
+The two barleys in Fusion travelled very different distances to get to Bangalore. About a quarter came from Scotland, dried over peat smoke. The rest was grown in India.
 
-Try it neat first, then add a few drops of water.
-
-_Ask: "Is there any smoke? How much oak do you taste?"_
-
-There is no age on the label. Amrut does not say how old Fusion is.
+Try a little neat. At 50 percent, this is our strongest pour. Then add a few drops of water and smell it again. Does that change how much smoke you pick up?
 
 ## [SLIDE 7] What a year in the warehouse costs
 
@@ -74,92 +68,64 @@ Heat also makes the whisky take flavor from the wood faster. Amrut's master blen
 
 ## [SLIDE 8] What is left in the cask
 
-This chart shows how much is left in a cask over time. It uses 2 percent a year for Scotland and 10 percent a year for a hot warehouse. Ten percent is in the range that Amrut and Paul John give for themselves. Kavalan's American importer gives at least 15 percent for its hottest warehouse floors. The chart assumes the loss is the same every year. In a real warehouse it varies.
+_Point to the bottom row._
 
-After four years the Scottish cask still has about 92 percent of what went in. The hot cask has about two-thirds.
+Say you’ve promised a customer a hundred bottles of twelve-year-old whisky. In Scotland you’d still have about three quarters of your cask left to bottle. At a steady ten percent loss each year, you’d be down to just over a quarter.
 
-After twelve years the Scottish cask has about 78 percent. The hot cask has just over a quarter. And the heat has been pulling flavor out of the wood that whole time.
-
-So a distillery in India or Taiwan that wanted a 12-year-old would have to fill nearly three casks to end up with what one cask gives in Scotland. It would have to store them for twelve years, and by then the whisky might taste of little but oak. That costs too much, so almost nobody does it.
+You’d have to start with nearly three times as much whisky to fill that order. And you’d better like what twelve years of oak does to it.
 
 ## [SLIDE 9] Paul John: malt from Goa, first sold in 2012
 
-The second distillery is Paul John. It belongs to John Distilleries, a Bangalore company owned by Paul P. John. Like Amrut, it started by making whisky for the Indian mass market. Its best-known brand is called Original Choice.
-
-The company started making malt whisky in Goa in 2008. Its first single malt went on sale in London on the 4th of October 2012, before it was sold in India. So Paul John did what Amrut had done and went abroad first.
-
-The distillery is at Cuncolim in south Goa, a few miles from the coast. It uses copper pot stills. Goa is at sea level, and it is hot and very humid all year. Bangalore's heat is drier. The company says each cask loses 8 to 10 percent a year.
+Our second distillery is a few miles from the coast in Goa. Paul John started making malt there in 2008 and followed Amrut’s lead. When the first single malt went on sale four years later, you could buy it in London before you could buy it in Goa.
 
 ## [SLIDE 10] Pour 2 of 4: Paul John Brilliance
 
 _Pour glass 2 now._
 
-This is Paul John Brilliance, at 46 percent. It has no peat. It is made from Indian six-row barley, which is the kind most Indian farmers grow, and aged in casks that held bourbon.
+Paul John Brilliance spends its time in old bourbon barrels. All the barley is Indian and none of it is peated.
 
-Taste it next to the Amrut. There is no smoke in this one, so see if the cask is easier to taste.
+_Pass the bottles around._
 
-There is no age on this label either.
+Neither label gives us an age. If you had to put these two in order, which would you put first? What tipped you off?
 
 ## [SLIDE 11] Kavalan: private distilling in Taiwan from 2002
 
-The third distillery is Kavalan, in Taiwan.
+If you know King Car from Taiwan, there’s a fair chance you know it for canned coffee. When Taiwan ended its state alcohol monopoly in 2002, the company saw an opening for whisky.
 
-Until 2002 the government had a monopoly on alcohol in Taiwan. That year Taiwan joined the World Trade Organization, the monopoly ended, and private companies were allowed to distil.
-
-One of them was King Car, a food and drinks group that Lee Tien-tsai founded in 1979. In Taiwan it is best known for canned coffee. In 2005 it built a malt distillery in Yilan County, on the north-east coast. The first spirit ran on the 11th of March 2006.
-
-The whisky is called Kavalan. That is the old name of the Yilan area and of the indigenous people who lived there. King Car hired a Scottish consultant, Jim Swan, to advise on casks. Yilan is subtropical and humid, and the warehouses are hot for most of the year.
+It built a distillery in Yilan, up on the northeast coast, and brought in a Scot named Jim Swan to help choose casks for those hot, humid warehouses. Four years after the monopoly ended, the first spirit came off the still.
 
 ## [SLIDE 12] January 2010: Kavalan wins a blind tasting in Leith
 
-Kavalan's first bottles went on sale in December 2008. That whisky is now called Kavalan Classic.
+In 2010 a newspaper set up a blind tasting in Scotland. The story was supposed to be about England. How would a new English malt called St George’s do against Scotch?
 
-In January 2010 _The Times_ asked the whisky writer Charles MacLean to set up a blind tasting for Burns Night. The paper wanted to see how a new English malt called St George's compared with Scotch. Nothing in the tasting could be older than the St George's, so every whisky was very young. It was held in Leith, the port of Edinburgh, with four judges.
-
-One of the whiskies was a Kavalan. It was reported to be two years old, and it was not on sale in Britain at the time. It scored 27.5 out of 40 and came first. Two three-year-old Scotch blends came next, then St George's. The young Scotch malts came last.
-
-It was one small tasting set up for a newspaper story, but the result was reported around the world. Kavalan has won bigger competitions since. In 2015 its Solist Vinho Barrique was named World's Best Single Malt at the World Whiskies Awards. That one is bottled from a single cask that had held wine.
+To give it a fair shot, the organisers kept the whole field young. Four judges sat down in Leith and picked a Taiwanese whisky you couldn’t even buy in Britain. The Kavalan was reportedly just two years old.
 
 ## [SLIDE 13] Pour 3 of 4: Kavalan Classic
 
 _Pour glass 3 now._
 
-This is Kavalan Classic, the distillery's first single malt. The American bottle is 43 percent. In Britain it is 40 percent, so check your label. It is lower in strength than the Amrut and the Paul John.
-
-It has no age on the label. Look at the color, and see how much sweetness from the wood you taste.
+This is Kavalan Classic. The strength varies by market, so check our bottle. Where would you slot this one in the order you picked a few minutes ago?
 
 ## [SLIDE 14] Why these labels carry no age
 
-None of the first three bottles tells you how old it is. There are three reasons.
+Imagine putting “four years old” in big type on the front of this bottle. Would you pay the same price for it?
 
-The first is cost. After twelve years a cask in a hot warehouse has just over a quarter of what went in. Old whisky is very expensive to make in a hot warehouse.
-
-The second is that people would compare the number with Scotch. In Scotland a four-year-old is very young. A drinker who saw "four years" on one of these bottles would expect something raw.
-
-The third is the distilleries' own argument, which is that years are the wrong way to measure it. Kavalan's master blender, Ian Chang, has said a year in a cask in Taiwan does what four or five years do in a cooler place. That may be right. It also suits a distillery that has no old whisky to sell.
-
-When a label does give an age, it has to be the age of the youngest whisky in the bottle. That is the law in Scotland and in the European Union.
+Kavalan’s Ian Chang has compared a year in Taiwan to four or five years in a cooler climate. There’s no reliable conversion, and leaving the age off the bottle also makes it easier to sell young whisky. We’ve got one glass left to see what a number does to our expectations.
 
 ## [SLIDE 15] Pour 4 of 4: Glenfiddich 12 Year Old
 
-_Pour glass 4 now._
+_Uncover the last bottle and pour glass 4._
 
-This is Glenfiddich 12, from Dufftown in Speyside, in Scotland. It is made by William Grant and Sons and bottled at 40 percent. It is here so you have a Scotch with an age on the label to compare with the others.
-
-All the whisky in it spent at least twelve years in a Scottish warehouse, losing about 2 percent a year. Taste it next to the Kavalan, which is close in strength. Then try it next to the other two.
-
-If you hadn't seen the labels, would you have picked this one as the 12-year-old? Then go back to the one you liked best.
-
-_Ask for a show of hands for each of the four._
+It’s Glenfiddich 12. Even the youngest whisky in here spent twelve years in Scotland. Try it alongside the Kavalan first, then go back to your oldest pick from the first three. Would you have picked the Glenfiddich as the twelve-year-old blind?
 
 ## [SLIDE 16] Reading a world whisky label
 
-"Single malt" means the whisky is made from malted barley at one distillery. That is a legal definition in Scotland and the EU. Amrut, Paul John and Kavalan all follow it.
+We know a minimum age for exactly one of these bottles. For the other three we’ve got our guesses.
 
-"Whisky", in the European Union, means it is made from grain and aged at least three years in wood. An Indian bottle that does not say "malt" or "grain" may be molasses spirit. That is legal in India, but it is not whisky in Europe.
-
-If there is an age on the label, it is the age of the youngest whisky in the bottle. If there is no age on a malt from a hot country, that is normal, and it tells you very little.
+_Ask which glass people would go back for. Give someone who picked a younger-tasting whisky a chance to say why._
 
 ## [SLIDE 17] Sláinte
 
-Thanks for coming, and thanks to whoever brought the bottles. Sláinte.
+_Give everyone a moment to revisit their favourite glass._
+
+Sláinte.

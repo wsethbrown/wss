@@ -1,11 +1,12 @@
 {
   "slug": "American-Rye",
+  "tasting_guide": "american-rye",
   "title": "American Rye",
   "subtitle": "1790s to now",
   "category": "Rye",
   "difficulty": "Intermediate",
   "duration": "45 min",
-  "description": "How rye became the whiskey of Pennsylvania and Maryland, nearly disappeared after Prohibition, and came back with whiskey made in Kentucky and Indiana. Four pours.",
+  "description": "Follow Old Overholt and Pikesville from Pennsylvania and Maryland to Kentucky, then taste two newer takes on rye.",
   "pours": [
     {
       "name": "Old Overholt",
@@ -36,5 +37,20 @@
       "notes": "95% rye, distilled in Indiana. Find that on the back label, then taste it against the Pikesville."
     }
   ],
-  "tags": "rye, american whiskey, history"
+  "tags": "rye, american whiskey, history",
+  "price": "16.99",
+  "takeaways": [
+    {
+      "title": "Track two old names",
+      "text": "Find Kentucky on the labels of a Pennsylvania rye and a Maryland rye."
+    },
+    {
+      "title": "Compare recipes",
+      "text": "Taste Pikesville beside Old Forester. Which one tastes sweeter to you?"
+    },
+    {
+      "title": "Look for Indiana",
+      "text": "Find the distilling state on the Bulleit bottle, then see how its 95% rye recipe tastes next to Pikesville."
+    }
+  ]
 }

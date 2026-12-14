@@ -1,29 +1,20 @@
 # Whisky From Japan
 
-Research outline: Hakata, koji, and the 2021 definition of Japanese whisky
+Research outline
 
-_This is the other half of the speaker notes. It does not tell you what to say; it tells you where to look, what is settled, and what is still loose. Facts were checked in November 2026. Prices, the legal status of the Japanese whisky standard and Hakata's US availability move, so check them again before a night._
-
-> **THE SPINE OF THE STORY**
-> 1853–54: Perry opens Japan, and his expedition brings American whiskey as gifts → 1918–20: Masataka Taketsuru studies in Glasgow, apprentices at Longmorn and Hazelburn, marries Rita Cowan → 1923: Torii Shinjiro builds Yamazaki, with Taketsuru → 1929: first Yamazaki whisky on sale → 1934: Taketsuru leaves and founds the company that becomes Nikka, at Yoichi → 2001 and 2015: world awards and the boom → February 2021: the trade body defines "Japanese whisky", requiring malted grain → 2023: Hakata, a koji-made barley spirit from a Fukuoka shochu distillery, launches in the US as whisky from Japan.
-
-## How to use this
-
-Modules 1 to 4 are the history the room hears while drinking the first glass. Module 5 is the standard. Modules 6 and 7 are the turn: what Hakata is and why Japanese law and the standard leave it out. Module 8 has the bottles. Then the claims that do not hold up, what could not be confirmed, sources and image credits.
-
-The standard of proof: a fact in "What's established" was found in a source opened for this deck. Where only one source says it, that is stated. Anything weaker is in "Not confirmed" and the script says it aloud as a story or leaves it out.
+Put a Hakata label beside the 2021 trade standard. Circle the line about malted grain, then check how Hikari turns barley starch into sugar.
 
 ## Module 1. Perry and the first whisky
 
 _How did whisky reach a country that had been closed for two centuries?_
 
-### What's established
+### Evidence
 
 - **8 July 1853.** Commodore Matthew Perry's squadron enters Uraga Bay. He returns in 1854 and the Convention of Kanagawa is signed on 31 March 1854 (nomunication.jp timeline, translated from the Japan Whisky Research Centre).
 - **1854.** Gifts from Perry's expedition to Japanese officials included casks of whiskey; the same timeline calls this the first written record of Japanese people drinking whisky in Japan, while noting it was probably not the first time any Japanese person had tasted it.
 - **c. 1870.** Wikipedia's Japanese whisky article dates the introduction of whisky to Japan to about 1870, with commercial production from 1923.
 
-### Go to the source
+### Sources to consult
 
 - › _Liam McNulty, "How the Japan Was Won: Commodore Perry and Japan's First Whiskies", nomunication.jp, 26 June 2023: a dated timeline of the expedition with the whisky gifts, from the Japan Whisky Research Centre._
 - › _Francis L. Hawks, Narrative of the Expedition of an American Squadron to the China Seas and Japan (1856): the expedition's own account, quoted in the timeline above. Not read for this deck._
@@ -35,7 +26,7 @@ _How did whisky reach a country that had been closed for two centuries?_
 
 _Who built Japanese whisky, and why did the two men part?_
 
-### What's established
+### Evidence
 
 - **1899.** Torii Shinjiro opens Torii Shoten in Osaka to sell imported wines (Wikipedia, Suntory). His Akadama port wine came in 1907.
 - **1918–1920.** Taketsuru, from a sake-brewing family in Takehara, Hiroshima, goes to Scotland in 1918, enrols at the University of Glasgow, apprentices at Longmorn (April 1919) and at Hazelburn in Campbeltown (1920), and returns to Japan in November 1920 (Wikipedia, Masataka Taketsuru and Japanese whisky).
@@ -44,7 +35,7 @@ _Who built Japanese whisky, and why did the two men part?_
 - **1 March 1934.** Taketsuru leaves Kotobukiya. Japanese Wikipedia gives as reasons that successors had been trained and that the original promise of ten years had run out. On 2 July 1934 he founds Dai Nippon Kaju at Yoichi, Hokkaido, later Nikka; Nikka's first whisky came out in 1940.
 - Yoichi was chosen for a cool climate that reminded Taketsuru of Scotland.
 
-### Go to the source
+### Sources to consult
 
 - › _Olive Checkland, Japanese Whisky, Scotch Blend (Scottish Cultural Press, 1998): the fullest account of Taketsuru and Rita. Not read for this deck._
 - › _Wikipedia (English and Japanese), Masataka Taketsuru, Yamazaki distillery, Japanese whisky: maps to the Nikka and Suntory corporate histories they cite. Read in part._
@@ -56,7 +47,7 @@ _Who built Japanese whisky, and why did the two men part?_
 
 _What did Rita Cowan actually do?_
 
-### What's established
+### Evidence
 
 - **14 December 1896.** Jessie Roberta Cowan is born in Kirkintilloch, near Glasgow, a doctor's daughter (nippon.com; Wikipedia).
 - **January 1920.** She marries Taketsuru at a register office against both families; they leave for Japan in November 1920 (nippon.com; Wikipedia).
@@ -64,7 +55,7 @@ _What did Rita Cowan actually do?_
 - **1988.** Strathkelvin council, whose district included Kirkintilloch, twinned with Yoichi (nippon.com). The road in front of Yoichi station is named Rita Road (Wikipedia).
 - She is widely called the mother of Japanese whisky, a name better known in Japan than in Scotland. She died at Yoichi on 17 January 1961.
 
-### Go to the source
+### Sources to consult
 
 - › _Tony McNicol, "The Woman Who Took Whisky to Japan: Remembering Rita Cowan Taketsuru", nippon.com: Kirkintilloch, the family, the twinning. Read in full._
 - › _"The Scottish mother of Japanese whisky", The Lady (lady.co.uk): her teaching and the Kaga connection. Read in full._
@@ -76,12 +67,12 @@ _What did Rita Cowan actually do?_
 
 _When did the world notice?_
 
-### What's established
+### Evidence
 
 - **2001.** Nikka's Yoichi 10 Year single cask wins "Best of the Best" at Whisky Magazine's awards (Wikipedia, Japanese whisky).
 - **2015 edition.** Jim Murray's Whisky Bible 2015 names Yamazaki Single Malt Sherry Cask 2013 World Whisky of the Year (Wikipedia, Yamazaki distillery).
 
-### Threads worth pulling
+### Further questions
 
 - The size of the price rise in the boom. The script declines to quote "forty dollars to four hundred" because no source was found.
 
@@ -89,7 +80,7 @@ _When did the world notice?_
 
 _What does "Japanese whisky" mean, and who enforces it?_
 
-### What's established
+### Evidence
 
 - **12 February 2021.** The Japan Spirits & Liqueurs Makers Association (JSLMA) establishes the Standards for Labeling Japanese Whisky; published 16 February (Whisky Advocate).
 - The requirements, from JSLMA's English text: raw ingredients limited to malted grains, other cereal grains and water extracted in Japan, and malted grains must always be used; saccharification, fermentation and distillation at a distillery in Japan, distilled below 95%; matured in Japan in wooden casks of no more than 700 liters for at least three years; bottled only in Japan at 40% or more; plain caramel allowed.
@@ -98,7 +89,7 @@ _What does "Japanese whisky" mean, and who enforces it?_
 - **27 March 2025.** JSLMA adopts a "JW" logo for compliant bottles and says it is working towards a legally binding definition: a Geographical Indication and a National Tax Agency labeling standard. A document on its site dated January 2026 repeats this; no sign was found that either has been adopted.
 - JSLMA's own note on the standard names two problems: imported whisky sold as Japanese whisky, and products that do not meet the Japanese tax-law definition of whisky being sold as whisky abroad. Article 6.3 asks members not to supply products labeled that way.
 
-### Go to the source
+### Sources to consult
 
 - › _JSLMA, Standards for Labeling Japanese Whisky, and Regarding standards for labeling Japanese whisky (yoshu.or.jp, English PDFs): the text itself. Read in full._
 - › _Susannah Skiver Barton, "Japanese Whisky Finally Gets a Definition, But It's Complicated", Whisky Advocate, 22 February 2021. Read in full._
@@ -111,7 +102,7 @@ _What does "Japanese whisky" mean, and who enforces it?_
 
 _Why can't Hakata be called whisky at home?_
 
-### What's established
+### Evidence
 
 - Japan's Liquor Tax Act (Act No. 6 of 1953), Article 3, item 15, defines whisky as distilled from grain saccharified by malted grain (e-Gov text). Item 10 defines single-distilled shochu as a pot-still spirit from grain, its koji and water, at 45% or less.
 - Koji is a mold grown on grain that converts starch to sugar; it is used for sake, miso and soy sauce (Punch; Hakata's importer).
@@ -119,13 +110,13 @@ _Why can't Hakata be called whisky at home?_
 - In the US, whisky is a distillate from a fermented mash of any grain, below 95%, stored in oak, bottled at 40% or more (27 CFR 5.143). It does not ask how the starch was converted.
 - The JSLMA standard's malted-grain rule shuts koji whisky out of "Japanese whisky" (Punch, 2021).
 
-### Go to the source
+### Sources to consult
 
 - › _Liquor Tax Act, Article 3, via e-Gov (laws.e-gov.go.jp, law ID 328AC0000000006): the definitions of shochu and whisky, in Japanese. Read in part._
 - › _Susannah Skiver Barton, "Japan's Forgotten Koji Whisky", Punch, 2021: koji whisky between the two categories. Read in full._
 - › _27 CFR 5.143, via Cornell LII. Read in part._
 
-### Threads worth pulling
+### Further questions
 
 - Jokichi Takamine worked on a koji-based process for American whiskey in the 1890s (Wikipedia, Japanese whisky). It would make a good aside about how old the idea is.
 
@@ -136,7 +127,7 @@ _Why can't Hakata be called whisky at home?_
 
 _What is in the glass?_
 
-### What's established
+### Evidence
 
 - Hakata is made by Hikari Shuzo (the Hikari Distillery), Hakata-ku, Fukuoka, founded **1912**, a barley shochu maker (Whisky Advocate, 2023; brand site). Whisky Advocate notes it is a different company from Hikari Distillery Ltd, which opened north of Tokyo in 2020.
 - 100% barley. Skurnik, the distributor, gives the recipe as two thirds unmalted barley and one third white koji barley, parallel fermented for two weeks; single distilled in stainless pot stills; aged in ex-oloroso sherry casks; non-chill filtered; 42%.
@@ -146,7 +137,7 @@ _What is in the glass?_
 - **20 June 2023.** US launch through ImpEx Beverages of the 10, 12, 16 and 18 Year, all 42% (press release).
 - It is too dark to sell as shochu and is not sold in Japan (Whiskey Wash, 2023).
 
-### Go to the source
+### Sources to consult
 
 - › _hakatawhisky.com, home, Our Collection, The Origin: the producer's own account. Read in full._
 - › _Skurnik Wines & Spirits product pages, Hakata 10 and 16: the recipe. Read in full._
@@ -159,7 +150,7 @@ _What is in the glass?_
 
 _The three pours, checked November 2026._
 
-### What's established
+### Evidence
 
 - **Hakata 10 Year Sherry Cask.** 42% (84 proof), 700 ml. Suggested retail $80 at launch; retailer listings about $60 to $90.
 - **Hakata 12 Year Sherry Cask.** 42%. Suggested retail $100; listings about $80 to $100.
@@ -167,7 +158,7 @@ _The three pours, checked November 2026._
 - **Hakata 18 Year Sherry Cask.** 42%. Suggested retail $190.
 - Swap-ins: Fukano, Ohishi (rice, imported by ImpEx) and Kikori (rice) are koji whiskies sold in the US as whisky (Whisky Advocate 2021, Punch). Their current proofs and prices were not checked.
 
-### Go to the source
+### Sources to consult
 
 - › _PR Newswire, "Award-Winning Hakata Whiskies Make Their U.S. Debut", 20 June 2023: the range and suggested prices. Read in full._
 - › _Retailer listings found by search, November 2026 (Hi-Proof, Bassins, KL Wines, Lincoln Fine Wines, Saratoga Wine, Tipxy, Don's Liquors): shelf prices. Read in part (search results)._

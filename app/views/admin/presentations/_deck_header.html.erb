@@ -37,7 +37,7 @@
               publish yet says why: both live in the publish block. %>
           <a href="#publish" class="btn btn-secondary min-h-11 py-2.5">Publish to the library</a>
         <% end %>
-        <%= link_to "Preview as buyer ↗", presentation_path(presentation), target: "_blank", rel: "noopener",
+        <%= link_to "Preview as buyer ↗", presentation_path(presentation, preview: "buyer"), target: "_blank", rel: "noopener",
                     class: "btn btn-secondary min-h-11 py-2.5" %>
         <button type="submit" form="deck-form" class="btn btn-primary hidden min-h-11 py-2.5 lg:inline-flex">Save deck</button>
       </div>

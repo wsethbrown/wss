@@ -1,6 +1,6 @@
 require "test_helper"
 
-# "Start your own ritual." closes the three steps of the homepage story. It
+# "Host your first tasting." closes the three steps of the homepage story. It
 # is the story's last beat, in the step column, not a card in a section of its
 # own, and it must never depend on a scroll-driven animation to be visible.
 class HomeRitualCloseTest < ActionDispatch::IntegrationTest
@@ -16,8 +16,8 @@ class HomeRitualCloseTest < ActionDispatch::IntegrationTest
     assert_includes last["class"].split, "beat--close", "the closing beat must end the story"
 
     assert_select CLOSE, count: 1 do
-      assert_select "h2", text: "Start your own ritual.", count: 1
-      assert_select "p", text: "Pick your first deck and set a date. The deck recommends some bottles to buy.", count: 1
+      assert_select "h2", text: "Host your first tasting.", count: 1
+      assert_select "p", text: "Pick a deck, check the bottle list and send your friends a date.", count: 1
       assert_select "a.btn2[href='#{presentations_path}']", text: "Browse the decks", count: 1
     end
   end
@@ -27,7 +27,7 @@ class HomeRitualCloseTest < ActionDispatch::IntegrationTest
     assert_response :success
 
     assert_select ".tile--ink", count: 0
-    assert_select "section h2, section h3", text: "Start your own ritual.", count: 0
+    assert_select "section h2, section h3", text: "Host your first tasting.", count: 0
   end
 
   test "the closing line comes before the spotlight deck when one renders" do
@@ -39,7 +39,7 @@ class HomeRitualCloseTest < ActionDispatch::IntegrationTest
     body = response.body
     spotlight = body.index("In the spotlight")
     assert spotlight, "expected the spotlight block to render"
-    assert_operator body.index("Start your own"), :<, spotlight
+    assert_operator body.index("Host your first"), :<, spotlight
   end
 
   test "no scroll-driven or rise animation targets the closing beat or the story beats" do

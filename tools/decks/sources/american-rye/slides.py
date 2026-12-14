@@ -58,15 +58,15 @@ def strip(s, y, h, t, size=19):
 
 
 def pour_slide(n, pour, name, note, maker, style, proof, two_line_name=False, left=None,
-               photo=None, credit=None):
-    """One pour: the bottle's photograph (or the placeholder card when there is none), the pour line,
+               photo=None, credit=None, question=None):
+    """One pour: a bottle photograph or tasting question, the pour line,
     the name, the old slide's note, and Maker / Style / Proof.
     left: draws something else in the placeholder's place (slide 13's mash chart)."""
     s = new_slide()
     if left:
         left(s)
     else:
-        bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit)
+        bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit, question=question)
     x, w = 4.85, 7.63
     kicker(s, pour, x=x)
     name_h = 1.55 if two_line_name else 0.85
@@ -207,7 +207,10 @@ footer(s, 7)
 pour_slide(8, 'Pour 2 of 4', ['Pikesville', 'Straight Rye'],
            ['Reported to be 51% rye, the legal minimum.',
             'Six years old and 110 proof.'],
-           'Heaven Hill, Kentucky', 'Straight rye, 6 years old', '110', two_line_name=True)
+           'Heaven Hill, Kentucky', 'Straight rye, 6 years old', '110', two_line_name=True,
+           photo='heaven-hill.jpg',
+           credit='Heaven Hill, Bardstown, Kentucky. Stephen Sullivan, CC BY 2.0.',
+           question='Where were these two ryes distilled? Check the backs of the bottles.')
 
 # ---------------------------------------------------------------- 9 1920 (big year, on paper)
 year_slide(9, '1920', ['Prohibition shuts the distilleries', 'for almost fourteen years.'],
@@ -308,7 +311,7 @@ rows_card(s, 7.6, 0.85, R - 7.6, [
     ('1933', 'Seagram buys it.'),
     ('2001', 'Pernod Ricard, after Seagram is broken up.'),
     ('2007', 'Angostura’s parent, as LDI.'),
-    ('2011', 'MGP Ingredients, now as Ross & Squibb.'),
+    ('2011', 'MGP Ingredients buys the distillery.'),
 ], label_w=1.05, row_h=1.25, mark=3, label_size=24, size=17.5)
 footer(s, 14)
 

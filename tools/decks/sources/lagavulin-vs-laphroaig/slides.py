@@ -253,4 +253,4 @@ rect(s, X + pw + 0.25 + 0.42, 3.0, 0.9, 0.045, fill=MARK)
 footer(s, 14)
 
 # ---------------------------------------------------------------- 15 Sláinte
-slainte_slide('To Lagavulin and to Laphroaig.')
+slainte_slide('To the two neighbours on Islay.')

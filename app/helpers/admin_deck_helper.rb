@@ -12,14 +12,14 @@ module AdminDeckHelper
     { slot: :speaker_notes, label: "Speaker notes", input: true, accept: DOC_TYPES,
       hint: "How to present each chapter (PDF or Word)." },
     { slot: :outline_file, label: "Outline", input: true, accept: DOC_TYPES,
-      hint: "The one-page run of show (PDF or Word)." },
+      hint: "Research or presentation outline (PDF or Word)." },
     { slot: :scorecard, label: "Custom tasting scorecard", input: true, accept: "application/pdf",
       hint: "Upload a scorecard tailored to this deck’s pours. Optional, buyers always get the standard blank WSS scorecard to fill in either way." },
     { slot: :supplemental_materials, label: "Anything else", input: true, multiple: true,
       accept: "application/pdf,image/jpeg,image/jpg,image/png,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation",
       hint: "Tasting mats, score sheets, blind-tasting wraps, each shows up by name in the buyer's downloads (max 25MB each)." },
     { slot: :featured_image, label: "Banner image", input: true, accept: "image/jpeg,image/jpg,image/png,image/gif,image/webp",
-      hint: "Sits behind the hero title. Landscape works best (JPEG, PNG, GIF, or WebP, max 15MB)." },
+      hint: "Sharing image and fallback cover. Slide 1 takes priority on the site. JPEG, PNG, GIF or WebP up to 15 MB." },
     { slot: :sneak_peek_file, label: "Sneak peek", input: false },
     { slot: :recommendations_sheet, label: "Recommendations sheet", input: false }
   ].freeze

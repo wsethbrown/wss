@@ -111,6 +111,8 @@ class Admin::PresentationsController < Admin::BaseController
   def update
     handle_file_uploads(@presentation)
 
+    # A standalone replacement cannot carry the old file’s matched script.
+    @presentation.slide_script = [] if presentation_params[:pdf_file].present?
     if @presentation.update(presentation_params)
       # A new deck file makes the old slide previews stale, re-render.
       DeckSlideRenderJob.perform_later(@presentation.id) if presentation_params[:pdf_file].present?
@@ -183,7 +185,7 @@ class Admin::PresentationsController < Admin::BaseController
   # script: the story shown is the teaser of the text that was sent. The
   # stored deck (member route) lends only its cover and slide count, which
   # the deck page shows everyone. Fires on typing, so it logs at debug.
-  PREVIEW_FIELDS = %w[title subtitle description category difficulty duration what_youll_learn content sections].freeze
+  PREVIEW_FIELDS = %w[tasting_guide title subtitle price featured description category difficulty duration what_youll_learn content sections].freeze
 
   def preview
     saved = Presentation.find(params[:id]) if params[:id]
@@ -192,7 +194,7 @@ class Admin::PresentationsController < Admin::BaseController
     slides_count = saved ? saved.slide_images.count : 0
     Rails.logger.debug { "Admin #{current_user.id} previewed #{saved ? "presentation #{saved.id}" : 'a new presentation'}" }
     render partial: "admin/presentations/customer_view",
-           locals: { presentation: deck, cover_image: cover, slides_count: slides_count }
+           locals: { presentation: deck, cover_image: cover, slides_count: slides_count, pours_count: saved&.pours_count || 0 }
   rescue ActiveRecord::RecordNotFound, ActionController::ParameterMissing => e
     Rails.logger.warn "Admin #{current_user.id} preview of presentation #{params[:id] || 'new'} refused: #{e.class}"
     head(e.is_a?(ActiveRecord::RecordNotFound) ? :not_found : :bad_request)
@@ -307,6 +309,7 @@ class Admin::PresentationsController < Admin::BaseController
       :image,
       :featured_image,
       :pdf_file,
+      :tasting_guide,
       :preview_slide_count,
       :speaker_notes,
       :outline_file,

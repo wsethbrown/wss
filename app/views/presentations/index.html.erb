@@ -11,7 +11,7 @@
     slides, no featured image) is never pinned above a deck that has one: it moves
     to just after the last deck with a cover on this page. %>
 <% if params[:sort].blank? && decks.any?(&:featured?) %>
-  <% has_cover = decks.index_with { |d| deck_cover_attachment(d).present? } %>
+  <% has_cover = decks.index_with { |d| DeckCoverArt.for(d).present? || deck_cover_attachment(d).present? } %>
   <% last_covered = decks.rindex { |d| has_cover[d] } %>
   <% if last_covered %>
     <% pulled = decks.first(last_covered).select { |d| d.featured? && !has_cover[d] } %>
@@ -26,11 +26,12 @@
 <div class="mx-auto w-full max-w-6xl px-4 pb-20">
   <%= render "shared/page_header", clear_nav: true,
         title: "Pick <em>a deck</em>".html_safe,
-        lede: "Narrative tasting decks, slides, script, and a bottle list for every budget.",
+        lede: "Check the bottle list and preview the slides before you choose a tasting.",
         actions: (current_user&.admin? ? link_to("Manage decks in the admin panel", admin_presentations_path, class: "btn btn-secondary") : nil) %>
 
   <!-- Filters -->
   <%= form_with url: presentations_path, method: :get, local: true, id: "deck-filters", data: { controller: "filter-form" }, class: "flex flex-col gap-3 md:flex-row md:items-center" do |form| %>
+    <%= hidden_field_tag :design, "next" if @guide_preview %>
     <div class="relative min-w-0 flex-1">
       <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path>
@@ -127,6 +128,17 @@
     <div class="mt-12">
       <%= paginate @presentations if @presentations.respond_to?(:total_pages) %>
     </div>
+    <% credits = decks.select { |deck| DeckCoverArt.for(deck) } %>
+    <% if credits.present? %>
+      <details class="mt-6 text-sm text-mute">
+        <summary class="cursor-pointer font-semibold">Cover photography and artwork</summary>
+        <ul class="mt-3 space-y-2">
+          <% credits.each do |deck| %>
+            <li><strong><%= deck.title %></strong> <%= render "presentations/art_credit", art: DeckCoverArt.for(deck) %></li>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
   <% elsif @library_empty %>
     <div class="card px-6 py-12 text-center sm:px-10" data-appear-target="item">
       <p class="font-display text-xl font-semibold text-ink">The library is being stocked.</p>

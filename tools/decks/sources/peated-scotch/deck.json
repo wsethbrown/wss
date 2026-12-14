@@ -1,11 +1,12 @@
 {
   "slug": "Peated-Scotch",
+  "tasting_guide": "peated-scotch",
   "title": "Peated Scotch",
   "subtitle": "Peat smoke in Scotch whisky",
   "category": "Scotch Whisky",
   "difficulty": "Intermediate",
   "duration": "45 min",
-  "description": "Why Scottish distillers dried their malt over peat, and how Glenmorangie, Bowmore, Caol Ila and Ardbeg came to use a great deal of it or none. Four pours.",
+  "description": "Start with Glenmorangie, then compare the smoke in Bowmore, Caol Ila and Ardbeg. Which one can you pick out by smell?",
   "pours": [
     {
       "name": "Glenmorangie The Original",
@@ -26,7 +27,7 @@
       "origin": "Caol Ila, Islay",
       "style": "Islay single malt, 12 years",
       "strength": "43% ABV",
-      "notes": "Malt largely from Port Ellen, and a whisky made mostly for blending. Notice how dry the smoke is next to the Bowmore."
+      "notes": "Malt largely from Port Ellen, and a whisky made mostly for blending. Compare the smoke with the Bowmore."
     },
     {
       "name": "Ardbeg Ten",
@@ -36,5 +37,20 @@
       "notes": "The main bottling after the 1997 restart. Try it neat, then with a few drops of water, then go back to the Glenmorangie."
     }
   ],
-  "tags": "scotch, islay, peat, single malt"
+  "tags": "scotch, islay, peat, single malt",
+  "price": "16.99",
+  "takeaways": [
+    {
+      "title": "Start without smoke",
+      "text": "Smell the Glenmorangie first. Keep it nearby when you open the Bowmore."
+    },
+    {
+      "title": "Compare two Islay malts",
+      "text": "What smells different about Caol Ila and Ardbeg? Write down a word for each before anyone shares theirs."
+    },
+    {
+      "title": "Read the peat numbers",
+      "text": "Rank the glasses by smoke, then compare your order with the figures for the malt."
+    }
+  ]
 }

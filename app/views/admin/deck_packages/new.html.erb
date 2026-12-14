@@ -58,8 +58,12 @@
       <section class="card p-5 sm:p-6">
         <h2 class="text-lg font-semibold text-ink">What changes</h2>
         <p class="mt-2 text-sm text-gray-900">
-          The package replaces the title, description, category, difficulty, running time, story, slides,
-          deck file, speaker notes and outline PDFs, pours and tags.
+          The package replaces the listing, story, script, slides, cover, deck file and tags. A missing PDF keeps the existing download.
+          If the package lists pours, it replaces the entire pour list, including catalog links.
+          <% linked_count = @presentation.presentation_bottles.where.not(bottle_id: nil).count %>
+          <% if linked_count.positive? %>
+            <strong>Check <%= pluralize(linked_count, "bottle link") %> after replacing the pours.</strong>
+          <% end %>
         </p>
         <h2 class="mt-5 text-lg font-semibold text-ink">What stays</h2>
         <dl class="mt-2 divide-y divide-hairline text-sm">
@@ -76,7 +80,7 @@
       <section class="card p-5 sm:p-6">
         <h2 class="text-lg font-semibold text-ink">After the upload</h2>
         <p class="mt-2 text-sm text-gray-900">
-          The deck is created as a draft with the package's price. Check it, then publish it from its page.
+          New uploads are drafts. If deck.json has no price, the draft starts at <%= number_to_currency(DeckPackageImport::DEFAULT_PRICE) %>. Check the price before publishing.
         </p>
         <p class="mt-3 text-sm text-mute">
           To update a deck that is already in the library, open it and use Replace with a package.

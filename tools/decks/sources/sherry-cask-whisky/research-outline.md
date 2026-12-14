@@ -1,18 +1,14 @@
 # Sherry Cask Whisky
 
-Research outline: Sherry casks and Scotch, 1800s to now
+Research outline
 
-Sherry casks and Scotch, 1800s to now. A guide for anyone who wants to research the subject and build a talk of their own.
-
----
-
-**A note on sources.** The facts in this deck were checked against the sources listed under each module in November 2026. What could not be confirmed is listed under "Not confirmed" near the end, with what would settle each one.
+A barrel shipped to Britain full of sherry and a cask seasoned in Spain for a distiller can both turn up in a whisky story. How did the trade shift from one to the other?
 
 ## Module 1. Britain and the sherry trade
 
-**The question.** Who drank sherry in the nineteenth century, and who shipped it?
+Who drank sherry in the nineteenth century, and who shipped it?
 
-### Nailed down
+### Evidence
 
 - Sherry comes from the area around Jerez de la Frontera, El Puerto de Santa María and Sanlúcar de Barrameda in Andalusia. The English called it sack in the sixteenth and seventeenth centuries.
 - Sherry was shipped to Britain in cask and bottled there by merchants in cities including Bristol, Leith and London (The Buyer).
@@ -38,7 +34,7 @@ Sherry casks and Scotch, 1800s to now. A guide for anyone who wants to research 
 - The shipping houses' own archives and published histories. González Byass and Sandeman both have long-standing company histories.
 - Contemporary wine writing, for example Henry Vizetelly's books on the wines of the world and on sherry (1870s).
 
-### Traps
+### Points to check
 
 - The peak of British sherry imports is usually given as the 1870s. See Not confirmed.
 - The causes of the decline (cheap imitations from South Africa, Hamburg and elsewhere, health scares, fashion) are commonly asserted. Treat any single cause as an opinion.
@@ -46,9 +42,9 @@ Sherry casks and Scotch, 1800s to now. A guide for anyone who wants to research 
 
 ## Module 2. Transport casks and the empties
 
-**The question.** How did sherry reach Britain, and what happened to the casks?
+How did sherry reach Britain, and what happened to the casks?
 
-### Nailed down
+### Evidence
 
 - Sherry was exported in cask, mostly in butts of about 500 litres, and bottled by British merchants.
 - Empty casks were sold in Britain. Whisky distillers and blenders were among the buyers, along with other users of casks.
@@ -66,16 +62,16 @@ Sherry casks and Scotch, 1800s to now. A guide for anyone who wants to research 
 - Distillery and blending-house cask books and stock records, where they survive (for example in company archives held by Diageo, Edrington and the Glasgow University Archives).
 - Alfred Barnard, _The Whisky Distilleries of the United Kingdom_ (1887), for what distillers said about their casks.
 
-### Traps
+### Points to check
 
 - "Victorian Scotch was routinely matured in sherry casks" is widely repeated and weakly evidenced. Casks of many former contents were used, and before 1915 much whisky was sold young.
 - How long transport casks held sherry, and whether they were new oak, varied. Check any specific claim against cooperage or shipping records.
 
 ## Module 3. The 1915 maturation law
 
-**The question.** When did Scotch start having to spend years in a cask?
+When did Scotch start having to spend years in a cask?
 
-### Nailed down
+### Evidence
 
 - The Immature Spirits (Restriction) Act was passed in May 1915 (Lords debate 19 May 1915). It required spirits to be held in bond for two years before sale; the minimum was raised to three years in May 1916.
 - The Commons debated a three-year minimum with an amendment for two; the Act began at two.
@@ -98,15 +94,15 @@ Sherry casks and Scotch, 1800s to now. A guide for anyone who wants to research 
 - Hansard for the 1915 debates.
 - The Scotch Whisky Regulations 2009 for the current rule: at least three years in oak casks of no more than 700 litres, in Scotland.
 
-### Traps
+### Points to check
 
 - Lloyd George changed office (Chancellor to Minister of Munitions) the same month the Act passed. Call him Chancellor for the bill's passage.
 
 ## Module 4. American law and the ex-bourbon barrel
 
-**The question.** Why are there so many used bourbon barrels, and when did Scotland start buying them?
+Why are there so many used bourbon barrels, and when did Scotland start buying them?
 
-### Nailed down
+### Evidence
 
 - The requirement that straight whiskey be aged in new (unused) charred oak containers took effect in 1938, under regulations made under the Federal Alcohol Administration Act. Sources give 1 March or July 1938.
 - The rule remains in the federal regulations.
@@ -123,16 +119,16 @@ Sherry casks and Scotch, 1800s to now. A guide for anyone who wants to research 
 - Current rule: 27 CFR Part 5 (ecfr.gov).
 - Industry figures from the Scotch Whisky Association on cask use.
 
-### Traps
+### Points to check
 
 - The story that the new-barrel rule was written to protect coopers and the timber trade is widely told (often naming Rep. Wilbur Mills of Arkansas) and none of the accounts found cite legislative history. Treat it as a legend.
 - Some sources date the rule to 1935 (the Act) or to Taft's 1909 decision; the Taft decision did not require new barrels according to other accounts.
 
 ## Module 5. The end of bulk sherry exports
 
-**The question.** When and why did sherry stop arriving in Britain in cask?
+When and why did sherry stop arriving in Britain in cask?
 
-### Nailed down
+### Evidence
 
 - Spain moved to require sherry to be bottled in the region of production, which ended bulk shipments and the supply of transport casks.
 - It happened in stages. The Consejo Regulador encouraged bottling at source from the early 1970s (Fernández-García), and its own history says that at the start of the 1980s it decided wines registered with it could not be bottled outside the production zone.
@@ -153,16 +149,16 @@ Sherry casks and Scotch, 1800s to now. A guide for anyone who wants to research 
 - The regulations of the Consejo Regulador de las Denominaciones de Origen Jerez-Xérès-Sherry and Spanish government orders of the period, in the Boletín Oficial del Estado.
 - Wine-trade press of the early 1980s (for example Decanter, Harpers).
 
-### Traps
+### Points to check
 
 - The deck shows "1981–1986": the regulator's own "start of the 1980s" and the 1986 date others give. VinePair treats 1986 as a separate Spanish ban on exporting in wooden casks. The text of the rule was not found.
 - Some sherry still reached Britain for bottling later, apparently in bulk rather than in transport butts: Wikipedia says Harveys Bristol Cream has been made and bottled in Spain only since 2019. Do not claim that every bulk shipment stopped in the 1980s.
 
 ## Module 6. Seasoned casks and finishes
 
-**The question.** How do distillers get sherry casks now?
+How do distillers get sherry casks now?
 
-### Nailed down
+### Evidence
 
 - Cooperages in and around Jerez build casks to distillers' orders; bodegas fill them with sherry, usually oloroso or Pedro Ximénez, for a seasoning period, then empty and ship them.
 - Seasoning sherry is commonly distilled into brandy or turned into vinegar afterwards.
@@ -187,7 +183,7 @@ Sherry casks and Scotch, 1800s to now. A guide for anyone who wants to research 
 - Distillers' published accounts of their cask programmes (Macallan's is the most detailed). Read as company statements.
 - Scotch Whisky Association guidance on cask treatment, for the end of paxarette.
 
-### Traps
+### Points to check
 
 - "Sherry cask" does not tell you the oak species. Many seasoned casks are American oak.
 - Balvenie's malt master David Stewart finished an ex-bourbon whisky in oloroso butts in 1982; it was bottled in 1983 as Balvenie Classic and became DoubleWood in 1993 (The Whiskey Wash; some sources give 1982 as the release year).
@@ -197,9 +193,9 @@ Sherry casks and Scotch, 1800s to now. A guide for anyone who wants to research 
 
 ## Module 7. The three distilleries
 
-**The question.** What did each distillery do about sherry casks, and when?
+What did each distillery do about sherry casks, and when?
 
-### Nailed down
+### Evidence
 
 - Glenmorangie The Original was a ten-year-old until 2024, when it was replaced by a twelve-year-old at 40% ABV (80 proof), matured for at least 12 years in ex-bourbon casks. US allocation from autumn 2024, suggested price $49.99. The Glenmorangie Company is owned by LVMH (Moët Hennessy); US importer Moët Hennessy USA.
 - Glenmorangie Lasanta is a twelve-year-old at 43%: about ten years in ex-bourbon casks, then about two years in oloroso and Pedro Ximénez casks (company description, as repeated by retailers). It was once bottled at 46%.
@@ -238,7 +234,7 @@ Sherry casks and Scotch, 1800s to now. A guide for anyone who wants to research 
 - Company histories and annual reports; LVMH, Edrington and Brown-Forman press releases for the acquisitions.
 - Barnard (1887) for Glenmorangie, Macallan and GlenDronach as they were then.
 
-### Traps
+### Points to check
 
 - Glenmorangie's account of selecting oak in the Missouri Ozarks and lending barrels to American distillers is the company's own.
 - One US retailer (Wine.com) describes GlenDronach 12 as ex-American-whiskey casks finished in sherry casks. The distillery says sherry casks; follow the distillery and the label.
@@ -276,5 +272,14 @@ Bottle photographs on the pour slides, added 24 November 2026. The licence, auth
 
 - **Slide 8.** "Glenmorangie - 10 years old -Scotch Whisky.JPG", by Datenralfi, 31 January 2021, Wikimedia Commons. CC BY-SA 3.0 Germany. Cropped. It shows the bottle and box labelled "Glenmorangie The Original, Highland Single Malt Scotch Whisky, Aged Ten Years": the 10 year old sold until 2024, not the 12 year old poured.
 - **Slide 11.** "2011 Ross-shire Glenmorangie Lasanta 1-06-2011 14-24-21.jpg", by Paul Hermans, 1 June 2011, Wikimedia Commons. CC BY-SA 3.0. Cropped. It shows a gift box of 2011 with the bottle and two glasses; the label reads "Glenmorangie, The Lasanta, Extra Matured in Sherry Casks, 12 Years Old, 46% vol", an older label and a higher strength than the 43% bottle now on sale.
-- **Slide 14.** A plain bottle placeholder. The free photographs of a Macallan 12 found on Wikimedia Commons show other bottlings (the Fine Oak and the Colour Collection), not the Sherry Oak, so none was used.
-- **Slide 17.** A plain bottle placeholder. No freely licensed photograph of a GlenDronach 12 bottle was found; the Commons photographs show the 18 and 21 year olds on a shop shelf.
+- **Slide 14.** Macallan 12, earlier sherry oak label. “Colons et macallan 12” by Jean-Francois Pilon. CC BY-SA 2.0. Shown in full.
+
+  https://www.flickr.com/photos/57796686@N00/8457623454
+
+  https://creativecommons.org/licenses/by-sa/2.0/
+
+- **Slide 17.** GlenDronach Original 12. “glendronach12” by Whisky Notes JP. CC BY 2.0. Shown in full.
+
+  https://www.flickr.com/photos/141914102@N08/40109985864
+
+  https://creativecommons.org/licenses/by/2.0/

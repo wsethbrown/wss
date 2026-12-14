@@ -2,7 +2,7 @@
     what_youll_learn_controller into one hidden field. Locals: form, presentation %>
 <section id="f-pitch" class="card scroll-mt-56 p-5 sm:p-7" data-controller="what-youll-learn">
   <h2 class="text-xl font-semibold text-ink">The takeaways, what you'll learn</h2>
-  <p class="mb-5 mt-1 text-sm text-mute">Appears on: the "What you'll learn" grid, right under the hero.</p>
+  <p class="mb-5 mt-1 text-sm text-mute">These appear under “How the night unfolds” on tasting guides and “What you’ll learn” on standard pages.</p>
 
   <%= form.hidden_field :what_youll_learn, id: "what_youll_learn_hidden" %>
   <input type="hidden" id="existing-what-youll-learn" value="<%= presentation.what_youll_learn %>" />
