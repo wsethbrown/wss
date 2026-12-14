@@ -2,10 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## ⭐ Active overhaul — read OVERHAUL_PLAN.md first
+## Invariants
 
-A full refresh/refactor is in progress on branch `overhaul/full-refresh`. **@OVERHAUL_PLAN.md** is the
-source of truth for what's done and what's next. Key invariants established there (do not regress):
+The 2026 overhaul is finished and merged; `OVERHAUL_PLAN.md` is its record, kept for history.
+These invariants came out of it. Each one closed a real hole, so do not regress them:
 
 - **Auth:** Three self-serve paths — Devise password, magic link (`Auth::MagicLinkService`), and OmniAuth
   (Google always; Apple only when `APPLE_*` env vars are set) — plus a fourth, admin-initiated one:
@@ -20,7 +20,7 @@ source of truth for what's done and what's next. Key invariants established ther
   hard-deleting records). `admin_role` is the source of truth; the old `is_admin` boolean is vestigial.
   Do not reintroduce email-domain admin checks.
 - **Credits:** `credit_transactions` is the ledger and single source of truth. `users.credits` is a
-  cache recomputed from the ledger; NEVER write it directly. All changes go through
+  cache recomputed from the ledger, so never write it directly. All changes go through
   `CreditTransaction.record!` / `use_credit` / `grant_monthly_credit`. Credits are never wiped
   when a membership ends; `use_credit` refuses to spend them until the member is active again.
 - **Stripe webhooks:** Idempotent via the `StripeEvent` claim table — process each event once.
@@ -98,7 +98,7 @@ deck or page whose subject is British (Scotch, Irish and so on) may use British 
 - **Event**: Society events with RSVP system
 - **Presentation**: Professional whiskey presentations with purchase system
 - **SocietyMembership**: Junction table managing user roles within societies
-- **SocietyApplication**: Handles applications to join private societies
+- **SocietyApplication**: Unused model (no routes or UI). Private societies are invite only.
 
 ### Authentication & Authorization
 - **Devise**: User authentication with OAuth providers
@@ -107,17 +107,17 @@ deck or page whose subject is British (Scotch, Irish and so on) may use British 
 
 ### Frontend Architecture
 - **Hotwire**: Modern Rails frontend with Turbo and Stimulus
-- **Tailwind CSS**: Utility-first styling with glassmorphism effects
+- **Tailwind CSS**: Utility-first styling; tokens and rules in docs/redesign/DESIGN_SYSTEM.md
 - **Stimulus Controllers**: Located in `app/javascript/controllers/`
 
 ### Key Business Logic
 - Users can create societies and automatically become admins
-- Private societies require applications for membership
+- Private societies are joined by invite link only
 - Role-based permissions control society management
 - Event RSVP system integrated with society memberships
 - Professional presentations available for purchase
-- Once subscribed, a user receives 1 credit per month on the 1st of the month (and immediately after subscribing)
-  - How can this be resolved with mid-month activations?
+- Once subscribed, a member receives 1 credit immediately and 1 per billing month after that,
+  anchored to the day they subscribed (one grant per member per month, whatever the plan length)
 - Presentations can be purchased directly for a cost or exchanged for a credit
 - Presentations bought directly with money are accessible forever in a user's account
 - Presentations purchased with credits are always accessible as long as they have an active subscription
@@ -138,87 +138,31 @@ deck or page whose subject is British (Scotch, Irish and so on) may use British 
 - Role-based scopes and helper methods on models
 - Hierarchical permission system for society management
 
-## Security Guidelines
+## Security
 
-**CRITICAL**: Security is paramount for Whiskey Share Society. All development and assistance must adhere to these strict security principles:
+WSS holds members' personal data, payment state and private society content, and the repository is public.
 
-### Credential Protection
-- **NEVER expose credentials** in any form, format, or context
-- **NEVER display, log, or output** API keys, secrets, tokens, or passwords
-- **NEVER commit credentials** to version control (use .env files with .gitignore)
-- **NEVER share credentials** in screenshots, code snippets, or discussions
-- **ALWAYS use environment variables** for sensitive configuration
-- **ALWAYS verify .env files are gitignored** before committing any code
+- Credentials live in env vars or Rails credentials. Do not print, log, commit or paste a key, token or
+  password anywhere, including screenshots and issue text. Check `.env` is still gitignored before committing.
+- Every protected action checks permission through its Pundit policy; private society content is shown
+  only after a membership check.
+- OAuth goes through OmniAuth only, with signature verification on (see Invariants).
+- Run `brakeman` and `bundle audit` before a deploy.
 
-### OAuth & Authentication Security
-- **Validate redirect URIs** carefully to prevent OAuth hijacking
-- **Use secure session management** with proper expiration
-- **Implement CSRF protection** for all OAuth flows
-- **Sanitize OAuth callback data** before processing
-- **Log authentication failures** for security monitoring
-- **Use HTTPS only** in production for all OAuth callbacks
-
-### Data Protection
-- **Encrypt sensitive user data** (PII, payment info, preferences)
-- **Implement proper access controls** via Pundit policies
-- **Sanitize all user inputs** to prevent XSS and injection attacks
-- **Use parameterized queries** to prevent SQL injection
-- **Validate file uploads** strictly (type, size, content)
-- **Implement rate limiting** to prevent abuse
-
-### Authorization & Permissions
-- **Verify user permissions** on every protected action
-- **Use least privilege principle** for all role assignments
-- **Audit permission changes** in society memberships
-- **Implement proper session timeout** and logout
-- **Validate society membership** before showing private content
-- **Check ownership** before allowing edits/deletions
-
-### Development Security
-- **Run security scanners** regularly (brakeman, bundler-audit)
-- **Keep dependencies updated** and monitor for vulnerabilities
-- **Use secure development environment** with proper isolation
-- **Review all code changes** for potential security issues
-- **Test authentication flows** thoroughly in development
-- **Validate production deployment** security configuration
-
-### Privacy & Compliance
-- **Respect user privacy** and data minimization principles
-- **Implement proper data retention** policies
-- **Allow users to delete** their accounts and data
-- **Secure user communications** within societies
-- **Protect whiskey preferences** and purchase history
-- **Handle payment data** according to PCI DSS standards
-
-### Incident Response
-- **Monitor for security events** and anomalies
-- **Have incident response plan** for data breaches
-- **Log security-relevant events** for audit trails
-- **Implement proper error handling** without information disclosure
-- **Prepare breach notification** procedures
-- **Maintain security contact** information
-
-**Remember**: Whiskey Share Society handles sensitive user data, financial transactions, and private community information. Every security measure protects our users' trust and privacy.
-
-## 📚 CRITICAL DOCUMENTATION PATTERN
-**ALWAYS ADD IMPORTANT DOCS HERE!** When you create or discover:
-- Architecture diagrams → Add reference path here
-- Database schemas → Add reference path here
-- Problem solutions → Add reference path here
-- Setup guides → Add reference path here
-
-This prevents context loss! Update this file IMMEDIATELY when creating important docs.
+## Documentation
+When you write a document a later session will need (architecture, schema, a setup guide, a
+solved problem), add its path below in the same change. Sessions start without memory of it otherwise.
 
 ### Key Documentation References
 - **@docs/redesign/DESIGN_SYSTEM.md** - The 2026 design system: surfaces, colour, type, components, rejected directions
-- **@docs/redesign/ARCHITECTURE_REVIEW.md** - November 2026 architecture and backend review, findings by severity
-- **@docs/redesign/TASKS.md** - The redesign and backend task list with acceptance criteria and test plans
+- **docs/redesign/ARCHITECTURE_REVIEW.md** - November 2026 review (historical; its findings are tracked in TASKS.md)
+- **docs/redesign/TASKS.md** - The finished redesign and backend task list (historical; open work is in GitHub Issues)
 - **docs/relaunch.md** - Bringing production back on a new server with `bin/relaunch-production` (tests: `test/bin/relaunch_production_test.sh`)
 - **tools/decks/README.md** - Deck build tools (pptx, branded PDFs, slide PNGs from markdown); the pilot deck's sources in `tools/decks/examples/`
 - **.claude/skills/wss-research/** - How to research a factual question and report what is sourced, inferred and uncertain (used by deck research and for any fact-checking)
 - **.claude/skills/wss-deck-creation/** - How to make a tasting-night deck package (with `wss-deck-outline` for research and `wss-deck-speaker-notes` for the script)
 
-### Logging (STANDING RULE — applies to every change, not just debugging)
+### Logging (applies to every change, not just debugging)
 
 **Logging is part of the definition of done.** New code ships with the logging it
 needs to be diagnosed in production from logs alone. Do not add it later "if there's
@@ -239,9 +183,9 @@ Log at these points, with the IDs needed to trace the actor and the record:
 
 Rules:
 - Include identifiers (`user 42`, `event 17`, `society 3`), never bare "failed".
-- **NEVER log secrets**: tokens, API keys, passwords, session, full params, raw
+- **Do not log secrets**: tokens, API keys, passwords, session, full params, raw
   magic-link/invite/RSVP tokens. Log that a token was invalid, never its value.
-  (See Security Guidelines above — this is non-negotiable.)
+  (Logs are read by more people than the database is.)
 - Match existing phrasing so logs read consistently; grep a neighbouring
   controller/service/job before inventing a new format.
 
@@ -271,9 +215,7 @@ For the credit system and subscriptions to work properly, you need to configure 
 3. **Testing Credits**:
    - New subscriptions automatically grant 1 credit
    - Monthly renewals grant 1 credit
-   - Credits expire when subscription ends
+   - Credits are kept when a subscription ends but cannot be spent until the member is active again
 
 ### Git Workflow
 - Whenever a new feature is marked as complete by the User, make a new commit and push it up
-
-/file:.claude-on-rails/context.md
