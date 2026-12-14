@@ -11,8 +11,8 @@
 <%# A deck included with membership reads as included for an active member (no purchase row). %>
 <% included = !local_assigns[:guest_preview] && !owned && user_signed_in? && deck.included_for?(current_user) %>
 <% catalog = local_assigns[:catalog] %>
-<% meta = if catalog
-            meta_line(deck.difficulty, (pluralize(deck.pours_count, "pour") if deck.pours_count.positive?), deck.duration_label)
+<% meta = if catalog && deck.pours_count.positive?
+            meta_line(deck.difficulty, pluralize(deck.pours_count, "pour"), deck.duration_label)
           else
             meta_line(deck_meta_parts(deck), deck.duration_label)
           end %>
@@ -31,7 +31,7 @@
       <% end %>
     </div>
     <div class="flex flex-1 flex-col px-2 pb-2 pt-4">
-      <% if catalog && deck.category.present? %>
+      <% if catalog && deck.pours_count.positive? && deck.category.present? %>
         <p class="mb-1 text-sm font-semibold text-mute"><%= deck.category %></p>
       <% end %>
       <%= content_tag heading, deck.title, class: "font-display text-xl font-semibold text-ink" %>

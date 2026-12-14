@@ -21,7 +21,7 @@
     <% end %>
   <% end %>
 <% end %>
-<% owned_ids = user_signed_in? && decks.any? ? current_user.user_presentations.where(presentation_id: decks.map(&:id)).pluck(:presentation_id).to_set : Set.new %>
+<% owned_ids = user_signed_in? ? current_user.user_presentations.pluck(:presentation_id).to_set : Set.new %>
 
 <div class="mx-auto w-full max-w-6xl px-4 pb-20">
   <%= render "shared/page_header", clear_nav: true,
@@ -29,7 +29,7 @@
         lede: "Search for a bottle you have, or pick the kind of night you want to host.",
         actions: (current_user&.admin? ? link_to("Manage decks in the admin panel", admin_presentations_path, class: "btn btn-secondary") : nil) %>
 
-  <div class="mb-4"><%= render "presentations/picks" %></div>
+  <div class="mb-4"><%= render "presentations/picks", has_owned: owned_ids.any? %></div>
   <!-- Filters -->
   <%= form_with url: presentations_path, method: :get, local: true, id: "deck-filters", data: { controller: "filter-form" }, class: "flex flex-col gap-3 lg:flex-row lg:items-center" do |form| %>
     <%= hidden_field_tag :pick, params[:pick] if DeckCatalog::PICKS.key?(params[:pick]) %>
