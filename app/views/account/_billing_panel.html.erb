@@ -37,7 +37,7 @@
         </div>
         <% if current_user.subscription_ends_at.present? %>
           <div class="flex justify-between gap-4 py-2.5">
-            <dt class="text-mute"><%= current_user.cancel_at_period_end? ? "Access ends" : "Renews" %></dt>
+            <dt class="text-mute"><%= current_user.cancel_at_period_end? ? "Membership ends" : "Renews" %></dt>
             <dd class="font-medium tabular-nums"><%= current_user.subscription_ends_at.strftime("%B %d, %Y") %></dd>
           </div>
         <% end %>

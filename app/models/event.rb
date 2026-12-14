@@ -16,9 +16,8 @@ class Event < ApplicationRecord
   # existing rule, never a fork of it: the organiser goes through
   # Presentation#can_download_full_presentation? (so a site admin organising
   # the night keeps every deck), everyone else through
-  # User#can_access_presentation? (bought outright is forever; a credit unlock
-  # counts only while that person's membership is active; a deck included with
-  # membership counts the same way, with no purchase row). Authorship grants
+  # User#can_access_presentation? (purchased decks always count, included
+  # decks count while membership is active). Authorship grants
   # nothing. The deck already attached stays selectable unless
   # include_current is false (create, where it is the value being checked).
   #

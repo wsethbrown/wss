@@ -189,15 +189,16 @@ class User < ApplicationRecord
 
 
   # ---- Founding Members (first 50, owner-approved July 2026) ----------------
-  # Two founding shapes, both consuming one of the 50 slots: the $5/mo
-  # society-only plan (founding_society, NO deck credits) and the $5-off full
-  # monthly plan (founding_monthly). Status is kept while the subscription
-  # never CANCELS; pausing is fine. Revocation is permanent.
+  # Founding plans share one allocation. Leaving ends the rate, not the recognition.
   FOUNDING_MEMBER_CAP = 50
-  FOUNDING_PLANS = %w[founding_society founding_monthly].freeze
+  FOUNDING_PLANS = %w[founding_society founding_monthly founding_yearly].freeze
 
   def self.founding_slots_remaining
-    [ FOUNDING_MEMBER_CAP - where(founding_member: true).count, 0 ].max
+    [ FOUNDING_MEMBER_CAP - where(founding_member: true).or(where.not(founding_revoked_at: nil)).count, 0 ].max
+  end
+
+  def founding_recognition?
+    founding_member? || founding_revoked_at.present?
   end
 
   # Eligible to TAKE a founding offer: never revoked, not already founding.
@@ -213,11 +214,14 @@ class User < ApplicationRecord
     "quarterly" => "STRIPE_QUARTERLY_PRICE_ID",
     "yearly" => "STRIPE_YEARLY_PRICE_ID",
     "founding_society" => "STRIPE_FOUNDING_SOCIETY_PRICE_ID",
-    "founding_monthly" => "STRIPE_FOUNDING_MONTHLY_PRICE_ID"
+    "founding_monthly" => "STRIPE_FOUNDING_MONTHLY_PRICE_ID",
+    "founding_yearly" => "STRIPE_FOUNDING_YEARLY_PRICE_ID"
   }.freeze
 
   def self.plan_for_price_id(price_id)
     return "unknown" if price_id.blank?
+
+    return "founding_monthly" if price_id == ENV["STRIPE_FOUNDING_LEGACY_PRICE_ID"]
 
     PLAN_PRICE_ENV.each do |plan, env_key|
       configured = ENV[env_key]
@@ -481,6 +485,7 @@ class User < ApplicationRecord
     "quarterly" => "Quarterly",
     "yearly" => "Yearly",
     "founding_monthly" => "Founding Monthly",
+    "founding_yearly" => "Founding Yearly",
     "founding_society" => "Founding Society"
   }.freeze
 
@@ -518,24 +523,10 @@ class User < ApplicationRecord
 
   # THE deck access rule; every access decision (deck page, present, downloads,
   # purchase page, event decks) goes through here.
-  #   direct purchase                -> always
-  #   credit unlock                  -> while the membership is active
-  #   deck included with membership  -> while the deck is published and the
-  #                                     membership is active, with no credit
-  #                                     spent and no ownership row written
+  # Ownership survives cancellation. Included access is temporary and
+  # never writes an ownership row.
   def can_access_presentation?(presentation_id)
-    purchase = user_presentations.find_by(presentation_id: presentation_id)
-
-    case purchase&.purchase_type
-    when "direct"
-      # Direct purchases are always accessible
-      true
-    when "credit"
-      # Credit purchases require active subscription
-      has_active_subscription?
-    else
-      included_with_membership_access?(presentation_id)
-    end
+    owns_presentation?(presentation_id) || included_with_membership_access?(presentation_id)
   end
 
   # True (and logged) when the deck is PUBLISHED, included with membership, and
@@ -550,17 +541,7 @@ class User < ApplicationRecord
   end
 
   def presentation_access_type(presentation_id)
-    purchase = user_presentations.find_by(presentation_id: presentation_id)
-    return nil unless purchase
-
-    case purchase.purchase_type
-    when "direct"
-      "lifetime"
-    when "credit"
-      has_active_subscription? ? "subscription" : "expired"
-    else
-      nil
-    end
+    "lifetime" if owns_presentation?(presentation_id)
   end
 
   def days_until_renewal

@@ -165,10 +165,8 @@ class WebhooksController < ApplicationController
       Rails.logger.info "Founding member status revoked for user #{user.id} (subscription cancelled)"
     end
 
-    # Owner rule: unused credits are NOT wiped when a membership ends. The
-    # balance stays on the ledger; CreditTransaction.use_credit refuses to
-    # spend it until the member has an active membership again.
-    Rails.logger.info "Subscription cancelled for user #{user.id}: #{subscription_id}; kept #{user.credits.to_i} unused credits (spendable again on rejoin)"
+    # Cancellation leaves all earned credits spendable.
+    Rails.logger.info "Subscription cancelled for user #{user.id}: #{subscription_id}; kept #{user.credits.to_i} unused credits"
   end
 
   def handle_payment_succeeded(invoice)

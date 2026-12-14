@@ -7,6 +7,9 @@
           <%= avatar(@user, size: 96) %>
           <div class="min-w-0">
             <h1 class="font-display text-3xl font-semibold text-ink sm:text-5xl"><%= @user.full_name %> <%= render "shared/century_badge", record: @user %></h1>
+            <% if @user.founding_recognition? %>
+              <span class="text-sm font-semibold text-ink">Founding Member</span>
+            <% end %>
             <p class="mt-2 text-[17px] text-mute">Member since <%= @user.created_at.strftime('%B %Y') %></p>
             <div class="mt-3 flex flex-wrap gap-2">
               <span class="chip"><%= pluralize(@visible_societies.count, "society") %></span>

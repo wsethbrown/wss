@@ -359,8 +359,6 @@ class Presentation < ApplicationRecord
     return false unless user
     return true if user.admin?
 
-    # Delegates to the access rule that understands purchase types: direct
-    # purchases are forever, credit purchases require an active subscription.
     user.can_access_presentation?(id)
   end
 
@@ -368,7 +366,7 @@ class Presentation < ApplicationRecord
   # deck is open to everyone (downloads still check access). Unpublishing only
   # takes a deck out of the library, search and new purchases: anyone whose
   # ownership grants access today (can_download_full_presentation?: admins,
-  # direct owners, credit owners with an active membership) keeps it.
+  # direct and credit owners) keeps it.
   def visible_to?(user)
     published? || can_download_full_presentation?(user)
   end

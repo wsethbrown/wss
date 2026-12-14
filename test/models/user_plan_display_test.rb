@@ -16,7 +16,8 @@ class UserPlanDisplayTest < ActiveSupport::TestCase
     assert_equal "Monthly ($15.99/month)", label_for("monthly")
     assert_equal "Quarterly ($38.97/quarter)", label_for("quarterly")
     assert_equal "Yearly ($131.88/year)", label_for("yearly")
-    assert_equal "Founding Monthly ($10.99/month)", label_for("founding_monthly")
+    assert_equal "Founding Monthly ($9.99/month)", label_for("founding_monthly")
+    assert_equal "Founding Yearly ($99.00/year)", label_for("founding_yearly")
     assert_equal "Founding Society ($5.00/month)", label_for("founding_society")
   end
 

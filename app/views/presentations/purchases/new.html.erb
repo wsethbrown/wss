@@ -1,5 +1,5 @@
 <%# Checkout for one deck: one card. Free decks claim in one click; paid decks
-    pick credit or card here, then Stripe takes over. Field names and values are
+    pick credit or card here. Only card purchases go to Stripe. Field names and values are
     what Presentations::PurchasesController#create reads. %>
 <div class="mx-auto max-w-2xl">
   <%= link_to "← Back to the deck", presentation_path(@presentation),
@@ -44,7 +44,7 @@
                   <div class="flex items-start justify-between gap-4">
                     <div class="min-w-0">
                       <h2 class="font-semibold text-ink">Use a credit</h2>
-                      <p class="mt-1 text-sm text-mute">You have <%= current_user.credits %> credit<%= 's' if current_user.credits != 1 %>. Access lasts as long as your membership.</p>
+                      <p class="mt-1 text-sm text-mute">You have <%= current_user.credits %> credit<%= 's' if current_user.credits != 1 %>. Spend 1 credit and keep this deck.</p>
                     </div>
                     <div class="shrink-0 text-right">
                       <span class="text-xl font-semibold tabular-nums text-ink">1 credit</span>
@@ -60,8 +60,8 @@
               <div class="<%= option_class %>">
                 <div class="flex items-start justify-between gap-4">
                   <div class="min-w-0">
-                    <h2 class="font-semibold text-ink">Buy it outright</h2>
-                    <p class="mt-1 text-sm text-mute">One-time payment. Yours for good, membership or not.</p>
+                    <h2 class="font-semibold text-ink">Pay by card</h2>
+                    <p class="mt-1 text-sm text-mute">One-time payment. The deck is yours to keep.</p>
                   </div>
                   <div class="shrink-0 text-right">
                     <span class="text-xl font-semibold tabular-nums text-ink"><%= @presentation.formatted_price %></span>
@@ -72,10 +72,10 @@
             </label>
           </fieldset>
 
-          <% unless current_user.subscription_active? %>
+          <% unless @can_use_credit || current_user.subscription_active? %>
             <div class="inset mt-5 p-5">
               <p class="text-sm text-gray-900">
-                <strong class="font-semibold text-ink">Members get one deck a month</strong> with their membership.
+                <strong class="font-semibold text-ink">Full memberships include one deck credit a month.</strong> Each credit buys a deck you keep.
                 <%= link_to "See membership plans", membership_path(anchor: "pricing"), class: "font-semibold text-ink underline underline-offset-2" %>
               </p>
             </div>
@@ -90,7 +90,7 @@
           </svg>
           <%# Keep the trust line factual and short: which methods appear is a
               Stripe dashboard setting, so don't promise specific ones here. %>
-          Secure checkout powered by Stripe
+          Card payments are processed by Stripe.
         </p>
       <% end %>
     </div>

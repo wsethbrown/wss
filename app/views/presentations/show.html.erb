@@ -25,28 +25,18 @@
     The page is full-bleed in the layout, so it sets its own width and clears the
     floating nav itself. %>
 
-<%# A credit is the primary way to get a paid deck when the viewer is an active
-    member holding at least one and doesn't already own it. %>
-<% viewer_owns = user_signed_in? && @presentation.purchased_by?(current_user) %>
-<% viewer_can_credit = user_signed_in? && !viewer_owns && !@presentation.free? && current_user.subscription_active? && current_user.credits.to_i > 0 %>
-<% owned_purchase = user_signed_in? ? current_user.user_presentations.find_by(presentation_id: @presentation.id) : nil %>
-<% lapsed_credit_owner = owned_purchase && owned_purchase.purchase_type == 'credit' && !current_user.subscription_active? %>
-<%# Site admins open every deck without buying it. admin_access is that case (an
-    admin with no usable purchase); owner_tools is the ONE flag the action bar
-    and the Downloads box both read, derived from the controller's @full_story
-    so the page can never promise more than the downloads controller allows.
-    A lapsed credit owner who is not an admin keeps owner_tools false. %>
-<%# included_access: an active member opening a deck included with membership,
-    with no purchase row; @full_story already reflects it (User#can_access_presentation?). %>
-<% included_access = user_signed_in? && @full_story && owned_purchase.nil? && @presentation.included_for?(current_user) %>
-<% admin_access = user_signed_in? && current_user.admin? && @full_story && !included_access && (owned_purchase.nil? || lapsed_credit_owner) %>
-<% owner_tools = user_signed_in? && @full_story && (admin_access || included_access || (owned_purchase.present? && !lapsed_credit_owner)) %>
+<% owned_purchase = current_user&.user_presentations&.find_by(presentation_id: @presentation.id) %>
+<% included_access = @full_story && !owned_purchase && @presentation.included_for?(current_user) %>
+<% admin_access = @full_story && !owned_purchase && !included_access && current_user&.admin? %>
+<% viewer_can_credit = !@full_story && !@presentation.free? && current_user&.has_sufficient_credits?(1) %>
 <%# Rendered slides, loaded once: the cover, the slide count and the teaser all use them. %>
 <% slide_list = @presentation.slide_images.attached? ? @presentation.slide_images_attachments.includes(:blob).order(:id).to_a : [] %>
 <% get_label = if !user_signed_in?
                  'Sign in to get this deck'
                elsif @presentation.free?
                  'Add to my library'
+               elsif viewer_can_credit
+                 'Use a credit or pay by card'
                else
                  'Purchase'
                end %>
@@ -82,13 +72,8 @@
         <% elsif included_access %>
           <p class="font-display text-2xl font-semibold text-ink">Included with your membership</p>
         <% elsif owned_purchase %>
-          <% if lapsed_credit_owner %>
-            <p class="font-display text-2xl font-semibold text-ink">Membership paused</p>
-            <p class="mt-1 text-mute">You unlocked this deck with a credit, reactivate to read it again.</p>
-          <% else %>
-            <p class="font-display text-2xl font-semibold text-ink"><%= owned_purchase.purchase_type == 'direct' ? 'Yours for good' : 'Unlocked' %></p>
-            <p class="mt-1 text-mute"><%= owned_purchase.purchase_type == 'direct' ? 'Bought outright, lifetime access.' : 'Unlocked with a credit via your membership.' %></p>
-          <% end %>
+          <p class="font-display text-2xl font-semibold text-ink">Yours for good</p>
+          <p class="mt-1 text-mute"><%= owned_purchase.credit_purchase? ? "You used 1 credit for this deck." : "Bought outright, lifetime access." %></p>
         <% else %>
           <p class="font-display text-3xl font-semibold tabular-nums text-ink"><%= @presentation.formatted_price %></p>
           <p class="mt-1 text-mute"><%= @presentation.free? ? 'Free for everyone' : 'One-time purchase, yours for good' %></p>
@@ -96,18 +81,15 @@
             <p class="mt-1 text-sm font-semibold text-ink">Included with membership</p>
           <% end %>
           <% if viewer_can_credit %>
-            <p class="mt-1 text-sm font-semibold text-ink">Members can use a credit at checkout.</p>
+            <p class="mt-1 text-sm font-semibold text-ink">You have <%= pluralize(current_user.credits, "credit") %> available.</p>
           <% end %>
         <% end %>
       </div>
 
       <%# From lg up the buttons keep to one row and the words beside them wrap instead. %>
       <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:shrink-0 lg:flex-nowrap lg:justify-end">
-        <% if owner_tools || viewer_owns %>
-          <% if !owner_tools %>
-            <%= link_to "Reactivate membership", membership_path(anchor: 'pricing'), class: "btn btn-primary min-h-12" %>
-            <a href="#deck-story" data-turbo="false" class="btn btn-secondary min-h-12">Read the story</a>
-          <% elsif @presentation.pdf_file.attached? %>
+        <% if @full_story %>
+          <% if @presentation.pdf_file.attached? %>
             <%# Owners: open the real deck when the file exists. %>
             <% if slide_list.any? %>
               <%= link_to "Present", present_presentation_path(@presentation), class: "btn btn-primary min-h-12" %>
@@ -159,7 +141,7 @@
   <%# Downloads: owners with access only, one list built from whatever files exist.
       The box only renders when there is something to download; an empty labeled
       box reads as broken. %>
-  <% if owner_tools %>
+  <% if @full_story %>
     <% downloads = [
       ['Full presentation', (full_presentation_presentation_downloads_path(@presentation) if @presentation.pdf_file.attached?)],
       ['Speaker notes',     (speaker_notes_presentation_downloads_path(@presentation) if @presentation.speaker_notes.attached?)],

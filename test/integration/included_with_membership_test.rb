@@ -2,9 +2,7 @@ require "test_helper"
 require_relative "../support/deck_package_fixture"
 
 # Decks flagged included_with_membership open for any member with an active
-# membership, with no credit spent and no purchase. Everyone else pays the
-# price. Access ends with the membership, exactly like a credit unlock, and no
-# ownership row or ledger row is ever written for it.
+# membership. Access ends with membership unless the user owns a copy.
 class IncludedWithMembershipTest < ActionDispatch::IntegrationTest
   include DeckPackageFixture
 
@@ -160,7 +158,7 @@ class IncludedWithMembershipTest < ActionDispatch::IntegrationTest
     get edit_admin_presentation_path(@deck)
     assert_select "input[type=checkbox][name=?]", "presentation[included_with_membership]"
     assert_match "Included with membership", response.body
-    assert_match "Members open this deck without spending a credit. Everyone else pays the price.", response.body
+    assert_match "Members open this deck without spending a credit. Everyone else can pay by card or use a saved credit.", response.body
 
     patch admin_presentation_path(@deck), params: { presentation: { included_with_membership: "1" } }
     assert @deck.reload.included_with_membership?

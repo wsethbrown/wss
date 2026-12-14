@@ -2,10 +2,18 @@
 # (live from Stripe, a fallback offline) as per-month cents, so savings are
 # worked out from those prices rather than from a stored label.
 module HomeHelper
+  def founding_offers_available?
+    (!user_signed_in? || (current_user.founding_eligible? && !current_user.subscription_active?)) &&
+      User.founding_slots_remaining.positive?
+  end
+
   # Same wording as the billing line on /membership (shared/_membership_pricing).
   PLAN_BILLING = { "monthly" => "billed monthly", "quarterly" => "billed quarterly", "yearly" => "billed annually" }.freeze
 
   def plan_billing_line(product)
+    return "one credit monthly" if %w[founding_monthly founding_yearly].include?(product[:id])
+    return "no deck credits" if product[:id] == "founding_society"
+
     PLAN_BILLING.fetch(product[:id].to_s, PLAN_BILLING["monthly"])
   end
 

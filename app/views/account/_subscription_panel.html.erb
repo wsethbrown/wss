@@ -16,7 +16,11 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
           </svg>
           <p class="text-sm font-medium text-ink">
-            You're in, one deck credit added. <%= link_to "Browse the decks", presentations_path, class: "underline" %> and spend it well.
+            <% if current_user.society_only_plan? %>
+              Your society plan is active. <%= link_to "Start a society", new_society_path, class: "underline" %>
+            <% else %>
+              You're in, one deck credit added. <%= link_to "Browse the decks", presentations_path, class: "underline" %> to choose your first one.
+            <% end %>
           </p>
         </div>
       </div>
@@ -47,7 +51,7 @@
         <% elsif current_user.cancel_at_period_end? && renewal&.future? %>
           <div class="mb-5 rounded-2xl border border-hairline bg-paper p-4 text-sm text-ink">
             <span class="font-semibold">Ending</span>, your membership runs until <%= renewal.strftime('%B %-d, %Y') %>.
-            You keep full access until then.
+            You keep your purchased decks and can use your remaining credits anytime.
           </div>
         <% end %>
 
@@ -67,7 +71,7 @@
             </h3>
             <p class="mt-1 text-sm text-mute">
               <% if current_user.cancel_at_period_end? && renewal %>
-                Access ends <%= renewal.strftime('%B %-d, %Y') %>
+                Membership ends <%= renewal.strftime('%B %-d, %Y') %>
               <% elsif renewal %>
                 Renews <%= renewal.strftime('%B %-d, %Y') %>
               <% end %>
@@ -77,14 +81,18 @@
           <div class="rounded-[18px] bg-paper px-6 py-4 text-center sm:text-right">
             <p class="font-display text-4xl font-semibold tabular-nums text-ink"><%= current_user.credits || 0 %></p>
             <p class="text-sm font-medium text-mute">deck credit<%= 's' if current_user.credits != 1 %></p>
-            <% if renewal && !current_user.cancel_at_period_end? %>
+            <% if renewal && !current_user.cancel_at_period_end? && !current_user.society_only_plan? %>
               <p class="mt-1 text-xs text-mute">next credit <%= renewal.strftime('%b %-d, %Y') %></p>
             <% end %>
           </div>
         </div>
 
         <p class="mt-4 text-sm text-mute">
-          Credits unlock any deck while your membership is active, you receive one with each renewal.
+          <% if current_user.society_only_plan? %>
+            Your plan covers running a society. It doesn’t include monthly deck credits.
+          <% else %>
+            A credit buys a deck you keep. You can spend your balance after cancellation.
+          <% end %>
         </p>
 
         <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-hairline pt-5">
@@ -110,18 +118,26 @@
           <% end %>
           <% unless current_user.cancel_at_period_end? %>
             <%= button_to "Cancel subscription", subscriptions_cancel_path, method: :post,
-                data: { turbo_confirm: "Cancel your subscription? You'll keep access until the end of your current billing period." },
+                data: { turbo_confirm: "Cancel at the end of this billing period? You keep your purchased decks and unused credits." },
                 class: "btn min-h-11 cursor-pointer border border-red-200 bg-white text-red-700 hover:bg-red-50" %>
           <% end %>
         </div>
       </div>
     <% else %>
+      <% if current_user.has_sufficient_credits?(1) %>
+        <div class="card mb-6 p-6">
+          <h3 class="text-xl font-semibold text-ink">You have <%= pluralize(current_user.credits, "deck credit") %></h3>
+          <p class="mt-2 text-mute">Use your balance anytime without restarting your membership.</p>
+          <%= link_to "Browse decks", presentations_path, class: "btn btn-primary mt-4" %>
+        </div>
+      <% end %>
+      <%= render "shared/founding_offer" %>
       <%# Non-subscriber chooser, matches the homepage pricing design:
           honest copy, slim price-only cards, one shared benefits list. %>
       <div class="mb-8">
         <div class="mb-6">
           <h3 class="font-display text-2xl font-semibold text-ink">Start your membership</h3>
-          <p class="mt-1 text-mute">Every plan unlocks the same thing, pick the commitment that suits you.</p>
+          <p class="mt-1 text-mute">Choose how often you want to pay.</p>
         </div>
 
         <div id="plan-cards" class="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -181,7 +197,7 @@
         </div>
 
         <p class="mt-4 text-sm text-mute">
-          Cancel anytime. Credits unlock any deck while your membership is active; decks bought outright are yours for good.
+          Cancel anytime. Access to decks included with your plan ends when your membership ends.
         </p>
       </div>
     <% end %>
