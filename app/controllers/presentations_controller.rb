@@ -43,8 +43,8 @@ class PresentationsController < ApplicationController
     # refresh) instead of a banner the query string keeps resurrecting.
     return if handle_checkout_return
 
-    # Reading access: owners (with valid access) and admins read the whole
-    # story; everyone else gets a teaser that fades into the purchase CTA.
+    # Full access unlocks the presenter and downloads. The detail page
+    # keeps the same short preview for buyers and hosts.
     # The visibility check above still uses the real account. Only the deck
     # switches to a guest view. Never change Devise or the admin's session.
     @buyer_preview = current_user&.admin? && params[:preview] == "buyer"

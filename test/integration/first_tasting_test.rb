@@ -40,6 +40,7 @@ class FirstTastingTest < ActionDispatch::IntegrationTest
     post society_events_path(society), params: { draft_id: draft.id, intent: "preview", version: draft.lock_version,
       event: { title: @deck.title, presentation_id: @deck.id, start_time: start.iso8601, end_time: (start + 2.hours).iso8601 } }
     follow_redirect!
+    assert_select "article p", text: @deck.title, count: 0
     assert_select "button", text: "Publish event"
     assert_no_difference "CreditTransaction.count" do
       assert_difference "Event.count", 1 do
@@ -50,6 +51,7 @@ class FirstTastingTest < ActionDispatch::IntegrationTest
     assert_equal @deck, event.presentation
     assert_redirected_to society_event_path(society, event, invite: 1)
     follow_redirect!
+    assert_operator response.body.index("Invite your friends"), :<, response.body.index("Your RSVP")
     assert_select "input[aria-label='Society invite link'][value=?]", society_invite_url(society.reload.invite_token)
     get dashboard_path
     assert_select "a[href=?]", first_tasting_path, count: 0

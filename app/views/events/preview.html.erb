@@ -11,7 +11,7 @@
     <% if @event.pours_hidden_until_complete? %>
       <p>Blind tasting. Bottles will be revealed by the host.</p>
     <% else %>
-      <% if @event.presentation %><p><%= @event.presentation.title %></p><% end %>
+      <% if @event.presentation && @event.presentation.title != @event.title %><p><%= @event.presentation.title %></p><% end %>
       <ol><% @lineup.each_with_index do |id, i| %><li><%= i + 1 %>. <%= @bottles.fetch(id).display_name %></li><% end %></ol>
     <% end %>
     <p>RSVP Yes by <%= @event.yes_deadline.in_time_zone(@event.effective_time_zone).strftime("%b %-d at %-l:%M %p %Z") %>.</p>
