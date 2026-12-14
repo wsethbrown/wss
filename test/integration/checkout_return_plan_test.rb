@@ -7,6 +7,7 @@ require "ostruct"
 class CheckoutReturnPlanTest < ActionDispatch::IntegrationTest
   PRICES = {
     "STRIPE_MONTHLY_PRICE_ID" => "price_test_monthly",
+    "STRIPE_FOUNDING_YEARLY_PRICE_ID" => "price_test_founding_yearly",
     "STRIPE_FOUNDING_SOCIETY_PRICE_ID" => "price_test_founding_society"
   }.freeze
 
@@ -37,6 +38,13 @@ class CheckoutReturnPlanTest < ActionDispatch::IntegrationTest
     assert_equal "founding_society", @user.reload.subscription_plan
     assert_equal 0, @user.credits.to_i
     assert_equal 0, CreditTransaction.where(user: @user).count
+  end
+
+  test "yearly founding checkout grants the first monthly credit once" do
+    with_subscription("price_test_founding_yearly") { get account_path(subscription: "success") }
+    assert_equal "founding_yearly", @user.reload.subscription_plan
+    assert_equal 1, @user.credits
+    assert_not CreditTransaction.grant_welcome_credit(@user)
   end
 
   test "regular plan gets exactly one welcome credit, none extra when the webhook follows" do

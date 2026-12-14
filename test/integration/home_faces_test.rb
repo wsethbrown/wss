@@ -1,4 +1,5 @@
 require "test_helper"
+require "minitest/mock"
 
 # The homepage's drawn slides for beats three and four, and the pricing
 # section's plan cards. Each face shows real public data when it exists and a
@@ -242,8 +243,16 @@ class HomeFacesTest < ActionDispatch::IntegrationTest
     css_select("#pricing a.plan").find { |card| card.at_css("h3")&.text&.strip == name }
   end
 
-  test "each plan card shows its name, per-month price, billing period and savings" do
+  test "eligible hosts see the three founding options with actual billing periods" do
     get root_path
+    assert_match "$9.99/mo", plan_card("Founding Monthly").text
+    assert_match "$99.00/yr", plan_card("Founding Yearly").text
+    assert_match "$5.00/mo", plan_card("Founding Society").text
+    assert_match "no deck credits", plan_card("Founding Society").text
+  end
+
+  test "each standard plan card shows its name, per-month price, billing period and savings" do
+    User.stub(:founding_slots_remaining, 0) { get root_path }
     assert_response :success
 
     assert_select "#pricing a.plan[href=?]", membership_path, count: 3
@@ -265,7 +274,7 @@ class HomeFacesTest < ActionDispatch::IntegrationTest
   end
 
   test "exactly one plan card is marked best value, the yearly plan, as on the membership page" do
-    get root_path
+    User.stub(:founding_slots_remaining, 0) { get root_path }
     assert_select "#pricing a.plan", text: /Best value/, count: 1
     assert_match(/Best value/, plan_card("Yearly").text)
     assert_select "#pricing a.plan.plan--pick", count: 1

@@ -7,14 +7,9 @@ class SubscriptionsController < ApplicationController
   def create_checkout_session
     price_id = params[:price_id]
 
-    # Define price IDs for each plan (these will be your Stripe Price IDs)
-    price_ids = {
-      "monthly" => ENV.fetch("STRIPE_MONTHLY_PRICE_ID", "price_monthly"),
-      "quarterly" => ENV.fetch("STRIPE_QUARTERLY_PRICE_ID", "price_quarterly"),
-      "yearly" => ENV.fetch("STRIPE_YEARLY_PRICE_ID", "price_yearly"),
-      "founding_society" => ENV.fetch("STRIPE_FOUNDING_SOCIETY_PRICE_ID", "price_founding_society"),
-      "founding_monthly" => ENV.fetch("STRIPE_FOUNDING_MONTHLY_PRICE_ID", "price_founding_monthly")
-    }
+    price_ids = User::PLAN_PRICE_ENV.to_h do |plan, name|
+      [ plan, ENV.fetch(name, "price_#{plan}") ]
+    end
 
     unless price_ids.key?(price_id)
       redirect_to account_path(anchor: "subscription"), alert: "Invalid subscription plan"

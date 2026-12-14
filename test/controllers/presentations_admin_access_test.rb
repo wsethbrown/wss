@@ -72,7 +72,7 @@ class PresentationsAdminAccessTest < ActionDispatch::IntegrationTest
     assert_no_owner_tools
   end
 
-  test "a lapsed credit owner still gets no downloads" do
+  test "a former member keeps owner tools for a credit purchase" do
     user = users(:john)
     user.update!(subscription_status: "canceled", subscription_ends_at: 1.day.ago)
     UserPresentation.create!(user: user, presentation: @deck, purchase_type: "credit", purchased_at: Time.current)
@@ -80,9 +80,9 @@ class PresentationsAdminAccessTest < ActionDispatch::IntegrationTest
     get presentation_path(@deck)
     assert_response :success
 
-    assert_select "#deck-actions", text: /Membership paused/
-    assert_select "a[href=?]", membership_path(anchor: "pricing"), text: /Reactivate membership/
-    assert_no_owner_tools
+    assert_select "#deck-actions", text: /Yours for good/
+    assert_select "a[href=?]", membership_path(anchor: "pricing"), text: /Reactivate membership/, count: 0
+    assert_owner_tools
   end
 
   test "an admin sees the owner tools on a draft deck" do

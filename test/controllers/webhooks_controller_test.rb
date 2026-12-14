@@ -84,8 +84,6 @@ class WebhooksControllerTest < ActionDispatch::IntegrationTest
     assert_equal 2, @user.credits, "unused credits are kept when the membership ends"
   end
 
-  # Owner rule: credits are not wiped when a membership ends; a lapsed member
-  # just cannot spend them until they rejoin.
   test "a deleted subscription keeps the unused balance and logs it" do
     CreditTransaction.record!(user: @user, amount: 3, transaction_type: "granted", description: "setup")
     logged = capture_log do

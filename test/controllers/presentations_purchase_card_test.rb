@@ -1,8 +1,6 @@
 require "test_helper"
 
-# The deck-show purchase CTAs are a single "Purchase" button that routes to the
-# checkout screen; the credit-vs-card choice is made there. A member who holds a
-# credit sees a subtle hint on the deck page; everyone else just sees Purchase.
+# One purchase link leads to the payment choice. Saved credits work on any account.
 class PresentationsPurchaseCardTest < ActionDispatch::IntegrationTest
   def paid_published_deck
     deck = Presentation.create!(author: users(:admin), title: "Islay Journey", content: "Smoky.", price: 17.99)
@@ -29,18 +27,18 @@ class PresentationsPurchaseCardTest < ActionDispatch::IntegrationTest
     assert_no_match(/Use 1 credit/, @response.body)
     assert_no_match(/Buy outright/, @response.body)
     # A non-member gets no credit hint.
-    assert_no_match(/Members can use a credit/, @response.body)
+    assert_no_match(/Use a credit or pay by card/, @response.body)
   end
 
-  test "a member with a credit sees the Purchase button plus a credit hint" do
+  test "a member with a credit sees both options and their balance" do
     deck = paid_published_deck
     sign_in make_member_with_credit(users(:john))
 
     get presentation_path(deck)
     assert_response :success
 
-    assert_select "a[href=?]", new_presentation_purchase_path(deck), text: /Purchase/
-    assert_match(/Members can use a credit at checkout/, @response.body)
+    assert_select "a[href=?]", new_presentation_purchase_path(deck), text: /Use a credit or pay by card/
+    assert_match(/You have 1 credit available/, @response.body)
     assert_no_match(/Use 1 credit/, @response.body)
   end
 
@@ -52,7 +50,7 @@ class PresentationsPurchaseCardTest < ActionDispatch::IntegrationTest
     assert_response :success
 
     assert_select "a[href=?]", new_presentation_purchase_path(deck), text: /Purchase/
-    assert_no_match(/Members can use a credit/, @response.body)
+    assert_no_match(/Use a credit or pay by card/, @response.body)
   end
 
   test "a signed-out visitor is prompted to sign in" do

@@ -367,26 +367,31 @@
     </div>
   </section>
 
+  <% founding = founding_offers_available? ? SubscriptionProducts.founding : nil %>
   <section id="pricing">
     <div class="wrap split">
       <div data-appear-target="item">
         <h2>Choose <em>your pour.</em></h2>
-        <p class="lede" style="margin-top:18px">One membership, three ways to pay it. Every plan unlocks the same thing, a deck credit every month and a society of your own.</p>
+        <p class="lede" style="margin-top:18px"><% if founding %>
+          Start a society for <%= number_to_currency(founding.first[:billed_price] / 100.0) %> a month. Get one deck credit every month and keep the decks you choose.
+        <% else %>
+          Start a society and choose one deck every month. Keep each deck you buy with a credit.
+        <% end %></p>
         <div class="acts"><%= link_to "See the plans", membership_path, class: "btn2" %></div>
       </div>
       <%# One row per plan, each a link to /membership. Names, prices,
           billing lines and the "Best value" mark match that page; savings
           are worked out from the live per-month prices (HomeHelper). %>
       <div class="plans">
-        <% @stripe_products.each do |product| %>
-          <% savings = plan_savings_percent(product, @stripe_products) %>
+        <% (founding || @stripe_products).each do |product| %>
+          <% savings = plan_savings_percent(product, @stripe_products) unless founding %>
           <%= link_to membership_path, class: "plan #{'plan--pick' if product[:popular]}", data: { appear_target: "item" } do %>
             <span class="plan-head">
               <h3><%= product[:name].to_s.gsub(" Membership", "") %></h3>
               <% if product[:popular] %><span class="plan-tag">Best value</span><% end %>
             </span>
             <span class="plan-bill"><%= plan_billing_line(product) %></span>
-            <span class="plan-price">$<%= sprintf("%.2f", product[:price] / 100.0) %><small>/mo</small></span>
+            <span class="plan-price">$<%= sprintf("%.2f", (product[:id] == "founding_yearly" ? product[:billed_price] : product[:price]) / 100.0) %><small>/<%= product[:id] == "founding_yearly" ? "yr" : "mo" %></small></span>
             <% if savings %><span class="plan-save">Save <%= savings %>%</span><% end %>
             <span class="plan-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <% end %>

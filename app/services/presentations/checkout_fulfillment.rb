@@ -60,42 +60,50 @@ module Presentations
       paid = { purchase_type: "direct", purchase_price: amount_paid,
                stripe_payment_intent_id: intent_id, purchased_at: Time.current }
 
-      # Lock the existing row (if any) so a credit unlock upgrading to a paid
-      # purchase and the other fulfilment path cannot interleave.
-      purchase = UserPresentation.transaction do
+      # Serialize with credit spending. A card checkout opened in another
+      # tab can still settle after the buyer has used a credit.
+      purchase = user.with_lock do
         row = UserPresentation.lock.find_by(user: user, presentation: presentation)
-        if row.nil?
-          UserPresentation.create!(paid.merge(user: user, presentation: presentation))
-        elsif row.credit_purchase?
-          upgrade_credit_row!(row, paid, session_id)
-        else
-          row
+        row ||= create_or_find_purchase(user, presentation, paid)
+        if row&.credit_purchase? && payment_status == "paid"
+          record_overlapping_payment!(row, paid, session_id, user, presentation)
         end
+        row
       end
-      Rails.logger.info "Checkout #{session_id}: deck #{presentation.id} granted to user #{user.id} for #{amount_paid} (purchase #{purchase.id})"
+      Rails.logger.info "Checkout #{session_id}: deck #{presentation.id} for user #{user.id} (purchase #{purchase&.id})"
       purchase
-    rescue ActiveRecord::RecordNotUnique
-      # Webhook and return path landed together; the other one won. If the
-      # winner was a credit unlock, the paid purchase still upgrades it.
-      Rails.logger.info "Checkout #{session_id}: concurrent fulfillment won the race"
-      row = UserPresentation.find_by(user_id: user_id, presentation_id: presentation_id)
-      row = upgrade_credit_row!(row, paid, session_id) if row&.credit_purchase? && paid
-      row
     rescue => e
       Rails.logger.error "Checkout #{session_id} fulfillment failed for user #{user_id}, presentation #{presentation_id}: #{e.class}: #{e.message}#{' (re-raising for a Stripe retry)' if raise_errors}"
       raise if raise_errors
       nil
     end
 
-    # A paid checkout over a credit unlock makes the deck the buyer's for good.
-    # The spent credit is NOT returned (owner decision pending); logged so the
-    # case can be reviewed.
-    def self.upgrade_credit_row!(row, paid, session_id)
+    # A competing claim may win the unique index. Roll back the INSERT
+    # to a savepoint before reading the winning purchase in this transaction.
+    def self.create_or_find_purchase(user, presentation, paid)
+      UserPresentation.transaction(requires_new: true) do
+        UserPresentation.create!(paid.merge(user: user, presentation: presentation))
+      end
+    rescue ActiveRecord::RecordNotUnique
+      UserPresentation.where(user: user, presentation: presentation).lock.first
+    end
+    private_class_method :create_or_find_purchase
+
+    # Called under the user and purchase locks. Recording the payment and
+    # restoring an actual, unrefunded spend must commit together. A repeat
+    # webhook sees a direct purchase and cannot restore the credit twice.
+    def self.record_overlapping_payment!(row, paid, session_id, user, presentation)
       row.update!(paid)
-      Rails.logger.warn "Checkout #{session_id}: credit unlock of deck #{row.presentation_id} by user #{row.user_id} upgraded to a direct purchase; the spent credit was not returned"
+      spent = user.credit_transactions.for_presentation(presentation)
+                  .where(transaction_type: %w[used refunded]).sum(:amount)
+      if spent.negative?
+        CreditTransaction.create!(user: user, presentation: presentation, amount: 1, transaction_type: "refunded",
+                                  description: "Credit returned after card payment for #{presentation.title}")
+      end
+      Rails.logger.info "Checkout #{session_id}: recorded card payment for previously redeemed deck #{presentation.id}"
       row
     end
-    private_class_method :upgrade_credit_row!
+    private_class_method :record_overlapping_payment!
 
     # The charged amount, straight from Stripe when we can read it; the deck's
     # list price is the fallback so a Stripe hiccup never blocks access.

@@ -72,7 +72,7 @@
     <li class="py-2.5">Plan changes take effect immediately</li>
     <li class="py-2.5">You'll be credited for any unused time when upgrading</li>
     <li class="py-2.5">Downgrading will apply at the end of your current billing period</li>
-    <li class="py-2.5">All plans include 1 credit per month for presentation purchases</li>
+    <li class="py-2.5">Full plans include one deck credit per month. Keep the decks you buy and spend unused credits anytime.</li>
   </ul>
 </div>
 
@@ -83,6 +83,6 @@
     <%= button_to "Cancel subscription", subscriptions_cancel_path,
         method: :post,
         class: "inline-flex min-h-11 items-center text-sm font-semibold text-red-700 underline cursor-pointer",
-        form: { data: { turbo_confirm: "Are you sure you want to cancel your subscription? You'll retain access until your current billing period ends." } } %>
+        form: { data: { turbo_confirm: "Are you sure you want to cancel your subscription? Your benefits run through this billing period. You keep your purchases and unused credits." } } %>
   </div>
 <% end %>

@@ -67,6 +67,9 @@
     <% if @board_total.positive? %>
       <%= link_to "Review board (#{pluralize(@board_total, 'bottle')})", "#review-board", class: "font-semibold text-ink underline underline-offset-4" %>
     <% end %>
+    <% if @society.creator.founding_recognition? %>
+      <span class="text-sm font-semibold text-ink">Founding Society</span>
+    <% end %>
     <span>Founded by <%= link_to @society.creator.full_name, profile_path(@society.creator), class: "font-semibold text-ink hover:underline" %>,
       <%= @society.created_at.strftime("%B %Y") %></span>
   </p>

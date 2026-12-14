@@ -60,6 +60,8 @@ env:
     - STRIPE_YEARLY_PRICE_ID
     - STRIPE_FOUNDING_SOCIETY_PRICE_ID
     - STRIPE_FOUNDING_MONTHLY_PRICE_ID
+    - STRIPE_FOUNDING_LEGACY_PRICE_ID
+    - STRIPE_FOUNDING_YEARLY_PRICE_ID
     # Error alerting (inert if blank)
     - SENTRY_DSN
     # Cloudflare Turnstile bot check on sign-up (inert unless BOTH are set)
