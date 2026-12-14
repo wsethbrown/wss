@@ -184,7 +184,8 @@ class CreditTransaction < ApplicationRecord
   #
   # Membership controls new grants, never a previously earned balance.
   def self.use_credit(user, presentation)
-    user.with_lock do
+    # Roll back the debit on an ownership conflict even inside a larger transaction.
+    user.with_lock(requires_new: true) do
       return false if presentation.free? || presentation.included_for?(user)
 
       unless user.credits.to_i.positive?

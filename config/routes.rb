@@ -50,6 +50,10 @@ Rails.application.routes.draw do
   get "dashboard", to: "dashboard#index", as: :dashboard
 
   # Account
+  resource :first_tasting, path: "first-tasting", only: [ :show, :create ] do
+    post :choose
+  end
+
   get "account", to: "account#index"
   patch "account/profile", to: "account#update_profile"
   patch "account/tags", to: "account#update_tags"

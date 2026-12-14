@@ -74,7 +74,9 @@ class HomeSubscriptionCardsTest < ActionDispatch::IntegrationTest
     assert_select "#plan-cards a", text: /Get started/, count: 3
 
     # Check that buttons link to auth page
-    assert_select "#plan-cards a[href='#{auth_path}']", count: 3
+    %w[monthly quarterly yearly].each do |plan|
+      assert_select "#plan-cards a[href=?]", auth_path(return_to: membership_path(plan: plan, anchor: "plan-#{plan}"))
+    end
   end
 
   test "subscription cards display correct intervals" do

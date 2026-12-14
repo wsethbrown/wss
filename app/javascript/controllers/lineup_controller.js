@@ -5,9 +5,11 @@ export default class extends Controller {
   static values = { decks: Object, url: String }
 
   connect() {
-    this.rows = Array.from(this.listTarget.children, li => ({
-      id: Number(li.querySelector("input").value), name: li.textContent
-    }))
+    const suggested = new Set(this.picks.map(row => row.id))
+    this.rows = Array.from(this.listTarget.children, li => {
+      const id = Number(li.querySelector("input").value)
+      return { id, name: li.textContent, fromDeck: suggested.has(id) }
+    })
     this.describe()
     this.render()
   }

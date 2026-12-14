@@ -26,11 +26,12 @@
           <div class="mt-auto pt-5">
             <% if user_signed_in? %>
               <%= form_with url: subscriptions_checkout_path, method: :post, local: true, data: { turbo: false } do |f| %>
+                <%= f.hidden_field :deck, value: @starting_deck.id if @starting_deck %>
                 <%= f.hidden_field :price_id, value: offer[:id] %>
                 <%= f.submit "Choose #{offer[:name].delete_prefix('Founding ')}", class: "btn btn-primary w-full cursor-pointer" %>
               <% end %>
             <% else %>
-              <%= link_to "Sign in to claim a spot", sign_in_path_returning(membership_path(plan: offer[:id], anchor: offer[:id])),
+              <%= link_to "Sign in to claim a spot", sign_in_path_returning(membership_path(plan: offer[:id], deck: @starting_deck&.id, anchor: offer[:id])),
                     class: "btn btn-primary w-full", aria: { label: "Sign in for #{offer[:name]}" } %>
             <% end %>
           </div>

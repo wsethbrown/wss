@@ -17,7 +17,7 @@ class TastingGuideTest < ActionDispatch::IntegrationTest
     assert_select ".guide-frames button", 3
     assert_select ".guide-frames .teaser", 1
     assert_select "#deck-actions a[href=?]", auth_path(return_to: presentation_path(@deck)), text: /Buy for/
-    assert_select "#deck-actions a[href=?]", membership_path(anchor: "pricing")
+    assert_select "#deck-actions a[href=?]", membership_path(deck: @deck.id, anchor: "pricing")
     assert_match "Sample number 2", response.body
     assert_no_match(/Sample number [345]|Whole story for owners/, response.body)
     assert_select "#deck-downloads", 0
@@ -66,9 +66,24 @@ class TastingGuideTest < ActionDispatch::IntegrationTest
     get presentation_path(@deck)
     assert_select "#deck-actions", text: /Included with your membership/
     assert_select "a[href=?]", present_presentation_path(@deck)
-    assert_select "#deck-story", text: /Whole story for owners/
+    assert_no_match(/Whole story for owners|Read the story|Sample number 3/, response.body)
     assert_select "#deck-downloads"
     assert_select "#deck-actions a[href=?]", new_presentation_purchase_path(@deck), 0
+  end
+
+  test "owners and admins get slides and downloads without the transcript" do
+    user = users(:jane)
+    user.user_presentations.create!(presentation: @deck, purchase_type: "direct", purchase_price: 17.99, purchased_at: Time.current)
+    [ user, users(:admin) ].each do |viewer|
+      sign_in viewer
+      get presentation_path(@deck)
+      assert_select "#deck-story, a[href='#deck-story']", count: 0
+      assert_no_match(/Whole story for owners|Sample number 3/, response.body)
+      assert_select ".guide-frames button", 3
+      assert_select "#deck-downloads"
+      assert_select "a[href=?]", present_presentation_path(@deck)
+      sign_out viewer
+    end
   end
 
   test "a member with a credit still confirms the payment method at checkout" do

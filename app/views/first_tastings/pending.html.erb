@@ -1,0 +1,7 @@
+<% content_for :title, "Confirming membership" %>
+<div class="mx-auto max-w-xl">
+  <%= render "shared/page_header", title: "Waiting for membership confirmation",
+        lede: "If you just checked out, give it a moment. You won’t need to pay again." %>
+  <%= link_to "Check again", first_tasting_path(deck: params[:deck].presence), class: "btn btn-primary", data: { turbo: false } %>
+  <%= link_to "View account", account_path(anchor: "subscription"), class: "btn btn-secondary" %>
+</div>

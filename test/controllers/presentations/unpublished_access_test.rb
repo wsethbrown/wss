@@ -21,7 +21,8 @@ class Presentations::UnpublishedAccessTest < ActionDispatch::IntegrationTest
   def assert_opens_everything
     get presentation_path(@deck)
     assert_response :success
-    assert_match "The whole story.", response.body
+    assert_select "details:not([open]) .prose-deck", text: /The whole story/
+    assert_select "#deck-story", count: 0
     get present_presentation_path(@deck)
     assert_response :success
     get full_presentation_presentation_downloads_path(@deck)

@@ -17,6 +17,8 @@ class DashboardController < ApplicationController
     @societies = current_user.belonging_societies
                              .where(id: policy_scope(Society).select(:id))
                              .order(:name).to_a
+    @first_tasting = current_user.has_active_subscription? &&
+      !current_user.hosted_tasting?
     @society_roles = current_user.society_role_labels(@societies)
     society_ids = @societies.map(&:id)
 

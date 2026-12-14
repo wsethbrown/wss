@@ -93,7 +93,7 @@ class SubscriptionsController < ApplicationController
         # in the Stripe dashboard (Products -> Coupons -> promotion codes);
         # this exposes the "Add promotion code" field at checkout.
         allow_promotion_codes: true,
-        success_url: account_url + "?subscription=success#subscription",
+        success_url: account_url(subscription: "success", setup: "first", deck: (params[:deck] if params[:deck].to_s.match?(/\A[0-9]{1,18}\z/))),
         cancel_url: account_url + "?subscription=cancelled#subscription",
         metadata: {
           # Stripe stores metadata values as strings; be explicit so the value
