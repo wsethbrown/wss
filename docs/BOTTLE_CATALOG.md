@@ -27,7 +27,7 @@ The catalog works without an external model. The integrated branch includes an o
 
 Open Admin → Bottles → Needs review. New entries are immediately available. Check identity fields, compare similar entries, and mark the details checked. Editing the identity reopens the entry. Use aliases for genuine alternative spellings. Include release details in the name for variants. Never merge two releases solely because they share a brand.
 
-Before a merge, inspect the collision counts. When a member reviewed both entries in the same context, the kept entry's review survives and the other is deleted. The merge updates draft lineups and redirects old URLs. Wait for live tastings to finish before merging. If a draft changed, reopen it before publishing.
+Before a merge, inspect the collision counts. If the same member reviewed both bottles at one event or reviewed both outside an event, the merge stops. Both bottles and all reviews stay intact. Check the release details and the linked reviews. Reviews from distinct events can move together. The merge updates draft lineups and redirects old URLs. Wait for live tastings to finish before merging. If a draft changed, reopen it before publishing.
 
 ## Label photos
 

@@ -13,8 +13,7 @@
 #     that night's reviews of the merged bottle are re-pointed to it
 #   - both on one deck's pour list, or on one member's shelf: the kept row stays
 #   - the same member proposed the same field on both: the kept proposal stays
-#   - the same member reviewed both in the same setting (solo, or the same
-#     event): the review of the kept bottle stays, the other is deleted
+# Conflicting reviews block the entire merge. Neither rating can replace the other.
 class Bottles::Merge
   Result = Struct.new(:success, :counts, :error, keyword_init: true) do
     def success? = success
@@ -33,7 +32,7 @@ class Bottles::Merge
   def preview
     {
       reviews: movable_reviews.count,
-      reviews_dropped: colliding_reviews.count,
+      review_conflicts: colliding_reviews.count,
       event_pours: movable(EventBottle, :event_id).count,
       event_pours_dropped: colliding(EventBottle, :event_id).count,
       deck_pours: movable(PresentationBottle, :presentation_id).count,
@@ -62,14 +61,18 @@ class Bottles::Merge
       if @merge.bottle_photos.pending.where(user_id: @keep.bottle_photos.pending.select(:user_id)).exists?
         return refuse("Review the pending photos from the same member before merging these bottles.")
       end
+      # An admin may have opened the confirmation before a new review arrived.
+      # Check again under the bottle locks, before touching any related records.
       counts = preview
+      if counts[:review_conflicts].positive?
+        return refuse("A member reviewed both bottles in the same setting. Both reviews are unchanged.")
+      end
       @merge.bottle_photos.update_all(bottle_id: @keep.id)
       EventDraft.where("plan -> 'lineup' @> ?::jsonb", [ @merge.id ].to_json).lock.find_each do |draft|
         ids = draft.lineup.map { |id| id == @merge.id ? @keep.id : id }.uniq
         draft.update!(plan: draft.plan.merge("lineup" => ids))
       end
 
-      colliding_reviews.find_each(&:destroy!)
       @merge.reviews.update_all(bottle_id: @keep.id)
 
       # delete_all on purpose: EventBottle refuses to destroy a pour that has

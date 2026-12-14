@@ -87,18 +87,45 @@ class Bottles::MergeTest < ActiveSupport::TestCase
     assert_equal event.id, review.event_id
   end
 
-  test "a member who reviewed both bottles in the same setting keeps the kept bottle's review" do
-    kept_review = Review.create!(user: users(:jane), bottle: @keep, rating: 4.5)
-    Review.create!(user: users(:jane), bottle: @dupe, rating: 2.0)
+  test "conflicting solo reviews stop the entire merge in either direction" do
+    jane = users(:jane)
+    kept = Review.create!(user: jane, bottle: @keep, rating: 4.5, notes: "Oak")
+    duplicate = Review.create!(user: jane, bottle: @dupe, rating: 2.0, notes: "Bitter")
     other = Review.create!(user: users(:john), bottle: @dupe, rating: 3.0)
+    duplicate.images.attach(io: File.open(file_fixture("sample_review.jpg")), filename: "p.jpg", content_type: "image/jpeg")
+    before = [ kept, duplicate, other ].map(&:attributes)
+    [ [ @keep, @dupe ], [ @dupe, @keep ] ].each do |keep, dupe|
+      service = Bottles::Merge.new(keep: keep, merge: dupe, admin: @admin)
+      assert_equal 1, service.preview[:review_conflicts]
+      assert_no_difference [ "Review.count", "Bottle.count", "BottleSlugRedirect.count", "BottleAlias.count" ] do
+        result = service.call
+        assert_not result.success?
+        assert_match(/both reviews/i, result.error)
+      end
+      assert_equal before, [ kept, duplicate, other ].map { |review| review.reload.attributes }
+      assert duplicate.images.attached?
+    end
+  end
 
-    preview = Bottles::Merge.new(keep: @keep, merge: @dupe, admin: @admin).preview
-    assert_equal [ 1, 1 ], preview.values_at(:reviews, :reviews_dropped)
+  test "same event conflicts leave both pours and both reviews intact" do
+    event = event_with(@keep, @dupe)
+    [ @keep, @dupe ].each do |bottle|
+      Review.new(user: users(:jane), bottle: bottle, event: event, rating: 4).save!(validate: false)
+    end
+    ids = [ @keep.id, @dupe.id ].sort
+    assert_not merge!.success?
+    assert_equal ids, event.event_bottles.where(bottle_id: ids).order(:bottle_id).pluck(:bottle_id)
+    assert_equal ids, Review.where(event: event, bottle_id: ids).order(:bottle_id).pluck(:bottle_id)
+  end
 
-    result = merge!
-    assert_equal [ 1, 1 ], result.counts.values_at(:reviews, :reviews_dropped)
-    assert_equal [ kept_review.id, other.id ].sort, @keep.reviews.pluck(:id).sort
-    assert_equal 4.5, @keep.reviews.find_by(user: users(:jane)).rating.to_f
+  test "a solo and event review by the same person can move together" do
+    event = event_with(@dupe)
+    solo = Review.create!(user: users(:jane), bottle: @keep, rating: 4)
+    tasting = Review.new(user: users(:jane), bottle: @dupe, event: event, rating: 3)
+    tasting.save!(validate: false)
+    assert merge!.success?
+    assert_equal [ solo.id, tasting.id ].sort, @keep.reviews.order(:id).ids
+    assert_equal event, tasting.reload.event
   end
 
   test "colliding deck pours, shelf entries and pending edits keep the kept bottle's row" do
@@ -120,7 +147,7 @@ class Bottles::MergeTest < ActiveSupport::TestCase
     assert_no_difference [ "Bottle.count", "BottleAlias.count", "BottleSlugRedirect.count" ] do
       preview = Bottles::Merge.new(keep: @keep, merge: @dupe, admin: @admin).preview
       assert_equal 1, preview[:reviews]
-      assert_equal 0, preview[:reviews_dropped]
+      assert_equal 0, preview[:review_conflicts]
     end
     assert_equal @dupe.id, Review.last.bottle_id
   end
