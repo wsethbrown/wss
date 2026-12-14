@@ -1,7 +1,7 @@
 <% if founding_offers_available? %>
   <div id="founding-offer" class="card mb-8 p-5 sm:p-8">
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 class="font-display text-2xl font-semibold text-ink">Founding members · the first fifty</h2>
+      <h2 class="font-display text-2xl font-semibold text-ink">Join the first fifty founding members</h2>
       <span class="text-sm font-semibold tabular-nums text-ink"><%= User.founding_slots_remaining %> of <%= User::FOUNDING_MEMBER_CAP %> founding spots left</span>
     </div>
     <p class="mt-2 text-mute">Start a society and keep your founding rate until you cancel.</p>
