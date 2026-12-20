@@ -1,6 +1,18 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
+  static values = { measurement: String }
+
+  measure(kind) {
+    if (!this.measurementValue || this.measured?.has(kind)) return
+    this.measured ||= new Set()
+    this.measured.add(kind)
+    fetch(this.measurementValue, {
+      method: "POST", body: new URLSearchParams({ kind }),
+      headers: { "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]')?.content || "" }
+    }).catch(() => {})
+  }
+
   static targets = ["art", "stage", "frame", "zoom", "projected", "back", "forward",
     "fade", "counter", "offer", "reader", "slide", "script", "next", "prev", "progress",
     "large", "full", "guests", "plus", "minus", "first", "second", "both"]
@@ -29,6 +41,7 @@ export default class extends Controller {
   show(index) {
     const frames = this.frameTargets
     if (!frames[index]) return
+    this.measure("slides")
     this.index = index
     this.artTarget.hidden = true
     this.stageTarget.hidden = false
@@ -57,6 +70,7 @@ export default class extends Controller {
   read() {
     this.showScript(this.scriptTargets[this.index] ? this.index : 0)
     this.readerTarget.showModal()
+    this.measure("script")
   }
 
   showScript(index) {

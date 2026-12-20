@@ -5,7 +5,7 @@
     someone is attending can't be replaced on the RSVP that creates the first
     attendee, which is exactly when the list was going stale (you said yes and
     your own name didn't appear until a reload). %>
-<div id="event-attendees" class="card p-6">
+<div id="event-attendees" class="border-t border-hairline pt-5">
   <h2 class="text-xl font-semibold text-ink">The table</h2>
   <%= render "events/table", event: event %>
   <% attendees = event.confirmed_attendees.with_attached_profile_image.limit(10).to_a %>

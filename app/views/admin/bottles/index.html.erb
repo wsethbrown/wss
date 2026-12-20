@@ -1,5 +1,6 @@
 <% content_for :title, "Admin - Bottles" %>
 
+<%= link_to "Match deck pours", admin_pour_matches_path, class: "inline-flex min-h-11 items-center font-semibold underline" %>
 <%= render "admin/shared/page_header", title: "Bottles", lede: "#{pluralize(@bottles.total_count, 'bottle')} in this view" do %>
   <%= link_to "Find duplicates", duplicates_admin_bottles_path, class: "btn btn-secondary min-h-11 py-2.5" %>
 <% end %>

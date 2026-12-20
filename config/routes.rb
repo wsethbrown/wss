@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  resource :measurement, only: :create do
+    post :preview
+  end
   # Authentication is handled exclusively through Devise + OmniAuth (Google, Apple)
   # and the magic-link flow below. The Apple/Google OAuth callbacks are verified by
   # the OmniAuth strategies (signature-checked); we no longer hand-roll any callback.
@@ -135,6 +138,7 @@ Rails.application.routes.draw do
 
   # Admin panel
   namespace :admin do
+    resources :pour_matches, only: [ :index, :update ]
     get "dashboard", to: "dashboard#index"
     # Finished deck packages (.zip): "Upload a package" creates a new draft;
     # "Replace with a package" updates that one deck in place.

@@ -252,10 +252,12 @@ class Bottle < ApplicationRecord
   end
 
   def average_rating
+    return self[:avg_rating]&.to_f&.round(2) if has_attribute?(:avg_rating)
     latest_per_user.average(:rating)&.to_f&.round(2)
   end
 
   def reviewer_count
+    return self[:reviewers] if has_attribute?(:reviewers)
     reviews.distinct.count(:user_id)
   end
 

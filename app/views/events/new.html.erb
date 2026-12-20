@@ -2,7 +2,7 @@
 <div class="mx-auto max-w-3xl">
   <% if @draft&.first_tasting? %>
     <%= render "first_tastings/progress", step: 3 %>
-    <%= render "shared/page_header", title: "Set a date", lede: "Your draft is saved for #{@society.name}. Preview the invitation before publishing." %>
+    <%= render "shared/page_header", title: "Set a date", lede: "Draft for #{@society.name}. No invitations sent." %>
   <% else %>
     <%= render "shared/page_header", title: "Plan a tasting", back: [@society.name, society_path(@society)] %>
   <% end %>

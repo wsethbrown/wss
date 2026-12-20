@@ -6,8 +6,9 @@ import flatpickr from "flatpickr"
 // the datetime-local wire format (Y-m-dTH:i) so the server's parsing is
 // untouched; the visible altInput shows an editorial "Jul 25, 2026 at 7:00 PM".
 // Picking a start when the end is empty (or now behind the start) sets the
-// end to the same day, three hours later.
+// end to the same day, using the deck duration when available.
 export default class extends Controller {
+  static values = { minutes: { type: Number, default: 180 } }
   static targets = ["start", "end"]
 
   connect() {
@@ -36,7 +37,7 @@ export default class extends Controller {
     if (!start) return
     const end = this.endPicker.selectedDates[0]
     if (!end || end <= start || end.getTime() === this.suggestedEnd) {
-      this.suggestedEnd = start.getTime() + 3 * 60 * 60 * 1000
+      this.suggestedEnd = start.getTime() + this.minutesValue * 60 * 1000
       this.endPicker.setDate(new Date(this.suggestedEnd), false)
     }
   }

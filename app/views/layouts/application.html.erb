@@ -112,7 +112,7 @@
     <%# A floating rounded bar, inset from the viewport edges. Solid, not glass. %>
     <%# The paper lip (layout.css): paper fills the gap above the bar, so nothing scrolling by shows there. %>
     <div class="nav-lip" aria-hidden="true"></div>
-    <nav class="fixed left-1/2 top-3 z-50 w-[min(1240px,calc(100%-1.5rem))] -translate-x-1/2 rounded-[22px] bg-char shadow-[0_10px_30px_-12px_rgba(22,51,42,0.45)]">
+    <nav class="site-nav fixed left-1/2 top-3 z-50 w-[min(1240px,calc(100%-1.5rem))] -translate-x-1/2 rounded-[22px] bg-char shadow-[0_10px_30px_-12px_rgba(22,51,42,0.45)]">
       <div class="flex items-center justify-between py-2 pl-4 pr-2.5">
         <!-- Logo -->
         <%# The logo always goes home; signed-in users reach /dashboard via the Dashboard nav link. %>
@@ -121,7 +121,7 @@
           <span class="hidden sm:inline font-display text-[17px] font-semibold">Whiskey Share Society</span>
         </a>
         <!-- Navigation Links -->
-        <div class="hidden md:flex gap-2 items-center">
+        <div class="hidden <%= user_signed_in? ? "xl:flex" : "lg:flex" %> gap-2 items-center">
           <% if user_signed_in? %>
             <%= nav_link_to 'Dashboard', dashboard_path %>
           <% end %>
@@ -164,7 +164,7 @@
         </div>
 
         <!-- Mobile menu -->
-        <details class="relative md:hidden">
+        <details class="relative <%= user_signed_in? ? "xl:hidden" : "lg:hidden" %>">
           <summary class="flex cursor-pointer list-none items-center rounded-lg p-2 text-cream hover:bg-oak [&::-webkit-details-marker]:hidden" aria-label="Menu">
             <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
@@ -241,8 +241,7 @@
               <%= image_tag "wss-logo-inverted.png", alt: "Whiskey Share Society", class: "h-12 w-auto" %>
               <span class="font-display text-2xl font-semibold">Whiskey Share Society</span>
             </div>
-            <p class="eyebrow text-mark-soft mb-3">Discover &middot; Share &middot; Savor</p>
-            <p class="text-cream/60 max-w-md leading-relaxed">
+            <p class="text-cream/80 max-w-md leading-relaxed">
               We started taking turns hosting whiskey tastings in 2019. These are the decks we use.
             </p>
           </div>
@@ -276,6 +275,19 @@
           <p class="eyebrow text-cream/70">Est. 2019</p>
         </div>
       </div>
+      <% if cookies[:wss_choice].present? %>
+        <details class="mt-4 text-sm">
+          <summary class="cursor-pointer py-2">Analytics preferences</summary>
+          <% if cookies[:wss_choice] == "yes" %>
+            <p>We keep browsing milestones for up to 180 days and link them to new accounts.</p>
+            <%= button_to "Stop analytics and delete this visit record", measurement_path, params: { choice: "no" }, class: "min-h-11 underline", form: { data: { turbo: false } } %>
+          <% else %>
+            <p>Optional analytics are off.</p>
+            <%= button_to "Review my choice", measurement_path, params: { choice: "reset" }, class: "min-h-11 underline", form: { data: { turbo: false } } unless user_signed_in? || measurement_blocked? %>
+          <% end %>
+        </details>
+      <% end %>
     </footer>
+    <%= render "shared/measurement" %>
   </body>
 </html>

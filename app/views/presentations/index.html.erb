@@ -26,12 +26,11 @@
 <div class="mx-auto w-full max-w-6xl px-4 pb-20">
   <%= render "shared/page_header", clear_nav: true,
         title: "Pick <em>a deck</em>".html_safe,
-        lede: "Search for a bottle you have, or pick the kind of night you want to host.",
         actions: (current_user&.admin? ? link_to("Manage decks in the admin panel", admin_presentations_path, class: "btn btn-secondary") : nil) %>
 
   <div class="mb-4"><%= render "presentations/picks", has_owned: owned_ids.any? %></div>
   <!-- Filters -->
-  <%= form_with url: presentations_path, method: :get, local: true, id: "deck-filters", data: { controller: "filter-form" }, class: "flex flex-col gap-3 lg:flex-row lg:items-center" do |form| %>
+  <%= form_with url: presentations_path, method: :get, local: true, id: "deck-filters", data: { controller: "filter-form", turbo_frame: "deck-results", turbo_action: "replace" }, class: "flex flex-col gap-3 lg:flex-row lg:items-center" do |form| %>
     <%= hidden_field_tag :pick, params[:pick] if DeckCatalog::PICKS.key?(params[:pick]) %>
     <%= hidden_field_tag :tag, params[:tag] if params[:tag].present? %>
     <%= hidden_field_tag :design, "next" if @guide_preview %>
@@ -42,14 +41,11 @@
       <%= form.label :search, "Search decks", class: "sr-only" %>
       <%= form.search_field :search, value: params[:search], placeholder: "Deck, bottle or distillery",
           data: { filter_form_target: "search", action: "input->filter-form#queue" },
-          class: "w-full rounded-2xl border border-hairline bg-white py-3 pl-12 pr-4 text-gray-900 focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
+          class: "w-full rounded-2xl border border-mute/80 bg-white py-3 pl-12 pr-4 text-gray-900 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/30" %>
     </div>
 
-    <% select_class = "min-h-11 shrink-0 rounded-2xl border border-hairline bg-white px-3.5 py-2.5 text-[15px] text-gray-900 focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/30 md:min-h-12 md:px-4 md:py-3 md:text-base" %>
-    <%# On a phone the selects sit on one line that scrolls sideways (bleeding to
-        the screen edges, faded at the edge with more to scroll: .scroll-row),
-        so the decks are not pushed below the fold. %>
-    <div class="scroll-row -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-none md:gap-3 md:overflow-visible md:px-0" data-controller="scroll-fade">
+    <% select_class = "min-h-11 min-w-0 flex-1 rounded-2xl md:flex-none border border-mute/80 bg-white px-3.5 py-2.5 text-base text-gray-900 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/30 md:min-h-12 md:px-4 md:py-3 md:text-base" %>
+    <div class="scroll-row -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-none md:gap-3 md:px-0" data-controller="scroll-fade">
       <%# Filter options come from the catalog itself (see controller). %>
       <%= form.label :category, "Category", class: "sr-only" %>
       <%= form.select :category,
@@ -63,7 +59,9 @@
             {}, class: select_class, data: { filter_form_target: "select", action: "change->filter-form#submit" } %>
       <% end %>
 
-      <%= form.label :sort, "Sort", class: "sr-only" %>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <%= form.label :sort, "Sort by", class: "text-sm font-semibold" %>
       <%= form.select :sort,
           options_for_select([
             ['Featured first', ''],
@@ -81,13 +79,14 @@
     </div>
   <% end %>
 
+  <turbo-frame id="deck-results" target="_top" class="block">
   <% filtering = DeckCatalog::PICKS.key?(params[:pick]) || params[:search].present? || params[:category].present? || params[:difficulty].present? || params[:tag].present? %>
   <%# Landing here from a deck's "Filed under" link must not feel like being
       teleported to a random shelf: the header names the active filter, and
       each filter chip carries its own ×. %>
   <div class="mb-5 mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4 md:mb-6 md:mt-8 md:pt-6">
     <div class="flex flex-wrap items-center gap-2 text-mute">
-      <span class="tabular-nums"><%= pluralize(@presentations.total_count, 'deck') %></span>
+      <span class="tabular-nums" role="status" aria-live="polite"><%= pluralize(@presentations.total_count, 'deck') %></span>
       <% {
         pick:       ->(v) { DeckCatalog::PICKS[v] },
         tag:        ->(v) { %(tagged “#{v}”) },
@@ -112,7 +111,7 @@
 
   <!-- Catalog -->
   <% if decks.any? %>
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       <%# The first row (3 columns at lg) is above the fold: eager covers. %>
       <% decks.each_with_index do |deck, i| %>
         <%= render 'presentations/deck_card', deck: deck, heading: :h2, catalog: true, owned: owned_ids.include?(deck.id), loading: (i < 3 ? "eager" : "lazy") %>
@@ -133,18 +132,19 @@
       </details>
     <% end %>
   <% elsif @library_empty %>
-    <div class="card px-6 py-12 text-center sm:px-10" data-appear-target="item">
-      <p class="font-display text-xl font-semibold text-ink">The library is being stocked.</p>
-      <p class="mt-2 text-mute">The first decks are on their way, check back soon, or join a society in the meantime.</p>
+    <div class="border-y border-hairline py-10" data-appear-target="item">
+      <p class="font-display text-xl font-semibold text-ink">No decks published yet.</p>
+      <p class="mt-2 text-mute">You can still join a society.</p>
       <%= link_to 'Browse societies', societies_path, class: 'btn btn-secondary mt-6' %>
     </div>
   <% else %>
-    <div class="card px-6 py-12 text-center sm:px-10" data-appear-target="item">
+    <div class="border-y border-hairline py-10" data-appear-target="item">
       <p class="font-display text-xl font-semibold text-ink">No decks match.</p>
-      <p class="mt-2 text-mute">Try a different search, or clear the filters to see the whole library.</p>
       <%= link_to 'Show all decks', presentations_path, class: 'btn btn-secondary mt-6' %>
     </div>
   <% end %>
+
+  </turbo-frame>
 
   <%# For a visitor who is not ready to buy: an email when a new deck is published. %>
   <div class="mt-12">

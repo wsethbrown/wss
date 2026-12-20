@@ -5,7 +5,7 @@
     locals: rows (GlassHelper#verdict_rows) %>
 <section id="verdict" class="card scroll-mt-24 p-5 sm:p-7" aria-labelledby="event-verdict-heading" data-role="verdict">
   <h2 id="event-verdict-heading" class="text-xl font-semibold text-ink">The verdict</h2>
-  <p class="mt-1 text-sm text-mute">Ranked by this event’s ratings. Choose a pour to read its reviews.</p>
+  <p class="mt-1 text-sm text-mute">Ranked by ratings from this tasting.</p>
   <% selected = rows.find { |r| r[:pour].bottle_id.to_s == params[:pour] } %>
   <ol class="mt-4 divide-y divide-hairline">
     <% rows.each_with_index do |row, rank| %>

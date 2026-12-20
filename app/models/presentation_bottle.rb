@@ -77,6 +77,11 @@ class PresentationBottle < ApplicationRecord
   # would leave every deck showing the old name. The catalog owns the name;
   # `name` is only for pours that have no catalog bottle.
   def let_the_catalog_own_the_name
-    self.name = nil if bottle_id.present?
+    if bottle_id.present?
+      self.name = nil
+      self.flexible = false
+    elsif persisted? && will_save_change_to_name?
+      self.flexible = false
+    end
   end
 end

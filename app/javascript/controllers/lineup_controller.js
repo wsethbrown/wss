@@ -19,8 +19,12 @@ export default class extends Controller {
   }
 
   describe() {
-    const missing = this.picks.filter(r => !r.id).map(r => r.name)
-    this.hintTarget.textContent = missing.length ? "Find these written recommendations in the catalog or substitute another pour. " + missing.join(", ") : ""
+    const missing = this.picks.filter(r => !r.id && !r.flexible).map(r => r.name)
+    const recipes = this.picks.filter(r => r.flexible).map(r => r.name)
+    const hints = []
+    if (missing.length) hints.push("Choose a bottle for " + missing.join(", ") + ".")
+    if (recipes.length) hints.push("Choose the bottles for " + recipes.join(", ") + ". Add the bottles you plan to use below.")
+    this.hintTarget.textContent = hints.join(" ")
   }
 
   choose() {

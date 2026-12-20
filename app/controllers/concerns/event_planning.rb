@@ -17,6 +17,7 @@ module EventPlanning
     @society = Society.find(params[:society_id])
     authorize Event.new(society: @society), :create?
     return publish_plan if params[:intent] == "publish"
+    return plan_owned_deck if params[:intent] == "from_deck"
 
     @draft = params[:draft_id].present? ? drafts.find(params[:draft_id]) : drafts.new
     if @draft.persisted? && params[:version].present? && @draft.lock_version.to_s != params[:version].to_s
@@ -30,6 +31,9 @@ module EventPlanning
 
     @event = Event.new(event_params.except(:society_id))
     @event.assign_attributes(society: @society, organizer: current_user, time_zone: browser_timezone || Time.zone.name)
+    if @event.start_time && !@event.end_time && @event.presentation&.tasting_minutes
+      @event.end_time = @event.start_time + @event.presentation.tasting_minutes.minutes
+    end
     member_id = params.dig(:event, :member_host)
     if member_id.present?
       @event.host_id = member_id
@@ -52,6 +56,20 @@ module EventPlanning
     redirect_to new_society_event_path(@society, draft_id: @draft.id, preview: 1), status: :see_other
   rescue ActiveRecord::StaleObjectError
     redirect_to @society, alert: "This draft changed in another tab. Reopen it to see the latest plan."
+  end
+
+  def plan_owned_deck
+    deck = Presentation.published.find(params[:deck])
+    unless current_user.owns_presentation?(deck.id) || deck.included_for?(current_user)
+      return redirect_to presentation_path(deck), alert: "Choose a deck in your library."
+    end
+
+    draft = current_user.with_lock do
+      drafts.for_deck(deck).first || EventDraft.start!(user: current_user, society: @society, deck: deck,
+        first: @society.creator_id == current_user.id && !@society.events.exists? &&
+          !drafts.where("plan ->> 'first_tasting' = 'true'").exists?)
+    end
+    redirect_to new_society_event_path(@society, draft_id: draft.id), status: :see_other
   end
 
   def plan_fields

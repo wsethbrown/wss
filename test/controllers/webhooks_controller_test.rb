@@ -207,6 +207,22 @@ class WebhooksControllerTest < ActionDispatch::IntegrationTest
     founding_society_checkout(order: %i[created checkout invoice])
   end
 
+  test "a paid first invoice attributes one membership after the plan is resolved" do
+    @user.update!(stripe_subscription_id: nil, subscription_plan: nil, subscription_status: nil)
+    journey = VisitorJourney.create!(user: @user, source: "Referral", landing: "Deck", device: "Mobile")
+    with_env("STRIPE_MONTHLY_PRICE_ID" => "price_b6_monthly") do
+      with_retrieved("sub_reg" => fresh_sub("sub_reg", "active", price: "price_b6_monthly")) do
+        2.times do
+          post_event("evt_actual_payment", "invoice.payment_succeeded", first_invoice("sub_reg").merge(amount_paid: 999))
+          assert_response :success
+        end
+      end
+    end
+    assert journey.reload.paid_at
+    assert_equal "monthly", journey.plan
+    assert_equal 1, @user.reload.credits
+  end
+
   test "a regular first invoice still grants the welcome credit" do
     @user.update!(stripe_subscription_id: nil, subscription_plan: nil, subscription_status: nil)
     with_retrieved("sub_reg" => fresh_sub("sub_reg", "active", price: "price_b6_monthly")) do

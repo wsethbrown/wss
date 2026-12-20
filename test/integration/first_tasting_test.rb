@@ -52,7 +52,7 @@ class FirstTastingTest < ActionDispatch::IntegrationTest
     assert_redirected_to society_event_path(society, event, invite: 1)
     follow_redirect!
     assert_operator response.body.index("Invite your friends"), :<, response.body.index("Your RSVP")
-    assert_select "input[aria-label='Society invite link'][value=?]", society_invite_url(society.reload.invite_token)
+    assert_select "input[aria-label='Society invite link'][value=?]", society_invite_url(society.reload.invite_token, event_id: event.id)
     get dashboard_path
     assert_select "a[href=?]", first_tasting_path, count: 0
     assert_no_difference [ "EventDraft.count", "CreditTransaction.count" ] do

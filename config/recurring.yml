@@ -29,3 +29,7 @@ production:
     class: MonthlyCreditJob
     queue: default
     schedule: every day at 11am
+
+  expire_visitor_journeys:
+    command: "VisitorJourney.where(created_at: ...VisitorJourney::RETENTION.ago).in_batches.delete_all"
+    schedule: every day at 4am

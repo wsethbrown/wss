@@ -23,6 +23,18 @@ class DashboardController < ApplicationController
     society_ids = @societies.map(&:id)
 
     visible_events = policy_scope(Event).where(society_id: society_ids)
+    hosting = current_user.hosting_societies.select(:id)
+    @host_draft = EventDraft.where(user: current_user, society_id: hosting).includes(:society).order(updated_at: :desc).first
+    @host_event = visible_events.where("events.organizer_id = :id OR events.host_id = :id", id: current_user.id)
+      .where(tasting_finished_at: nil).where("current_pour_id IS NOT NULL OR end_time > ?", Time.current)
+      .order(Arel.sql("current_pour_id IS NULL"), :start_time).first
+    if @first_tasting
+      @first_club = current_user.societies.order(:id).first
+      @recent_deck = Presentation.published.joins(:user_presentations).where(user_presentations: { user: current_user })
+        .order("user_presentations.created_at DESC").first
+    else
+      @finished_event = visible_events.where(society_id: hosting).where.not(tasting_finished_at: nil).order(tasting_finished_at: :desc).first
+    end
     @upcoming = visible_events.upcoming.includes(:society).limit(UPCOMING_LIMIT).to_a
     @answers = current_user.event_rsvps.where(event_id: @upcoming.map(&:id)).pluck(:event_id, :status).to_h
     @unanswered = @upcoming.reject { |event| @answers.key?(event.id) }

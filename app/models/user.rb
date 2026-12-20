@@ -350,6 +350,11 @@ class User < ApplicationRecord
     end
   end
 
+  # EventPolicy#create? requires an active admin role, not officer access.
+  def hosting_societies
+    Society.joins(:society_memberships).where(society_memberships: { user_id: id, role: "admin", status: "active" })
+  end
+
   def administered_societies
     # Returns societies where the user can create events (created societies + admin/officer roles)
     Society.left_joins(:society_memberships)

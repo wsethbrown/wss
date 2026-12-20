@@ -20,7 +20,7 @@
   <% end %>
   <% if (deck = @selected) %>
     <% spend = !deck.free? && !@owned.include?(deck.id) && !deck.included_for?(current_user) %>
-    <section class="card grid items-center gap-5 p-4 sm:p-6 md:grid-cols-2 md:gap-8">
+    <section class="grid items-center gap-5 border-y border-hairline py-6 md:grid-cols-2 md:gap-8">
       <div>
         <%= deck_cover deck, loading: "eager" %>
         <% if (art = DeckCoverArt.for(deck)) %>
@@ -35,11 +35,11 @@
         <%= button_to (spend ? "Use 1 credit and plan the date" : "Use this deck at no cost"), choose_first_tasting_path,
               params: { society_id: @society.id, deck: deck.id, choice: spend ? "credit" : "available" },
               class: "btn btn-primary mt-5 w-full", form: { data: { turbo_submits_with: "Saving…" } } %>
-        <% unless spend %><p class="mt-2 text-sm text-mute"><%= @owned.include?(deck.id) ? "In your library." : (deck.free? ? "Free." : "Included while you’re a member.") %> No credit needed.</p><% end %>
+        <% unless spend %><p class="mt-2 text-sm text-mute"><%= @owned.include?(deck.id) ? "In your library." : (deck.free? ? "Free." : "Included while you’re a member.") %></p><% end %>
       </div>
     </section>
   <% else %>
-    <p class="card p-5">No available decks match. <%= link_to "See all available decks", first_tasting_path, class: "underline" %></p>
+    <p class="border-y border-hairline py-5">No available decks match. <%= link_to "See all available decks", first_tasting_path, class: "underline" %></p>
   <% end %>
   <div class="my-5 flex flex-wrap items-center justify-between gap-4">
     <%= button_to "Plan without a deck", choose_first_tasting_path, params: { society_id: @society.id, choice: "own" }, class: "btn btn-secondary" %>
@@ -56,13 +56,13 @@
     <% end %>
   </div>
   <% if @decks.many? %>
-    <div class="grid gap-3 md:grid-cols-2">
+    <div class="grid gap-x-8 md:grid-cols-2">
       <% @decks.each do |other| %>
         <% next if other == @selected %>
-        <%= link_to first_tasting_path(deck: other.id, pick: params[:pick], search: params[:search]), class: "card flex items-center gap-4 p-3 hover:border-ink" do %>
+        <%= link_to first_tasting_path(deck: other.id, pick: params[:pick], search: params[:search]), class: "group flex min-w-0 items-center gap-4 border-t border-hairline py-4" do %>
           <div class="w-24 shrink-0"><%= deck_cover other %></div>
           <div>
-            <strong class="block"><%= other.title %></strong>
+            <strong class="block group-hover:underline underline-offset-4 [overflow-wrap:anywhere]"><%= other.title %></strong>
             <span class="text-sm text-mute"><%= meta_line(other.difficulty, pluralize(other.pours_count, "pour"), @owned.include?(other.id) ? "Owned" : (other.free? ? "Free" : (other.included_for?(current_user) ? "Included" : "1 credit"))) %></span>
           </div>
         <% end %>

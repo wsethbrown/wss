@@ -103,6 +103,7 @@ class SubscriptionsController < ApplicationController
         }
       })
 
+      track_step(:checkout)
       redirect_to session.url, allow_other_host: true
     rescue Stripe::StripeError => e
       Rails.logger.error "Stripe error: #{e.message}"

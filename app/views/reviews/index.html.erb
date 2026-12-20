@@ -3,7 +3,6 @@
 <div class="mx-auto w-full max-w-6xl px-4">
   <%= render "shared/page_header", clear_nav: true,
       title: "The tasting record",
-      lede: "Find a bottle, read individual reviews or see how it placed at a society tasting.",
       actions: link_to("Add a review", start_reviews_path, class: "btn btn-primary") %>
 
   <div class="pb-16 <%= 'grid gap-8 lg:grid-cols-3' if user_signed_in? %>">
@@ -49,9 +48,9 @@
       <% end %>
     </div>
 
-    <div class="card divide-y divide-hairline overflow-hidden">
+    <div class="divide-y divide-hairline border-y border-hairline">
       <% @bottles.each do |bottle| %>
-        <%= link_to bottle_path(bottle), class: "flex items-center justify-between gap-4 px-4 py-3 transition hover:bg-paper", data: { appear_target: "item" } do %>
+        <%= link_to bottle_path(bottle), class: "flex items-center justify-between gap-4 py-3 transition hover:bg-white/60", data: { appear_target: "item" } do %>
           <div class="flex min-w-0 items-center gap-3">
             <%= render "bottles/identity_tile", bottle: bottle, tone: :light, size: :sm %>
             <div class="min-w-0">
@@ -78,9 +77,9 @@
     <% if @societies.any? %>
       <div class="mt-12">
         <h2 class="mb-4 font-display text-2xl font-semibold text-ink sm:text-3xl" data-appear-target="item">Societies</h2>
-        <div class="card divide-y divide-hairline overflow-hidden">
+        <div class="divide-y divide-hairline border-y border-hairline">
           <% @societies.each do |society| %>
-            <%= link_to society_path(society), class: "flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-paper", data: { appear_target: "item" } do %>
+            <%= link_to society_path(society), class: "flex items-center justify-between gap-4 py-4 transition hover:bg-white/60", data: { appear_target: "item" } do %>
               <span class="min-w-0">
                 <span class="block truncate font-semibold text-ink"><%= society.name %></span>
                 <span class="block truncate text-sm text-mute">
@@ -128,7 +127,7 @@
             <% end %>
           </div>
         <% else %>
-          <p class="text-mute">No tastings from society nights yet.</p>
+          <p class="text-mute">No society tastings yet.</p>
         <% end %>
       <% elsif @feed == "circle" %>
           <div class="card p-6">

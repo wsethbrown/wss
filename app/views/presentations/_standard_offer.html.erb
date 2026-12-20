@@ -1,6 +1,13 @@
 <!-- Header: title and meta beside the cover. -->
 <% cover_image = slide_list.first || (@presentation.featured_image if @presentation.featured_image.attached?) %>
-<%= render "presentations/deck_top", presentation: @presentation, cover_image: cover_image, slides_count: slide_list.size %>
+<%= render "presentations/deck_top", presentation: @presentation, cover_image: cover_image, slides_count: slide_list.size do %>
+  <% if @host_societies %>
+    <div class="mt-5">
+      <%= render "presentations/host_actions", deck: @presentation, slide_list: slide_list, owned_purchase: owned_purchase %>
+    </div>
+  <% end %>
+<% end %>
+<% unless @host_societies %>
 
 <!-- The action bar: price or ownership, and the page's main action -->
 <section id="deck-actions" class="card mt-8 p-5 sm:p-6" aria-label="Get this deck">
@@ -75,3 +82,4 @@
     <% end %>
   <% end %>
 </section>
+<% end %>

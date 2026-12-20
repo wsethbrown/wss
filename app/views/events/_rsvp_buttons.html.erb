@@ -50,7 +50,7 @@
     </div>
   </div>
 
-  <% if !event.new_yes_closed? %>
+  <% if user_rsvp&.status != "yes" && !event.new_yes_closed? %>
     <p class="text-sm text-mute">RSVP Yes by <%= event.yes_deadline.strftime("%b %-d at %-l:%M %p %Z") %>.</p>
   <% end %>
   <% if yes_closed %>

@@ -73,12 +73,7 @@ class FirstTastingsController < ApplicationController
             return redirect_to first_tasting_path(deck: deck.id), alert: "Check your credit balance and choose an available deck."
           end
         end
-        @draft = EventDraft.create!(user: current_user, society: @society, plan: {
-          first_tasting: true,
-          event: { title: deck&.title || "Our first tasting", presentation_id: deck&.id,
-                   pours_hidden_until_complete: deck&.guide&.mode == :blind },
-          lineup: deck ? deck.presentation_bottles.linked.ordered.pluck(:bottle_id).uniq : []
-        })
+        @draft = EventDraft.start!(user: current_user, society: @society, deck: deck, first: true)
       end
     end
     redirect_to new_society_event_path(@society, draft_id: @draft.id), status: :see_other

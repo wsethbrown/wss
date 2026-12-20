@@ -1,4 +1,4 @@
-<% pours = deck.presentation_bottles.ordered.includes(:bottle).to_a %>
+<% pours = deck_pour_list(deck) %>
 <% if pours.any? %>
   <details name="guide-info">
     <summary><%= guide.heading %></summary>
@@ -24,8 +24,10 @@
     <% list = capture do %>
       <% pours.each_with_index do |pour, i| %>
         <p>
+          <% if pour.linked? %><%= deck_bottle_photo(pour.bottle) %><% end %>
           <b><%= "#{('A'.ord+i).chr}. " if guide.mode == :blind && i < 26 %><%= pour.linked? ? link_to(pour.title, bottle_path(pour.bottle)) : pour.title %></b>
           <%= meta_line(pour.label, pour.price) %>
+          <% if @shelf_ids&.include?(pour.bottle_id) %><strong class="block text-sm">On your shelf</strong><% end %>
           <% if pour.linked? && pour.bottle.average_rating.present? %>
             <%= render "shared/score", value: pour.bottle.average_rating %> overall
           <% end %>

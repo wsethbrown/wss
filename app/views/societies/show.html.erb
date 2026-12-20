@@ -16,8 +16,8 @@
   # Same rule as SocietyMembershipsController#may_manage_target?: a society admin can only be
   # demoted or removed by the founder or a global admin. Officers never see those controls.
   can_manage_admins = user_signed_in? && (current_user.id == @society.creator_id || current_user.admin?)
-  card_head = "border-b border-hairline px-6 py-4"
-  row_link = "flex items-start gap-4 px-6 py-4 transition hover:bg-paper"
+  section_head = "border-b border-hairline pb-3"
+  row_link = "flex items-start gap-4 py-4 transition hover:bg-white/60"
 %>
 <div class="mx-auto max-w-6xl px-4 pb-16 pt-28">
   <% if @society.banner_image.attached? %>
@@ -77,7 +77,7 @@
   <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
     <div class="space-y-8 lg:col-span-2">
       <% if @drafts.present? %>
-        <section class="card space-y-3 p-6">
+        <section class="space-y-3 border-t border-hairline pt-5">
           <h2 class="text-xl font-semibold">Your drafts</h2>
           <% @drafts.each do |draft| %>
             <%= link_to draft.plan.dig("event", "title").presence || "Untitled tasting", new_society_event_path(@society, draft_id: draft.id), class: "block font-semibold underline" %>
@@ -102,8 +102,8 @@
       <% end %>
       <% if @upcoming_events.size > 1 %>
       <!-- Upcoming events -->
-      <section class="card overflow-hidden">
-        <div class="<%= card_head %> flex items-center justify-between gap-3">
+      <section>
+        <div class="<%= section_head %> flex items-center justify-between gap-3">
           <h2 class="text-xl font-semibold text-ink">Upcoming events</h2>
         </div>
           <div class="divide-y divide-hairline">
@@ -127,8 +127,8 @@
 
       <!-- Past events -->
       <% if @past_events.any? %>
-        <section class="card overflow-hidden">
-          <div class="<%= card_head %>"><h2 class="text-xl font-semibold text-ink">Past events</h2></div>
+        <section>
+          <div class="<%= section_head %>"><h2 class="text-xl font-semibold text-ink">Past events</h2></div>
           <div class="divide-y divide-hairline">
             <% @past_events.each do |event| %>
               <%= link_to society_event_path(@society, event), class: row_link do %>
@@ -150,14 +150,14 @@
 
       <% if @review_board.any? %>
         <!-- The review board -->
-        <section id="review-board" class="card scroll-mt-24 overflow-hidden">
-          <div class="<%= card_head %>">
+        <section id="review-board" class="scroll-mt-24">
+          <div class="<%= section_head %>">
             <h2 class="text-xl font-semibold text-ink">The review board</h2>
             <p class="mt-1 text-sm text-mute"><%= pluralize(@board_total, "bottle") %> ranked by each person’s latest rating at our events.</p>
           </div>
           <div class="divide-y divide-hairline">
             <% @review_board.each do |bottle| %>
-              <div class="board-bottle scroll-mt-24 px-6 py-4" id="board-bottle-<%= bottle.id %>" data-role="board-row">
+              <div class="board-bottle scroll-mt-24 py-4" id="board-bottle-<%= bottle.id %>" data-role="board-row">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
                   <div class="min-w-0">
                     <span class="mr-2 text-sm font-semibold text-mute">#<%= bottle.board_rank %></span>
@@ -195,7 +195,7 @@
             <% end %>
           </div>
           <% if @board_total > @review_board.size %>
-            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-hairline px-6 py-4 text-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-hairline py-4 text-sm">
               <% if @board_page > 1 %><%= link_to "← Previous", society_path(@society, board_page: @board_page - 1, anchor: "review-board"), class: "font-semibold" %><% end %>
               <span class="text-mute"><%= @review_board.first.board_position %>–<%= @review_board.last.board_position %> of <%= @board_total %> bottles</span>
               <% if @review_board.last.board_position < @board_total %><%= link_to with_arrow("Next"), society_path(@society, board_page: @board_page + 1, anchor: "review-board"), class: "font-semibold" %><% end %>
@@ -204,29 +204,20 @@
         </section>
       <% end %>
 
-      <!-- About -->
-      <section class="card overflow-hidden">
-        <div class="<%= card_head %>"><h2 class="text-xl font-semibold text-ink">About this society</h2></div>
-        <div class="p-6">
-          <%# The long-form story; older societies without one fall back to
-              the short blurb so the section never goes blank. %>
-          <% if @society.about.present? %>
-            <div class="leading-relaxed text-gray-900"><%= simple_format(@society.about) %></div>
-          <% elsif @society.description.present? %>
-            <p class="leading-relaxed text-gray-900"><%= @society.description %></p>
-          <% else %>
-            <p class="text-mute">No description provided.</p>
-          <% end %>
-        </div>
-      </section>
+      <% if @society.about.present? && @society.about.squish != @society.description.to_s.squish %>
+        <section>
+          <h2 class="mb-3 text-xl font-semibold text-ink">About this society</h2>
+          <div class="leading-relaxed text-gray-900"><%= simple_format(@society.about) %></div>
+        </section>
+      <% end %>
     </div>
 
     <!-- Sidebar -->
     <div class="space-y-6">
       <!-- Members -->
-      <section class="card overflow-hidden">
-        <div class="<%= card_head %>"><h2 class="text-xl font-semibold text-ink">Members</h2></div>
-        <div class="p-6">
+      <section>
+        <div class="<%= section_head %>"><h2 class="text-xl font-semibold text-ink">Members</h2></div>
+        <div class="pt-4">
           <% if @recent_members.any? %>
             <div class="space-y-3">
               <% @recent_members.each do |member| %>
@@ -274,9 +265,9 @@
 
       <%# Invite link, managers share it; works for private societies too. %>
       <% if can_manage %>
-        <section id="invite-members" class="card scroll-mt-28 overflow-hidden">
-          <div class="<%= card_head %>"><h2 class="text-xl font-semibold text-ink">Invite members</h2></div>
-          <div class="p-6">
+        <section id="invite-members" class="card scroll-mt-28 p-6">
+          <div class="<%= section_head %>"><h2 class="text-xl font-semibold text-ink">Invite members</h2></div>
+          <div class="pt-4">
             <%# Invite an existing account by email; they respond from their bell. %>
             <%= form_with url: society_invitations_path, method: :post, local: true, class: "space-y-3" do %>
               <input type="hidden" name="society_id" value="<%= @society.id %>">
@@ -300,7 +291,7 @@
             <% end %>
 
             <div class="mt-5 border-t border-hairline pt-4">
-              <p class="text-sm text-mute">Or share the link, anyone with it can join<%= ', it is the invite for this private society' if @society.private? %>.</p>
+              <p class="text-sm text-mute">Anyone with this link can join<%= " this private society" if @society.private? %>.</p>
               <div class="relative" data-controller="clipboard">
                 <div data-clipboard-target="toast"
                      class="absolute -top-8 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-xl bg-char px-3 py-1 text-xs font-medium text-cream shadow-lg">

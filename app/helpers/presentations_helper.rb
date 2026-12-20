@@ -1,4 +1,20 @@
 module PresentationsHelper
+  def deck_pour_list(deck)
+    pours = deck.presentation_bottles.ordered.to_a
+    ids = pours.filter_map(&:bottle_id)
+    return pours if ids.empty?
+
+    bottles = Bottle.with_score.with_attached_pinned_label_image.with_attached_label_image.where(id: ids).index_by(&:id)
+    Bottle.preload_display_images(bottles.values)
+    pours.each { |pour| pour.association(:bottle).target = bottles[pour.bottle_id] if pour.linked? }
+    pours
+  end
+
+  def deck_bottle_photo(bottle)
+    image = catalog_photo_url(bottle) || bottle.display_image&.variant(:portrait)
+    image_tag(image, alt: "", loading: "lazy", class: "float-right ml-3 h-16 w-12 object-contain") if image
+  end
+
   # Renders deck content (authored as Markdown) to sanitized HTML.
   #
   # The renderer strips any raw HTML in the source (filter_html) and the output

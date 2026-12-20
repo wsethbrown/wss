@@ -1,7 +1,7 @@
 <% deck = @presentation %>
 <% samples = deck.public_script_samples(design_preview: @guide_sample.present?) %>
 <% frames = slide_list.first(deck.effective_preview_slide_count) %>
-<div class="guide" data-controller="guide" data-action="turbo:before-cache@document->guide#reset">
+<div class="guide" data-controller="guide" data-guide-measurement-value="<%= preview_measurement_path if cookies[:wss_choice] == "yes" && !measurement_blocked? %>" data-action="turbo:before-cache@document->guide#reset">
   <div class="guide-media">
     <%= render "presentations/guide_art", guide: @guide %>
     <% if frames.any? %>
@@ -11,6 +11,9 @@
   <div class="guide-copy">
     <%= render "presentations/guide_title", deck: deck, slides_count: slide_list.size,
                intro: @guide_sample ? @guide_sample["intro"] : deck.description %>
+    <% if @host_societies %>
+      <%= render "presentations/host_actions", deck: deck, slide_list: slide_list, owned_purchase: owned_purchase %>
+    <% else %>
     <section id="deck-actions" aria-label="Get this deck" tabindex="-1" data-guide-target="offer">
       <div class="guide-actions">
         <% if owner_tools %>
@@ -50,6 +53,7 @@
         <%= link_to "Download a sample", sneak_peek_presentation_downloads_path(deck) %>
       <% end %>
     </section>
+    <% end %>
     <div class="guide-info">
       <%= render "presentations/guide_pours", deck: deck, guide: @guide %>
       <%= render "presentations/guide_steps", steps: @guide_sample ? @guide_sample["steps"] : deck.takeaways %>

@@ -156,6 +156,11 @@ class SocietiesController < ApplicationController
       # member identities stay off the page. The token rides the session;
       # whichever way they sign up or in, consume_pending_invite joins them.
       session[:pending_invite_token] = society.invite_token
+      session[:pending_invite_event] = params[:event_id].to_s[/\A[0-9]{1,18}\z/]
+      # The server-held magic-link return path also works in another browser.
+      if session[:pending_invite_event]
+        store_location_for(:user, society_invite_path(society.invite_token, event_id: session[:pending_invite_event]))
+      end
       Rails.logger.info "Invite peek for society #{society.id}: token stored in session for post-sign-in join"
       @society = society
       @top_board = society.review_board.limit(3)
@@ -163,7 +168,7 @@ class SocietiesController < ApplicationController
     end
 
     if society.has_member?(current_user)
-      redirect_to society, notice: "You are already a member" and return
+      redirect_to invite_destination(society, params[:event_id]), notice: "You are already a member" and return
     end
 
     # B8 (S12): mail scanners and link previewers follow GET links, so a
@@ -184,14 +189,14 @@ class SocietiesController < ApplicationController
     end
 
     if society.has_member?(current_user)
-      redirect_to society, notice: "You are already a member" and return
+      redirect_to invite_destination(society, params[:event_id]), notice: "You are already a member" and return
     end
 
     society.society_memberships.create!(user: current_user, role: :member, status: :active)
     Rails.logger.info "Invite link join: user #{current_user.id} joined society #{society.id}"
     log_activity(:society_joined, society)
     notify_society_admins_of_join(society, current_user)
-    redirect_to society, notice: "Welcome to #{society.name}!"
+    redirect_to invite_destination(society, params[:event_id]), notice: "Welcome to #{society.name}!"
   end
 
   # PNG link-preview card for an invite (Og::SocietyCard). Reached only with a

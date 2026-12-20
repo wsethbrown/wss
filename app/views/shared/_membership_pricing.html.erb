@@ -5,7 +5,12 @@
 <section id="pricing" class="scroll-mt-28">
   <% if @starting_deck %>
     <p class="mb-5 rounded-2xl border border-hairline bg-white p-5">
-      You picked <strong><%= @starting_deck.title %></strong>. After checkout, name your society and confirm your deck.
+      You picked <strong><%= @starting_deck.title %></strong>.
+      <% if current_user&.owns_presentation?(@starting_deck.id) %>
+        You already own this deck. After checkout, name your society and set a date.
+      <% else %>
+        After checkout, name your society and confirm your deck.
+      <% end %>
       No credits are spent at checkout.
     </p>
   <% end %>

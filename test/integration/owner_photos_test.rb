@@ -28,7 +28,7 @@ class OwnerPhotosTest < ActionDispatch::IntegrationTest
     # The photograph is a direct top band of the panel, never holding text;
     # the story block and warm-paper charter card overlap its lower edge.
     assert_select ".panel > figure.duotone.panel-band", 1
-    assert_select ".panel .panel-story h2", text: /Born from a\s+real society\./
+    assert_select ".panel .panel-story h2", text: "Our whiskey club"
     assert_select ".panel .panel-charter .panel-glasses svg[data-glass]", 6
     assert_select ".panel .panel-charter h3", text: "House rules"
     assert_select ".panel .panel-charter .panel-year", 0

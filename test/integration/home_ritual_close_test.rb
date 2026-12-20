@@ -17,7 +17,7 @@ class HomeRitualCloseTest < ActionDispatch::IntegrationTest
 
     assert_select CLOSE, count: 1 do
       assert_select "h2", text: "Host your first tasting.", count: 1
-      assert_select "p", text: "Pick a deck, check the bottle list and send your friends a date.", count: 1
+      assert_select "p.lede", count: 0
       assert_select "a.btn2[href='#{presentations_path}']", text: "Browse the decks", count: 1
     end
   end

@@ -1,0 +1,42 @@
+<%# Owned decks share one set of actions across both cover layouts. %>
+<% planning = @host_societies.any? %>
+<% present_class = planning ? "btn btn-secondary min-h-11" : "btn btn-primary min-h-11" %>
+<section id="deck-actions" aria-label="Use this deck" tabindex="-1" data-guide-target="offer"
+         class="border-t border-hairline pt-4 [overflow-wrap:anywhere]">
+  <% if @host_draft %>
+    <p class="mb-3 text-sm text-mute">Draft for <%= @host_draft.society.name %>. No invitations sent.</p>
+  <% elsif @planned_event %>
+    <p class="mb-3 text-sm text-mute"><%= @planned_event.start_time_label %></p>
+  <% elsif @host_societies.one? %>
+    <% count = deck.presentation_bottles.linked.count %>
+    <p class="mb-3 text-sm text-mute"><% if count.positive? %><%= @host_societies.first.name %>, <%= pluralize(count, "bottle") %> preselected.<% else %><%= @host_societies.first.name %>, custom bottle list.<% end %></p>
+  <% end %>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <% if @host_draft %>
+      <%= link_to "Resume draft", new_society_event_path(@host_draft.society_id, draft_id: @host_draft.id), class: "btn btn-primary min-h-11" %>
+    <% elsif @planned_event %>
+      <%= link_to "Open tasting", society_event_path(@planned_event.society_id, @planned_event), class: "btn btn-primary min-h-11" %>
+    <% elsif @host_societies.one? %>
+      <%= button_to "Plan a tasting", society_events_path(@host_societies.first), params: { intent: "from_deck", deck: deck.id }, class: "btn btn-primary min-h-11" %>
+    <% elsif planning %>
+      <details class="max-w-full">
+        <summary class="cursor-pointer py-3 font-semibold underline underline-offset-4">Plan a tasting</summary>
+        <% @host_societies.each do |society| %>
+          <%= button_to "Plan with #{society.name}", society_events_path(society), params: { intent: "from_deck", deck: deck.id }, class: "btn btn-secondary my-1 min-h-11" %>
+        <% end %>
+      </details>
+    <% end %>
+    <% if slide_list.any? %>
+      <%= link_to "Present", present_presentation_path(deck), class: present_class %>
+    <% elsif deck.pdf_file.attached? %>
+      <%= link_to "Open the deck", full_presentation_presentation_downloads_path(deck), class: present_class %>
+    <% end %>
+    <a href="#deck-downloads" data-turbo="false" class="py-3 font-semibold underline underline-offset-4">Downloads</a>
+  </div>
+  <p class="mt-2 text-sm text-mute">
+    <%= owned_purchase ? "Yours for good." : "Included with your membership." %>
+    <% unless planning %>
+      <%= link_to "Start a society", current_user.has_active_subscription? ? first_tasting_path(deck: deck.id) : membership_path(deck: deck.id), class: "font-semibold underline underline-offset-4" %> to schedule a tasting and collect RSVPs.
+    <% end %>
+  </p>
+</section>

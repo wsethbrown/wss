@@ -51,6 +51,14 @@ class PresentationsController < ApplicationController
     @deck_viewer = current_user unless @buyer_preview
     @full_story = @presentation.can_download_full_presentation?(@deck_viewer)
 
+    if @full_story && @presentation.published? &&
+       (@deck_viewer.owns_presentation?(@presentation.id) || @presentation.included_for?(@deck_viewer))
+      @host_societies = @deck_viewer.hosting_societies.order(:name).to_a
+      @host_draft = EventDraft.where(user: @deck_viewer, society: @host_societies).for_deck(@presentation)
+        .includes(:society).order(updated_at: :desc).first
+      @planned_event = Event.upcoming.where(organizer: @deck_viewer, presentation: @presentation, society: @host_societies).first
+    end
+    @shelf_ids = @deck_viewer ? @deck_viewer.shelf_items.pluck(:bottle_id).compact.to_set : Set.new
     @guide_key = @presentation.tasting_guide.presence
     if @guide_preview && !@guide_key
       @guide_key = TastingGuide.sample_key(@presentation.title)

@@ -89,8 +89,14 @@
     <% end %>
     <section id="deck-downloads" class="mt-6">
       <% if downloads.any? %>
-        <div class="card p-5 sm:p-6" data-appear-target="item">
+        <div class="border-t border-hairline pt-6" data-appear-target="item">
           <h2 class="font-display text-xl font-semibold text-ink">Downloads</h2>
+          <% editable = ([@presentation.pdf_file].select(&:attached?) + @presentation.supplemental_materials.to_a).find { |file| file.filename.to_s.match?(/\.pptx?\z/i) } %>
+          <p class="mt-2 max-w-2xl text-sm text-mute">
+            <% if @presentation.speaker_notes.attached? %>Follow the speaker notes while you present.<% end %>
+            <% if editable %>Edit the PowerPoint file to suit your group.<% end %>
+            <% if @presentation.outline_file.attached? %>Use the outline to research the topic yourself.<% end %>
+          </p>
           <ul class="mt-3 divide-y divide-hairline">
             <% downloads.each do |label, path| %>
               <li>
@@ -151,7 +157,7 @@
           <p class="mt-3 text-mute">Only ratings from tastings that used this deck count here.</p>
         </div>
         <div class="md:col-span-8">
-          <ul class="card divide-y divide-hairline">
+          <ul class="divide-y divide-hairline border-y border-hairline">
             <% poured.each do |pour| %>
               <li>
                 <%= link_to bottle_path(pour.bottle), class: "flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-paper sm:px-6" do %>
@@ -202,7 +208,7 @@
       <div class="space-y-4 md:col-span-8">
         <% if @deck_viewer && PresentationReview.eligible?(@deck_viewer, @presentation) %>
           <div class="card p-6">
-            <h3 class="mb-4 font-semibold text-ink"><%= my_review ? "Update your review" : "How did it pour?" %></h3>
+            <h3 class="mb-4 font-semibold text-ink"><%= my_review ? "Update your review" : "Review this deck" %></h3>
             <%= form_with model: my_review || PresentationReview.new,
                   url: my_review ? presentation_deck_review_path(@presentation, my_review) : presentation_deck_reviews_path(@presentation),
                   method: my_review ? :patch : :post, local: true, class: "space-y-4" do |form| %>
@@ -226,9 +232,9 @@
         <% end %>
 
         <% if deck_reviews.any? %>
-          <ul class="card divide-y divide-hairline" data-appear-target="item">
+          <ul class="divide-y divide-hairline border-y border-hairline" data-appear-target="item">
             <% deck_reviews.each do |review| %>
-              <li class="p-5 sm:px-6">
+              <li class="py-5">
                 <div class="flex items-center justify-between gap-3">
                   <div class="flex min-w-0 items-center gap-3">
                     <%= avatar review.user, size: 32 %>

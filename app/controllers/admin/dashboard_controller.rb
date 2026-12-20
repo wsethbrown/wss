@@ -1,5 +1,9 @@
 class Admin::DashboardController < Admin::BaseController
   def index
+    @tasting_report = Admin::TastingReport.new(period: params[:period])
+
+    @visitors = Admin::VisitorReport.new(@tasting_report)
+
     # User metrics
     @total_users = User.count
     @active_subscriptions = User.where(subscription_status: "active").count

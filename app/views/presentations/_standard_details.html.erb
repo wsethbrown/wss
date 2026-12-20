@@ -96,14 +96,14 @@
       (owner directive, 2026-07-19): a room pours what it can get, so what
       a deck calls for and what got opened are two different facts and
       their ratings are scoped to match. Never merge those two. %>
-  <% pour_list = @presentation.presentation_bottles.ordered.includes(:bottle).to_a %>
+  <% pour_list = deck_pour_list(@presentation) %>
   <% if pour_list.any? %>
     <section class="<%= section_class %>">
       <div class="self-start md:col-span-4" data-appear-target="item">
         <h2 class="<%= heading_class %>">What this deck calls for</h2>
-        <p class="mt-3 text-mute">Use the list to shop or substitute a similar bottle.</p>
+        <p class="mt-3 text-mute">Similar bottles work as substitutes.</p>
       </div>
-      <div class="grid gap-4 sm:grid-cols-2 md:col-span-8 md:grid-cols-1 lg:grid-cols-2">
+      <div class="grid gap-x-6 sm:grid-cols-2 md:col-span-8 md:grid-cols-1 lg:grid-cols-2">
         <% pour_list.each do |pour| %>
           <%# A linked pour makes the WHOLE card the link to the bottle, not
               just its title: the card is one idea, and a 20px title is a
@@ -112,11 +112,11 @@
               invalid and would steal the click. %>
           <% if pour.linked? %>
             <%= link_to bottle_path(pour.bottle),
-                class: "card-hover block p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/30" do %>
+                class: "group block border-t border-hairline py-5 focus-visible:outline-2 focus-visible:outline-ink" do %>
               <%= render "presentations/pour_card", pour: pour %>
             <% end %>
           <% else %>
-            <div class="card p-6">
+            <div class="border-t border-hairline py-5">
               <%= render "presentations/pour_card", pour: pour %>
             </div>
           <% end %>

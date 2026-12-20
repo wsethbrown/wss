@@ -1,0 +1,37 @@
+<% if @host_event&.live? %>
+  <% title, note, action, path = [@host_event.title, "Tasting in progress", "Return to tasting", tasting_event_path(@host_event)] %>
+<% elsif @host_draft %>
+  <% title = @host_draft.plan.dig("event", "title").presence || "Your saved tasting" %>
+  <% note = "Draft for #{@host_draft.society.name}. No invitations sent." %>
+  <% action = "Resume draft" %>
+  <% path = @first_tasting && @host_draft.first_tasting? ? first_tasting_path : new_society_event_path(@host_draft.society, draft_id: @host_draft.id) %>
+<% elsif @host_event %>
+  <% title, note = @host_event.title, @host_event.start_time_label %>
+  <% action, path = "Prepare tasting", society_event_path(@host_event.society_id, @host_event) %>
+<% elsif @first_tasting %>
+  <% title = "Your first tasting" %>
+  <% if @first_club.nil? %>
+    <% note, action, path = "Name your group and choose who can join.", "Create your society", first_tasting_path(deck: @recent_deck&.id) %>
+  <% elsif @recent_deck %>
+    <% note, action, path = "#{@recent_deck.title} is in your library.", "Plan your first tasting", presentation_path(@recent_deck) %>
+  <% else %>
+    <% note, action, path = @first_club.name, "Choose your first tasting", first_tasting_path %>
+  <% end %>
+<% elsif @finished_event %>
+  <% title, note = @finished_event.title, "Tasting complete" %>
+  <% action, path = "Plan the next tasting", new_society_event_path(@finished_event.society_id) %>
+<% end %>
+<% if path %>
+  <section class="panel-ink mb-6 flex flex-wrap items-center justify-between gap-4 p-6">
+    <div class="min-w-0">
+      <h1 class="font-display text-3xl font-semibold [overflow-wrap:anywhere] sm:text-4xl"><%= title %></h1>
+      <p class="mt-1 text-cream"><%= note %></p>
+    </div>
+    <div class="flex flex-wrap items-center gap-4">
+      <% if @finished_event && !@host_event && !@host_draft && !@first_tasting %>
+        <%= link_to "See results", society_event_path(@finished_event.society_id, @finished_event), class: "py-3 underline" %>
+      <% end %>
+      <%= link_to action, path, class: "btn bg-cream text-ink hover:bg-white" %>
+    </div>
+  </section>
+<% end %>

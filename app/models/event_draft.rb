@@ -3,6 +3,17 @@ class EventDraft < ApplicationRecord
   belongs_to :user
   belongs_to :society
 
+  scope :for_deck, ->(deck) { where("plan -> 'event' ->> 'presentation_id' = ?", deck.id.to_s) }
+
+  def self.start!(user:, society:, deck:, first:)
+    create!(user: user, society: society, plan: {
+      first_tasting: first,
+      event: { title: deck&.title || "Our first tasting", presentation_id: deck&.id,
+               pours_hidden_until_complete: deck&.guide&.mode == :blind },
+      lineup: deck ? deck.presentation_bottles.linked.ordered.pluck(:bottle_id).uniq : []
+    })
+  end
+
   def first_tasting?
     plan["first_tasting"] == true
   end

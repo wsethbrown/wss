@@ -346,6 +346,10 @@ class Presentation < ApplicationRecord
 
   # Duration as buyers should read it: a bare number means minutes.
   # (Admins type "20" as often as "45 min", don't render naked digits.)
+  def tasting_minutes
+    duration.to_s[/\A\s*(\d{1,3})\s*(?:min(?:utes?)?)?\s*\z/i, 1].to_i.nonzero?
+  end
+
   def duration_label
     return if duration.blank?
     duration.match?(/\A\s*\d+\s*\z/) ? "#{duration.strip} min" : duration

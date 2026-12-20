@@ -9,6 +9,19 @@ class EventRsvpsControllerTest < ActionDispatch::IntegrationTest
   include ActiveJob::TestHelper
   include ActionMailer::TestHelper
 
+  test "the yes deadline is shown to undecided guests and hidden after they confirm" do
+    event = events(:mystery_flight)
+    path = society_event_path(event.society, event)
+    sign_in users(:seth)
+    get path
+    assert_select "#event-rsvp-buttons button[data-answer=yes][aria-pressed=true]"
+    assert_select "#event-rsvp-buttons p", text: /RSVP Yes by/, count: 0
+
+    event_rsvps(:seth_mystery_flight).update!(status: "maybe")
+    get path
+    assert_select "#event-rsvp-buttons p", text: /RSVP Yes by/, count: 1
+  end
+
   setup do
     @private_society = societies(:bourbon_club) # creator jane, private
     @public_society = Society.create!(name: "Open Pour Club", description: "x", creator: users(:john), is_private: false)

@@ -215,6 +215,7 @@ class WebhooksController < ApplicationController
       else
         Rails.logger.info "Payment succeeded for user #{user.id}: #{invoice_id}"
       end
+      VisitorJourney.record_payment(user, invoice)
     elsif invoice.try(:lines) || invoice["lines"]
       # Handle invoice lines that are subscription related
       lines_data = invoice.try(:lines).try(:data) || invoice.dig("lines", "data") || []

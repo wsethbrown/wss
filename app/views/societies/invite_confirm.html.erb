@@ -9,7 +9,7 @@
     <% if @society.description.present? %>
       <p class="mt-2 text-mute"><%= @society.description %></p>
     <% end %>
-    <%= button_to "Join this society", society_invite_path(@invite_token), method: :post,
+    <%= button_to "Join this society", society_invite_path(@invite_token, event_id: params[:event_id].to_s[/\A[0-9]{1,18}\z/]), method: :post,
         class: "btn btn-primary min-h-12 w-full cursor-pointer", form_class: "mt-7",
         form: { data: { turbo: false } } %>
   </div>

@@ -45,13 +45,13 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
     assert_operator text.index(sooner.title), :<, text.index(later.title)
   end
 
-  test "unanswered nights wait on you with a link to answer; answered ones do not" do
+  test "only unanswered nights have an RSVP action, once per event" do
     open_night = new_event(@society, start: 4.days.from_now, title: "Unanswered night")
     sign_in @seth
     get dashboard_path
-    waiting = section("waiting-heading")
-    assert_select waiting, "a[href='#{society_event_path(@society, open_night)}']"
-    assert_not_includes waiting.text, "The Mystery Flight"
+    assert_select section("next-tastings-heading"), "a[href=?]", society_event_path(@society, open_night), text: /RSVP/, count: 1
+    assert_select "a", text: open_night.title, count: 1
+    assert_select "li", text: /The Mystery Flight.*RSVP/m, count: 0
   end
 
   test "revealed pours from yes nights you have not reviewed link to the review form" do
@@ -69,7 +69,7 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
     EventRsvp.new(event: live, user: @seth, status: "yes").save!(validate: false)
     sign_in @seth
     get dashboard_path
-    assert_select section("waiting-heading"), "a[href*='#{new_event_review_path(live)}']", count: 0
+    assert_select "a[href*='#{new_event_review_path(live)}']", count: 0
   end
 
   test "a private society's nights stay with its members" do
@@ -99,13 +99,13 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
     assert_includes yours.text, @society.name
   end
 
-  test "someone in no society sees one sentence and one action in each empty section" do
+  test "someone in no society sees one invitation to find a society" do
     sign_in users(:one)
     get dashboard_path
     assert_response :success
     assert_includes section("next-tastings-heading").text, "Join a society to see its tastings here."
-    assert_includes section("waiting-heading").text, "Nothing is waiting on you."
-    assert_includes section("dashboard-societies-heading").text, "You don't belong to any societies yet."
+    assert_select "main a[href=?]", societies_path, text: "Find a society", count: 1
+    assert_select "#waiting-heading, #dashboard-societies-heading", count: 0
   end
 
   test "the account page is still the account page" do

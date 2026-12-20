@@ -84,7 +84,7 @@
         <div class="beat-body" data-appear-target="item">
           <span class="n">1 of 3</span>
           <h2>Pick <em>a deck</em></h2>
-          <p class="lede">Start with a subject your friends are curious about. Each deck tells you how long the tasting takes and which bottles to look for.</p>
+          <p class="lede">Each deck lists the bottles you’ll need and how long the tasting takes.</p>
           <%= link_to "See the full library", presentations_path, class: "more" %>
         </div>
       </div>
@@ -301,7 +301,6 @@
       <!-- The close: the end of the three steps, in the same column -->
       <div class="beat beat--close" data-story-frame-target="beat">
         <h2>Host your first <em>tasting.</em></h2>
-        <p class="lede">Pick a deck, check the bottle list and send your friends a date.</p>
         <div class="acts"><%= link_to "Browse the decks", presentations_path, class: "btn2" %></div>
       </div>
     </div>
@@ -345,7 +344,7 @@
               alt: "Six friends around a kitchen table under a pendant lamp, with three bottles and tasting glasses between them. One is mid-story, one is laughing, and the others listen." %>
         <div class="panel-body">
           <div class="panel-story" data-appear-target="item">
-            <h2>Born from a <em>real society.</em></h2>
+            <h2>Our <em>whiskey club</em></h2>
             <p class="lede">In 2019 a few of us started a whiskey club. Each month one friend drew a topic, picked the bottles and made slides for the rest of us.</p>
             <div class="acts"><%= link_to "Find your society", societies_path, class: "btn2 btn2--light" %></div>
           </div>
@@ -371,7 +370,7 @@
   <section id="pricing">
     <div class="wrap split">
       <div data-appear-target="item">
-        <h2>Choose <em>your pour.</em></h2>
+        <h2>Membership</h2>
         <p class="lede" style="margin-top:18px"><% if founding %>
           Start a society for <%= number_to_currency(founding.first[:billed_price] / 100.0) %> a month. Get one deck credit every month and keep the decks you choose.
         <% else %>

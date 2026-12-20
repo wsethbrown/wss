@@ -4,10 +4,11 @@
     beyond percentages and bar heights for display. %>
 
 <%= render "admin/shared/page_header",
-           title: "Dashboard",
-           lede: "Welcome to the Whiskey Share Society admin panel" do %>
+           title: "Dashboard" do %>
   <%= link_to "Add new presentation", new_admin_presentation_path, class: "btn btn-primary min-h-11" %>
 <% end %>
+
+<%= render "tasting_report", report: @tasting_report %>
 
 <%= render "admin/shared/stats", stats: [
       { label: "Total users", value: @total_users, path: admin_users_path,
@@ -22,12 +23,12 @@
         note: "Today · #{@total_downloads_week} this week" }
     ] %>
 
-<div class="mb-6 grid gap-6 lg:grid-cols-12">
+<div class="mb-6 grid grid-cols-1 gap-6 xl:grid-cols-12">
   <%# Recent signups: plain CSS bars, one per day for the last seven days. %>
-  <section class="card p-5 sm:p-6 lg:col-span-7">
+  <section class="card p-5 sm:p-6 xl:col-span-7">
     <h2 class="text-lg font-semibold text-ink">Recent signups</h2>
     <% max_count = [ @signup_chart_data.map { |d| d[:count] }.max.to_i, 1 ].max %>
-    <ol class="mt-5 flex h-48 items-end gap-2 sm:gap-3" aria-label="Signups per day, last seven days">
+    <ol class="mt-5 flex h-48 items-end gap-1 sm:gap-3" aria-label="Signups per day, last seven days">
       <% @signup_chart_data.each do |data| %>
         <li class="flex h-full min-w-0 flex-1 flex-col items-center justify-end">
           <span class="mb-1.5 text-sm font-semibold tabular-nums text-ink"><%= data[:count] %></span>
@@ -40,7 +41,7 @@
     </ol>
   </section>
 
-  <div class="lg:col-span-5">
+  <div class="min-w-0 xl:col-span-5">
     <%= render "admin/shared/detail_panel", title: "Revenue breakdown", rows: [
           [ "Deck sales, one-time purchases, all time", "$#{number_with_precision(@deck_sales_total, precision: 2)}" ],
           [ "Subscriptions, estimated monthly recurring", "$#{number_with_precision(@subscription_mrr, precision: 2)}" ],
@@ -49,7 +50,7 @@
   </div>
 </div>
 
-<div class="mb-6 grid gap-6 lg:grid-cols-3">
+<div class="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
   <%= render "admin/shared/table", title: "Recent purchases", link: [ "All", admin_presentations_path ],
              rows: @recent_purchases.first(6), empty: "No recent purchases.",
              columns: [ "Deck", [ "Price", :right ] ] do |purchase| %>

@@ -1,0 +1,10 @@
+<% if (context = measurement_prompt) %>
+  <aside data-turbo-temporary aria-label="Optional analytics" class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl max-h-[45dvh] overflow-y-auto rounded-2xl border border-hairline bg-white p-3 text-sm text-ink shadow-lg">
+    <%= form_with url: measurement_path, data: { turbo: false }, class: "flex flex-wrap items-center gap-3" do %>
+      <%= hidden_field_tag :context, context %>
+      <p class="min-w-0 flex-1 basis-72">Allow an analytics cookie? We link visits to new accounts for up to 180 days to see what leads to membership.</p>
+      <button name="choice" value="no" class="btn btn-secondary min-h-11 flex-1 sm:flex-none">Decline</button>
+      <button name="choice" value="yes" class="btn btn-primary min-h-11 flex-1 sm:flex-none">Allow</button>
+    <% end %>
+  </aside>
+<% end %>

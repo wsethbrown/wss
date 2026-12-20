@@ -1,4 +1,4 @@
-<%# One society as a ruled row in a list card. Used only by societies/index
+<%# One society as a ruled row. Used only by societies/index
     (societies/show and the account panel keep their own markup).
     Locals:
       society   (Society; :members, :events and :profile_picture preloaded by the controller,
@@ -7,7 +7,7 @@
       row_class (String, optional) — extra classes on the row link %>
 <% label = local_assigns[:label] %>
 <%= link_to society_path(society),
-      class: ["group flex items-start gap-4 px-5 py-5 transition-colors hover:bg-whiskey-50 sm:px-6", local_assigns[:row_class]].compact.join(" ") do %>
+      class: ["group flex items-start gap-4 py-5 transition-colors hover:bg-white/60", local_assigns[:row_class]].compact.join(" ") do %>
   <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-whiskey-100 font-display text-base font-semibold text-ink">
     <% picture = society.profile_picture %>
     <% if picture.attached? && picture.blob.present? %>

@@ -1,9 +1,9 @@
 <section class="card mb-6 p-5 sm:p-7" data-controller="clipboard">
-  <%= render "first_tastings/progress", step: 4 %>
+  <%= render "first_tastings/progress", step: 4 if params[:invite] == "1" %>
   <h2 class="font-display text-2xl font-semibold">Invite your friends</h2>
   <p class="mt-2 max-w-2xl text-mute">Share this link with your group. Anyone with it can join <%= society.name %> for free and RSVP to your tasting.</p>
   <div class="mt-4 flex flex-col gap-3 sm:flex-row">
-    <input type="text" readonly value="<%= society_invite_url(society.invite_token!) %>" aria-label="Society invite link"
+    <input type="text" readonly value="<%= society_invite_url(society.invite_token!, event_id: event.id) %>" aria-label="Society invite link"
            class="min-w-0 flex-1 rounded-xl border border-hairline p-3" data-clipboard-target="source">
     <button type="button" data-action="clipboard#copy" class="btn btn-primary">Copy invite link</button>
   </div>

@@ -1,7 +1,7 @@
 <% decks = event.offerable_decks(organizer: current_user, include_current: false) %>
-<% recommendations = decks.to_h { |deck| [deck.id, deck.pour_list.map { |row| {id: row.bottle_id, name: row.display_name} }] } %>
+<% recommendations = decks.to_h { |deck| [deck.id, deck.pour_list.map { |row| {id: row.bottle_id, name: row.display_name, flexible: row.flexible?} }] } %>
 <% saved = Bottle.where(id: @lineup).index_by(&:id) %>
-<section class="space-y-4 <%= @draft&.first_tasting? ? 'pt-4' : 'card p-5 sm:p-7' %>" data-controller="lineup"
+<section class="space-y-4 <%= @draft&.first_tasting? ? 'pt-4' : 'border-t border-hairline pt-6' %>" data-controller="lineup"
          data-lineup-decks-value="<%= recommendations.to_json %>"
          data-lineup-url-value="<%= search_bottles_path %>">
   <% unless @draft&.first_tasting? %><h2 class="text-xl font-semibold">2. The tasting</h2><% end %>
@@ -10,7 +10,7 @@
       <%= form.label :presentation_id, "The deck (optional)", class: "font-semibold" %>
       <%= form.collection_select :presentation_id, decks, :id, :title, { include_blank: "No deck for this night" },
           class: field, data: { lineup_target: "deck", action: "change->lineup#choose" } %>
-      <p class="mt-1 text-sm text-mute">Choosing a deck adds its catalog bottles. Move or remove any pour below.</p>
+      <p class="mt-1 text-sm text-mute">The deck’s bottles are added automatically.</p>
     </div>
   <% end %>
   <p class="text-sm text-mute" role="status" data-lineup-target="hint"></p>
