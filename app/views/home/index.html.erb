@@ -390,9 +390,10 @@
               <% if product[:popular] %><span class="plan-tag">Best value</span><% end %>
             </span>
             <span class="plan-bill"><%= plan_billing_line(product) %></span>
-            <span class="plan-price">$<%= sprintf("%.2f", (product[:id] == "founding_yearly" ? product[:billed_price] : product[:price]) / 100.0) %><small>/<%= product[:id] == "founding_yearly" ? "yr" : "mo" %></small></span>
-            <% if savings %><span class="plan-save">Save <%= savings %>%</span><% end %>
-            <span class="plan-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="plan-cost">
+              <span class="plan-price">$<%= sprintf("%.2f", (product[:id] == "founding_yearly" ? product[:billed_price] : product[:price]) / 100.0) %><small>/<%= product[:id] == "founding_yearly" ? "yr" : "mo" %></small></span>
+              <% if savings %><span class="plan-save">Save <%= savings %>%</span><% end %>
+            </span>
           <% end %>
         <% end %>
         <p class="plans-note" data-appear-target="item">Joining a society is free. Running one takes a membership.</p>

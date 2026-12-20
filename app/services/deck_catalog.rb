@@ -3,10 +3,8 @@
 class DeckCatalog
   PICKS = {
     "first" => "First tasting",
-    "short" => "Up to 3 pours",
     "blind" => "Blind tasting",
     "cocktails" => "Cocktails",
-    "included" => "Included",
     "owned" => "In my library"
   }.freeze
 
@@ -26,10 +24,8 @@ class DeckCatalog
     matches = search(matches, @params[:search].strip) if @params[:search].is_a?(String) && @params[:search].present?
     case @params[:pick]
     when "first" then matches.where(difficulty: "Beginner")
-    when "short" then matches.where(id: PresentationBottle.group(:presentation_id).having("COUNT(*) <= 3").select(:presentation_id))
     when "blind" then matches.where(category: "Blind Tasting")
     when "cocktails" then matches.where(category: "Cocktails")
-    when "included" then matches.where(included_with_membership: true)
     when "owned" then @user ? matches.where(id: @user.user_presentations.select(:presentation_id)) : matches.none
     else matches
     end

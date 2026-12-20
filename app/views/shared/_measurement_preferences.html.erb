@@ -1,0 +1,12 @@
+<% if cookies[:wss_choice].present? %>
+  <details class="mt-4 text-sm" data-preview-measurement="<%= preview_measurement_path if cookies[:wss_choice] == "yes" && !measurement_blocked? %>">
+    <summary class="cursor-pointer py-2">Analytics preferences</summary>
+    <% if cookies[:wss_choice] == "yes" %>
+      <p>We keep browsing milestones for up to 180 days and link them to new accounts.</p>
+      <%= button_to "Stop analytics and delete this visit record", measurement_path, params: { choice: "no" }, class: "min-h-11 underline" %>
+    <% else %>
+      <p>Optional analytics are off.</p>
+      <%= button_to "Review my choice", measurement_path, params: { choice: "reset" }, class: "min-h-11 underline", form: { data: { turbo: false } } unless user_signed_in? || measurement_blocked? %>
+    <% end %>
+  </details>
+<% end %>

@@ -22,7 +22,16 @@ class MeasurementsController < ApplicationController
         cookies[:wss_choice] = options.merge(value: "no")
       end
     end
-    redirect_back fallback_location: root_path, allow_other_host: false, status: :see_other
+
+    respond_to do |format|
+      format.turbo_stream do
+        render turbo_stream: [
+          turbo_stream.remove("measurement-prompt"),
+          turbo_stream.update("measurement-preferences", partial: "shared/measurement_preferences")
+        ]
+      end
+      format.html { redirect_back fallback_location: root_path, allow_other_host: false, status: :see_other }
+    end
   end
 
   def preview

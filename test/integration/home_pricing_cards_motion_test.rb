@@ -21,6 +21,8 @@ class HomePricingCardsMotionTest < ActionDispatch::IntegrationTest
     get root_path
     assert_response :success
     assert_select "#pricing .plans a.plan[href='#{membership_path}']", count: 3
+    assert_select "#pricing a.plan .plan-cost .plan-price", count: 3
+    assert_select "#pricing .plan-go", count: 0
   end
 
   test "nothing on the homepage is scroll-driven, the pricing cards least of all" do

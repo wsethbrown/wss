@@ -28,7 +28,7 @@
         <% end %>
       </div>
       <div>
-        <p class="text-sm font-semibold text-mute"><%= meta_line(deck.difficulty, deck.duration_label, pluralize(deck.pours_count, "pour")) %></p>
+        <p class="text-sm font-semibold text-mute"><%= meta_line(deck.difficulty, deck.duration_label, suggested_pours(deck.pours_count)) %></p>
         <h2 class="mt-2 font-display text-3xl font-semibold text-ink"><%= deck.title %></h2>
         <p class="my-3 text-mute"><%= deck.excerpt(200) %></p>
         <%= link_to "Preview the deck and bottle list", presentation_path(deck), target: "_blank", rel: "noopener", class: "text-sm font-semibold underline" %>
@@ -47,9 +47,10 @@
   </div>
   <h2 class="mb-3 mt-8 font-display text-2xl font-semibold">Find another deck</h2>
   <div class="mb-5">
+    <% pick = params[:pick].presence_in(DeckCatalog::PICKS) %>
     <%= render "presentations/picks", has_owned: @owned.any? %>
     <%= form_with url: first_tasting_path, method: :get, class: "mt-3 flex gap-2" do |form| %>
-      <%= form.hidden_field :pick, value: params[:pick] if params[:pick].present? %>
+      <%= form.hidden_field :pick, value: pick if pick %>
       <%= form.search_field :search, value: params[:search], placeholder: "Deck, bottle or distillery",
             aria: { label: "Search available decks" }, class: "min-w-0 flex-1 rounded-xl border border-hairline bg-white px-3" %>
       <%= form.submit "Search", class: "btn btn-secondary cursor-pointer" %>
@@ -59,11 +60,11 @@
     <div class="grid gap-x-8 md:grid-cols-2">
       <% @decks.each do |other| %>
         <% next if other == @selected %>
-        <%= link_to first_tasting_path(deck: other.id, pick: params[:pick], search: params[:search]), class: "group flex min-w-0 items-center gap-4 border-t border-hairline py-4" do %>
+        <%= link_to first_tasting_path(deck: other.id, pick: pick, search: params[:search]), class: "group flex min-w-0 items-center gap-4 border-t border-hairline py-4" do %>
           <div class="w-24 shrink-0"><%= deck_cover other %></div>
           <div>
             <strong class="block group-hover:underline underline-offset-4 [overflow-wrap:anywhere]"><%= other.title %></strong>
-            <span class="text-sm text-mute"><%= meta_line(other.difficulty, pluralize(other.pours_count, "pour"), @owned.include?(other.id) ? "Owned" : (other.free? ? "Free" : (other.included_for?(current_user) ? "Included" : "1 credit"))) %></span>
+            <span class="text-sm text-mute"><%= meta_line(other.difficulty, suggested_pours(other.pours_count), @owned.include?(other.id) ? "Owned" : (other.free? ? "Free" : (other.included_for?(current_user) ? "Included with membership" : "1 credit"))) %></span>
           </div>
         <% end %>
       <% end %>

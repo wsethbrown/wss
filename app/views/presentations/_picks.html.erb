@@ -1,8 +1,9 @@
 <%# These are starting points. Switching one clears incompatible filters. %>
+<% current_pick = params[:pick].presence_in(DeckCatalog::PICKS) %>
 <nav aria-label="Browse tastings" class="flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-5">
   <% { "" => "All decks" }.merge(DeckCatalog::PICKS).each do |key, label| %>
     <% next if key == "owned" && !has_owned %>
-    <% active = params[:pick].to_s == key %>
+    <% active = current_pick.to_s == key %>
     <%= link_to label, url_for(only_path: true, action: action_name, pick: key.presence, design: ("next" if @guide_preview)),
           aria: { current: ("page" if active) },
           class: "inline-flex min-h-10 items-center border-b-2 text-sm sm:text-[15px] font-semibold hover:text-ink #{active ? 'border-ink text-ink' : 'border-transparent text-mute'}" %>

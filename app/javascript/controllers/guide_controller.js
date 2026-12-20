@@ -1,13 +1,13 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static values = { measurement: String }
-
   measure(kind) {
-    if (!this.measurementValue || this.measured?.has(kind)) return
+    // The visitor can change consent while this slide deck stays open.
+    const endpoint = document.querySelector("[data-preview-measurement]")?.dataset.previewMeasurement
+    if (!endpoint || this.measured?.has(kind)) return
     this.measured ||= new Set()
     this.measured.add(kind)
-    fetch(this.measurementValue, {
+    fetch(endpoint, {
       method: "POST", body: new URLSearchParams({ kind }),
       headers: { "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]')?.content || "" }
     }).catch(() => {})

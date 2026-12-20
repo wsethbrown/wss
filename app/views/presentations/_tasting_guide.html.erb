@@ -1,7 +1,7 @@
 <% deck = @presentation %>
 <% samples = deck.public_script_samples(design_preview: @guide_sample.present?) %>
 <% frames = slide_list.first(deck.effective_preview_slide_count) %>
-<div class="guide" data-controller="guide" data-guide-measurement-value="<%= preview_measurement_path if cookies[:wss_choice] == "yes" && !measurement_blocked? %>" data-action="turbo:before-cache@document->guide#reset">
+<div class="guide" data-controller="guide" data-action="turbo:before-cache@document->guide#reset">
   <div class="guide-media">
     <%= render "presentations/guide_art", guide: @guide %>
     <% if frames.any? %>

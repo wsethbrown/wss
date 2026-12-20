@@ -24,6 +24,10 @@ module DesignHelper
     [ category, (category ? level&.downcase : level) ]
   end
 
+  def suggested_pours(count)
+    pluralize(count, "suggested pour") if count.positive?
+  end
+
   # A deck's price for a meta line: "$9.99", or "free" ("Free" when it opens the line).
   def deck_price_part(deck, first: false)
     return number_to_currency(deck.price) unless deck.price.to_f.zero?

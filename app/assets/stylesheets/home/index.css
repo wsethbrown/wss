@@ -331,31 +331,29 @@
 /* Pricing: one row per plan, read left to right like a price list.
    No opacity anywhere in these rules (see the motion note below). */
 .hx .plans { display: grid; gap: 10px; align-self: start; }
-.hx .plan { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; grid-template-areas: "head price go" "bill save go"; align-items: center; column-gap: 20px; row-gap: 6px;
-            min-height: 112px; padding: 22px 22px 22px 26px; border-radius: 26px; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); transition: transform .15s, box-shadow .15s, scale .15s; }
+.hx .plan { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head cost" "bill cost"; align-items: center; align-content: center; column-gap: 20px; row-gap: 6px;
+            min-height: 112px; padding: 22px 26px; border-radius: 26px; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); transition: transform .15s, box-shadow .15s, scale .15s; }
 @media (hover: hover) and (pointer: fine) { .hx .plan:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(22, 51, 42, .3), 0 14px 28px -22px rgba(22, 51, 42, .22); } }
 .hx .plan-head { grid-area: head; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; }
 .hx .plan h3 { font-size: 22px; line-height: 1.1; }
 .hx .plan-tag { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 600; background: var(--bg); color: var(--ink); white-space: nowrap; }
 .hx .plan-bill { grid-area: bill; font-size: 14px; color: var(--mute); }
-.hx .plan-price { grid-area: price; justify-self: end; font-weight: 600; font-size: 34px; line-height: 1; letter-spacing: -.045em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hx .plan-cost { grid-area: cost; display: grid; justify-items: end; gap: 6px; }
+.hx .plan-price { font-weight: 600; font-size: 34px; line-height: 1; letter-spacing: -.045em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hx .plan-price small { margin-left: 3px; font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--mute); }
-.hx .plan-save { grid-area: save; justify-self: end; display: inline-flex; align-items: center; min-height: 26px; padding: 0 9px; border-radius: 9px; font-size: 13px; font-weight: 600; background: #ecebe3; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.hx .plan-go { grid-area: go; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 14px; background: var(--bg); color: var(--ink); transition: transform .15s; }
-@media (hover: hover) and (pointer: fine) { .hx .plan:hover .plan-go { transform: translateX(3px); } }
+.hx .plan-save { display: inline-flex; align-items: center; min-height: 26px; padding: 0 9px; border-radius: 9px; font-size: 13px; font-weight: 600; background: #ecebe3; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hx .plan--pick { background: var(--ink); color: #f6f4ee; box-shadow: inset 0 1px 0 rgba(246, 244, 238, .14), 0 16px 34px -20px rgba(22, 51, 42, .45); }
 @media (hover: hover) and (pointer: fine) { .hx .plan--pick:hover { box-shadow: inset 0 1px 0 rgba(246, 244, 238, .18), 0 22px 42px -20px rgba(22, 51, 42, .68); } }
 .hx .plan--pick h3, .hx .plan--pick .plan-price { color: #f6f4ee; }
 .hx .plan--pick .plan-bill, .hx .plan--pick .plan-price small { color: rgba(246, 244, 238, .72); }
 .hx .plan--pick .plan-tag, .hx .plan--pick .plan-save { background: #1d4034; color: #f6f4ee; box-shadow: inset 0 0 0 1px #2f5546; }
 .hx .plan--pick .plan-tag::before { content: ""; width: 6px; height: 6px; border-radius: 99px; background: var(--mark); }
-.hx .plan--pick .plan-go { background: #1d4034; color: #f6f4ee; }
 .hx .plans-note { font-size: 14px; color: var(--mute); padding: 6px 4px 0; }
 @media (max-width: 479px) {
-  .hx .plan { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head head" "bill bill" "price go" "save go"; row-gap: 4px; padding: 20px; }
-  .hx .plan-price { justify-self: start; margin-top: 14px; }
-  .hx .plan-save { justify-self: start; }
-  .hx .plan-go { align-self: end; }
+  .hx .plan { min-height: 92px; padding: 18px 16px; gap: 4px 12px; border-radius: 20px; }
+  .hx .plan h3 { font-size: clamp(16px, 4.6vw, 20px); }
+  .hx .plan-price { font-size: clamp(24px, 7vw, 30px); }
+  .hx .plan-price small { font-size: 13px; }
 }
 .hx .faq { background: var(--card); border-radius: 28px; padding: 6px 26px; box-shadow: inset 0 0 0 1px var(--line); }
 .hx details + details { border-top: 1px solid var(--line); }
@@ -400,7 +398,7 @@
 /* Reduced motion: nothing travels on hover; the press (shade and .98)
    stays, as it does across the site (application.css). */
 @media (prefers-reduced-motion: reduce) {
-  .hx .btn2:hover, .hx .plan:hover, .hx .plan:hover .plan-go, .hx a.player:hover, .hx .spot:hover .spot-img img { transform: none; }
+  .hx .btn2:hover, .hx .plan:hover, .hx a.player:hover, .hx .spot:hover .spot-img img { transform: none; }
   .hx .more:hover::after { translate: none; }
   .hx summary::after { transition: none; }
   .hx .reel img, .hx .ticks i { animation: none; }

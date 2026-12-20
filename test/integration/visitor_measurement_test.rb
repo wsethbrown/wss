@@ -1,12 +1,39 @@
 require "test_helper"
 
 class VisitorMeasurementTest < ActionDispatch::IntegrationTest
+  test "consent updates only the banner and preferences while the page stays open" do
+    get presentations_path
+    assert_select "#measurement-prompt form[data-turbo=false]", count: 0
+    context = css_select("#measurement-prompt input[name=context]").first["value"]
+    headers = { "Accept" => "text/vnd.turbo-stream.html" }
+
+    assert_difference "VisitorJourney.count", 1 do
+      post measurement_path, params: { context: context, choice: "yes" }, headers: headers
+    end
+    assert_response :ok
+    assert_select "turbo-stream[action=remove][target=measurement-prompt]"
+    assert_select "turbo-stream[action=update][target=measurement-preferences]"
+    assert_includes response.body, preview_measurement_path
+    assert_equal "yes", cookies[:wss_choice]
+    post preview_measurement_path, params: { kind: "slides" }
+    assert VisitorJourney.sole.slides_at
+
+    post measurement_path, params: { choice: "no" }, headers: headers
+    assert_response :ok
+    assert_select "turbo-stream[action=remove][target=measurement-prompt]"
+    assert_includes response.body, "Optional analytics are off."
+    assert_not_includes response.body, preview_measurement_path
+    assert_equal "no", cookies[:wss_choice]
+    assert_empty VisitorJourney.all
+  end
+
   test "visitors opt in before recording, signup and real payment are each counted once" do
     travel_to 45.days.ago do
       get presentations_path, headers: { "HTTP_REFERER" => "https://www.reddit.com/example?secret=1" }
       assert_equal 0, VisitorJourney.count
       context = css_select("input[name=context]").first["value"]
       post measurement_path, params: { context: context, choice: "yes" }
+      assert_response :see_other
       visitor = VisitorJourney.sole
       assert_equal "Social", visitor.source
       assert_equal "Library", visitor.landing

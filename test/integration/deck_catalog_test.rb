@@ -26,16 +26,24 @@ class DeckCatalogTest < ActionDispatch::IntegrationTest
     assert_select "article h2", text: @deck.title, count: 0
   end
 
-  test "short lineups, ordering, and purchases are scoped independently" do
+  test "retired filters leave all matching decks available without changing sorting or ownership" do
     other = Presentation.create!(author: users(:admin), title: "Kentucky evening", price: 19.99, content: "Hosting")
     4.times { |i| other.presentation_bottles.create!(name: "Bottle #{i}") }
     other.update_column(:published, true)
     get presentations_path(search: "Kentucky", sort: "fewest")
     names = css_select("article h2").map { |node| node.text.strip }
     assert_operator names.index(@deck.title), :<, names.index(other.title)
-    get presentations_path(search: "Kentucky", pick: "short")
-    assert_select "article h2", text: @deck.title
-    assert_select "article h2", text: other.title, count: 0
+    assert_select "article p", text: /2 suggested pours/
+    %w[short included].each do |pick|
+      get presentations_path(search: "Kentucky", pick: pick)
+      assert_select "article h2", text: @deck.title
+      assert_select "article h2", text: other.title
+      assert_select "nav[aria-label='Browse tastings']" do
+        assert_select "a[aria-current='page']", text: "All decks"
+        assert_select "a[href*='pick=#{pick}']", count: 0
+      end
+      assert_select "input[name=pick]", count: 0
+    end
     user = users(:jane)
     user.user_presentations.create!(presentation: other, purchase_type: "direct", purchased_at: Time.current, purchase_price: 19.99)
     sign_in user
