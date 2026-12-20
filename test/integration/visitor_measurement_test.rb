@@ -16,6 +16,7 @@ class VisitorMeasurementTest < ActionDispatch::IntegrationTest
       post preview_measurement_path, params: { kind: "script" }
       assert visitor.reload.script_at
       post preview_measurement_path, params: { kind: "paid" }
+      visitor.observe(:paid, nil)
       assert_nil visitor.reload.paid_at
       post user_registration_path, params: { user: { first_name: "New", last_name: "Host", email: "host.test@example.com",
         password: "secret123", password_confirmation: "secret123" } }

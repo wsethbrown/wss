@@ -2,6 +2,11 @@
 # No URLs, form values, user agents, addresses, or invite codes.
 class VisitorJourney < ApplicationRecord
   RETENTION = 180.days
+  STEP_FIELDS = {
+    library: :library_at, deck: :deck_at, slides: :slides_at,
+    script: :script_at, pricing: :pricing_at, checkout: :checkout_at
+  }.freeze
+
   belongs_to :user, optional: true
   belongs_to :presentation, optional: true
   has_secure_token :token
@@ -18,7 +23,9 @@ class VisitorJourney < ApplicationRecord
 
   def observe(step, account, deck = nil)
     return if paid_at || (user_id && user_id != account&.id)
-    return if step && self["#{step}_at"] && (user_id || !account)
+    field = STEP_FIELDS[step]
+    return if step && !field
+    return if field && self[field] && (user_id || !account)
 
     if account && !user_id
       # Existing accounts do not turn into new signups on a second device.
@@ -26,8 +33,7 @@ class VisitorJourney < ApplicationRecord
       update!(user: account, signup_at: Time.current)
     end
 
-    return unless step
-    field = "#{step}_at"
+    return unless field
     attrs = { field => Time.current }
     attrs[:presentation_id] = deck.id if step == :deck && deck
     self.class.where(id: id, field => nil).update_all(attrs)
