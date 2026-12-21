@@ -1,38 +1,26 @@
 # Mint Julep
 
-Research outline: a map for doing your own digging
+Research outline
 
-_This is the other half of the speaker notes. It doesn't tell you what to say; it tells you where to look, what's already settled, what's still contested, and which widely repeated "facts" will embarrass you. Work through whichever module interests you. Each one is a night's reading, not a semester. Facts were checked again in November 2026; the Derby cup program and bottle prices change every year, so check those before the night._
-
-> **THE SPINE OF THE STORY**
-> Persian rosewater medicine (gulāb) → Arabic julāb → medieval European apothecary syrup → the rose is swapped for mint → Virginia turns it into a morning dram of rum, then brandy → ice arrives, 1807 → Black bartenders make it the finest drink in America → tax revolt, civil war, and phylloxera hand it to bourbon → it dies of fashion → the Kentucky Derby resurrects it as a souvenir.
-> Every load-bearing element there is Virginian rather than Kentuckian. That's the reading the evidence below points to, but the sources are listed so you can weigh them yourself and land wherever they take you.
-
-## How to use this
-
-Each module gives you the question worth answering, the facts that are nailed down (with dates, so you can check them), the primary documents, most of them free online, and the traps. Chase the primary sources. Cocktail history is unusually infested with blog posts citing blog posts, and the underlying documents are almost all digitized and sitting there for free.
-
-Where a fact below was checked against a primary source for this edition, the source is named with it and listed under **Sources read for this edition** at the end. Where only a secondary account could be reached, the claim is in **Not confirmed**.
-
----
+When did a julep first contain mint? When did it start to need ice? A medical recipe, a Virginia poem and a bartender’s account each answer a different question. Keep their dates handy when you compare the two drinks.
 
 ## Module 1. The word before the drink
 
 _Why is an American whiskey drink named after a Persian rose?_
 
-### What's established
+### Evidence
 
 - Persian gulāb = gul (rose) + āb (water). Enters Arabic as julāb, medieval Latin as julapium, Old French as julap, Middle English in the 14th century (Merriam-Webster: "Middle English, from Middle French, from Arabic julāb, from Persian gulāb, from gul rose + āb water"; first known use 14th century).
 - In English it means a sweetened liquid used as a vehicle for medicine, not a drink you order for fun. 18th-century British medical texts are full of camphor juleps and worse. The American Museum of July 1787, for one, prints a julep "for the most part effectually" restraining the stomach, made with laudanum and oil of peppermint.
-- The rose → mint substitution happens somewhere in the drink's westward drift. Nobody knows who did it or when. This is a genuine hole in the record, not a fact being withheld. The map on slide 3 puts it in the Levant to show the direction of travel; no document places it there.
+- The rose → mint substitution happens somewhere in the drink's westward drift. Nobody knows who did it or when. The map on slide 3 puts it in the Levant to show the direction of travel; no document places it there.
 
-### Go to the source
+### Sources to consult
 
 - › _OED and Merriam-Webster, entry "julep": the etymology chain in one place._
 - › _David Wondrich, The Oxford Companion to Spirits & Cocktails (2021), the "julep" entry. The single best 800 words on this. Your library likely has database access._
 - › _Search 18th-century British pharmacopoeias on archive.org for julep: the recipes are grim and make the point better than any summary._
 
-### Threads worth pulling
+### Further questions
 
 - Track how mint julep shows up in English medical books before it shows up in America. Some of those are mint-flavored spirit cut with salt and balsam. What was it curing?
 - Compare the julep's path west to sherbet and sorbet, which came the same way from the same word-family. Two Persian drinks, two very different American afterlives.
@@ -46,7 +34,7 @@ _Why is an American whiskey drink named after a Persian rose?_
 
 _What is the actual earliest evidence, and why does everyone cite the wrong document?_
 
-### What's established
+### Evidence
 
 - **1770.** Robert Munford's play The Candidates (plural; written about 1770, first printed in 1798 in a collection his son published) is reported to feature a drunkard named Mr. Julip. The same year, the Virginia Gazette (Rind, Williamsburg, 11 January 1770) runs "A Short Poem on Hunting", which begins "At early dawn I leave a downy bed" and mentions the julep. Satire this early means the drink was already common.
 - **1784.** Medical Communications, vol. 1 (London, 1784): Maxwell Garthshore, M.D., a London physician, reports a woman first seen on 20 February 1783 with sickness at the stomach and "a difficulty of swallowing": "I then prescribed her an emetic, some … powders, and a mint julep." A London case, not a Virginian one.
@@ -55,7 +43,7 @@ _What is the actual earliest evidence, and why does everyone cite the wrong docu
 - **1803.** John Davis, Travels of Four Years and a Half in the United States of America (London, 1803). The line is a footnote: "A dram of spirituous liquor that has mint steeped in it, taken by Virginians of a morning." It glosses the story of "Dick the Negro", an enslaved groom, who says his young master's first act on getting out of bed "was to call for a Julep; and I honestly date my own love of whiskey, from mixing and tasting my young master's Juleps."
 - Every drinking reference here is Virginian. Kentucky was part of Virginia until it was admitted as a state on 1 June 1792.
 
-### Go to the source
+### Sources to consult
 
 - › _John Davis, Travels… (1803): full text on archive.org (travelsfouryear00davigoog) and Google Books. Read the surrounding pages, not just the quote; the "Old Dick" passage is the one the definition belongs to._
 - › _J. F. D. Smyth, A Tour in the United States of America (London, 1784), vol. 1, archive.org (tourinunitedstat01stua_0); and its reprint in The American Museum, March 1787, archive.org (sim_american-museum-or-universal-magazine_1787-03_1_3)._
@@ -63,7 +51,7 @@ _What is the actual earliest evidence, and why does everyone cite the wrong docu
 - › _Virginia Gazette archive: Colonial Williamsburg has it digitized and searchable. Find the 11 Jan 1770 poem yourself; it takes ten minutes._
 - › _Robert Munford, The Candidates: in print in scholarly editions of early American drama, and online in the University of North Carolina's Documenting the American South._
 
-### Threads worth pulling
+### Further questions
 
 - Davis is cited as "the first mention" in roughly every article ever written. It is at least the fifth. Why did Davis win? (Guess: he's quotable, he's a book rather than a newspaper, and he's in English archives.) This is a nice little case study in how a canonical citation forms.
 - The 1787 julep has no mint. When exactly does mint become obligatory? The answer is somewhere in the 1780s–90s and it is not firmly established. There is a real finding here for someone patient.
@@ -80,7 +68,7 @@ _What is the actual earliest evidence, and why does everyone cite the wrong docu
 
 _The julep's defining ingredient is the one nobody lists. When does it arrive, and what does it change?_
 
-### What's established
+### Evidence
 
 - **4 May 1807.** First known printed reference to an "Iced Julep": an advertisement for the Wig-Wam Gardens, in the Norfolk Gazette and Publick Ledger.
 - Richmond taverns were building ice-houses as early as the 1780s.
@@ -88,14 +76,14 @@ _The julep's defining ingredient is the one nobody lists. When does it arrive, a
 - **1830s.** In New York, ice smashed with a mallet produces the "hailstorm julep". Tyrone Power, writing of 1833–35, calls Cato Alexander "foremost amongst cullers of mint, whether for julep or hail-storm" (Impressions of America, 1836, vol. 1, p. 58).
 - Wondrich's larger claim: the iced julep is the drink that taught America to drink cold. The entire on-the-rocks tradition descends from it.
 
-### Go to the source
+### Sources to consult
 
 - › _Norfolk Gazette and Publick Ledger, 4 May 1807, p. 3: the ad is filed under "Fire Works." Chase it through Virginia newspaper archives (Virginia Chronicle) and Chronicling America._
 - › _Gavin Weightman, The Frozen Water Trade: Frederic Tudor and the Boston ice industry. This is the book that makes the julep make sense._
 - › _Wondrich, Imbibe!: on Willard and the early American bar._
 - › _Tyrone Power, Impressions of America (London, 1836), vol. 1, archive.org (impressamer01powerich): the drive to Cato's and the "hail-storm"._
 
-### Threads worth pulling
+### Further questions
 
 - Map the ice trade against the julep's spread. Tudor starts shipping ice in 1806; the first iced julep ad is 1807. Is that a coincidence? Probably not.
 - Ice is a class marker before it's a commodity. Who could afford a julep in 1810, and what did serving one signal?
@@ -106,7 +94,7 @@ _The julep's defining ingredient is the one nobody lists. When does it arrive, a
 
 _Why are the best bartenders of the julep's golden age missing from the julep's story?_
 
-### What's established
+### Evidence
 
 - Roughly 1820 to the Civil War: the most celebrated bartenders in America were Black, enslaved and free, and the julep was their signature drink.
 - **Cato Alexander (c. 1780–1858).** Born enslaved in New York; free by 1799. As a boy, working in an inn, he waited on George Washington, during Washington's presidency, when he lived in New York. Opened Cato's Tavern on the Boston Post Road c. 1811; ran it about 30 years. Ruined by lending money to customers. Tyrone Power (1836): "a gentleman of colour who presides at a little tavern … some four miles from New York", "second to no man as a compounder of cock-tail, and such a hand at a gin-sling!"
@@ -145,7 +133,7 @@ _Why are the best bartenders of the julep's golden age missing from the julep's 
 - The St. Louis Post-Dispatch editorial of 28 May 1913, as reprinted at the front of The Ideal Bartender: "Who was ever known to drink just a part of one of Tom's? Tom, than whom there is no greater mixologist of any race, color or condition of servitude, was taught the art of the julep by no less than Marse Lilburn G. McNair, the father of the julep."
 - **31 May 1913.** Newett retracted, saying he could find no witness who had seen Roosevelt drink to excess. Roosevelt waived damages and the jury, as directed, awarded the nominal six cents allowed by Michigan law.
 
-### Go to the source
+### Sources to consult
 
 - › _Encyclopedia Virginia, "John Dabney (ca. 1824–1900)" by Philip J. Schwarz: free, scholarly, footnoted. Start here, not with the blogs._
 - › _hailstormdabney.com: the research site behind The Hail-Storm: John Dabney in Virginia, a documentary by Hannah Ayers and Lance Warren (Field Studio). The long-form "story" page is the richest thing online, and reproduces the 1866 and 1900 newspaper pieces._
@@ -160,7 +148,7 @@ _Why are the best bartenders of the julep's golden age missing from the julep's 
 - › _Chronicling America, May–June 1913: the testimony and verdict were wired nationally (East Oregonian, 27 May; Las Vegas Optic, 27 May; Daily Missoulian, 29 May and 1 June)._
 - › _Chantal Martineau, "Tom Bullock and the Forgotten Legacy of African American Bartenders," PUNCH._
 
-### Threads worth pulling
+### Further questions
 
 - Who actually made the Prince's julep? Encyclopedia Virginia and most Richmond sources say Dabney. Wondrich argues it was Jim Cook, and the 1861 Toronto account names only Cook. Go read the 1860 tour account and decide. This is a live disagreement and you are allowed an opinion.
 - Why did he pay the debt? Three explanations, all defensible: the white papers said honor; Wendell said gratitude, because DeJarnette had let him pause payments while he fought to keep his wife; historians say he was buying a reputation, which converted directly into bank credit. Present all three.
@@ -180,7 +168,7 @@ _Why are the best bartenders of the julep's golden age missing from the julep's 
 
 _The julep was a brandy drink. What actually changed, and it wasn't taste?_
 
-### What's established
+### Evidence
 
 - **3 March 1791.** Congress passes an excise tax on distilled spirits (Hamilton's): in the TTB's words, "the first nationwide internal revenue tax". This is not a tariff. A tariff is a duty on imports; an excise is a tax on domestic production. The distinction is the whole grievance.
 - **Whiskey Rebellion, 1791–94:** armed resistance centered on western Pennsylvania. In 1794 the Secretary of War asked four states for 12,950 militiamen; almost 13,000 gathered at Carlisle, and Washington led them in person (TTB).
@@ -189,14 +177,14 @@ _The julep was a brandy drink. What actually changed, and it wasn't taste?_
 - Post-Civil War: imported brandy and rum become unaffordable in the ruined South.
 - 1870s–80s: phylloxera devastates French vineyards; cognac becomes scarce worldwide. This is the decisive blow. By 1900 a julep means bourbon. Bullock's own book (1917) has a "Mint Julep, Kentucky Style" with "two jiggers of Old Bourbon Whiskey", next to a separate Brandy Julep.
 
-### Go to the source
+### Sources to consult
 
 - › _TTB (Alcohol and Tobacco Tax and Trade Bureau), Michael Hoover, "The Whiskey Rebellion": the government's own account, free at ttb.gov._
 - › _Excise Act of 3 March 1791, 1 Stat. 199: National Archives legislative records._
 - › _Michael Veach (Kentucky Bourbon Hall of Fame) writes clearly on the Excise Act and its Kentucky afterlife._
 - › _Jerry Thomas, Bar-Tenders Guide (1862): public domain. His julep is brandy-based, and he lists five variants. Proof, in print, that bourbon had not yet won._
 
-### Threads worth pulling
+### Further questions
 
 - The Jerry Thomas 1862 juleps are the best single artifact you can show a room. Print the page.
 - Quantify the phylloxera argument: find cognac import figures 1865–1895 and see whether the price curve matches the bourbon substitution. Someone should do this and nobody has.
@@ -212,7 +200,7 @@ _The julep was a brandy drink. What actually changed, and it wasn't taste?_
 
 _The julep fell out of fashion. What brought it back, and is the Derby story even true?_
 
-### What's established
+### Evidence
 
 - Late 19th century: the julep is too slow to make and too strong for a bar working three deep. Fizzes, Collinses and coolers take its place.
 - **1875.** Meriwether Lewis Clark Jr. founds Churchill Downs; reportedly plants mint behind the clubhouse.
@@ -222,14 +210,14 @@ _The julep fell out of fashion. What brought it back, and is the Derby story eve
 - About 120,000 juleps over Derby weekend is the standard cited figure (Churchill Downs, 2009, for Oaks and Derby days together).
 - **The charity cup, 2026 (Kentucky Derby 152):** Woodford Reserve sold 76 polished pewter cups at $2,000 and 76 gold-plated sterling cups at $5,000, handmade by Graham Newton of From The Vault; net proceeds to Closely Crafted, a nonprofit supporting artisan skills (Spectrum News 1, 2 April 2026). Earlier years were $1,000 and $5,000 with horse charities as beneficiaries.
 
-### Go to the source
+### Sources to consult
 
 - › _Kentucky Derby Museum: curator Chris Goodlett is quoted in most reputable pieces; the museum is the primary institutional source._
 - › _Woodford Reserve press releases, year by year: these give the exact cup specs and prices, which drift annually._
 - › _Contemporary Louisville newspaper coverage of the 1877 Derby (the Courier-Journal is on Chronicling America): has anyone actually found the Modjeska anecdote in a primary source?_
 - › _Beth Holmgren, Starring Madame Modjeska (2011): the scholarly life._
 
-### Threads worth pulling
+### Further questions
 
 - The Modjeska story is always hedged as "legend has it." Go find the source. If it traces only to a much later retelling, that is itself a great slide. Start with her movements in spring 1877.
 - The julep's revival is a marketing event, not a culinary one. Compare it to how the Old Fashioned and the Manhattan came back. Different mechanisms entirely.
@@ -244,22 +232,22 @@ _The julep fell out of fashion. What brought it back, and is the Derby story eve
 
 _Can the room actually taste the history? (This is the point of the whole evening.)_
 
-### What's established
+### Evidence
 
 - The historically accurate Virginia julep (c. 1820) is cognac, often lifted with peach brandy, sometimes wine, with berries in season and a great deal of mint.
 - The Kentucky julep is bourbon, sugar, mint, crushed ice: a post-1870s drink.
 - Both are smashes: the family where fresh aromatics are muddled into the drink. The mojito and the brandy smash are cousins.
 - Crushed ice is not garnish. The julep is designed to dilute as you drink it; it changes in the cup, which is why the last third tastes different from the first.
 
-### Go to the source
+### Sources to consult
 
 - › _Jerry Thomas (1862): build his brandy julep exactly as written and serve it. That is the closest thing to a time machine available to you._
 - › _General Dabney H. Maury's account of John Dabney's recipe (published 1906, in The New Lucile Cook Book): crushed ice, sugar, bruised mint, whiskey, fruit on top._
 - › _The Hail-Storm site's recipe page: Robert Moss's reconstruction of Dabney's julep from Wendell's description._
 
-### Threads worth pulling
+### Further questions
 
-- Run it blind and ask the room which one is "the real mint julep" before revealing. It's the same shape as a label-blind tasting, with two centuries standing in for two price tags.
+- Keep the bottles out of sight until everyone has tried both drinks. Show the recipes side by side.
 - Try a third glass: rum, per the 1787 and 1793 descriptions. That's the oldest recipe on record.
 
 > **TRAPS**
@@ -272,7 +260,7 @@ _Can the room actually taste the history? (This is the point of the whole evenin
 
 _What goes in the two glasses, checked November 2026?_
 
-### What's established
+### Evidence
 
 - **Cognac (Glass A).** Any VS cognac works. Pierre Ferrand 1840 Original Formula: about $45 for 750 ml at US retailers (Total Wine, The Liquor Barn, Mission Liquor listings, November 2026).
 - **Peach brandy (Glass A).** Scarce. Catoctin Creek (Purcellville, Virginia) lists a Short Hill Mountain Peach Brandy; George Washington's Mount Vernon sells a peach brandy at about $125. Availability varies by state; check before the night.

@@ -18,6 +18,15 @@ class Admin::DashboardControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", new_admin_presentation_path, text: "Add new presentation"
   end
 
+  test "the tasting report handles missing data and keeps the selected period" do
+    sign_in users(:admin)
+    get admin_root_path(period: "all")
+    assert_response :success
+    assert_select "#tastings a[aria-current=true]", text: "All time"
+    assert_select "#tastings", /No first credit purchases recorded/
+    assert_select "#tastings", /No published decks/
+  end
+
   test "the sidebar and phone menu link every section and mark the current one" do
     sign_in users(:admin)
     get admin_credits_path

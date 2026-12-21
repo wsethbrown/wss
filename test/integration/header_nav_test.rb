@@ -30,16 +30,18 @@ class HeaderNavTest < ActionDispatch::IntegrationTest
     sign_in_user
     get account_path
     assert_response :success
-    assert_select "nav div.hidden.md\\:flex a[href=?]", "/dashboard", text: "Dashboard", count: 1
-    assert_select "nav details a[href=?]", "/dashboard", text: "Dashboard", count: 1
+    assert_select "nav div.hidden.xl\\:flex a[href=?]", "/dashboard", text: "Dashboard", count: 1
+    assert_select "nav details.xl\\:hidden a[href=?]", "/dashboard", text: "Dashboard", count: 1
     # First, before Societies, in both menus.
-    assert_select "nav div.hidden.md\\:flex > a:first-child[href=?]", "/dashboard"
+    assert_select "nav div.hidden.xl\\:flex > a:first-child[href=?]", "/dashboard"
     assert_select "nav details > div > a:first-child[href=?]", "/dashboard"
   end
 
   test "signed-out nav has no Dashboard link and the logo goes home" do
     get root_path
     assert_response :success
+    assert_select "nav div.hidden.lg\\:flex a[href=?]", auth_path, text: "Sign in"
+    assert_select "nav details.lg\\:hidden a[href=?]", auth_path, text: "Sign in"
     assert_select "nav a[href=?]", "/dashboard", count: 0
     assert_select "nav a[href=?] img[alt=?]", "/", "Whiskey Share Society"
   end

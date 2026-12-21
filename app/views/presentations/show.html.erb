@@ -19,44 +19,40 @@
       Sell: the cover (its first real slide), title and meta, one action bar, the
             story teaser, the first slides, the extra sections, pours, reviews.
       Own:  the same page for an owner swaps the offer for Present, the downloads
-            and the whole story.
+            and the speaker notes.
     Access is decided in the controller (@full_story) and by the ownership row
     below; this template only chooses what to show from those two facts.
     The page is full-bleed in the layout, so it sets its own width and clears the
     floating nav itself. %>
 
-<%# A credit is the primary way to get a paid deck when the viewer is an active
-    member holding at least one and doesn't already own it. %>
-<% viewer_owns = user_signed_in? && @presentation.purchased_by?(current_user) %>
-<% viewer_can_credit = user_signed_in? && !viewer_owns && !@presentation.free? && current_user.subscription_active? && current_user.credits.to_i > 0 %>
-<% owned_purchase = user_signed_in? ? current_user.user_presentations.find_by(presentation_id: @presentation.id) : nil %>
-<% lapsed_credit_owner = owned_purchase && owned_purchase.purchase_type == 'credit' && !current_user.subscription_active? %>
-<%# Site admins open every deck without buying it. admin_access is that case (an
-    admin with no usable purchase); owner_tools is the ONE flag the action bar
-    and the Downloads box both read, derived from the controller's @full_story
-    so the page can never promise more than the downloads controller allows.
-    A lapsed credit owner who is not an admin keeps owner_tools false. %>
-<%# included_access: an active member opening a deck included with membership,
-    with no purchase row; @full_story already reflects it (User#can_access_presentation?). %>
-<% included_access = user_signed_in? && @full_story && owned_purchase.nil? && @presentation.included_for?(current_user) %>
-<% admin_access = user_signed_in? && current_user.admin? && @full_story && !included_access && (owned_purchase.nil? || lapsed_credit_owner) %>
-<% owner_tools = user_signed_in? && @full_story && (admin_access || included_access || (owned_purchase.present? && !lapsed_credit_owner)) %>
+<%# A purchase outlasts membership. Included and admin access need no purchase. %>
+<% owned_purchase = @deck_viewer&.user_presentations&.find_by(presentation_id: @presentation.id) %>
+<% included_access = @full_story && !owned_purchase && @presentation.included_for?(@deck_viewer) %>
+<% admin_access = @full_story && !owned_purchase && !included_access && @deck_viewer&.admin? %>
+<% viewer_can_credit = !@full_story && !@presentation.free? && @deck_viewer&.has_sufficient_credits?(1) %>
 <%# Rendered slides, loaded once: the cover, the slide count and the teaser all use them. %>
 <% slide_list = @presentation.slide_images.attached? ? @presentation.slide_images_attachments.includes(:blob).order(:id).to_a : [] %>
-<% get_label = if !user_signed_in?
+<% get_label = if @deck_viewer.nil?
                  'Sign in to get this deck'
                elsif @presentation.free?
                  'Add to my library'
+               elsif viewer_can_credit
+                 'Use a credit or pay by card'
                else
                  'Purchase'
                end %>
-<% get_path = user_signed_in? ? new_presentation_purchase_path(@presentation) : sign_in_path_returning %>
+<% get_path = @buyer_preview ? "#buyer-preview" : (@deck_viewer ? new_presentation_purchase_path(@presentation) : sign_in_path_returning) %>
 
 <%# Purchase outcomes are real flashes (overlay toasts from the layout), set by
     PresentationsController#handle_checkout_return. %>
 
 <div class="mx-auto w-full max-w-6xl px-4 pb-20 pt-28">
-  <% unless @presentation.published? %>
+  <% if @buyer_preview %>
+    <div id="buyer-preview" class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-hairline bg-white px-4 py-3 text-sm">
+      <span>Saved <%= @presentation.published? ? "listing" : "draft" %> as a signed-out visitor. Purchases are disabled.</span>
+      <%= link_to "Back to editor", edit_admin_presentation_path(@presentation), class: "font-semibold underline" %>
+    </div>
+  <% elsif !@presentation.published? %>
     <% if current_user&.admin? %>
       <p class="mb-6 rounded-2xl border border-hairline bg-whiskey-100 px-4 py-3 text-sm font-semibold text-ink">
         Draft, visible to admins and to people who already own it. Everyone else gets a 404 until this deck is published.
@@ -68,98 +64,15 @@
     <% end %>
   <% end %>
 
-  <!-- Header: title and meta beside the cover. -->
-  <% cover_image = slide_list.first || (@presentation.featured_image if @presentation.featured_image.attached?) %>
-  <%= render "presentations/deck_top", presentation: @presentation, cover_image: cover_image, slides_count: slide_list.size %>
-
-  <!-- The action bar: price or ownership, and the page's main action -->
-  <section id="deck-actions" class="card mt-8 p-5 sm:p-6" aria-label="Get this deck">
-    <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-      <div class="min-w-0">
-        <% if admin_access %>
-          <p class="font-display text-2xl font-semibold text-ink">Admin access</p>
-          <p class="mt-1 text-mute">You can open every deck as a site admin. Customers see the price and purchase options here.</p>
-        <% elsif included_access %>
-          <p class="font-display text-2xl font-semibold text-ink">Included with your membership</p>
-        <% elsif owned_purchase %>
-          <% if lapsed_credit_owner %>
-            <p class="font-display text-2xl font-semibold text-ink">Membership paused</p>
-            <p class="mt-1 text-mute">You unlocked this deck with a credit, reactivate to read it again.</p>
-          <% else %>
-            <p class="font-display text-2xl font-semibold text-ink"><%= owned_purchase.purchase_type == 'direct' ? 'Yours for good' : 'Unlocked' %></p>
-            <p class="mt-1 text-mute"><%= owned_purchase.purchase_type == 'direct' ? 'Bought outright, lifetime access.' : 'Unlocked with a credit via your membership.' %></p>
-          <% end %>
-        <% else %>
-          <p class="font-display text-3xl font-semibold tabular-nums text-ink"><%= @presentation.formatted_price %></p>
-          <p class="mt-1 text-mute"><%= @presentation.free? ? 'Free for everyone' : 'One-time purchase, yours for good' %></p>
-          <% if @presentation.included_with_membership? && !@presentation.free? %>
-            <p class="mt-1 text-sm font-semibold text-ink">Included with membership</p>
-          <% end %>
-          <% if viewer_can_credit %>
-            <p class="mt-1 text-sm font-semibold text-ink">Members can use a credit at checkout.</p>
-          <% end %>
-        <% end %>
-      </div>
-
-      <%# From lg up the buttons keep to one row and the words beside them wrap instead. %>
-      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:shrink-0 lg:flex-nowrap lg:justify-end">
-        <% if owner_tools || viewer_owns %>
-          <% if !owner_tools %>
-            <%= link_to "Reactivate membership", membership_path(anchor: 'pricing'), class: "btn btn-primary min-h-12" %>
-            <a href="#deck-story" data-turbo="false" class="btn btn-secondary min-h-12">Read the story</a>
-          <% elsif @presentation.pdf_file.attached? %>
-            <%# Owners: open the real deck when the file exists. %>
-            <% if slide_list.any? %>
-              <%= link_to "Present", present_presentation_path(@presentation), class: "btn btn-primary min-h-12" %>
-            <% end %>
-            <%= link_to "Open the deck", full_presentation_presentation_downloads_path(@presentation),
-                class: "btn #{slide_list.any? ? 'btn-secondary' : 'btn-primary'} min-h-12" %>
-            <a href="#deck-story" data-turbo="false" class="btn btn-secondary min-h-12">Read the story</a>
-          <% else %>
-            <a href="#deck-story" data-turbo="false" class="btn btn-primary min-h-12">Read the story</a>
-          <% end %>
-        <% else %>
-          <%# One button. The credit-vs-card choice happens on the checkout screen. %>
-          <%= link_to get_label, get_path, class: "btn btn-primary min-h-12" %>
-        <% end %>
-        <% if @presentation.sneak_peek_file.attached? %>
-          <%= link_to "Preview the deck", sneak_peek_presentation_downloads_path(@presentation), class: "btn btn-secondary min-h-12" %>
-        <% end %>
-      </div>
-    </div>
-
-    <% unless owned_purchase || admin_access || included_access %>
-      <%# What you get, an honest manifest built ONLY from what exists. %>
-      <% manifest = [
-        (slide_list.any? ? "The full deck, #{slide_list.size} slides" : (@presentation.pdf_file.attached? ? "The full presentation file" : nil)),
-        ("The story, #{@presentation.reading_time} min read" if @presentation.content.present?),
-        ("Speaker script" if @presentation.speaker_notes.attached?),
-        ("Presentation outline" if @presentation.outline_file.attached?),
-        ("Printable whiskey list" if @presentation.recommendations_sheet.attached?),
-        ("Bottle list, #{@presentation.pours_count} pours with tasting notes" if @presentation.pours_count.positive?)
-      ].compact %>
-      <% if manifest.any? %>
-        <div class="mt-5 border-t border-hairline pt-5">
-          <h2 class="text-sm font-semibold text-ink">What you get</h2>
-          <ul class="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-            <% manifest.each do |item| %>
-              <li class="flex items-start gap-2 text-sm text-gray-900">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-ink" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
-                </svg>
-                <%= item %>
-              </li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
-    <% end %>
-  </section>
+  <% offer = { slide_list: slide_list, viewer_can_credit: viewer_can_credit,
+               owned_purchase: owned_purchase, included_access: included_access,
+               admin_access: admin_access, owner_tools: @full_story, get_label: get_label, get_path: get_path } %>
+  <%= render (@guide ? "presentations/tasting_guide" : "presentations/standard_offer"), **offer %>
 
   <%# Downloads: owners with access only, one list built from whatever files exist.
       The box only renders when there is something to download; an empty labeled
       box reads as broken. %>
-  <% if owner_tools %>
+  <% if @full_story %>
     <% downloads = [
       ['Full presentation', (full_presentation_presentation_downloads_path(@presentation) if @presentation.pdf_file.attached?)],
       ['Speaker notes',     (speaker_notes_presentation_downloads_path(@presentation) if @presentation.speaker_notes.attached?)],
@@ -176,8 +89,14 @@
     <% end %>
     <section id="deck-downloads" class="mt-6">
       <% if downloads.any? %>
-        <div class="card p-5 sm:p-6" data-appear-target="item">
+        <div class="border-t border-hairline pt-6" data-appear-target="item">
           <h2 class="font-display text-xl font-semibold text-ink">Downloads</h2>
+          <% editable = ([@presentation.pdf_file].select(&:attached?) + @presentation.supplemental_materials.to_a).find { |file| file.filename.to_s.match?(/\.pptx?\z/i) } %>
+          <p class="mt-2 max-w-2xl text-sm text-mute">
+            <% if @presentation.speaker_notes.attached? %>Follow the speaker notes while you present.<% end %>
+            <% if editable %>Edit the PowerPoint file to suit your group.<% end %>
+            <% if @presentation.outline_file.attached? %>Use the outline to research the topic yourself.<% end %>
+          </p>
           <ul class="mt-3 divide-y divide-hairline">
             <% downloads.each do |label, path| %>
               <li>
@@ -216,124 +135,16 @@
   <% heading_class = deck_heading_class %>
 
   <div class="mt-12">
-    <!-- What you'll learn -->
-    <%= render "presentations/what_youll_learn", presentation: @presentation %>
-
-    <!-- The story, narrative deck content, rendered from Markdown -->
-    <%= render "presentations/story_section", presentation: @presentation, full_story: @full_story,
-               get_label: get_label, get_path: get_path %>
-
-    <%# The page's one photograph, a wide band after the story (interim stock,
-        see docs/redesign/IMAGE_CREDITS.md), in the heavy two-ink duotone.
-        Never behind text. %>
-    <div class="border-t border-hairline py-12">
-      <%= render "shared/duotone", src: "photos/deck-pour-decanter.jpg", width: 1280, height: 427,
-            css: "duotone--heavy aspect-[2/1] sm:aspect-[3/1]",
-            alt: "A hand pours whiskey from a cut-glass decanter into a tumbler in a lamp-lit sitting room." %>
-    </div>
-
-    <!-- The slides, a teaser for non-owners ONLY. We never show the whole deck
-         here: the preview caps below the slide count and the last one fades
-         into the buy prompt. Owners skip this section entirely, they open the
-         deck itself. Falls back to the text outline when no renders exist. -->
-    <% unless @full_story %>
-      <% if slide_list.any? %>
-        <section class="<%= section_class %>">
-          <div class="self-start md:col-span-4" data-appear-target="item">
-            <h2 class="<%= heading_class %>">Inside the deck</h2>
-          </div>
-          <div class="md:col-span-8">
-            <% count = @presentation.effective_preview_slide_count %>
-            <% visible = slide_list.first(count) %>
-            <% teasing = slide_list.size > count %>
-            <div class="card space-y-6 p-3 sm:p-4">
-              <% visible.each_with_index do |slide, i| %>
-                <% fade = teasing && i == visible.size - 1 %>
-                <figure class="<%= 'relative' if fade %>">
-                  <%= image_tag image_variant(slide, :hero), alt: "Slide #{i + 1}", loading: 'lazy',
-                      class: 'aspect-video w-full rounded-[18px] border border-hairline object-cover', data: { appear_target: 'image' } %>
-                  <% if fade %>
-                    <%# The last free slide dissolves from about halfway down into
-                        the purchase prompt, the paywall, made of the deck itself. %>
-                    <div class="absolute inset-x-0 bottom-0 top-1/2 flex items-end justify-center rounded-b-[18px] bg-gradient-to-b from-transparent via-white via-30% to-white">
-                      <div class="mb-6 px-6 text-center">
-                        <p class="font-display text-xl font-semibold text-ink"><%= slide_list.size - count %> more slides in the full deck.</p>
-                        <%= link_to get_label, get_path, class: 'btn btn-secondary mt-4 min-h-12' %>
-                      </div>
-                    </div>
-                  <% else %>
-                    <figcaption class="mt-2 text-center text-sm text-mute tabular-nums">Slide <%= i + 1 %> of <%= slide_list.size %></figcaption>
-                  <% end %>
-                </figure>
-              <% end %>
-            </div>
-          </div>
-        </section>
-      <% elsif @presentation.parsed_slides_preview.any? %>
-        <section class="<%= section_class %>">
-          <div class="self-start md:col-span-4" data-appear-target="item">
-            <h2 class="<%= heading_class %>">Slide-by-slide outline</h2>
-          </div>
-          <div class="md:col-span-8">
-            <ol class="card divide-y divide-hairline px-5 sm:px-6">
-              <% @presentation.parsed_slides_preview.each do |slide| %>
-                <li class="flex items-start gap-4 py-5">
-                  <span class="step-marker"><%= slide[:slide_number] %></span>
-                  <div class="min-w-0 flex-1 pt-1">
-                    <h3 class="font-semibold text-ink"><%= slide[:title] %></h3>
-                    <p class="mt-1 text-sm text-mute"><%= slide[:description] %></p>
-                  </div>
-                  <% if slide[:duration].present? %>
-                    <span class="shrink-0 pt-1 text-sm text-mute tabular-nums"><%= slide[:duration] %></span>
-                  <% end %>
-                </li>
-              <% end %>
-            </ol>
-          </div>
-        </section>
+    <% if @guide %>
+      <% if @presentation.sections.present? %>
+        <details class="guide-more">
+          <summary>More from the host</summary>
+          <%= render "presentations/extra_sections", presentation: @presentation %>
+        </details>
       <% end %>
-    <% end %>
-
-    <!-- The deck's extra sections (they replaced the fixed tasting notes) -->
-    <%= render "presentations/extra_sections", presentation: @presentation %>
-
-    <%# THE pour list. One section, one storage format: presentation_bottles.
-        A row is either linked to a catalog bottle (then it carries a rating
-        and links to the bottle's page) or plain text (a cocktail, or a
-        bottle nobody has catalogued). The written fields belong to the deck
-        author either way, so they render the same for both.
-
-        Kept SEPARATE from "what societies actually poured" below on purpose
-        (owner directive, 2026-07-19): a room pours what it can get, so what
-        a deck calls for and what got opened are two different facts and
-        their ratings are scoped to match. Never merge those two. %>
-    <% pour_list = @presentation.presentation_bottles.ordered.includes(:bottle).to_a %>
-    <% if pour_list.any? %>
-      <section class="<%= section_class %>">
-        <div class="self-start md:col-span-4" data-appear-target="item">
-          <h2 class="<%= heading_class %>">What this deck calls for</h2>
-          <p class="mt-3 text-mute">The pours this deck is built around. Pour what you can find; plenty of societies substitute, and the story still works.</p>
-        </div>
-        <div class="grid gap-4 sm:grid-cols-2 md:col-span-8 md:grid-cols-1 lg:grid-cols-2">
-          <% pour_list.each do |pour| %>
-            <%# A linked pour makes the WHOLE card the link to the bottle, not
-                just its title: the card is one idea, and a 20px title is a
-                poor click target on a phone. The card's contents are in a
-                partial with no links of its own, since a nested <a> would be
-                invalid and would steal the click. %>
-            <% if pour.linked? %>
-              <%= link_to bottle_path(pour.bottle),
-                  class: "card-hover block p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/30" do %>
-                <%= render "presentations/pour_card", pour: pour %>
-              <% end %>
-            <% else %>
-              <div class="card p-6">
-                <%= render "presentations/pour_card", pour: pour %>
-              </div>
-            <% end %>
-          <% end %>
-        </div>
-      </section>
+    <% else %>
+      <%= render "presentations/standard_details", slide_list: slide_list, section_class: section_class,
+                 heading_class: heading_class, get_label: get_label, get_path: get_path %>
     <% end %>
 
     <%# What rooms actually poured on nights that ran this deck. Scores here
@@ -343,10 +154,10 @@
       <section class="<%= section_class %>">
         <div class="self-start md:col-span-4" data-appear-target="item">
           <h2 class="<%= heading_class %>">What societies actually poured</h2>
-          <p class="mt-3 text-mute">Bottles opened on nights that ran this deck, scored by the rooms that were there.</p>
+          <p class="mt-3 text-mute">Only ratings from tastings that used this deck count here.</p>
         </div>
         <div class="md:col-span-8">
-          <ul class="card divide-y divide-hairline">
+          <ul class="divide-y divide-hairline border-y border-hairline">
             <% poured.each do |pour| %>
               <li>
                 <%= link_to bottle_path(pour.bottle), class: "flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-paper sm:px-6" do %>
@@ -381,23 +192,23 @@
         column and the list of reviews are. %>
     <section id="reviews" class="<%= section_class %>">
       <% deck_reviews = @presentation.presentation_reviews.recent.includes(:user).to_a %>
-      <% my_review = user_signed_in? ? deck_reviews.find { |r| r.user_id == current_user.id } : nil %>
+      <% my_review = @deck_viewer ? deck_reviews.find { |r| r.user_id == @deck_viewer.id } : nil %>
       <div class="self-start md:col-span-4" data-appear-target="item">
         <h2 class="<%= heading_class %>">Reviews</h2>
         <% if deck_reviews.any? %>
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <%= render "shared/score", value: @presentation.average_review_rating %>
-            <span class="text-sm text-mute"><%= pluralize(deck_reviews.size, "review") %>, from people who bought this deck or tasted along at a night that ran it</span>
+            <span class="text-sm text-mute"><%= pluralize(deck_reviews.size, "review") %>, from owners and tasting guests</span>
           </div>
         <% else %>
-          <p class="mt-3 text-sm text-mute">No reviews yet. They come from people who own this deck or attended a night that ran it.</p>
+          <p class="mt-3 text-sm text-mute">No reviews yet. Owners and tasting guests can leave one.</p>
         <% end %>
       </div>
 
       <div class="space-y-4 md:col-span-8">
-        <% if user_signed_in? && PresentationReview.eligible?(current_user, @presentation) %>
+        <% if @deck_viewer && PresentationReview.eligible?(@deck_viewer, @presentation) %>
           <div class="card p-6">
-            <h3 class="mb-4 font-semibold text-ink"><%= my_review ? "Update your review" : "How did it pour?" %></h3>
+            <h3 class="mb-4 font-semibold text-ink"><%= my_review ? "Update your review" : "Review this deck" %></h3>
             <%= form_with model: my_review || PresentationReview.new,
                   url: my_review ? presentation_deck_review_path(@presentation, my_review) : presentation_deck_reviews_path(@presentation),
                   method: my_review ? :patch : :post, local: true, class: "space-y-4" do |form| %>
@@ -406,7 +217,7 @@
                 <%= form.label :body, "A few words (optional)", class: "mb-2 block text-sm font-medium text-gray-900" %>
                 <%= form.text_area :body, rows: 3, maxlength: 1000,
                     class: "w-full resize-none rounded-2xl border border-hairline bg-white px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-ink/30",
-                    placeholder: "How the night went, what landed, what you poured alongside..." %>
+                    placeholder: "What would you tell the next host?" %>
               </div>
               <div class="flex items-center gap-4">
                 <%= form.submit my_review ? "Update review" : "Post review", class: "btn btn-secondary min-h-11 cursor-pointer" %>
@@ -421,9 +232,9 @@
         <% end %>
 
         <% if deck_reviews.any? %>
-          <ul class="card divide-y divide-hairline" data-appear-target="item">
+          <ul class="divide-y divide-hairline border-y border-hairline" data-appear-target="item">
             <% deck_reviews.each do |review| %>
-              <li class="p-5 sm:px-6">
+              <li class="py-5">
                 <div class="flex items-center justify-between gap-3">
                   <div class="flex min-w-0 items-center gap-3">
                     <%= avatar review.user, size: 32 %>
@@ -484,7 +295,7 @@
       visitors without the deck (no purchase row, no admin or membership access). %>
   <% unless owned_purchase || admin_access || included_access %>
     <div class="mb-12">
-      <%= render "shared/deck_news_form", source: "deck" %>
+      <%= render "shared/deck_news_form", source: "deck", guest_preview: @buyer_preview %>
     </div>
   <% end %>
 
@@ -493,12 +304,12 @@
     <section class="border-t border-hairline pt-12">
       <div class="flex flex-wrap items-end justify-between gap-4" data-appear-target="item">
         <h2 class="<%= heading_class %>">More from the library</h2>
-        <%= link_to with_arrow('See all decks'), presentations_path, class: 'text-sm font-semibold text-ink hover:underline' %>
+        <%= link_to with_arrow('See all decks'), presentations_path(design: ('next' if @guide_preview)), class: 'text-sm font-semibold text-ink hover:underline' %>
       </div>
       <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <% @more_decks.each do |deck| %>
           <%= render 'presentations/deck_card', deck: deck,
-              owned: user_signed_in? && deck.purchased_by?(current_user) %>
+              guest_preview: @buyer_preview, owned: @deck_viewer && deck.purchased_by?(@deck_viewer) %>
         <% end %>
       </div>
     </section>

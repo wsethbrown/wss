@@ -95,6 +95,16 @@ class Admin::PresentationPreviewTest < ActionDispatch::IntegrationTest
     assert_select "[data-deck-section] h2", text: "Plain"
   end
 
+  test "shows the library card with the draft price, without publishing or saving" do
+    post preview_admin_presentation_path(@deck), params: typed(price: "17.99", featured: "1")
+    assert_response :success
+    assert_select "article", text: /Typed Title/
+    assert_select "article", text: /Featured/
+    assert_select "article", text: /\$17\.99/
+    assert_select "article", text: /A typed pitch/, count: 0
+    assert_equal 12, @deck.reload.price
+  end
+
   test "escapes what was typed" do
     post preview_admin_presentations_path, params: typed(title: "<script>alert(1)</script>",
                                                           sections: [ { heading: "<b>H</b>", lines: "<i>x</i>: y" } ])

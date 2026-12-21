@@ -16,8 +16,8 @@
   # Same rule as SocietyMembershipsController#may_manage_target?: a society admin can only be
   # demoted or removed by the founder or a global admin. Officers never see those controls.
   can_manage_admins = user_signed_in? && (current_user.id == @society.creator_id || current_user.admin?)
-  card_head = "border-b border-hairline px-6 py-4"
-  row_link = "flex items-start gap-4 px-6 py-4 transition hover:bg-paper"
+  section_head = "border-b border-hairline pb-3"
+  row_link = "flex items-start gap-4 py-4 transition hover:bg-white/60"
 %>
 <div class="mx-auto max-w-6xl px-4 pb-16 pt-28">
   <% if @society.banner_image.attached? %>
@@ -64,23 +64,50 @@
     <span><%= @society.private? ? 'Private society' : 'Public society' %><%= ", #{@society.location}" if @society.location.present? %></span>
     <span class="tabular-nums"><%= pluralize(@society.member_count, 'member') %></span>
     <span class="tabular-nums"><%= pluralize(@society.events.count, 'event') %></span>
+    <% if @board_total.positive? %>
+      <%= link_to "Review board (#{pluralize(@board_total, 'bottle')})", "#review-board", class: "font-semibold text-ink underline underline-offset-4" %>
+    <% end %>
+    <% if @society.creator.founding_recognition? %>
+      <span class="text-sm font-semibold text-ink">Founding Society</span>
+    <% end %>
     <span>Founded by <%= link_to @society.creator.full_name, profile_path(@society.creator), class: "font-semibold text-ink hover:underline" %>,
       <%= @society.created_at.strftime("%B %Y") %></span>
   </p>
 
   <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
     <div class="space-y-8 lg:col-span-2">
-      <!-- Upcoming events -->
-      <section class="card overflow-hidden">
-        <div class="<%= card_head %> flex items-center justify-between gap-3">
-          <h2 class="text-xl font-semibold text-ink">Upcoming events</h2>
-          <% if my_membership&.admin? || my_membership&.officer? %>
-            <%= link_to "Create new event", new_society_event_path(@society), class: "btn btn-primary" %>
+      <% if @drafts.present? %>
+        <section class="space-y-3 border-t border-hairline pt-5">
+          <h2 class="text-xl font-semibold">Your drafts</h2>
+          <% @drafts.each do |draft| %>
+            <%= link_to draft.plan.dig("event", "title").presence || "Untitled tasting", new_society_event_path(@society, draft_id: draft.id), class: "block font-semibold underline" %>
           <% end %>
+        </section>
+      <% end %>
+      <% if @upcoming_events.any? %>
+        <% next_event = @upcoming_events.first %>
+        <section class="panel-ink p-6">
+          <h2 class="text-sm font-semibold">Next tasting</h2>
+          <p class="mt-2 text-2xl font-semibold"><%= next_event.title %></p>
+          <p class="mt-2"><%= next_event.start_time_label %><%= ", #{next_event.location}" if next_event.location.present? %></p>
+          <%= render "events/table", event: next_event, tone: :cream %>
+          <%= link_to "View & RSVP", society_event_path(@society, next_event), class: "btn mt-4 bg-white text-ink" %>
+        </section>
+      <% end %>
+      <% if @drafts || can_manage %>
+        <div class="flex flex-wrap gap-3">
+          <% if @drafts %><%= link_to "Schedule a tasting", new_society_event_path(@society), class: "btn btn-primary" %><% end %>
+          <% if can_manage %><%= link_to "Invite friends", "#invite-members", class: "btn btn-secondary" %><% end %>
         </div>
-        <% if @upcoming_events.any? %>
+      <% end %>
+      <% if @upcoming_events.size > 1 %>
+      <!-- Upcoming events -->
+      <section>
+        <div class="<%= section_head %> flex items-center justify-between gap-3">
+          <h2 class="text-xl font-semibold text-ink">Upcoming events</h2>
+        </div>
           <div class="divide-y divide-hairline">
-            <% @upcoming_events.each do |event| %>
+            <% @upcoming_events.drop(1).each do |event| %>
               <%= link_to society_event_path(@society, event), class: row_link do %>
                 <div class="min-w-0 flex-1">
                   <h3 class="font-semibold text-ink"><%= event.title %></h3>
@@ -95,18 +122,13 @@
               <% end %>
             <% end %>
           </div>
-        <% else %>
-          <div class="px-6 py-8">
-            <h3 class="font-semibold text-ink">No upcoming events</h3>
-            <p class="mt-1 text-mute">Check back later for new events.</p>
-          </div>
-        <% end %>
       </section>
+      <% end %>
 
       <!-- Past events -->
       <% if @past_events.any? %>
-        <section class="card overflow-hidden">
-          <div class="<%= card_head %>"><h2 class="text-xl font-semibold text-ink">Past events</h2></div>
+        <section>
+          <div class="<%= section_head %>"><h2 class="text-xl font-semibold text-ink">Past events</h2></div>
           <div class="divide-y divide-hairline">
             <% @past_events.each do |event| %>
               <%= link_to society_event_path(@society, event), class: row_link do %>
@@ -128,16 +150,20 @@
 
       <% if @review_board.any? %>
         <!-- The review board -->
-        <section class="card overflow-hidden">
-          <div class="<%= card_head %>">
+        <section id="review-board" class="scroll-mt-24">
+          <div class="<%= section_head %>">
             <h2 class="text-xl font-semibold text-ink">The review board</h2>
-            <p class="mt-1 text-sm text-mute">Every bottle poured at our events, ranked by the room.</p>
+            <p class="mt-1 text-sm text-mute"><%= pluralize(@board_total, "bottle") %> ranked by each person’s latest rating at our events.</p>
           </div>
           <div class="divide-y divide-hairline">
             <% @review_board.each do |bottle| %>
-              <div class="px-6 py-4" data-role="board-row">
+              <div class="board-bottle scroll-mt-24 py-4" id="board-bottle-<%= bottle.id %>" data-role="board-row">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <%= link_to bottle.display_name, bottle_path(bottle), class: "font-semibold text-ink hover:underline" %>
+                  <div class="min-w-0">
+                    <span class="mr-2 text-sm font-semibold text-mute">#<%= bottle.board_rank %></span>
+                    <% destination = @society.public? ? verdict_bottle_path(bottle, society_id: @society.id) : bottle_path(bottle) %>
+                    <%= link_to bottle.display_name, destination, class: "font-semibold text-ink hover:underline" %>
+                  </div>
                   <span class="flex items-center gap-2 whitespace-nowrap text-sm text-mute">
                     <%= render "shared/glass", level: bottle.board_avg.to_f / 5, size: 28 %>
                     <span class="font-semibold tabular-nums text-ink"><%= number_with_precision(bottle.board_avg, precision: 2, strip_insignificant_zeros: true) %><span class="sr-only"> out of 5</span></span>
@@ -148,6 +174,9 @@
                 <% if member_reviews.any? %>
                   <details class="mt-2">
                     <summary class="cursor-pointer text-sm font-semibold text-ink">Member reviews</summary>
+                    <% if @society.public? %>
+                      <%= link_to "All reviews of #{bottle.name}", bottle_path(bottle), class: "mt-2 inline-block text-sm underline" %>
+                    <% end %>
                     <div class="inset mt-2 divide-y divide-hairline">
                       <% member_reviews.each do |review| %>
                         <div class="py-3">
@@ -156,6 +185,7 @@
                             <%= render "shared/score", value: review.rating.to_f %>
                           </div>
                           <% if review.notes.present? %><p class="mt-1 text-sm text-mute"><%= review.notes %></p><% end %>
+                          <%= link_to "Read review", review_path(review), class: "text-sm font-semibold hover:underline" %>
                         </div>
                       <% end %>
                     </div>
@@ -165,59 +195,29 @@
             <% end %>
           </div>
           <% if @board_total > @review_board.size %>
-            <p class="border-t border-hairline px-6 py-4 text-sm text-mute tabular-nums">Showing the top <%= @review_board.size %> of <%= @board_total %> bottles.</p>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-hairline py-4 text-sm">
+              <% if @board_page > 1 %><%= link_to "← Previous", society_path(@society, board_page: @board_page - 1, anchor: "review-board"), class: "font-semibold" %><% end %>
+              <span class="text-mute"><%= @review_board.first.board_position %>–<%= @review_board.last.board_position %> of <%= @board_total %> bottles</span>
+              <% if @review_board.last.board_position < @board_total %><%= link_to with_arrow("Next"), society_path(@society, board_page: @board_page + 1, anchor: "review-board"), class: "font-semibold" %><% end %>
+            </div>
           <% end %>
         </section>
       <% end %>
 
-      <!-- About -->
-      <section class="card overflow-hidden">
-        <div class="<%= card_head %>"><h2 class="text-xl font-semibold text-ink">About this society</h2></div>
-        <div class="p-6">
-          <%# The long-form story; older societies without one fall back to
-              the short blurb so the section never goes blank. %>
-          <% if @society.about.present? %>
-            <div class="leading-relaxed text-gray-900"><%= simple_format(@society.about) %></div>
-          <% elsif @society.description.present? %>
-            <p class="leading-relaxed text-gray-900"><%= @society.description %></p>
-          <% else %>
-            <p class="text-mute">No description provided.</p>
-          <% end %>
-        </div>
-      </section>
+      <% if @society.about.present? && @society.about.squish != @society.description.to_s.squish %>
+        <section>
+          <h2 class="mb-3 text-xl font-semibold text-ink">About this society</h2>
+          <div class="leading-relaxed text-gray-900"><%= simple_format(@society.about) %></div>
+        </section>
+      <% end %>
     </div>
 
     <!-- Sidebar -->
     <div class="space-y-6">
-      <%# Next tasting, the page's one solid object. %>
-      <% next_event = @society.upcoming_events.first %>
-      <section class="panel-ink p-6">
-        <h2 class="text-xl font-semibold">Next tasting</h2>
-        <% if next_event %>
-          <p class="mt-3 text-lg font-semibold leading-snug"><%= next_event.title %></p>
-          <p class="mt-2 text-sm text-cream/75">
-            <%= next_event.start_time.strftime("%A, %B %-d at %-l:%M %p") %>
-            <% if next_event.location.present? %>
-              <span class="mt-0.5 block"><%= next_event.location %></span>
-            <% end %>
-          </p>
-          <%# The table for the next night, in cream on the green panel. %>
-          <%= render "events/table", event: next_event, tone: :cream %>
-          <%= link_to 'View & RSVP', society_event_path(@society, next_event),
-              class: 'btn mt-5 w-full bg-white text-ink hover:bg-whiskey-100' %>
-        <% else %>
-          <p class="mt-3 text-sm text-cream/75">Nothing on the calendar yet.</p>
-          <% if user_signed_in? && @society.can_manage?(current_user) %>
-            <%= link_to 'Schedule a tasting', new_society_event_path(@society),
-                class: 'btn mt-4 w-full bg-white text-ink hover:bg-whiskey-100' %>
-          <% end %>
-        <% end %>
-      </section>
-
       <!-- Members -->
-      <section class="card overflow-hidden">
-        <div class="<%= card_head %>"><h2 class="text-xl font-semibold text-ink">Members</h2></div>
-        <div class="p-6">
+      <section>
+        <div class="<%= section_head %>"><h2 class="text-xl font-semibold text-ink">Members</h2></div>
+        <div class="pt-4">
           <% if @recent_members.any? %>
             <div class="space-y-3">
               <% @recent_members.each do |member| %>
@@ -265,9 +265,9 @@
 
       <%# Invite link, managers share it; works for private societies too. %>
       <% if can_manage %>
-        <section class="card overflow-hidden">
-          <div class="<%= card_head %>"><h2 class="text-xl font-semibold text-ink">Invite members</h2></div>
-          <div class="p-6">
+        <section id="invite-members" class="card scroll-mt-28 p-6">
+          <div class="<%= section_head %>"><h2 class="text-xl font-semibold text-ink">Invite members</h2></div>
+          <div class="pt-4">
             <%# Invite an existing account by email; they respond from their bell. %>
             <%= form_with url: society_invitations_path, method: :post, local: true, class: "space-y-3" do %>
               <input type="hidden" name="society_id" value="<%= @society.id %>">
@@ -291,7 +291,7 @@
             <% end %>
 
             <div class="mt-5 border-t border-hairline pt-4">
-              <p class="text-sm text-mute">Or share the link, anyone with it can join<%= ', it is the invite for this private society' if @society.private? %>.</p>
+              <p class="text-sm text-mute">Anyone with this link can join<%= " this private society" if @society.private? %>.</p>
               <div class="relative" data-controller="clipboard">
                 <div data-clipboard-target="toast"
                      class="absolute -top-8 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-xl bg-char px-3 py-1 text-xs font-medium text-cream shadow-lg">

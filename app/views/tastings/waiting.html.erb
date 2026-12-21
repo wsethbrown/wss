@@ -1,0 +1,13 @@
+<% content_for :title, "Waiting for the first pour" %>
+<% content_for :head do %><meta name="turbo-cache-control" content="no-cache"><% end %>
+<div class="mx-auto max-w-xl space-y-5" data-controller="tasting"
+     data-tasting-url-value="<%= tasting_event_path(@event, format: :json) %>"
+     data-tasting-state-value="<%= @state.to_json %>">
+  <%= link_to "← #{@event.title}", event_path(@event), class: "text-sm font-medium text-ink" %>
+  <div class="panel-ink space-y-4 p-6">
+    <p><%= @event.start_time_label %></p>
+    <h1 class="text-3xl font-semibold">Waiting for the first pour</h1>
+    <p>Leave this page open. When your host starts the tasting, your scorecard will appear here.</p>
+  </div>
+  <%= link_to "Check again", tasting_event_path(@event), class: "btn btn-secondary" %>
+</div>

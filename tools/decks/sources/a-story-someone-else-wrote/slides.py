@@ -48,28 +48,28 @@ text(s, 0.8, 6.55, 11.733, 0.35, 'The Whiskey Share Society  ·  A blind tasting
 
 # ---------------------------------------------------------------- 2 the premise
 s = new_slide()
-label_line(s, 0.85, 0.85, 6.5, 'The premise')
-heading(s, 1.3, 'Tonight is a blind tasting.', size=36, w=6.9, h=1.3)
+label_line(s, 0.85, 0.85, 6.5, 'Blind tasting')
+heading(s, 1.3, 'Six glasses, A through F', size=36, w=6.9, h=1.3)
 text(s, 0.85, 2.85, 6.4, 3.6, [
-    'A price reflects age, proof and barrel selection. It also reflects scarcity and marketing.',
-    'Every pour is scored blind. Names and prices come at the end.',
+    'Give each whiskey a score. Write down a flavor or two so you can remember it later.',
+    'Once everyone has scored all six, we’ll compare our notes.',
 ], size=18, ls=1.25, space_after=12)
 rrect(s, 7.95, 0.85, 4.53, 5.65, r=0.36, fill=WHITE, line=HAIR)
 rect(s, 8.4, 1.55, 0.9, 0.045, fill=MARK_DEEP)
-text(s, 8.4, 1.85, 3.7, 2.9, 'A bottle’s price is a story someone else wrote.', size=32, italic=True,
+text(s, 8.4, 1.85, 3.7, 2.9, 'Keep the labels hidden', size=32, italic=True,
      color=INK, ls=1.15)
-text(s, 8.4, 4.55, 3.7, 1.2, 'Age, proof, scarcity, marketing.', size=18, font=SANS, color=MUTE, ls=1.2)
+text(s, 8.4, 4.55, 3.7, 1.2, 'Names and prices come after the scores.', size=18, font=SANS, color=MUTE, ls=1.2)
 footer(s, 2)
 
 # ---------------------------------------------------------------- 3 tips on tasting
 s = new_slide()
 label_line(s, 0.85, 0.85, 6.5, 'Before we pour')
-heading(s, 1.3, 'Tips on tasting.', size=40, h=0.9)
+heading(s, 1.3, 'Before the first sip', size=40, h=0.9)
 tips = [
     ('Nose', 'Swirl the glass. Nose gently: short sniffs, mouth slightly open. Don’t bury your face in it.'),
-    ('Palate', 'A small sip. Hold it a beat, then swallow and exhale through your nose.'),
-    ('Finish', 'What flavors linger, and for how long? Try to look past the “spiciness”!'),
-    ('Score', 'Write your number before you talk!'),
+    ('Palate', 'Take a small sip. After you swallow, breathe out through your nose.'),
+    ('Finish', 'Which flavor lasts longest after you swallow?'),
+    ('Score', 'Score each glass before comparing notes.'),
 ]
 cw, gap, y0, ch = 2.75, 0.21, 2.55, 3.85
 for i, (lab, body) in enumerate(tips):
@@ -112,9 +112,7 @@ def sample_slide(n, letter, name, meta, body, nose, taste, finish, photo):
 
 sample_slide(4, 'A', 'Buffalo Trace',
              'Buffalo Trace Distillery  ·  Frankfort, KY  ·  90 proof  ·  Mash Bill #1',
-             'Buffalo Trace’s flagship bourbon. It has no age statement and is generally thought to be eight to ten '
-             'years old. For most of its life it was easy to find at about twenty dollars. Demand has since made '
-             'it an allocated bottle in many places.',
+             'Buffalo Trace is the distillery’s flagship bourbon. Did anyone put a name to A before seeing the label?',
              'Caramel · Vanilla · Orange zest · Light oak',
              'Brown sugar · Honey · Summer fruit · Soft spice',
              'Short to medium · Oak · Cherry · Gentle pepper',
@@ -122,10 +120,7 @@ sample_slide(4, 'A', 'Buffalo Trace',
 
 sample_slide(5, 'B', 'Blanton’s Original',
              'Buffalo Trace Distillery  ·  Frankfort, KY  ·  93 proof  ·  Mash Bill #2',
-             'The world’s first commercially marketed single-barrel bourbon, released in 1984 by Elmer T. Lee '
-             'from Buffalo Trace’s metal-clad Warehouse H. The horse-and-jockey caps spell out B-L-A-N-T-O-N-S '
-             'across eight different stoppers. It is well regarded and in high demand, and often sells for well '
-             'above its list price.',
+             'Elmer T. Lee introduced Blanton’s in 1984. Each bottle comes from one barrel in Warehouse H. Look for a letter on the stopper. There are eight in the set.',
              'Honeysuckle · Vanilla · Citrus peel · Caramel',
              'Light caramel · Honey · Brown sugar · Charred oak',
              'Crisp, medium · Vanilla · Dry leather · Light peppercorn',
@@ -133,11 +128,7 @@ sample_slide(5, 'B', 'Blanton’s Original',
 
 sample_slide(6, 'C', 'Evan Williams Bottled-in-Bond',
              'Heaven Hill Distillery  ·  Bardstown, KY  ·  100 proof  ·  Bottled-in-Bond',
-             '“Bottled-in-bond” is a legal standard, not a marketing phrase. It requires the product of one '
-             'distilling season, by one distiller, at one distillery; at least four years in a federally '
-             'supervised warehouse; and bottling at exactly 100 proof. The Act behind it was '
-             'signed in 1897, among the first consumer-protection laws in the country. It is the cheapest bottle '
-             'on the table tonight, and the only one carrying a federal guarantee of what it is.',
+             'One distiller, one distillery, one distilling season. At least four years in a federally supervised warehouse. Bottled at 100 proof.',
              'Caramel · Vanilla · Peanut brittle · Toasted oak',
              'Brown sugar · Cornbread · Baking spice · Dark fruit',
              'Long & dry · Oak tannin · Cocoa · Lingering spice',
@@ -145,9 +136,7 @@ sample_slide(6, 'C', 'Evan Williams Bottled-in-Bond',
 
 sample_slide(7, 'D', 'Four Roses Small Batch Select',
              'Four Roses Distillery  ·  Lawrenceburg, KY  ·  104 proof  ·  Non-chill-filtered',
-             'Four Roses runs ten distinct recipes, two mash bills crossed with five proprietary yeasts. This '
-             'expression blends six of them, every barrel at least six years old, bottled without chill-filtering '
-             'at 104 proof. It is a blend of recipes, not a single barrel.',
+             'Two grain recipes and five yeast strains give Four Roses ten recipes. Six went into this bottle.',
              'Apricot · Clove & nutmeg · Vanilla · Cedar / cigar box',
              'Raspberry jam · Black pepper · Cinnamon · Creamy vanilla',
              'Medium to long · Cinnamon caramel · Toasted oak · Mint chocolate',
@@ -155,9 +144,7 @@ sample_slide(7, 'D', 'Four Roses Small Batch Select',
 
 sample_slide(8, 'E', 'Barrell Seagrass',
              'Barrell Craft Spirits  ·  Louisville, KY  ·  118.4 proof  ·  Cask strength',
-             'This one is a rye, not a bourbon. Barrell does not distill; they source rye from the U.S. '
-             'and Canada, then finish it separately in three different casks: Martinique rum, Madeira, and '
-             'apricot brandy. The three are blended back together and bottled at cask strength.',
+             'American and Canadian rye, finished in casks that held Martinique rum, Madeira and apricot brandy. Which finish did you notice?',
              'Apricot · Tropical fruit · Cedar · Rye spice',
              'Candied apricot · Rum sweetness · Vanilla & toffee · White pepper',
              'Medium · Spiced apricot · Rye bread · Salted peanut',
@@ -165,9 +152,7 @@ sample_slide(8, 'E', 'Barrell Seagrass',
 
 sample_slide(9, 'F', 'Elijah Craig Barrel Proof',
              'Heaven Hill Distillery  ·  Bardstown, KY  ·  118.2 proof  ·  10 yrs 7 mos',
-             'Uncut and unfiltered, whatever strength it left the barrel at is exactly what is in the bottle. This '
-             'release is 118.2 proof and ten years, seven months old; both change with every batch. A few drops of '
-             'water change it noticeably. It is poured last because its heat lingers.',
+             'The age and proof change with the batch. Check your label against the figures above.',
              'Charred oak · Dark toffee · Vanilla bean · Flamed orange peel',
              'Brown sugar · Dark chocolate · Black pepper · Cherry cordial',
              'Long & hot · Chocolate · Torched sugar · Lingering spice',
@@ -175,7 +160,7 @@ sample_slide(9, 'F', 'Elijah Craig Barrel Proof',
 
 # ---------------------------------------------------------------- 10 one thing to notice
 s = new_slide(INK)
-label_line(s, 0.85, 0.85, 6.5, 'One thing to notice', color=CREAM_MUTE, dot_color=MARK)
+label_line(s, 0.85, 0.85, 6.5, 'A and B', color=CREAM_MUTE, dot_color=MARK)
 heading(s, 1.3, 'Samples A and B came from the same distillery.', size=36, color=CREAM, w=11.6, h=0.8)
 pair = [('A', 'Buffalo Trace', '$40', 'Sample A  ·  90 proof  ·  Mash Bill #1', 'buffalo_trace.png'),
         ('B', 'Blanton’s', '$120', 'Sample B  ·  93 proof  ·  Mash Bill #2', 'blantons.png')]
@@ -198,8 +183,8 @@ s = new_slide()
 label_line(s, 0.85, 0.8, 6.5, 'The reveal')
 heading(s, 1.22, 'The prices.', size=38, h=0.8)
 text(s, 0.85, 1.95, 11.6, 0.45,
-     'The room’s scores beside each bottle’s price.', size=16, italic=True, color=MUTE)
-rows = [('', 'Bottle', 'Proof', 'Price', 'Room score', 'Room rank'),
+     'Which bottle would you buy with your own money?', size=16, italic=True, color=MUTE)
+rows = [('', 'Bottle', 'Proof', 'Price', 'Group score', 'Group rank'),
         ('A', 'Buffalo Trace', '90', '$40', '', ''),
         ('B', 'Blanton’s Original', '93', '$120', '', ''),
         ('C', 'Evan Williams Bottled-in-Bond', '100', '$18', '', ''),
@@ -262,15 +247,14 @@ footer(s, 11)
 
 # ---------------------------------------------------------------- 12 the point
 s = new_slide()
-label_line(s, 0.85, 0.85, 6.5, 'The point')
-heading(s, 1.3, 'You scored these without knowing what they cost.',
+label_line(s, 0.85, 0.85, 6.5, 'Your picks')
+heading(s, 1.3, 'Which bottle won on your card?',
         size=36, w=7.0, h=1.8)
 rrect(s, 0.85, 3.25, 11.63, 2.95, r=0.3, fill=WHITE, line=HAIR)
 text(s, 1.35, 3.6, 10.6, 2.3,
-     'Sometimes a higher price buys more age, more proof or better barrels. Sometimes it buys scarcity and a '
-     'story. Your scores show which of tonight’s bottles were worth it to you.',
+     'Now that you know the prices, which bottle would you take home?',
      size=22, ls=1.3)
 footer(s, 12)
 
 # ---------------------------------------------------------------- 13 Sláinte
-slainte_slide('To the people who made these six whiskeys.')
+slainte_slide('Did the most expensive bottle win?')

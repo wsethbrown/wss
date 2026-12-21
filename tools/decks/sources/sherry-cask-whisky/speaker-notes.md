@@ -8,9 +8,13 @@ The Whiskey Share Society
 
 Sherry casks and Scotch, 1800s to now. Four pours, 19 slides, about 45 minutes.
 
-**Running order:** slides 1–7 (14 min) · pour one (4 min) · slides 9–10 (5 min) · pour two (5 min) · slides 12–13 (5 min) · pour three (5 min) · slides 15–16 (4 min) · pour four (5 min) · close (2 min).
+**Running order:** slides 1–7 (11 min) · pour 1 (4 min) · slides 9–10 (4 min) · pour 2 (5 min) · slides 12–13 (5 min) · pour 3 (5 min) · slides 15–16 (4 min) · pour 4 (5 min) · slides 18–19 (2 min).
 
-**Before people arrive:** put the four bottles out in the order you will pour them. Glenmorangie The Original, Glenmorangie Lasanta, Macallan 12 Sherry Oak, GlenDronach 12. Pour a little more of the Original than the others, because the script compares each of the other three with it. Put water on the table. If anyone has a bottle of dry oloroso or Pedro Ximénez sherry, give people a small taste of each before pour four.
+**Pouring order**
+
+Glenmorangie The Original, Glenmorangie Lasanta, Macallan 12 Sherry Oak, GlenDronach 12.
+
+Pour a little more of the Original than the others, because the script compares each of the other three with it. Put water on the table. If anyone has a bottle of dry oloroso or Pedro Ximénez sherry, give people a small taste of each before pour four.
 
 ---
 
@@ -18,9 +22,7 @@ Sherry casks and Scotch, 1800s to now. Four pours, 19 slides, about 45 minutes.
 
 ## [SLIDE 1] Sherry Cask Whisky
 
-Tonight is about the sherry butt. A butt is a 500-litre oak cask. Sherry used to be shipped from Spain to Britain in butts, and when the wine merchant had bottled the sherry he was left with an empty cask. A lot of those casks were sold to Scottish distilleries. That is how Scotch came to be aged in sherry casks. In the 1980s the casks stopped coming, and distillers had to find another way to get them.
-
-We have four bottles from three distilleries: Glenmorangie, Macallan and GlenDronach. One was aged only in bourbon barrels. One was finished in sherry casks. Two were aged in sherry casks from the start.
+Shipping empty sherry casks back to Spain cost money. British wine merchants could sell them to local distillers instead. In the 1980s the sherry stopped coming in those casks. Scottish distillers still wanted them, though. We’ll taste four examples of what they do with the wood.
 
 ## [SLIDE 2] Scotch is aged in casks that held something else first
 
@@ -32,9 +34,9 @@ Whisky is as clear as water when it comes off the still. All of its natural colo
 
 ## [SLIDE 3] Britain was sherry's biggest customer in the 1800s
 
-Sherry is wine from around the town of Jerez, in the south of Spain. The English have been drinking it since Shakespeare's time, when they called it sack. In the 1800s Britain bought far more of it than anyone else.
+Sherry comes from around Jerez in southern Spain. So why are there so many British names on those bottles?
 
-You can see that in the names of the sherry companies. Sandeman was founded in London in 1790 by George Sandeman, who was a Scot from Perth. Harvey's was a wine merchant in Bristol. González Byass gets its second name from Robert Blake Byass. He was the company's English agent, and he became a partner. Williams and Humbert was started in Jerez in 1877 by Alexander Williams and his brother-in-law, Arthur Humbert.
+In the 1800s Britain bought more sherry than anyone else. Harvey’s started as a Bristol wine merchant. George Sandeman was a Scot who set up shop in London. And the Byass in González Byass was the Spanish firm’s English agent before he became a partner.
 
 ## [SLIDE 4] Sherry crossed to Britain in the cask
 
@@ -68,39 +70,33 @@ None of this is a rule. The age of the cask matters, and so does how many times 
 
 ## [SLIDE 8] Pour 1 of 4: Glenmorangie The Original
 
-_Pour glass 1 now._
+_Pour Glenmorangie The Original._
 
-This is Glenmorangie The Original, twelve years old. It comes from Tain, in the northern Highlands. The distillery dates from 1843. The French luxury group LVMH has owned it since 2004.
+This is the one to keep handy. Our first two whiskies come from the same distillery up in Tain. The Original spent its time in bourbon barrels. We’ll see what happens when Glenmorangie changes the wood near the end.
 
-For decades The Original was ten years old. In 2024 Glenmorangie replaced it with this twelve-year-old. It is still 40 percent.
-
-It is aged only in bourbon barrels. Glenmorangie says it picks its own oak in the Ozark forests of Missouri and has the wood dried in the open air. It then lends the finished barrels to American distillers, who fill them with whiskey before the barrels come to Tain.
-
-Look at the colour, and keep a little in your glass to compare with the other three.
+Take a sip now and pick out a smell you think you’ll remember.
 
 ## [SLIDE 9] Sherry must be bottled in the Jerez region
 
-In the 1970s and 80s the sherry producers wanted sherry to be bottled in Spain. That way the bottling work and the money from it stayed there.
+In the 1980s, sherry producers started having to bottle the wine in the Jerez region. By the time the sherry got to Britain it was already in glass.
 
-It happened in stages. From the early 1970s the body that regulates sherry pushed the companies to bottle it in Spain. In the 1980s it became a rule. Some accounts date the rule to 1981 and others to 1986, so the slide shows both. Sherry was no longer shipped to Britain in butts, and the cheap empty casks stopped coming.
-
-That was a serious problem for the distillers who relied on sherry casks. The bodegas had little reason to sell the old casks they aged their wine in.
+The merchant had no more casks to sell. And the bodegas back in Spain wanted to keep the old ones they used to age their wine.
 
 ## [SLIDE 10] Two ways round the shortage
 
-Distillers dealt with it in two main ways. Glenmorangie Lasanta, pour two, is an example of the first. Macallan 12 Sherry Oak, pour three, is an example of the second.
+_Set the Lasanta beside the Macallan._
 
-The first way is to use fewer sherry casks. The whisky spends most of its life in bourbon barrels and is moved into a sherry cask for the last part. That is called a finish. Glenmorangie became known for finishes in the 1990s. Its first was finished in port casks. Bill Lumsden joined Glenmorangie in 1994 and became the person most associated with them. Balvenie did it earlier. David Stewart at Balvenie finished a whisky in oloroso sherry casks in 1982. It went on sale in 1983 as Balvenie Classic, and in 1993 the same idea became Balvenie DoubleWood.
+These bottles show two ways of solving the same problem. Glenmorangie can make a few sherry casks go further by using them for the last part of the whisky’s life. That’s called a finish.
 
-The second way is to go to Jerez and pay to have casks built and filled with sherry for you. Macallan had built its name on sherry casks, and it is the best-known distillery that does this.
+Macallan goes to Jerez and orders casks built and filled with sherry especially for the distillery.
 
 ## [SLIDE 11] Pour 2 of 4: Glenmorangie Lasanta
 
-_Pour glass 2 now._
+_Pour the Lasanta. Check both ages before making the comparison._
 
-This is a finish. Glenmorangie Lasanta is twelve years old and comes from the same distillery as the first pour. Glenmorangie says it spends about ten years in bourbon barrels and then two more in oloroso and Pedro Ximénez sherry casks.
+In this twelve-year-old Lasanta, about ten years were in bourbon barrels. For the last two, Glenmorangie moved the whisky into oloroso and Pedro Ximénez sherry casks.
 
-Taste it next to the Original. They are the same age and from the same distillery. The Original stayed in bourbon barrels for all twelve years. The Lasanta spent its last two in sherry casks, so most of the difference comes from those two years. Look at the colour first. Then see if you get more dried fruit, and if it feels drier at the end.
+Try the Original again, then the Lasanta. Which difference would you notice with your eyes closed?
 
 ## [SLIDE 12] Seasoned casks, made to order in Jerez
 
@@ -120,13 +116,11 @@ A seasoned cask was built to be sold to a distiller. It usually held sherry for 
 
 ## [SLIDE 14] Pour 3 of 4: Macallan 12 Sherry Oak
 
-_Pour glass 3 now._
+_Pour Macallan 12 Sherry Oak._
 
-Macallan 12 Sherry Oak. The distillery is at Easter Elchies, near Craigellachie on the River Spey. A farmer called Alexander Reid took out the licence in 1824.
+Read the cask description on this bottle. Macallan chooses oak in northern Spain and has the casks built and seasoned in Jerez.
 
-Macallan has its casks made to order. The company says this whisky is aged in "predominantly sherry seasoned European oak casks". Older bottles said the casks were all sherry casks. Macallan says it chooses the oak in northern Spain and has the casks built and seasoned in Jerez.
-
-It is the most expensive bottle tonight, often over $70. Compare it with the Lasanta. This one has been in sherry casks all its life. The Lasanta was in them for two years. Look at the colour first. Scotch is allowed to have caramel colouring added. Macallan says the colour of this one is all natural, so what you see comes from the casks.
+Now put the Macallan beside the Lasanta. Which has the deeper colour? Macallan says the colour of this whisky comes entirely from the casks.
 
 ## [SLIDE 15] Oloroso and Pedro Ximénez
 
@@ -138,34 +132,26 @@ In whisky, oloroso casks are usually said to give nuts and dry spice. PX casks a
 
 ## [SLIDE 16] GlenDronach, 1826 to now
 
-GlenDronach is near Forgue in Aberdeenshire. James Allardice founded it in 1826.
+For years, much of the whisky from GlenDronach went into Teacher’s blended Scotch. Then the distillery closed for six years. It reopened in 2002.
 
-In 1960 the company behind Teacher's blended whisky bought it, and much of what it made went into Teacher's. Teacher's later became part of a bigger group called Allied. Allied closed GlenDronach in 1996 and reopened it in 2002.
-
-In 2008 it was sold to a company led by Billy Walker. He made GlenDronach a sherry cask distillery, using oloroso and Pedro Ximénez casks. In 2016 it was sold to Brown-Forman, the Kentucky company that makes Old Forester and Woodford Reserve.
+When Billy Walker and his partners bought it in 2008, they made a point of selling GlenDronach as a single malt aged in sherry casks. Both kinds we just talked about are in the last glass.
 
 ## [SLIDE 17] Pour 4 of 4: GlenDronach 12
 
-_Pour glass 4 now._
+_Pour GlenDronach 12._
 
-GlenDronach 12, at 43 percent. The distillery says it is aged for at least twelve years in Pedro Ximénez and oloroso casks, with no caramel added.
-
-Like the Macallan, this has been in sherry casks all its life. Some of them are PX casks. Put it next to the Macallan. Both are twelve years old and 43 percent, and both were aged in sherry casks. See if you find this one darker or sweeter.
-
-_Ask: "Which of the four would you buy?" Take a show of hands._
+We’ve got two twelve-year-olds in front of us. This one spent time in both Pedro Ximénez and oloroso casks. Give it a taste next to the Macallan. Which tastes sweeter to you?
 
 ## [SLIDE 18] Reading the cask on a Scotch label
 
-"Ex-bourbon" means barrels that held American whiskey. "American oak" only tells you the wood. It doesn't tell you what the cask held before.
+_Pass the bottles to the other side of the table._
 
-"Sherry cask" or "sherry oak" today almost always means a seasoned cask. It doesn't tell you if the oak was European or American.
+See if you can find a label that tells you both the kind of oak and the wine that was in it. “American oak” can just as easily mean a cask that held sherry as one that held bourbon.
 
-"Matured in" means the whisky spent all or most of its life in that kind of cask. "Finished" or "extra matured" means it was moved there for the last part.
-
-"Oloroso" and "PX" tell you which sherry was in the cask.
-
-"Natural colour" means the producer says no caramel was added. Scotch is allowed to have caramel colouring, so a dark Scotch that doesn't say "natural colour" may have been coloured.
+And look out for “finished.” That tells you the distiller moved the whisky into a different cask near the end.
 
 ## [SLIDE 19] Sláinte
 
-Thanks for listening. Sláinte.
+_Raise your glass._
+
+Sláinte.

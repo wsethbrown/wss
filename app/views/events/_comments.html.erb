@@ -1,7 +1,7 @@
 <%# locals: event, alert (optional) — Table talk, the night's flat comment
     thread. Members/organizer/global admin may post (EventPolicy#comment?)
     while Event#comments_open? (until a week after the night ends). %>
-<section id="table-talk" class="card p-6 sm:p-7">
+<section id="table-talk" class="border-t border-hairline pt-5">
   <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
     <h2 class="text-xl font-semibold text-ink">Table talk</h2>
     <% unless event.comments_open? %>
@@ -28,10 +28,8 @@
           </div>
         <% end %>
       </div>
-    <% elsif event.comments_open? %>
-      <p class="text-sm text-mute">Nothing on the record yet.</p>
-    <% else %>
-      <p class="text-sm text-mute">The night passed without a word.</p>
+    <% elsif !event.comments_open? || !user_signed_in? || !policy(event).comment? %>
+      <p class="text-sm text-mute">No comments.</p>
     <% end %>
 
     <% if local_assigns[:alert].present? %>

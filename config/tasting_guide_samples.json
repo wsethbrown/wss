@@ -1,0 +1,92 @@
+{
+  "bourbon-basics": {
+    "title": "Bourbon Basics",
+    "intro": "Four bourbons, from Maker’s Mark to Wild Turkey Rare Breed. In the middle, Old Grand-Dad Bonded and Knob Creek 9 Year have the same proof and very different labels.",
+    "steps": [
+      {
+        "title": "Start with the first sip",
+        "text": "Smell the bourbon before anyone names a flavor. Save a little to compare with the next glass."
+      },
+      {
+        "title": "Compare the middle pair",
+        "text": "Old Grand-Dad and Knob Creek both come in at 100 proof. One label says “bonded.” The other gives you an age."
+      },
+      {
+        "title": "Try a few drops of water",
+        "text": "Finish with Rare Breed. Compare it neat and with a few drops of water."
+      }
+    ]
+  },
+  "glenlivet-and-the-name-thieves": {
+    "title": "Glenlivet and the Name Thieves",
+    "intro": "How far from Glenlivet could you make whisky and still put “Glenlivet” on the bottle? Taste four Speyside malts and decide where you’d draw the line.",
+    "steps": [
+      {
+        "title": "Start with the name",
+        "text": "Pass around The Glenlivet 12. Ask what someone buying a bottle would expect the word Glenlivet to mean."
+      },
+      {
+        "title": "Hear both sides",
+        "text": "Pour Glenfarclas and Aberlour as you follow the Smith family’s complaint and the settlement in 1884."
+      },
+      {
+        "title": "Check the map",
+        "text": "Finish with Glen Moray. Look at how far each distillery sits from The Glenlivet. Which names would you have allowed?"
+      }
+    ]
+  },
+  "whisky-from-japan": {
+    "title": "Whisky From Japan",
+    "intro": "Three whiskies from Hikari Distillery in Fukuoka. The label on each one reads “whisky from Japan.”",
+    "steps": [
+      {
+        "title": "Taste first",
+        "text": "Keep the bottles out of sight. Have everyone write down one flavor from the first glass."
+      },
+      {
+        "title": "Read the label",
+        "text": "Trace the story from a ship’s cargo to a distillery outside Kyoto. On slide 10, show the first bottle and compare its wording with the 2021 trade standard."
+      },
+      {
+        "title": "Go back to glass one",
+        "text": "Taste the two older whiskies. Read your first note again. Can you still pick out that flavor?"
+      }
+    ]
+  },
+  "a-story-someone-else-wrote": {
+    "title": "A Story Someone Else Wrote",
+    "intro": "Six whiskeys served blind. Compare the scores with the prices once everyone has tasted all six.",
+    "steps": [
+      {
+        "title": "Score first",
+        "text": "Stay on slide 3 while you serve the samples. Everyone writes a score before anyone speaks."
+      },
+      {
+        "title": "Show the labels",
+        "text": "Put the averages on the board. Reveal one whiskey at a time. Which two came from the same distillery?"
+      },
+      {
+        "title": "Add the prices",
+        "text": "Compare your favorite with the bottle you’d buy at its shelf price."
+      }
+    ]
+  },
+  "mint-julep": {
+    "title": "Mint Julep",
+    "intro": "Two mint juleps, about eighty years apart. Try the Virginia recipe and the Kentucky version side by side.",
+    "steps": [
+      {
+        "title": "First pour",
+        "text": "Keep the bottles hidden. Ask everyone to guess which spirit you poured."
+      },
+      {
+        "title": "While they sip",
+        "text": "Follow the drink from Persian rosewater to the bars of Virginia. Meet the Black bartenders who made the julep famous."
+      },
+      {
+        "title": "Second pour",
+        "text": "Mix the Kentucky version, reveal the first recipe and ask which one they’d make at home."
+      }
+    ]
+  }
+}

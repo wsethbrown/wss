@@ -85,14 +85,14 @@ class PresentationsScorecardTest < ActionDispatch::IntegrationTest
     assert_response :redirect
   end
 
-  test "a credit purchase without an active membership cannot download" do
+  test "a credit purchase keeps scorecard access after cancellation" do
     owner = users(:john)
     deck  = owned_by(published_deck, owner, purchase_type: "credit")
-    # no active subscription -> credit access is revoked
+    owner.update!(subscription_status: "canceled", subscription_ends_at: 1.day.ago)
     sign_in owner
 
     get blank_scorecard_presentation_downloads_path(deck)
-    assert_response :redirect
-    assert_no_match(/application\/pdf/, response.media_type.to_s)
+    assert_response :success
+    assert_equal "application/pdf", response.media_type
   end
 end

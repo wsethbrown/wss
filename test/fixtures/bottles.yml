@@ -1,6 +1,7 @@
 eagle_rare:
   name: Eagle Rare 10
   distillery: Buffalo Trace
+  name_key: <%= Bottles::NameKey.key("Eagle Rare 10", "Buffalo Trace") %>
   region: Kentucky
   style: Bourbon
   abv: 45.0
@@ -9,6 +10,7 @@ eagle_rare:
 lagavulin:
   name: Lagavulin 16
   distillery: Lagavulin
+  name_key: <%= Bottles::NameKey.key("Lagavulin 16", "Lagavulin") %>
   region: Islay
   style: Single Malt Scotch
   abv: 43.0
@@ -17,6 +19,7 @@ lagavulin:
 ardbeg_10:
   name: Ardbeg 10
   distillery: Ardbeg
+  name_key: <%= Bottles::NameKey.key("Ardbeg 10", "Ardbeg") %>
   region: Islay
   style: Single Malt Scotch
   abv: 46.0
@@ -25,6 +28,7 @@ ardbeg_10:
 glendronach_12:
   name: GlenDronach 12
   distillery: GlenDronach
+  name_key: <%= Bottles::NameKey.key("GlenDronach 12", "GlenDronach") %>
   region: Highlands
   style: Single Malt Scotch
   abv: 43.0
@@ -33,6 +37,7 @@ glendronach_12:
 four_roses_sb:
   name: Four Roses Small Batch
   distillery: Four Roses
+  name_key: <%= Bottles::NameKey.key("Four Roses Small Batch", "Four Roses") %>
   region: Kentucky
   style: Bourbon
   abv: 45.0

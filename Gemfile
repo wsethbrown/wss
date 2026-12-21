@@ -105,6 +105,11 @@ gem "rqrcode", "~> 2.2"
 # Stripe payment processing
 gem "stripe", "~> 10.0"
 
+# Claude API client. Used only for the optional second opinion on whether a
+# typed bottle is one already in the catalog (Bottles::SameBottleJudge), and
+# only when ANTHROPIC_API_KEY is set.
+gem "anthropic", "~> 2.20"
+
 # Markdown rendering for narrative deck content
 gem "redcarpet", "~> 3.6"
 

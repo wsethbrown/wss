@@ -49,21 +49,27 @@ class CreditTransactionTest < ActiveSupport::TestCase
     assert_not @user.user_presentations.exists?(presentation: @presentation)
   end
 
-  # Owner rule: a lapsed member keeps their balance but cannot spend it. The
-  # ledger refuses the spend itself, not only the purchase screen.
-  test "use_credit refuses a member with no active membership and keeps the balance" do
+  test "credits stay spendable and confer permanent ownership after cancellation or pause" do
     CreditTransaction.record!(user: @user, amount: 2, transaction_type: "granted")
     @user.update!(subscription_status: "canceled", subscription_ends_at: 1.day.ago)
-
-    assert_no_difference -> { CreditTransaction.count } do
-      assert_not CreditTransaction.use_credit(@user, @presentation)
-    end
-    assert_equal 2, @user.reload.credits
-    assert_not @user.user_presentations.exists?(presentation: @presentation)
-
-    # Rejoining makes the kept balance spendable again.
-    @user.update!(subscription_status: "active", subscription_ends_at: 1.month.from_now)
     assert CreditTransaction.use_credit(@user, @presentation)
+    assert_equal 1, @user.reload.credits
+    assert @user.can_access_presentation?(@presentation.id)
+    assert_equal "lifetime", @user.presentation_access_type(@presentation.id)
+    assert_not CreditTransaction.use_credit(@user, @presentation)
+
+    @user.update!(subscription_status: "active", subscription_ends_at: 1.month.from_now, subscription_paused_at: Time.current)
+    other = Presentation.create!(author: users(:admin), title: "New deck", content: "Story", price: 10)
+    assert CreditTransaction.use_credit(@user, other)
+    assert_equal 0, @user.reload.credits
+  end
+
+  test "the ledger never spends a credit on a free or currently included deck" do
+    CreditTransaction.record!(user: @user, amount: 1, transaction_type: "granted")
+    @presentation.update_columns(published: true, included_with_membership: true)
+    assert_not CreditTransaction.use_credit(@user, @presentation)
+    @presentation.update_columns(included_with_membership: false, price: 0)
+    assert_not CreditTransaction.use_credit(@user, @presentation)
     assert_equal 1, @user.reload.credits
   end
 

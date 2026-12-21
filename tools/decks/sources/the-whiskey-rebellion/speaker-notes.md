@@ -8,9 +8,13 @@ The Whiskey Share Society
 
 Western Pennsylvania, 1791 to 1794. Four pours, 18 slides, about 45 minutes.
 
-**Running order:** slides 1 to 4 (9 min), pour one (4 min), slides 6 to 9 (11 min), pour two (4 min), slides 11 to 13 (8 min), pour three (4 min), slide 15 (2 min), pour four (4 min), close (2 min).
+**Running order:** slides 1–4 (8 min) · pour 1 (4 min) · slides 6–9 (10 min) · pour 2 (4 min) · slides 11–13 (7 min) · pour 3 (4 min) · slide 15 (2 min) · pour 4 (4 min) · slides 17–18 (2 min).
 
-**Before people arrive:** put the four bottles out in pouring order. Old Overholt Straight Rye, Pikesville Straight Rye, Michter's US*1 Straight Rye, Elijah Craig Small Batch. That is three ryes and a bourbon. Put water and a dropper on the table, because the Pikesville is 110 proof.
+**Pouring order**
+
+Old Overholt Straight Rye, Pikesville Straight Rye, Wigle Pennsylvania Straight Rye, Elijah Craig Small Batch.
+
+Keep the Wigle label out of sight until slide 14. If you can’t find Wigle, choose a rye distilled in Pennsylvania and use the alternate introduction below. Put water and a dropper on the table, because the Pikesville is 110 proof.
 
 ---
 
@@ -18,67 +22,45 @@ Western Pennsylvania, 1791 to 1794. Four pours, 18 slides, about 45 minutes.
 
 ## [SLIDE 1] The Whiskey Rebellion
 
-Thanks for coming. Tonight is about a tax on whiskey. In 1791 the new federal government taxed whiskey made in America, and a lot of people in western Pennsylvania refused to pay it.
+In 1794 George Washington rode out with an army to collect a tax on whiskey.
 
-In 1794 President Washington rode out with an army to enforce the tax. No other sitting president has led troops in the field.
+How did a dispute over a few cents per gallon get that far? We’ll start with what the new government owed, then look at the same tax from a farmer’s side of the mountains.
 
 ## [SLIDE 2] In 1790 the federal government took on the war debts.
 
-The Revolutionary War was won, but it had been paid for mostly with borrowed money. Congress owed a lot, and so did the states. Alexander Hamilton was the first Secretary of the Treasury. In 1790 he got Congress to take over the states' war debts as well as its own.
-
-Hamilton wanted the country to pay its debts on time, so that it could borrow again when it needed to. That meant paying interest every year, and for that the government needed a steady income.
-
-Most federal money came from taxes on imports. Hamilton thought those were about as high as they could go. So he proposed a tax on spirits made in the United States. Congress passed it, and it became law on the third of March 1791. It took effect that summer.
+After the Revolution, Hamilton persuaded Congress to take on the states’ war debts along with its own. The government needed money for the interest every year. Most of the federal government’s money came in at the ports. Hamilton figured he’d pushed import taxes about as far as they’d go. In 1791 he got Congress to tax something people were making at home.
 
 ## [SLIDE 3] Eastern distillers and western farmers
 
-The tax was between 9 and 25 cents a gallon, depending on how strong the spirit was. If your still was out in the country, you had another choice. You could pay 60 cents a year for each gallon your still held. That figure assumed a farm still ran about four months a year. In 1792 Congress lowered the rates.
-
-A big distiller in the east ran his still most of the year and sold his whiskey for cash. A farmer in western Pennsylvania ran a small still for a few weeks after harvest, to use up his spare rye. Some historians say the small producers ended up paying more per gallon than the big ones.
-
-Either way the tax had to be paid in coin, and there was very little coin west of the mountains.
+A farmer with a hundred-gallon still could pay by the gallon of whiskey he made or pay sixty dollars a year. Some farmers ran their stills for just a few weeks after harvest.
 
 ## [SLIDE 4] West of the Alleghenies, whiskey was how grain got to market.
 
-There were four counties in western Pennsylvania: Washington, Allegheny, Westmoreland and Fayette. The Allegheny mountains cut them off from the eastern cities, and the roads over the mountains were bad. The other way out was by river, down the Ohio and the Mississippi to New Orleans. Spain controlled the lower Mississippi and kept it closed to American trade until 1795.
+A packhorse could carry more rye across the mountains if the farmer turned it into whiskey first. Back home, he could pay a farmhand in whiskey. The tax collector wanted coins.
 
-So a farmer who grew rye could not easily sell it as rye. A packhorse could carry only a few bushels of grain, and grain spoiled on the way. The same horse could carry the whiskey made from many more bushels. People usually say four bushels as grain, or twenty-four as whiskey.
-
-Whiskey also kept, and people used it as money. Farmers paid debts, store bills and wages with it.
+Spain controlled the lower Mississippi and kept it closed to American trade. That left the trip over the mountains.
 
 ## [SLIDE 5] Pour 1 of 4: Old Overholt Straight Rye
 
 _Pour glass 1 now._
 
-This is Old Overholt, a straight rye.
+Abraham Overholt started distilling in Westmoreland County in 1810, sixteen years after the rebellion. The family were Mennonite farmers. The name has travelled since then. Turn the bottle around and you’ll find Kentucky.
 
-The Overholts were Mennonite farmers in Westmoreland County, one of the four counties in tonight's story. Abraham Overholt started distilling there, at West Overton, in 1810. Old Overholt became one of the best-known Pennsylvania ryes. Today it is made in Kentucky by Jim Beam. It is four years old and 86 proof.
-
-The farmers in tonight's story were making rye whiskey too. Theirs spent little or no time in a barrel, and it would have been much rougher than this. If you mostly drink bourbon, notice that rye is drier. It tastes more of bread and pepper.
+This rye spent years in a barrel. The sort a farmer might have used to settle a bill back then would hardly have seen the inside of one. Save a little of this glass for our second rye.
 
 ## [SLIDE 6] Collectors were attacked from 1791
 
-People fought the tax almost from the start.
+_Point to the two farmers chasing the collector._
 
-In September 1791 a tax collector called Robert Johnson was caught at Pigeon Creek by a group of men in disguise. Johnson collected for Washington and Allegheny counties. The men tarred and feathered him. Other collectors were attacked over the next three years.
+That’s tar and feathers they’re carrying. In 1791 a group of men in disguise caught a collector called Robert Johnson at Pigeon Creek and did just that to him.
 
-In August 1792 a meeting in Pittsburgh called the tax unjust. It told people to refuse collectors any help and to treat them with contempt. The clerk of that meeting was Albert Gallatin, who later became Jefferson's Secretary of the Treasury. In September Washington issued a proclamation telling people to stop getting in the way of the law. Not much changed.
-
-In 1794 notices started to appear signed "Tom the Tinker". They threatened farmers who had registered their stills, and some of those farmers found holes shot in them. The joke was that Tom had come to mend the still.
-
-The drawing at the bottom of the slide is called "An Exciseman". An exciseman is a tax collector. He is carrying off two kegs of whiskey, and two farmers are chasing him with tar and feathers. The verse on it is dated the 13th of August 1792.
+Soon even the farmers who paid up were taking a risk. Notices signed “Tom the Tinker” threatened people who registered their stills. A tinker was supposed to mend holes in metal pots. Some farmers found fresh holes in their stills instead.
 
 ## [SLIDE 7] July 1794: summonses to a court in Philadelphia
 
-For three years almost nobody in the west paid the tax. In the summer of 1794 the government tried to make them.
+The orders told farmers to appear in Philadelphia, three hundred miles away, just as the harvest was coming in. Congress had already changed the law so these cases could be heard locally. The orders had been written a few days too early. They still said Philadelphia.
 
-The man in charge of the tax in the region was John Neville. He had been an officer in the Revolutionary War and he was one of the richest men in the area. He lived on a big estate south of Pittsburgh called Bower Hill.
-
-The government had court orders against more than sixty distillers who had not registered their stills. In July 1794 the federal marshal, David Lenox, rode out with Neville to deliver them. The orders told each distiller to appear in federal court in Philadelphia, about three hundred miles away. For a farmer that meant weeks away from home at harvest time.
-
-Congress had changed the law in June so that cases like these could be heard in local courts. These orders had been written a few days before the change, so they still said Philadelphia.
-
-On the fifteenth of July, Lenox and Neville delivered an order at a farm, and someone shot at them.
+On July 15, someone fired at the two men as they made their rounds.
 
 ## [SLIDE 8] 17 July 1794: Bower Hill is burned
 
@@ -104,15 +86,13 @@ This is Pikesville, a straight rye. It was a Maryland brand, started in 1895 and
 
 Today Pikesville is made in Kentucky by Heaven Hill. It is 110 proof, which is strong. Take a small sip neat, then add water and try it again.
 
-People used to say Maryland rye was a little softer and sweeter than Pennsylvania rye. Taste this next to the Old Overholt and see if you agree.
+Maryland rye had a reputation for being softer and sweeter than Pennsylvania rye. Which glass fits that description? Remember where these two are made today.
 
 ## [SLIDE 11] Washington sends the militia west in autumn 1794
 
-In Philadelphia, Washington and Hamilton decided they had to act. Under a law from 1792 the president could call out the militia if a federal judge said the courts could not enforce the law. A Supreme Court justice, James Wilson, said so on the fourth of August. Washington then called for militia from New Jersey, Pennsylvania, Maryland and Virginia.
+Washington offered a way out. Sign a promise to obey the law and you could go home without punishment. Plenty of men signed. Washington decided it wasn’t enough.
 
-On the seventh of August he ordered the rebels to go home. He also sent three men west with an offer. Anyone who signed a promise to obey the law would not be punished. Many signed, but not enough to satisfy Washington, and in the autumn the army set off.
-
-It was about thirteen thousand men. Washington joined it at Carlisle on the fourth of October. He inspected the troops there and at Fort Cumberland, and he rode with them as far as Bedford. The painting on the first slide shows him at Fort Cumberland. Then he went back to Philadelphia for the opening of Congress and handed command to Henry Lee, the governor of Virginia. Hamilton stayed with the army.
+By autumn, four states had supplied about thirteen thousand men. Remember the painting we opened with? That’s Washington at Fort Cumberland. He rode as far as Bedford before handing command to Virginia’s governor, Henry Lee. Hamilton went on with the army.
 
 ## [SLIDE 12] The rebellion ended without a battle
 
@@ -132,15 +112,13 @@ The rebellion also became a fight between the parties. Washington blamed the pol
 
 Jefferson became president in 1801. In April 1802 he signed a law that ended the federal taxes on goods made inside the country, and the whiskey tax went with them. Whiskey was taxed again for a short time during the War of 1812. In 1862 Congress taxed it to pay for the Civil War, and that tax has never been lifted.
 
-## [SLIDE 14] Pour 3 of 4: Michter's US*1 Straight Rye
+## [SLIDE 14] Pour 3 of 4: Wigle Pennsylvania Straight Rye
 
-_Pour glass 3 now._
+_Pour glass 3. If you have Wigle, uncover the label. If you substituted another Pennsylvania rye, introduce it here._
 
-This is Michter's straight rye. The name comes from an old distillery in Schaefferstown, in Lebanon County in eastern Pennsylvania. It was one of the last Pennsylvania rye distilleries, and it closed in 1989. In the 1990s a new company bought the name and started again in Kentucky. It distills in Louisville now.
+Washington pardoned Philip Wigle in 1795. There’s a distillery named after him in Pittsburgh today. That’s Pittsburgh’s Strip District in the picture.
 
-So all three of tonight's ryes have Pennsylvania or Maryland names, and all three are made in Kentucky. Rye was made in Pennsylvania and Maryland for more than a century after the rebellion. Prohibition, and the drop in rye drinking after it, ended that.
-
-This is a single barrel rye at 84.8 proof. Taste it next to the other two. All three are straight ryes. See how different they are.
+Our first two ryes had old East Coast names, but the whiskey came from Kentucky. This one was distilled in Pennsylvania. Try it beside the Overholt. What would you say they have in common?
 
 ## [SLIDE 15] The rebels and bourbon: a legend
 
@@ -154,20 +132,16 @@ Bourbon County was created in 1785, when Kentucky was still part of Virginia. Th
 
 _Pour glass 4 now._
 
-The last pour is a bourbon, Elijah Craig Small Batch.
+One last candidate for the inventor of bourbon. Elijah Craig was a Baptist preacher who got jailed in Virginia for preaching without a license. He later ran a distillery in Kentucky. Decades after his death, a history of Kentucky credited him with making the first bourbon. Nobody’s been able to prove it.
 
-Elijah Craig was a Baptist preacher. He was jailed in Virginia for preaching without a license, and later he moved to Kentucky. He ran several businesses there, and one of them was a distillery. In 1874, long after he died, a history of Kentucky said he made the first bourbon in 1789. Later people added that he was the first to char his barrels. There is no good evidence for either claim.
-
-It is made by Heaven Hill, at 94 proof. Taste it after the ryes. It is sweeter, and that comes from the corn. Corn is the main difference between bourbon and the rye whiskey those Pennsylvania farmers made.
+This is the first glass tonight where corn takes the lead in the recipe. Does it stand out from the three ryes as much as you expected?
 
 ## [SLIDE 17] Reading a rye whiskey label
 
-This is what the words on a rye label mean.
+_Pass one of the rye bottles around._
 
-"Rye whiskey" is defined by law in the United States. The grain has to be at least 51 percent rye, and the whiskey has to be aged in new charred oak. "Straight" means it is at least two years old and has nothing added. If it is less than four years old, the label has to give the age. "Bottled in bond" means it was made by one distillery in one season, aged at least four years and bottled at exactly 100 proof.
-
-"Pennsylvania style" and "Maryland style" have no legal meaning. Neither does "Monongahela", which was the old name for western Pennsylvania rye. It comes from the river. A bottle with one of those names on it can be made anywhere.
+Two words on the front, “straight rye,” tell you the recipe used at least 51 percent rye and the whiskey spent at least two years in new charred oak. A name like “Monongahela” tells you which river to look up on a map. To find out where they actually made the whiskey, turn the bottle over.
 
 ## [SLIDE 18] Sláinte
 
-Thanks for coming, and thanks to everyone who brought a bottle. Sláinte.
+To everyone who brought a bottle. Sláinte.

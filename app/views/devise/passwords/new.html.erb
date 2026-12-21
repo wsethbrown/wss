@@ -1,81 +1,14 @@
-<div class="min-h-screen bg-paper flex items-center justify-center pt-24 pb-12 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-md w-full space-y-8">
-    <!-- Header -->
-    <div class="text-center">
-      <div class="mx-auto mb-6 flex items-center justify-center">
-        <%= image_tag "wss-logo.jpg", alt: "Whiskey Share Society", class: "h-24 w-24 object-cover rounded-2xl" %>
-      </div>
-      <h1 class="text-3xl font-semibold text-ink font-display mb-2">Magic link</h1>
-      <p class="text-mute">Enter your email to sign in or create a new account</p>
+<% content_for :title, "Reset password - Whiskey Share Society" %>
+<%= render "auth/sheet" do %>
+  <h1 class="font-display text-4xl font-semibold">Reset password</h1>
+  <p class="mt-2 text-mute">Enter your account email and we’ll send you a link to choose a new password.</p>
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { class: "mt-6 space-y-4" }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+    <div>
+      <%= f.label :email, "Email address", class: "auth-label" %>
+      <%= f.email_field :email, autocomplete: "username", required: true, placeholder: "you@example.com", class: "auth-input" %>
     </div>
-
-    <!-- Success Message -->
-    <% if params[:magic_link_sent] %>
-      <div class="mb-6 rounded-2xl bg-whiskey-100 text-ink px-4 py-4">
-        <div class="flex items-center justify-center mb-3">
-          <svg class="w-6 h-6 text-ink mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-          </svg>
-          <span class="font-semibold">Email Sent!</span>
-        </div>
-        <p class="text-center"><%= params[:magic_link_sent] %></p>
-        <% if params[:email] %>
-          <p class="text-center text-sm mt-2 text-ink">
-            We sent a magic link to <strong><%= params[:email] %></strong>
-          </p>
-        <% end %>
-      </div>
-    <% end %>
-
-    <!-- Form -->
-    <%= form_with url: magic_links_path, method: :post, html: { class: "space-y-6" } do |f| %>
-      <!-- Email Field -->
-      <div>
-        <%= f.label :email, class: "block text-sm font-medium text-gray-900 mb-1.5" %>
-        <%= f.email_field :email, autofocus: true, autocomplete: "email",
-            value: params[:email],
-            class: "block w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-base text-gray-900 placeholder:text-mute focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/30",
-            placeholder: "Enter your email address" %>
-      </div>
-
-      <!-- Submit Button -->
-      <div>
-        <%= f.submit params[:sent] ? "Send another magic link" : "Send magic link",
-            class: "btn btn-primary w-full min-h-12 cursor-pointer" %>
-      </div>
-    <% end %>
-
-    <!-- Alternative Options -->
-    <div class="space-y-4">
-      <div class="text-center">
-        <p class="text-sm text-mute">
-          Want to use the full authentication page?
-          <%= link_to "Go to sign in", auth_path,
-              class: "font-medium text-ink hover:underline" %>
-        </p>
-      </div>
-    </div>
-
-    <!-- Info Box -->
-    <div class="bg-paper rounded-2xl p-4">
-      <div class="flex">
-        <div class="flex-shrink-0">
-          <svg class="h-5 w-5 text-mute" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
-          </svg>
-        </div>
-        <div class="ml-3">
-          <% if params[:sent] %>
-            <p class="text-sm text-mute">
-              <strong>Check your email!</strong> The magic link expires in 15 minutes and can only be used once. If you don't see it, check your spam folder.
-            </p>
-          <% else %>
-            <p class="text-sm text-mute">
-              We'll send you a secure link that will automatically sign you in or create your account. No password required!
-            </p>
-          <% end %>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+    <%= f.submit "Send reset link", class: "btn btn-primary w-full" %>
+  <% end %>
+  <%= link_to "Back to sign in", auth_path, class: "btn btn-secondary mt-3 w-full" %>
+<% end %>

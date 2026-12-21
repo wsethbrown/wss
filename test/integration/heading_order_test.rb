@@ -28,8 +28,8 @@ class HeadingOrderTest < ActionDispatch::IntegrationTest
 
   test "the library's deck cards sit directly under the page heading" do
     get presentations_path
-    assert_select "article.card-hover h2", minimum: 1
-    assert_select "article.card-hover h3", count: 0
+    assert_select "article.deck-listing h2", minimum: 1
+    assert_select "article.deck-listing h3", count: 0
   end
 
   test "a deck page has no skipped heading level" do

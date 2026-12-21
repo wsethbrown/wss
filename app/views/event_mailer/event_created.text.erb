@@ -6,6 +6,7 @@
 <% end %>
 See the event: <%= society_event_url(@society, @event) %>
 
+RSVP Yes by <%= @event.yes_deadline.in_time_zone(@event.effective_time_zone).strftime("%b %-d at %-l:%M %p %Z") %>.
 RSVP with one click:
   Yes:   <%= @rsvp_urls["yes"] %>
   Maybe: <%= @rsvp_urls["maybe"] %>

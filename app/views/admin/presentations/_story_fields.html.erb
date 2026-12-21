@@ -4,7 +4,11 @@
 <section id="f-story" class="card scroll-mt-56 p-5 sm:p-7" data-controller="story-chapters">
   <h2 class="text-xl font-semibold text-ink">The story</h2>
   <p class="mb-5 mt-1 text-sm text-mute">
-    Appears on: the "A taste of the writing" section of the deck page, one chapter at a time.
+    <% if presentation.guide %>
+      This story is for readers with access. The public slide samples come from the uploaded script.
+    <% else %>
+      Visitors see the first 24 lines of this text, including blank lines. Owners can read the rest.
+    <% end %> Edits here don’t change the slides, speaker notes or downloads.
   </p>
 
   <%= form.hidden_field :content, data: { story_chapters_target: "hidden" } %>

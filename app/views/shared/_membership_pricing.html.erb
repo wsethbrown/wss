@@ -3,17 +3,25 @@
     DOM contract pinned by test/integration/home_subscription_cards_test.rb:
     #plan-cards, one h3 per plan, a "/mo" span, a "Get started" action per plan. %>
 <section id="pricing" class="scroll-mt-28">
-  <h2 class="font-display text-2xl font-semibold text-ink sm:text-3xl" data-appear-target="item">Choose your pour.</h2>
-  <p class="mt-3 max-w-2xl text-[17px] text-mute">
-    One membership, three ways to pay it. Every plan unlocks the same
-    thing, a deck credit every month and a society of your own.
-    Stay longer, pay less.
-  </p>
+  <% if @starting_deck %>
+    <p class="mb-5 rounded-2xl border border-hairline bg-white p-5">
+      You picked <strong><%= @starting_deck.title %></strong>.
+      <% if current_user&.owns_presentation?(@starting_deck.id) %>
+        You already own this deck. After checkout, name your society and set a date.
+      <% else %>
+        After checkout, name your society and confirm your deck.
+      <% end %>
+      No credits are spent at checkout.
+    </p>
+  <% end %>
+  <%= render "shared/founding_offer" %>
+  <h2 class="mt-8 font-display text-2xl font-semibold text-ink sm:text-3xl">Standard membership</h2>
+  <p class="mt-3 text-mute">Start a society and choose one deck each month. Keep every deck you buy with a credit.</p>
 
   <div id="plan-cards" class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
     <% @stripe_products.each do |product| %>
       <% popular = product[:popular] %>
-      <div class="flex flex-col p-7 <%= popular ? 'panel-ink' : 'card' %>" data-appear-target="item">
+      <div id="plan-<%= product[:id] %>" class="scroll-mt-28 flex flex-col p-7 <%= 'ring-2 ring-ink' if params[:plan] == product[:id] %> <%= popular ? 'panel-ink' : 'card' %>" data-appear-target="item">
         <div class="flex items-start justify-between gap-3">
           <h3 class="font-display text-xl font-semibold <%= popular ? 'text-cream' : 'text-ink' %>"><%= product[:name].gsub(' Membership', '') %></h3>
           <% if popular %>
@@ -58,65 +66,18 @@
             <% end %>
           <% elsif user_signed_in? %>
             <%= form_with url: subscriptions_checkout_path, method: :post, local: true, data: { turbo: false } do |f| %>
+              <%= f.hidden_field :deck, value: @starting_deck.id if @starting_deck %>
               <%= f.hidden_field :price_id, value: product[:id] %>
               <%= f.submit "Get started", class: "btn w-full cursor-pointer #{popular ? 'bg-cream text-ink hover:bg-white' : 'btn-primary'}" %>
             <% end %>
           <% else %>
-            <%= link_to 'Get started', auth_path,
+            <%= link_to 'Get started', sign_in_path_returning(membership_path(plan: product[:id], deck: @starting_deck&.id, anchor: "plan-#{product[:id]}")),
                 class: "btn w-full #{popular ? 'bg-cream text-ink hover:bg-white' : 'btn-primary'}" %>
           <% end %>
         </div>
       </div>
     <% end %>
   </div>
-
-  <%# Founding Members: shown only while slots remain, and only to accounts
-      that can still take the offer. Separate from #plan-cards on purpose;
-      that DOM contract is pinned by tests. %>
-  <% founding_slots = User.founding_slots_remaining %>
-  <% if founding_slots.positive? && (!user_signed_in? || current_user.founding_eligible?) %>
-    <% founding = SubscriptionProducts.founding %>
-    <%# Tall on a phone: its heading row reveals, the card stays put. %>
-    <div id="founding-offer" class="card mt-8 p-7 sm:p-9">
-      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between" data-appear-target="item">
-        <div>
-          <h3 class="font-display text-2xl font-semibold text-ink">Founding members: the first fifty</h3>
-          <p class="mt-2 max-w-2xl text-mute">
-            Fifty founding spots, then these offers are gone. Keep your founding rate for as long as
-            your membership stays active.
-          </p>
-        </div>
-        <p class="shrink-0 text-sm font-semibold tabular-nums text-ink"><%= founding_slots %> of <%= User::FOUNDING_MEMBER_CAP %> founding spots left</p>
-      </div>
-      <div class="mt-6 grid gap-4 md:grid-cols-2">
-        <% founding.each do |offer| %>
-          <div class="flex flex-col rounded-[18px] bg-paper p-6">
-            <h4 class="font-display text-lg font-semibold text-ink"><%= offer[:name] %></h4>
-            <p class="mt-1 font-display text-3xl font-semibold tabular-nums text-ink">
-              $<%= number_with_precision(offer[:price] / 100.0, precision: 2) %><span class="text-base font-normal text-mute">/mo</span>
-            </p>
-            <p class="mt-3 text-sm leading-relaxed text-mute">
-              <% if offer[:id] == "founding_society" %>
-                Create and run your own society: events, RSVPs, invites, members. No monthly deck credit; buy any deck outright whenever you like.
-              <% else %>
-                The full membership at $5 off, the same rate as the yearly plan, billed monthly. One deck credit every month.
-              <% end %>
-            </p>
-            <div class="mt-auto pt-5">
-              <% if user_signed_in? %>
-                <%= form_with url: subscriptions_checkout_path, method: :post, local: true, data: { turbo: false } do |f| %>
-                  <%= f.hidden_field :price_id, value: offer[:id] %>
-                  <%= f.submit "Claim a founding spot", class: "btn btn-primary w-full cursor-pointer" %>
-                <% end %>
-              <% else %>
-                <%= link_to "Sign in to claim a spot", sign_in_path_returning, class: "btn btn-primary w-full" %>
-              <% end %>
-            </div>
-          </div>
-        <% end %>
-      </div>
-    </div>
-  <% end %>
 
   <%# Free vs paid, side by side: the review section and joining societies
       are free (that's the everyday reason to have an account); membership
@@ -153,6 +114,6 @@
   </div>
 
   <p class="mt-8 text-sm text-mute">
-    Credits unlock any deck while your membership is active. Decks bought outright are yours for good.
+    You keep every deck you buy by card or credit. Access to decks included at no extra cost ends with membership.
   </p>
 </section>

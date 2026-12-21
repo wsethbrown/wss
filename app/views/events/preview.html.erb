@@ -1,0 +1,25 @@
+<div class="mx-auto max-w-2xl space-y-6">
+  <%= render "first_tastings/progress", step: 3 if @draft.first_tasting? %>
+  <%= render "shared/page_header", title: "Preview invitation", lede: "Draft saved. No invitations sent." %>
+  <article class="panel-ink space-y-4 p-6 sm:p-10">
+    <p><%= @society.name %></p>
+    <h2 class="text-3xl font-semibold [overflow-wrap:anywhere]"><%= @event.title %></h2>
+    <p><%= @event.start_time_label %> – <%= @event.end_time.in_time_zone(@event.effective_time_zone).strftime("%b %-d at %-l:%M %p %Z") %></p>
+    <p><%= @event.location %></p>
+    <p>Hosted by <%= @event.host_display_name.presence || current_user.full_name %></p>
+    <p class="whitespace-pre-line [overflow-wrap:anywhere]"><%= @event.description %></p>
+    <% if @event.pours_hidden_until_complete? %>
+      <p>Blind tasting. Bottles will be revealed by the host.</p>
+    <% else %>
+      <% if @event.presentation && @event.presentation.title != @event.title %><p><%= @event.presentation.title %></p><% end %>
+      <ol><% @lineup.each_with_index do |id, i| %><li><%= i + 1 %>. <%= @bottles.fetch(id).display_name %></li><% end %></ol>
+    <% end %>
+    <p>RSVP Yes by <%= @event.yes_deadline.in_time_zone(@event.effective_time_zone).strftime("%b %-d at %-l:%M %p %Z") %>.</p>
+  </article>
+  <p>Publishing announces this event to active society members. Email preferences apply.
+    <%= @society.private? ? "Only members can see the event." : "This event and its location will be public." %></p>
+  <div class="flex flex-wrap gap-3">
+    <%= button_to "Publish event", society_events_path(@society), params: { intent: "publish", draft_id: @draft.id, version: @draft.lock_version }, class: "btn btn-primary" %>
+    <%= link_to "Edit draft", new_society_event_path(@society, draft_id: @draft.id), class: "btn btn-secondary" %>
+  </div>
+</div>

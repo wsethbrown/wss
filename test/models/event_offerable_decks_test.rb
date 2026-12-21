@@ -42,12 +42,12 @@ class EventOfferableDecksTest < ActiveSupport::TestCase
     assert @event.deck_offerable?(d.id)
   end
 
-  test "a credit unlock stops counting when that membership lapses" do
+  test "a credit purchase stays available for events after cancellation" do
     d = deck("Peat Reek")
     own(@organiser, d, "credit")
     lapse(@organiser)
-    assert_not_includes @event.offerable_decks, d
-    assert_not @event.deck_offerable?(d.id)
+    assert_includes @event.offerable_decks, d
+    assert @event.deck_offerable?(d.id)
   end
 
   # Decks included with membership: offerable while an offerer's membership is

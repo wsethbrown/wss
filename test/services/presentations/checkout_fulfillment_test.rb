@@ -36,7 +36,19 @@ class Presentations::CheckoutFulfillmentServiceTest < ActiveSupport::TestCase
     end
   end
 
-  # --- B7 / M13: a paid checkout over a credit unlock upgrades the row --------
+  test "a pending card purchase that settles after redemption returns the spent credit exactly once" do
+    CreditTransaction.record!(user: @buyer, amount: 1, transaction_type: "granted")
+    assert CreditTransaction.use_credit(@buyer, @deck)
+    assert_equal 0, @buyer.reload.credits
+
+    assert_difference "CreditTransaction.count", 1 do
+      2.times { Presentations::CheckoutFulfillment.fulfill!(session, raise_errors: true) }
+    end
+    assert_equal 1, @buyer.reload.credits
+    assert_equal 1, @buyer.credit_transactions.for_presentation(@deck).where(transaction_type: "refunded").count
+    assert @buyer.user_presentations.find_by!(presentation: @deck).direct_purchase?
+  end
+
   test "a paid checkout over a credit unlock upgrades it to a direct purchase" do
     credit = UserPresentation.create!(user: @buyer, presentation: @deck, purchase_type: "credit", purchased_at: 2.days.ago)
     assert_no_difference [ "UserPresentation.count", "CreditTransaction.count" ] do

@@ -5,7 +5,7 @@
   "category": "American Whiskey",
   "difficulty": "Beginner",
   "duration": "45 min",
-  "description": "A first tasting night for people who are new to bourbon. Four bourbons, lowest proof first, and each one carries a word from its own label that has a federal rule behind it: bourbon, bonded, straight with an age, and barrel proof. Along the way: how to taste, why wheat and rye change the glass, what was sold as bourbon before the rules, the 1897 Bottled-in-Bond Act, President Taft's 1909 decision, what the barrel does, and which words on a label have no rule at all.",
+  "description": "Four bourbons, from Maker’s Mark to Wild Turkey Rare Breed. In the middle, Old Grand-Dad Bonded and Knob Creek 9 Year have the same proof and very different labels.",
   "tags": "bourbon, beginner, american whiskey, labels, bottled in bond, straight bourbon, barrel proof, wheated bourbon, history",
   "pours": [
     {
@@ -13,28 +13,45 @@
       "origin": "Maker's Mark Distillery, Loretto, Kentucky",
       "style": "Kentucky straight bourbon whisky; 70% corn, 16% soft red winter wheat, 14% malted barley (the maker's figures)",
       "strength": "45% ABV (90 proof)",
-      "notes": "Poured on slide 2. The word it teaches is bourbon, and it is the wheat half of the wheat and rye comparison."
+      "notes": "Start with the wheat recipe. Save a little for the next glass."
     },
     {
       "name": "Old Grand-Dad Bonded",
       "origin": "James B. Beam Distilling Co., Kentucky",
       "style": "Kentucky straight bourbon whiskey, bottled in bond; the label says High Rye Mash Bill",
       "strength": "50% ABV (100 proof)",
-      "notes": "The word it teaches is bonded. Taste it beside glass 1 for rye against wheat."
+      "notes": "Compare the rye in this recipe with the wheat in Maker’s Mark."
     },
     {
       "name": "Knob Creek 9 Year",
       "origin": "James B. Beam Distilling Co., Clermont, Kentucky",
       "style": "Kentucky straight bourbon whiskey, aged nine years",
       "strength": "50% ABV (100 proof)",
-      "notes": "The words it teaches are straight and the age statement. Same proof as glass 2, so the difference is the recipe and the years."
+      "notes": "Same proof as Old Grand-Dad. What else do you notice?"
     },
     {
       "name": "Wild Turkey Rare Breed",
       "origin": "Wild Turkey Distillery, Lawrenceburg, Kentucky",
       "style": "Kentucky straight bourbon whiskey, barrel proof; no age statement",
       "strength": "58.4% ABV (116.8 proof)",
-      "notes": "The words it teaches are barrel proof. Taste it neat, then with a few drops of water."
+      "notes": "Try a few drops of water in the last glass and taste it again."
     }
-  ]
+  ],
+  "tasting_guide": "bourbon-basics",
+  "price": "16.99",
+  "takeaways": [
+    {
+      "title": "Start with the first sip",
+      "text": "Smell the bourbon before anyone names a flavor. Save a little to compare with the next glass."
+    },
+    {
+      "title": "Compare the middle pair",
+      "text": "Old Grand-Dad and Knob Creek both come in at 100 proof. One label says “bonded.” The other gives you an age."
+    },
+    {
+      "title": "Try a few drops of water",
+      "text": "Finish with Rare Breed. Compare it neat and with a few drops of water."
+    }
+  ],
+  "sections": []
 }

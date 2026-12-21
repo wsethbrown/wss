@@ -5,8 +5,7 @@
 class EventReminderJob < ApplicationJob
   queue_as :default
 
-  # 48 hours leaves a day of open yeses after it lands (Event::YES_CUTOFF), so
-  # every button in it works when it arrives.
+  # Default cutoff leaves a day for guests to confirm after the reminder.
   LEAD_TIME = 48.hours
 
   def self.schedule(event)
@@ -32,7 +31,7 @@ class EventReminderJob < ApplicationJob
       Rails.logger.info "EventReminderJob: event #{event.id} was rescheduled; stale reminder skipped"
       return
     end
-    if event.start_time <= Time.current
+    if event.rsvp_closed?
       Rails.logger.info "EventReminderJob: event #{event.id} already started; reminder skipped"
       return
     end

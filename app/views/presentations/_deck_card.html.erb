@@ -4,28 +4,45 @@
     loading ("lazy" or "eager", optional; eager for the first row on the library),
     heading (:h2 or :h3, optional; the title's level by where the card sits: :h2
     straight under a page's h1, as on the library; :h3, the default, under an h2) %>
+<% guide = deck.guide || (TastingGuide::EDITIONS[TastingGuide.sample_key(deck.title)] if @guide_preview) %>
 <% owned = local_assigns.fetch(:owned, false) %>
 <% loading = local_assigns.fetch(:loading, "lazy") %>
 <% heading = local_assigns.fetch(:heading, :h3) %>
 <%# A deck included with membership reads as included for an active member (no purchase row). %>
-<% included = !owned && user_signed_in? && deck.included_for?(current_user) %>
-<% meta = meta_line(deck_meta_parts(deck), deck.duration_label) %>
+<% included = !local_assigns[:guest_preview] && !owned && user_signed_in? && deck.included_for?(current_user) %>
+<% catalog = local_assigns[:catalog] %>
+<% meta = if catalog && deck.pours_count.positive?
+            meta_line(deck.difficulty, suggested_pours(deck.pours_count), deck.duration_label)
+          else
+            meta_line(deck_meta_parts(deck), deck.duration_label)
+          end %>
 <%# The card reveals as it first scrolls in (the appear controller on <main>). %>
-<%= link_to presentation_path(deck), class: 'group block h-full', data: { appear_target: 'item' } do %>
-  <article class="card-hover flex h-full flex-col p-3">
+<%= link_to (local_assigns[:listing_sample] ? "#" : presentation_path(deck, design: ("next" if @guide_preview))), class: 'group block h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink', data: { appear_target: 'item' } do %>
+  <article class="deck-listing flex h-full flex-col">
     <div class="relative" style="view-transition-name: deck-cover-<%= deck.id %>">
-      <%= deck_cover deck, loading: loading %>
+      <% if guide %>
+        <%= image_tag guide.art.image, loading: loading, alt: guide.art.alt, style: "object-position: 50% #{guide.art.position}%",
+              class: "guide-card guide-#{guide.mode}" %>
+      <% else %>
+        <%= deck_cover deck, preloaded: local_assigns[:cover_image], loading: loading %>
+      <% end %>
       <% if deck.featured? %>
         <span class="absolute left-2.5 top-2.5 inline-flex min-h-7 items-center rounded-xl bg-white px-2.5 text-xs font-semibold text-ink">Featured</span>
       <% end %>
     </div>
-    <div class="flex flex-1 flex-col px-2 pb-2 pt-4">
-      <%= content_tag heading, deck.title, class: "font-display text-xl font-semibold text-ink" %>
+    <div class="flex flex-1 flex-col pt-3">
+      <% if catalog && deck.pours_count.positive? && deck.category.present? %>
+        <p class="mb-1 text-sm font-semibold text-mute"><%= deck.category %></p>
+      <% end %>
+      <%= content_tag heading, deck.title, class: "font-display text-xl font-semibold text-ink group-hover:underline underline-offset-4 [overflow-wrap:anywhere]" %>
       <% if meta.present? %>
         <p class="mt-1 text-sm text-mute"><%= meta %></p>
       <% end %>
-      <div class="mt-auto flex items-center justify-between gap-3 pt-4">
-        <span class="font-semibold tabular-nums text-ink"><%= if owned then 'In your library' elsif included then 'Included with your membership' else deck.formatted_price end %></span>
+      <% if catalog && deck.subtitle.present? %>
+        <p class="mt-2 text-[15px] leading-snug text-ink"><%= deck.subtitle %></p>
+      <% end %>
+      <div class="mt-auto flex items-center justify-between gap-3 pt-3">
+        <span class="font-semibold tabular-nums text-ink"><%= if owned then 'In your library' elsif included then 'Included with your membership' elsif catalog && deck.included_with_membership? then "#{deck.formatted_price} or included with membership" elsif deck.price.nil? then "Set a price" else deck.formatted_price end %></span>
         <%# A rating only when there are real reviews. %>
         <% if deck.reviewed? %>
           <span class="flex shrink-0 items-baseline gap-1 whitespace-nowrap"

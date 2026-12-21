@@ -1,0 +1,85 @@
+<!-- Header: title and meta beside the cover. -->
+<% cover_image = slide_list.first || (@presentation.featured_image if @presentation.featured_image.attached?) %>
+<%= render "presentations/deck_top", presentation: @presentation, cover_image: cover_image, slides_count: slide_list.size do %>
+  <% if @host_societies %>
+    <div class="mt-5">
+      <%= render "presentations/host_actions", deck: @presentation, slide_list: slide_list, owned_purchase: owned_purchase %>
+    </div>
+  <% end %>
+<% end %>
+<% unless @host_societies %>
+
+<!-- The action bar: price or ownership, and the page's main action -->
+<section id="deck-actions" class="card mt-8 p-5 sm:p-6" aria-label="Get this deck">
+  <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+    <div class="min-w-0">
+      <% if admin_access %>
+        <p class="font-display text-2xl font-semibold text-ink">Admin access</p>
+        <p class="mt-1 text-mute">You can open every deck as a site admin. Customers see the price and purchase options here.</p>
+      <% elsif included_access %>
+        <p class="font-display text-2xl font-semibold text-ink">Included with your membership</p>
+      <% elsif owned_purchase %>
+        <p class="font-display text-2xl font-semibold text-ink">Yours for good</p>
+        <p class="mt-1 text-mute"><%= owned_purchase.credit_purchase? ? "You used 1 credit for this deck." : "Bought outright, lifetime access." %></p>
+      <% else %>
+        <p class="font-display text-3xl font-semibold tabular-nums text-ink"><%= @presentation.formatted_price %></p>
+        <p class="mt-1 text-mute"><%= @presentation.free? ? 'Free for everyone' : 'One-time purchase, yours for good' %></p>
+        <% if @presentation.included_with_membership? && !@presentation.free? %>
+          <p class="mt-1 text-sm font-semibold text-ink">Included with membership</p>
+        <% end %>
+        <% if viewer_can_credit %>
+          <p class="mt-1 text-sm font-semibold text-ink">You have <%= pluralize(@deck_viewer.credits, "credit") %> available.</p>
+        <% end %>
+      <% end %>
+    </div>
+
+    <%# From lg up the buttons keep to one row and the words beside them wrap instead. %>
+    <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:shrink-0 lg:flex-nowrap lg:justify-end">
+      <% if owner_tools %>
+        <% if @presentation.pdf_file.attached? %>
+          <%# Owners: open the real deck when the file exists. %>
+          <% if slide_list.any? %>
+            <%= link_to "Present", present_presentation_path(@presentation), class: "btn btn-primary min-h-12" %>
+          <% end %>
+          <%= link_to "Open the deck", full_presentation_presentation_downloads_path(@presentation),
+              class: "btn #{slide_list.any? ? 'btn-secondary' : 'btn-primary'} min-h-12" %>
+        <% else %>
+          <a href="#deck-downloads" data-turbo="false" class="btn btn-primary min-h-12">Downloads</a>
+        <% end %>
+      <% else %>
+        <%# One button. The credit-vs-card choice happens on the checkout screen. %>
+        <%= link_to get_label, get_path, class: "btn btn-primary min-h-12" %>
+      <% end %>
+      <% if @presentation.sneak_peek_file.attached? %>
+        <%= link_to "Preview the deck", sneak_peek_presentation_downloads_path(@presentation), class: "btn btn-secondary min-h-12" %>
+      <% end %>
+    </div>
+  </div>
+
+  <% unless owned_purchase || admin_access || included_access %>
+    <%# What you get, an honest manifest built ONLY from what exists. %>
+    <% manifest = [
+      (slide_list.any? ? "The full deck, #{slide_list.size} slides" : (@presentation.pdf_file.attached? ? "The full presentation file" : nil)),
+      ("Speaker script" if @presentation.speaker_notes.attached?),
+      ("Presentation outline" if @presentation.outline_file.attached?),
+      ("Printable whiskey list" if @presentation.recommendations_sheet.attached?),
+      ("Pour list with #{pluralize(@presentation.pours_count, "pour")}" if @presentation.pours_count.positive?)
+    ].compact %>
+    <% if manifest.any? %>
+      <div class="mt-5 border-t border-hairline pt-5">
+        <h2 class="text-sm font-semibold text-ink">What you get</h2>
+        <ul class="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+          <% manifest.each do |item| %>
+            <li class="flex items-start gap-2 text-sm text-gray-900">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-ink" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
+              </svg>
+              <%= item %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+  <% end %>
+</section>
+<% end %>

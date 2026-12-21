@@ -166,7 +166,7 @@ footer(s, 7)
 # ---------------------------------------------------------------- 8 pour 2
 pour_slide(8, 'Pour 2 of 4', 'Bowmore 12',
            ['Usually described as medium peated.',
-            'The same age and strength as the Glenmorangie, made from peated malt.'],
+            'The same age and strength as the Glenmorangie.'],
            'Bowmore, Islay', 'Islay single malt, 12 years', '40%',
            photo='bowmore-12.jpg',
            credit='Photograph: Keeezawa, CC BY-SA 4.0, via Wikimedia Commons. Cropped.')
@@ -208,7 +208,7 @@ s = new_slide()
 heading(s, 0.85, 'Caol Ila, rebuilt 1972–74', size=40, w=CW, h=0.9)
 stats = [('1846', 'founded', 'At Port Askaig, facing Jura across the Sound of Islay.'),
          ('2 → 6', 'stills', 'The rebuild tripled the number of stills.'),
-         ('Blends', 'destination', 'Most of it goes into blends, including Johnnie Walker.')]
+         ('Blends', 'main use', 'Most of it goes into blends, including Johnnie Walker.')]
 g3 = 0.25
 c3 = (CW - 2 * g3) / 3
 for i, (big, label, body) in enumerate(stats):
@@ -221,7 +221,7 @@ footer(s, 11)
 
 # ---------------------------------------------------------------- 12 pour 3
 pour_slide(12, 'Pour 3 of 4', 'Caol Ila 12',
-           ['Malt largely from Port Ellen, and a whisky made mostly for blending.'],
+           ['How would you tell this apart from Bowmore by smell?'],
            'Caol Ila, Islay', 'Islay single malt, 12 years', '43%',
            photo='caol-ila-12.jpg',
            credit='Photograph: JIP, CC BY-SA 4.0, via Wikimedia Commons. Cropped.')
@@ -241,7 +241,7 @@ for i, (yr, body) in enumerate(events):
 rrect(s, X, 5.3, CW, 1.15, r=0.2, fill=W100)
 text(s, X + 0.3, 5.3, CW - 0.6, 1.15,
      'Production in the 1960s and 1970s had run far ahead of demand. In 1983 the Distillers Company closed '
-     '11 of its 45 malt distilleries.', size=19, color=INK, anchor=MSO_ANCHOR.MIDDLE, ls=1.15)
+     'at least 11 malt distilleries.', size=19, color=INK, anchor=MSO_ANCHOR.MIDDLE, ls=1.15)
 footer(s, 13)
 
 # ---------------------------------------------------------------- 14 1997
@@ -252,7 +252,7 @@ sides = [(X, WHITE, HAIR, INK, 'Glenmorangie',
           ['Tain, on the mainland', 'Malt at 2 ppm or less',
            [('The buyer, ', {}), ('1997', {'bold': True}), (', for £7 million', {})]], None),
          (X + pw + 0.25, OAK, OAK_EDGE, CREAM, 'Ardbeg',
-          ['Islay, on the south coast', 'Peated malt from Port Ellen',
+          ['Islay, on the south coast', 'Peated malt, about 55 ppm',
            [('Restarted, ', {}), ('1997', {'bold': True})]], 'Both owned by LVMH since 2004.')]
 for (cx, fill, edge, col, name, lines_, note) in sides:
     rrect(s, cx, 2.0, pw, 4.45, r=0.3, fill=fill, line=edge)

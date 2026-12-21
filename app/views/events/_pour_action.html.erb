@@ -1,0 +1,9 @@
+<div id="pour-action-<%= pour.id %>">
+  <% if going && event.scoring_open? %>
+    <% if mine %>
+      <%= link_to "Edit your review", edit_review_path(mine), class: "text-sm font-semibold text-ink" %>
+    <% else %>
+      <%= link_to "Review this pour", new_event_review_path(event, bottle_id: pour.bottle.to_param), class: "btn-secondary px-4 py-2" %>
+    <% end %>
+  <% end %>
+</div>

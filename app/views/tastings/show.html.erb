@@ -1,0 +1,54 @@
+<% content_for :title, "Tasting night" %>
+<% content_for :head do %><meta name="turbo-cache-control" content="no-cache"><% end %>
+<div class="mx-auto max-w-xl space-y-5" data-controller="tasting"
+     data-tasting-url-value="<%= tasting_event_path(@event, format: :json) %>"
+     data-tasting-state-value="<%= @state.to_json %>">
+  <%= link_to "← #{@event.title}", event_path(@event), class: "text-sm font-medium text-ink" %>
+  <div class="panel-ink p-6">
+    <p class="text-sm">Pour <%= @number %> of <%= @pours.length %></p>
+    <h1 class="mt-2 text-3xl font-semibold"><%= @pour.revealed_at? || @event.pours_visible_to?(current_user) ? @pour.bottle.display_name : "Blind pour #{@number}" %></h1>
+    <div class="mt-5 flex gap-2" aria-hidden="true">
+      <% @pours.each_index do |i| %><span class="h-1 flex-1 rounded-full <%= i < @number ? "bg-cream" : "bg-cream/20" %>"></span><% end %>
+    </div>
+  </div>
+  <div role="status" data-tasting-target="notice" hidden class="card p-4">
+    The tasting changed. <%= link_to "See the latest pour", tasting_event_path(@event), class: "underline" %>
+  </div>
+  <% if @pour.revealed_at? %>
+    <div class="card space-y-3 p-6">
+      <h2 class="text-xl font-semibold">The room’s verdict</h2>
+      <% if @votes.positive? %>
+        <%= render "shared/score", value: @pour.tasting_scores.average(:rating).to_f.round(2) %>
+        <p><%= pluralize(@votes, "rating") %><%= ", you gave it #{@mine.rating}" if @mine %></p>
+      <% else %>
+        <p>No ratings for this pour.</p>
+      <% end %>
+    </div>
+  <% elsif @going %>
+    <%= form_with url: score_event_path(@event), class: "card space-y-4 p-5", data: { action: "input->tasting#editing" } do |form| %>
+      <%= hidden_field_tag :pour_id, @pour.id %>
+      <%= render "shared/star_input", form: form, rating: @mine&.rating, label: "Your rating" %>
+      <%= label_tag :notes, "What would help you recognize this pour again? (optional)", class: "block text-sm font-medium" %>
+      <%= text_area_tag :notes, @mine&.notes, rows: 2, maxlength: 5000, class: "w-full rounded-xl border border-hairline p-3" %>
+      <p class="text-sm text-mute">When the host finishes, your name, score and notes become a public bottle review. <%= "Your club and event names stay private." if @event.society.private? %></p>
+      <%= submit_tag @mine ? "Update score" : "Save score", disabled: @mine.nil?, data: { tasting_target: "save" }, class: "btn btn-primary w-full cursor-pointer disabled:opacity-50" %>
+    <% end %>
+  <% end %>
+  <% if @manager %>
+    <section class="card space-y-4 p-5">
+      <h2 class="font-semibold">Host controls</h2>
+      <p><span data-tasting-target="count"><%= @votes %></span> of <%= @event.yes_count %> guests have scored this pour.</p>
+      <% unless @pour.revealed_at? %>
+        <%= button_to "Close voting and reveal", tasting_event_path(@event), method: :patch, params: { command: "reveal", pour_id: @pour.id }, class: "btn btn-secondary w-full" %>
+      <% end %>
+      <% if @number < @pours.size %>
+        <%= button_to "Next pour", tasting_event_path(@event), method: :patch, params: { command: "next", pour_id: @pour.id }, class: "btn btn-primary w-full" %>
+        <p class="text-sm text-mute">Advancing closes voting. Skip the reveal to keep the scores hidden until the end.</p>
+      <% end %>
+      <%= button_to "Finish and publish reviews", tasting_event_path(@event), method: :patch, params: { command: "finish", pour_id: @pour.id },
+            form: { data: { turbo_confirm: "End this tasting, reveal all bottles and publish saved scores and notes?" } }, class: "btn btn-secondary w-full" %>
+    </section>
+  <% else %>
+    <p class="text-sm text-mute">Your host will move the group to the next glass. This page updates automatically.</p>
+  <% end %>
+</div>

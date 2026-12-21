@@ -6,7 +6,7 @@
 <% saved = local_assigns[:saved] || presentation %>
 <section id="f-cover" class="card scroll-mt-56 p-5 sm:p-7">
   <h2 class="text-xl font-semibold text-ink">The cover</h2>
-  <p class="mb-5 mt-1 text-sm text-mute">Appears on: the library card, the deck page hero, and search filters.</p>
+  <p class="mb-5 mt-1 text-sm text-mute">The library card shows the title, category, difficulty, length and price. Open the deck to see the subtitle and description.</p>
 
   <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
     <div class="md:col-span-2">
@@ -23,8 +23,17 @@
     <div class="md:col-span-2">
       <%= form.label :description, "Description, the one-line pitch", class: admin_label_class %>
       <%= form.text_area :description, rows: [ (presentation.description.to_s.length / 90.0).ceil + 1, 3 ].max.clamp(3, 10),
-            class: admin_field_class, placeholder: "One or two sentences under the title, why THIS deck, in the buyer's language." %>
+            class: admin_field_class, placeholder: "Ask your friends what goes in a mint julep. If they say bourbon, hand them Glass A." %>
       <p class="mt-1 text-xs text-mute">Shows under the title on the deck page.</p>
+      <p class="mt-1 text-xs text-mute">Try a question your guests can settle over a drink. Aim for one or two sentences.</p>
+    </div>
+
+    <div class="md:col-span-2">
+      <%= form.label :tasting_guide, "Tasting guide", class: admin_label_class %>
+      <%= form.select :tasting_guide, TastingGuide.options, { include_blank: "Standard deck page" }, class: admin_field_class %>
+      <p class="mt-1 text-xs text-mute">Choose the matching edition for its artwork and tasting setup.
+        This makes up to two opening script sections public alongside the unfaded preview slides.
+        The description introduces the tasting. The takeaways appear under “How the night unfolds.”</p>
     </div>
 
     <div data-controller="category-picker">
@@ -73,7 +82,7 @@
         <%= form.check_box :included_with_membership, class: "mt-0.5 h-5 w-5 rounded border-hairline text-ink focus:ring-ink/30" %>
         <span>
           <span class="block">Included with membership</span>
-          <span class="mt-0.5 block text-xs text-mute">Members open this deck without spending a credit. Everyone else pays the price.</span>
+          <span class="mt-0.5 block text-xs text-mute">Members open this deck without spending a credit. Everyone else can pay by card or use a saved credit.</span>
         </span>
       </label>
     </div>
@@ -96,7 +105,7 @@
         <%= form.check_box :featured, class: "mt-0.5 h-5 w-5 rounded border-hairline text-ink focus:ring-ink/30" %>
         <span>
           <span class="block text-sm font-medium text-ink">Feature this deck</span>
-          <span class="block text-xs text-mute">Spotlights it on the homepage, pins it to the top of the library, and adds a Featured badge. Use it to push a timely deck (a Derby Mint Julep, a Christmas eggnog). The most recently featured published deck becomes the homepage spotlight.</span>
+          <span class="block text-xs text-mute">Pins the deck in the library. The most recently featured published deck appears on the homepage.</span>
         </span>
       </label>
     </div>
@@ -112,7 +121,7 @@
         <% else %>
           <p class="mb-1 text-sm text-mute">not uploaded</p>
         <% end %>
-        <p class="text-xs text-mute">Sits behind the hero title. Landscape works best (JPEG, PNG, GIF, or WebP, max 15MB).
+        <p class="text-xs text-mute">The library uses the deck’s selected artwork when available, then the first slide. This banner is the fallback and appears when sharing the link.
           <a href="#pane-files" class="inline-flex min-h-11 items-center <%= admin_link_class %>">Open or replace files →</a></p>
       </div>
     <% end %>

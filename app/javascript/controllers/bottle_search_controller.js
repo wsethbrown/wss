@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { addBottlePhoto } from "controllers/bottle_photo"
 
 // Live search dropdown, three shapes:
 //
@@ -28,9 +29,10 @@ import { Controller } from "@hotwired/stimulus"
 //
 // All rendering is textContent/createElement, user input never becomes HTML.
 export default class extends Controller {
-  static targets = ["input", "results", "bottleId", "customName", "linkState"]
+  static targets = ["input", "results", "bottleId", "customName", "linkState", "addPour"]
   static values = {
     url: String,
+    referenceUrl: String,
     grouped: { type: Boolean, default: false },
     returnTo: { type: String, default: "" },
     submitOnSelect: { type: Boolean, default: false },
@@ -43,10 +45,11 @@ export default class extends Controller {
 
   query() {
     clearTimeout(this.timer)
+    this.resultsTarget.classList.add("hidden")
     const q = this.inputTarget.value.trim()
     // In name mode the box holds the linked bottle's name. Once it says
     // something else, the row is no longer that bottle.
-    if (this.nameFieldValue && this.hasBottleIdTarget && q !== this.linkedName) this.unlink()
+    if ((this.nameFieldValue || this.hasAddPourTarget) && this.hasBottleIdTarget && q !== this.linkedName) this.unlink()
     if (q.length < 2) { this.resultsTarget.classList.add("hidden"); return }
     this.timer = setTimeout(() => this.fetch(q), 200)
   }
@@ -57,7 +60,40 @@ export default class extends Controller {
     })
     if (!response.ok) return
     const data = await response.json()
+    if (!this.element.isConnected || q !== this.inputTarget.value.trim()) return
     this.groupedValue ? this.renderGroups(data) : this.renderPicker(data, q)
+    if (this.hasReferenceUrlValue && q.length >= 3) this.suggest(q)
+  }
+
+  async suggest(q) {
+    const add = this.resultsTarget.lastElementChild
+    try {
+      const response = await fetch(this.referenceUrlValue + "?picker=1&q=" + encodeURIComponent(q), {
+        headers: { Accept: "application/json" }
+      })
+      if (!response.ok) return
+      const rows = await response.json()
+      if (!add.isConnected || q !== this.inputTarget.value.trim() || !rows.length) return
+      add.before(this.heading("Check the label before adding"))
+      for (const row of rows) {
+        const url = new URL(add.href)
+        url.searchParams.set("suggestion", row.suggestion)
+        url.searchParams.set("name", row.name)
+        const link = this.link(row.name, url.href)
+        addBottlePhoto(link, row.photo_url)
+        if (row.detail) this.addDetail(link, row.detail)
+        add.before(link)
+      }
+    } catch {
+      // The catalog results and manual entry remain usable offline.
+    }
+  }
+
+  addDetail(row, text) {
+    const detail = document.createElement("span")
+    detail.className = "block text-xs text-mute"
+    detail.textContent = text
+    row.appendChild(detail)
   }
 
   renderGroups(data) {
@@ -77,11 +113,10 @@ export default class extends Controller {
   renderPicker(matches, q) {
     this.resultsTarget.textContent = ""
     for (const match of matches) {
-      if (this.hasBottleIdTarget) {
-        this.resultsTarget.appendChild(this.fillRow(match))
-      } else {
-        this.resultsTarget.appendChild(this.link(match.display_name, match.review_url || match.url))
-      }
+      const row = this.hasBottleIdTarget ? this.fillRow(match) : this.link(match.display_name, match.review_url || match.url)
+      addBottlePhoto(row, match.photo_url)
+      if (this.hasReferenceUrlValue && match.detail) this.addDetail(row, match.detail)
+      this.resultsTarget.appendChild(row)
     }
     const add = this.hasCustomNameTarget ? this.customNameRow(q) : this.catalogRow(q)
     add.classList.add("border-t", "border-gray-100", "font-medium", "text-whiskey-700")
@@ -93,6 +128,7 @@ export default class extends Controller {
   catalogRow(q) {
     let addHref = `/bottles/new?name=${encodeURIComponent(q)}`
     if (this.returnToValue) addHref += `&return_to=${encodeURIComponent(this.returnToValue)}`
+    if (!this.hasBottleIdTarget) addHref += "&review=1"
     return this.link(`+ Add "${q}" as a new bottle`, addHref)
   }
 
@@ -121,6 +157,7 @@ export default class extends Controller {
       if (this.hasCustomNameTarget) this.customNameTarget.value = ""
       this.inputTarget.value = this.nameFieldValue ? match.name : match.display_name
       this.linkedName = this.inputTarget.value
+      if (this.hasAddPourTarget) this.addPourTarget.disabled = false
       this.showLinked(match.display_name)
       this.resultsTarget.classList.add("hidden")
       this.autofill(match)
@@ -141,6 +178,13 @@ export default class extends Controller {
   unlink() {
     this.bottleIdTarget.value = ""
     this.linkedName = null
+    if (this.hasAddPourTarget) {
+      this.addPourTarget.disabled = true
+      this.element.querySelectorAll("[data-bottle-fill]").forEach(field => {
+        if (field.value === field.dataset.suggested) field.value = ""
+        delete field.dataset.suggested
+      })
+    }
     if (!this.hasLinkStateTarget) return
     this.linkStateTarget.textContent = "Not linked to the catalog, so this pour earns no scores."
     this.linkStateTarget.classList.remove("text-ink")
@@ -160,7 +204,10 @@ export default class extends Controller {
       if (field.value.trim() !== "") return
 
       const value = match[field.dataset.bottleFill]
-      if (value) field.value = value
+      if (value) {
+        field.value = value
+        if (this.hasAddPourTarget) field.dataset.suggested = field.value
+      }
     })
   }
 
@@ -200,9 +247,10 @@ export default class extends Controller {
   }
 
   connect() {
+    if (this.hasAddPourTarget) this.addPourTarget.disabled = !this.bottleIdTarget.value
     // Remember what the box said when it arrived linked, so an untouched row
     // doesn't unlink itself on the first keystroke elsewhere.
-    if (this.nameFieldValue && this.hasBottleIdTarget && this.bottleIdTarget.value) {
+    if ((this.nameFieldValue || this.hasAddPourTarget) && this.hasBottleIdTarget && this.bottleIdTarget.value) {
       this.linkedName = this.inputTarget.value.trim()
     }
   }

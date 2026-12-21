@@ -162,7 +162,7 @@ for i, (bx, bw, t, sub) in enumerate(boxes):
     rrect(s, bx, 2.1, bw, 2.2, r=0.26, fill=WHITE, line=HAIR)
     if i == 2:
         rect(s, bx + 0.35, 2.35, 0.9, 0.045, fill=MARK_DEEP)
-    text(s, bx + 0.35, 2.6, bw - 0.6, 0.6, t, size=26, font=SANS, bold=True, color=INK)
+    text(s, bx + 0.35, 2.6, bw - 0.6, 0.6, t, size=22 if i == 2 else 26, font=SANS, bold=True, color=INK)
     text(s, bx + 0.35, 3.3, bw - 0.6, 0.9, sub, size=20, color=INK, ls=1.15)
 for i, sym in enumerate(['+', '=']):
     ox = X + (i + 1) * c1 + i * op
@@ -176,7 +176,7 @@ footer(s, 6)
 
 # ---------------------------------------------------------------- 7 pour 2
 pour_slide(7, 'Pour 2 of 4', ['The Glenlivet', '12 Year Old'],
-           ['The malt Usher vatted.', 'Heavier than the grain whisky,', 'with more fruit and cereal.'],
+           ['Usher mixed casks of different ages from this distillery.'],
            'Chivas Brothers, Speyside', 'Single malt Scotch whisky', '40%', two_line_name=True,
            photo='glenlivet-12.jpg',
            credit='Pictured: an older label, on a litre bottle. Photograph: ChickenFalls, CC BY-SA 3.0, via Wikimedia Commons. Cropped.')
@@ -242,7 +242,7 @@ gap = 0.22
 cw = (CW - 3 * gap) / 4
 cols = [('1860s', 'Vines start dying in southern France.'),
         ('1872', 'Phylloxera reaches Cognac.'),
-        ('1880s', 'Brandy is scarce and dear in England. Blends with soda take its place.'),
+        ('1880s', 'As brandy gets more expensive, Scotch merchants see an opening.'),
         ('1887–98', 'New distilleries, from Glenfiddich (1887) to Aberfeldy (1898).')]
 for i, (yr, body) in enumerate(cols):
     cx = X + i * (cw + gap)
@@ -278,7 +278,7 @@ footer(s, 13)
 
 # ---------------------------------------------------------------- 14 pour 4
 pour_slide(14, 'Pour 4 of 4', ['Dewar’s', 'White Label'],
-           'In the 1890s London drank it in a tall glass with ice and soda water.',
+           'Try it neat, then with ice and soda water.',
            'John Dewar & Sons, Perth', 'Blended Scotch whisky', '40%', two_line_name=True,
            widths=(3.35, 2.6, 0.9),
            photo='dewars-white-label.jpg',

@@ -12,26 +12,19 @@
     warning here still stands in spirit: one region, one id, one stream target.
     Splitting it any other way once dumped a second note form into the header.
 
-    UNANSWERED rests on Maybe, deliberately faint and untickd. That distinction
-    is load-bearing: a solid fill would tell someone they had answered maybe
-    when no RSVP exists, and their host would still see them as unanswered.
-    Nothing is written until they actually pick. %>
-<% answered = user_rsvp.present? %>
-<%# A new yes closes 24 hours before the night (Event#answer_allowed?); someone
-    already at yes keeps it. Maybe and No stay open until the start. %>
+    Unanswered options stay visually neutral. %>
 <% yes_closed = !event.answer_allowed?("yes", user_rsvp&.status) %>
 <div id="event-rsvp-buttons" class="flex flex-col gap-3">
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    <span class="text-sm font-medium text-ink"><%= answered ? "Going?" : "Coming along?" %></span>
-
-    <div class="relative inline-flex rounded-2xl border border-hairline bg-paper p-1"
+  <div class="space-y-2">
+    <p class="text-sm font-semibold text-ink">Your RSVP</p>
+    <div class="relative grid grid-cols-3 rounded-xl border border-hairline bg-paper p-0.5"
          role="group" aria-label="Your RSVP"
          data-controller="segmented"
          data-action="turbo:submit-end->segmented#submitEnd">
       <%# Sits behind the labels and carries the fill. Position and width are
           written by the controller; colour comes off data-fill. %>
       <span id="rsvp-indicator" aria-hidden="true" data-segmented-target="indicator"
-            class="rsvp-indicator pointer-events-none absolute bottom-1 left-0 top-1 rounded-xl"></span>
+            class="rsvp-indicator pointer-events-none absolute bottom-0.5 left-0 top-0.5 rounded-[9px]"></span>
 
       <% %w[yes maybe no].each do |answer| %>
         <%# ALWAYS the same action, whether or not an RSVP exists: this control
@@ -40,12 +33,11 @@
             (see EventRsvpsController#create). %>
         <%= button_to event_event_rsvps_path(event), method: :post, params: { status: answer },
             disabled: (answer == "yes" && yes_closed),
-            aria: { pressed: (answered && user_rsvp.status == answer) },
+            aria: { pressed: (user_rsvp&.status == answer) },
             data: { answer: answer,
-                    resting: (!answered && answer == "maybe" ? "true" : nil),
                     segmented_target: "option", action: "segmented#pick" },
-            class: "rsvp-option relative z-10 cursor-pointer inline-flex items-center gap-1.5 " \
-                   "min-h-11 rounded-xl px-4 text-sm font-semibold transition-colors duration-200 " \
+            class: "rsvp-option relative z-10 cursor-pointer flex w-full items-center justify-center gap-1 " \
+                   "min-h-11 rounded-[9px] px-1 text-sm font-semibold transition-colors duration-200 " \
                    "focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/30" do %>
           <%# Rendered for every option and shown by CSS on the pressed one, so
               choosing never has to build markup in JavaScript. %>
@@ -58,8 +50,11 @@
     </div>
   </div>
 
+  <% if user_rsvp&.status != "yes" && !event.new_yes_closed? %>
+    <p class="text-sm text-mute">RSVP Yes by <%= event.yes_deadline.strftime("%b %-d at %-l:%M %p %Z") %>.</p>
+  <% end %>
   <% if yes_closed %>
-    <p class="text-sm text-mute">New yes answers closed 24 hours before the night. You can still answer maybe or no until it starts.</p>
+    <p class="text-sm text-mute">New yes answers closed <%= event.yes_cutoff_hours %> hours before the night. You can still answer maybe or no until it starts.</p>
   <% end %>
 
   <%= render "events/rsvp_note", event: event, user_rsvp: user_rsvp %>

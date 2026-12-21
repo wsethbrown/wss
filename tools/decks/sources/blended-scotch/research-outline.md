@@ -1,20 +1,14 @@
 # Blended Scotch
 
-Research outline: 1830 to 1910
+Research outline
 
-1830 to 1910. A guide for anyone who wants to research the subject and build a talk of their own.
-
----
-
-**Sources.** The facts in this deck were checked in November 2026 against the sources listed under each module: parliamentary records, contemporary newspapers, the London and Edinburgh Gazettes, and named histories, with company accounts used for what the companies make. What could not be confirmed is listed under "Not confirmed" near the end, with what would settle it.
-
----
+Look for the words “grain” and “malt” on the first two bottles. What had to change before a blender could put both whiskies in one bottle?
 
 ## Module 1. Scotch before the patent still
 
-**The question.** What was Scotch whisky, and how was it sold, around 1830?
+What was Scotch whisky, and how was it sold, around 1830?
 
-### Nailed down
+### Evidence
 
 - Scotch was malt whisky from pot stills, sold by distillers by the cask to merchants, grocers and innkeepers.
 - The Excise Act 1823 cut the duty to 2s 5d a gallon, more than halving it, and brought in a £10 annual licence and a 40-gallon minimum still.
@@ -36,15 +30,15 @@ Research outline: 1830 to 1910
 - Victorian Web, Landseer, The Illicit Whisky Still: https://victorianweb.org/painting/landseer/paintings/19.html
 - Apsley House collection record via Wikimedia Commons, "Edwin Henry Landseer (1802-1873) - The Illicit Highland Whisky Still - WM.1532-1948 - Apsley House.jpg": https://commons.wikimedia.org/wiki/File:Edwin_Henry_Landseer_(1802-1873)_-_The_Illicit_Highland_Whisky_Still_-_WM.1532-1948_-_Apsley_House.jpg
 
-### Traps
+### Points to check
 
 - "Smuggling" folklore is plentiful and mostly unsourced. Use the excise prosecutions in the Parliamentary Papers for numbers.
 
 ## Module 2. The continuous still
 
-**The question.** Who invented the continuous still, and who adopted it?
+Who invented the continuous still, and who adopted it?
 
-### Nailed down
+### Evidence
 
 - Aeneas Coffey rose to Inspector-General of Excise in Ireland and resigned from the excise service in 1824. He then ran distilleries in Dublin, including the Dock Distillery, Grand Canal Street.
 - The big Dublin distillers rejected the patent still. The first Scottish distillery to install a Coffey still was Grange, in 1834; eleven more had followed by 1850.
@@ -70,16 +64,16 @@ Research outline: 1830 to 1910
 - Oxford Companion to Spirits and Cocktails, Coffey still entry: https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-1328
 - Canmore, Kennetpans distillery: https://canmore.org.uk/insites/153
 
-### Traps
+### Points to check
 
 - Coffey is often called the inventor of the column still. Stein, and French and German column designs, came first.
 - Coffey's dates of death are given as 1839, 1850 and 1852 in different places. The DIB is the one to trust.
 
 ## Module 3. Vatting and the 1860 Spirits Act
 
-**The question.** When did the law allow malt and grain to be mixed before duty was paid, and who took advantage of it?
+When did the law allow malt and grain to be mixed before duty was paid, and who took advantage of it?
 
-### Nailed down
+### Evidence
 
 - In 1853 a change to the spirit duties law allowed whiskies from the same distillery to be vatted together in bond. Andrew Usher & Co., Edinburgh agents for Smith's Glenlivet, launched Old Vatted Glenlivet the same year.
 - Andrew Usher the elder became a spirit merchant in 1813 and died on 17 August 1855, aged 73. Andrew Usher the younger lived 1826–1898 and gave £100,000 for the Usher Hall, Edinburgh, in 1896.
@@ -103,16 +97,16 @@ Research outline: 1830 to 1910
 - Scottish Places, Andrew Usher: https://www.scottish-places.info/people/famousfirst1662.html
 - Bonhams, Usher's Old Vatted Glenlivet, late 19th century: https://www.bonhams.com/auction/21887/lot/55/ushers-old-vatted-glenlivet-late-19th-century
 
-### Traps
+### Points to check
 
 - "Father of blending" and "first blended whisky" are later titles. Old Vatted Glenlivet was a vatting of one distillery's whisky until the 1860 Act; contemporaries were doing similar things.
 - The 1853 change is usually credited to the Forbes Mackenzie Act, which was about pub licensing; the vatting permission came with the 1853 spirit duties legislation. One account says the vatting had to happen after duty was paid; the Chivas archive and others say in bond.
 
 ## Module 4. The grocer-blenders
 
-**The question.** Who were the merchants who turned blending into brands?
+Who were the merchants who turned blending into brands?
 
-### Nailed down
+### Evidence
 
 - John Walker opened a grocer's shop in Kilmarnock in 1820. His son Alexander built the whisky business. The striding man was drawn by the cartoonist Tom Browne in 1908 (one account says 1909). In 1909 the firm's Old Highland range was renamed Johnnie Walker: Special Old Highland became Red Label and Extra Special Old Highland became Black Label (12 years).
 - James Chivas joined a grocery business on King Street, Aberdeen, around 1838. His brother John joined him in 1857. The firm dates its royal warrant to 1843.
@@ -139,16 +133,16 @@ Research outline: 1830 to 1910
 - Suntory, Ballantine's history: https://suntory.co.jp/whisky/Ballantine/chp-04-e.html
 - Scotch Whisky (Whiskypedia), "Ballantine's": https://media.scotchwhisky.com/whiskypedia/2310/ballantine-s
 
-### Traps
+### Points to check
 
 - The tea-blending explanation for grocers' skill at blending is commonly given and not documented in the blenders' own words.
 - The Walker square bottle is dated 1860 by the company and Wikipedia, 1870 by Grace's Guide.
 
 ## Module 5. Phylloxera and the English market
 
-**The question.** Did the vine pest make Scotch the drink of England?
+Did the vine pest make Scotch the drink of England?
 
-### Nailed down
+### Evidence
 
 - Phylloxera, an aphid native to North America, was damaging vines in southern France in the 1860s. A commission including Jules-Émile Planchon identified it in 1868.
 - The first Cognac vineyards were attacked in 1872. One account gives the Charente vineyard as 283,000 hectares in 1877 and 41,000 in 1893. Grafting onto American rootstock was the cure; replanting took hold in the 1890s.
@@ -171,16 +165,16 @@ Research outline: 1830 to 1910
 - Diffords Guide, John Dewar and Sons history: https://www.diffordsguide.com/producers/857/john-dewar-and-sons-ltd
 - Wikimedia Commons, "Phylloxera cartoon.png": https://commons.wikimedia.org/wiki/File:Phylloxera_cartoon.png
 
-### Traps
+### Points to check
 
 - Phylloxera is told as the single cause of Scotch's success in England. Chris Middleton (Whisky Magazine) shows British whisky consumption already far exceeded brandy in 1860. One account gives UK brandy imports falling from about 3.5 million gallons (1872) to under 1.5 million (1890); check it against the Customs reports before quoting it.
 - Glenfiddich's own pages say building began in 1887; other histories say the distillery was founded in 1886.
 
 ## Module 6. The salesmen
 
-**The question.** Who sold blended Scotch to London and the world?
+Who sold blended Scotch to London and the world?
 
-### Nailed down
+### Evidence
 
 - Thomas Robert Dewar (1864–1930) went to London in 1885, aged 21. He wrote _A Ramble Round the Globe_ (1894) about his sales tour. Knighted 1902, created Baron Dewar 1919.
 - Dewar's dates its White Label blend to 1899, made by its first master blender, A. J. Cameron.
@@ -204,16 +198,16 @@ Research outline: 1830 to 1910
 - Wikipedia, "Black & White (whisky)": https://en.wikipedia.org/wiki/Black_%26_White_(whisky)
 - "Making Scotch respectable: Buchanan" (article PDF): https://electricscotland.com/food/MakingScotchRespectableBuchana.pdf
 
-### Traps
+### Points to check
 
 - Tommy Dewar's bagpiper at the Brewers' Exhibition is dated 1885 or 1886 and placed in London or Birmingham depending on the source.
 - The 26 countries of the world tour, and an early Dewar's film advertisement in New York, were not found in any source this pass.
 
 ## Module 7. The Pattison crash, 1898
 
-**The question.** What happened to Pattisons Ltd, and what did it do to the industry?
+What happened to Pattisons Ltd, and what did it do to the industry?
 
-### Nailed down
+### Evidence
 
 - Pattisons Ltd of Leith and Edinburgh stopped payment in December 1898; Robert Pattison's estate was sequestrated in March 1899.
 - The crash took several firms that had dealt with the Pattisons down with it, left the trade overstocked, and ended the distillery-building boom; the Distillers Company Ltd bought up distressed assets.
@@ -235,16 +229,16 @@ Research outline: 1830 to 1910
 - Paste, "The Pattison crash": https://www.pastemagazine.com/drink/alcohol-history/scotch-whisky-history-pattison-crash
 - Edinburgh Gazette, issue 11306, page 609: https://thegazette.co.uk/Edinburgh/issue/11306/page/609/data.pdf
 
-### Traps
+### Points to check
 
 - The parrots trained to say "Drink Pattisons' Whisky" (500 African greys, in most tellings) are repeated in nearly every account; no contemporary source was found in two searches, and Difford's Guide tells it as "so the story goes". Treat as legend until a period newspaper is found.
 - Sources call the firm Leith-based and Edinburgh-based; it had both.
 
 ## Module 8. "What is whisky?", 1905–1909
 
-**The question.** How did British law decide that grain spirit was whisky?
+How did British law decide that grain spirit was whisky?
 
-### Nailed down
+### Evidence
 
 - On 12 September 1905 an inspector's agent bought "Irish whiskey" at a pub in Hazelville Road, Islington. On 26 February 1906, at North London Police Court, the magistrate Edward Snow Fordham held that patent-still spirit could not be sold as Irish or Scotch whisky. The appeal at Clerkenwell Sessions was postponed and ended without a decision.
 - The Royal Commission on Whiskey and Other Potable Spirits was appointed by warrant of 18 February 1908, chaired by Henry, Baron James of Hereford (1828–1911), Gladstone's Solicitor General (1873) and Attorney General (1873–74, 1880–85). It sat 37 days between March 1908 and May 1909 and heard 116 witnesses. The interim report came in July 1908.
@@ -279,7 +273,7 @@ Research outline: 1830 to 1910
 - Hansard, Immature Spirits (Restriction) Act 1915 (debates index): https://api.parliament.uk/historic-hansard/acts/immature-spirits-restriction-act-1915
 - Hansard, HC Deb 10 March 1927 (three years under the 1915 Act): https://api.parliament.uk/historic-hansard/commons/1927/mar/10/spirits-duty
 
-### Traps
+### Points to check
 
 - The Commission spelled it "whiskey" in its title. Quote it as printed.
 - A 1909 Commons question refers to "Lord Peel's Commission" on new whisky. That appears to mean another inquiry; the Gazette warrant and the reports name Lord James as the whisky Commission's chairman.

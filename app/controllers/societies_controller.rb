@@ -8,8 +8,8 @@ class SocietiesController < ApplicationController
   # message describing the attempted action, rather than the app-wide default.
   rescue_from Pundit::NotAuthorizedError, with: :society_not_authorized
 
-  # How many bottles the society page's review board lists before it stops.
-  BOARD_LIMIT = 15
+  # Number of bottles on each page of the ranked board.
+  BOARD_LIMIT = Bottles::Ratings::BOARD_SIZE
 
   def index
     if user_signed_in?
@@ -49,6 +49,7 @@ class SocietiesController < ApplicationController
 
   def show
     authorize @society
+    @drafts = EventDraft.where(user: current_user, society: @society).order(updated_at: :desc) if user_signed_in? && policy(Event.new(society: @society)).create?
     @upcoming_events = @society.upcoming_events.limit(5)
     @past_events = @society.past_events.limit(5)
     # Member rows: avatars and role lookups are loaded for the whole list at once so the
@@ -66,22 +67,16 @@ class SocietiesController < ApplicationController
     # newer score replaces their older one instead of double-weighting them,
     # and "N reviewers" is exactly the mean's denominator.
     #
-    # Capped at BOARD_LIMIT bottles (I15): the page used to load every bottle and every
-    # review in the society's history. The member reviews are fetched only for the
-    # bottles shown.
-    @review_board = @society.review_board.limit(BOARD_LIMIT).to_a
-    @board_total = if @review_board.size >= BOARD_LIMIT
-                     Bottle.from(@society.review_board.reorder(nil), :bottles).count
-    else
-                     @review_board.size
-    end
-    @board_reviews = Review.joins(:event).where(events: { society_id: @society.id }, bottle_id: @review_board.map(&:id))
-                           .includes(:user).recent_first.group_by(&:bottle_id)
-    Rails.logger.info "Society #{@society.id} review board capped: showing #{@review_board.size} of #{@board_total} bottles" if @board_total > @review_board.size
+    # Page the ranked list and fetch member reviews only for the bottles shown.
+    @board_page = params[:board_page].to_i.clamp(1, 1_000_000)
+    @review_board = @society.review_board.offset((@board_page - 1) * BOARD_LIMIT).limit(BOARD_LIMIT).to_a
+    @board_total = @review_board.first&.board_size.to_i
+    @board_reviews = Review.at_revealed_events.where(events: { society_id: @society.id }, bottle_id: @review_board.map(&:id))
+                           .preload(:user).recent_first.group_by(&:bottle_id)
   end
 
   def new
-    @society = Society.new
+    @society = Society.new(is_private: true)
     authorize @society
   end
 
@@ -161,6 +156,11 @@ class SocietiesController < ApplicationController
       # member identities stay off the page. The token rides the session;
       # whichever way they sign up or in, consume_pending_invite joins them.
       session[:pending_invite_token] = society.invite_token
+      session[:pending_invite_event] = params[:event_id].to_s[/\A[0-9]{1,18}\z/]
+      # The server-held magic-link return path also works in another browser.
+      if session[:pending_invite_event]
+        store_location_for(:user, society_invite_path(society.invite_token, event_id: session[:pending_invite_event]))
+      end
       Rails.logger.info "Invite peek for society #{society.id}: token stored in session for post-sign-in join"
       @society = society
       @top_board = society.review_board.limit(3)
@@ -168,7 +168,7 @@ class SocietiesController < ApplicationController
     end
 
     if society.has_member?(current_user)
-      redirect_to society, notice: "You are already a member" and return
+      redirect_to invite_destination(society, params[:event_id]), notice: "You are already a member" and return
     end
 
     # B8 (S12): mail scanners and link previewers follow GET links, so a
@@ -189,14 +189,14 @@ class SocietiesController < ApplicationController
     end
 
     if society.has_member?(current_user)
-      redirect_to society, notice: "You are already a member" and return
+      redirect_to invite_destination(society, params[:event_id]), notice: "You are already a member" and return
     end
 
     society.society_memberships.create!(user: current_user, role: :member, status: :active)
     Rails.logger.info "Invite link join: user #{current_user.id} joined society #{society.id}"
     log_activity(:society_joined, society)
     notify_society_admins_of_join(society, current_user)
-    redirect_to society, notice: "Welcome to #{society.name}!"
+    redirect_to invite_destination(society, params[:event_id]), notice: "Welcome to #{society.name}!"
   end
 
   # PNG link-preview card for an invite (Og::SocietyCard). Reached only with a

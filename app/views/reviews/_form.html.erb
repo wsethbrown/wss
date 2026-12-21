@@ -1,85 +1,87 @@
 <%# locals: review, url %>
-<%= form_with model: review, url: url, class: "card space-y-5 p-6" do |form| %>
+<%= form_with model: review, url: url, class: "card space-y-3 p-4 sm:p-6" do |form| %>
   <% if review.errors.any? %>
     <div class="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700">
       <%= review.errors.full_messages.to_sentence %>
     </div>
   <% end %>
 
-  <div data-controller="star-rating">
-    <%= form.label :rating, class: "mb-2 block text-sm font-medium text-ink" %>
-    <%= form.hidden_field :rating, data: { star_rating_target: "value" } %>
-    <div class="flex items-center gap-3">
-      <div class="flex" data-action="mouseleave->star-rating#restore">
-        <% 5.times do |i| %>
-          <span class="relative h-9 w-9" data-star-rating-target="star">
-            <svg viewBox="0 0 24 24" class="absolute inset-0 h-9 w-9 text-whiskey-200" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/>
-            </svg>
-            <span data-fill class="absolute inset-y-0 left-0 overflow-hidden" style="width: 0%">
-              <svg viewBox="0 0 24 24" class="h-9 w-9 text-mark-deep" fill="currentColor" aria-hidden="true">
-                <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/>
-              </svg>
-            </span>
-            <button type="button" class="absolute inset-y-0 left-0 w-1/2 cursor-pointer"
-                    data-value="<%= i + 0.5 %>" aria-label="Rate <%= i + 0.5 %> out of 5"
-                    data-action="click->star-rating#set mouseenter->star-rating#preview focus->star-rating#preview blur->star-rating#restore"></button>
-            <button type="button" class="absolute inset-y-0 right-0 w-1/2 cursor-pointer"
-                    data-value="<%= (i + 1).to_f %>" aria-label="Rate <%= i + 1 %> out of 5"
-                    data-action="click->star-rating#set mouseenter->star-rating#preview focus->star-rating#preview blur->star-rating#restore"></button>
-          </span>
-        <% end %>
-      </div>
-      <span class="text-sm font-medium text-mute" data-star-rating-target="label"></span>
+  <% if @progress %><p class="text-sm text-mute"><%= @progress %></p><% end %>
+  <% if @eligible_events&.any? %>
+    <% options = @eligible_events.map { |night| [meta_line(night.title, night.society.name, night.start_time.strftime("%b %-d, %Y")), night.id] } %>
+    <% options.unshift(["Outside a society event", ""]) unless @outside_review %>
+    <div>
+      <%= label_tag :link_event, "Which tasting is this review for?", class: "mb-2 block text-sm font-semibold text-ink" %>
+      <%= select_tag :link_event, options_for_select(options, params[:link_event]), class: "w-full rounded-xl border border-hairline bg-white px-3 py-3 text-base" %>
+      <p class="mt-2 text-sm text-mute">An event rating counts for that night and can contribute to the society and community averages. Outside an event, it contributes to the community average only.</p>
+      <% if @outside_review %>
+        <%= link_to "Edit your review from outside an event", edit_review_path(@outside_review), class: "text-sm font-semibold underline" %>
+      <% end %>
     </div>
-  </div>
+  <% elsif review.event %>
+    <p class="text-sm text-mute">Your rating counts for this event and can contribute to the society and community averages.</p>
+  <% else %>
+    <%= hidden_field_tag :link_event, "" if @eligible_events %>
+    <p class="text-sm text-mute">Outside a society event. Your rating can contribute to the community average.</p>
+  <% end %>
+  <%= render "shared/star_input", form: form %>
 
   <div>
-    <%= form.label :price_paid, "What did you pay? (optional)", class: "mb-2 block text-sm font-medium text-ink" %>
-    <div class="relative w-40">
-      <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-mute">$</span>
-      <%= form.number_field :price_paid, step: 0.01, min: 0, placeholder: "45.00",
-          class: "w-full rounded-2xl border border-hairline bg-white py-3 pl-8 pr-4 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
+    <%= form.label :notes, "What made you give it that rating? (optional)", class: "mb-2 block text-sm font-medium text-ink" %>
+    <%= form.text_area :notes, rows: 2, placeholder: "One detail you remember is enough.", class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
+  </div>
+
+  <p class="text-sm text-mute">Your name, rating, notes and photos are public. <%= "Private society and event names stay hidden." if review.event&.society&.private? || @eligible_events&.any? { |night| night.society.private? } %></p>
+  <details class="border-t border-hairline" <%= "open" if (review.errors.attribute_names & %i[nose palate finish body_notes price_paid]).any? %>>
+    <summary class="cursor-pointer py-3 text-sm font-semibold">Tasting details and price</summary>
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <% { nose: "Nose", palate: "Palate", finish: "Finish", body_notes: "Body" }.each do |field, label| %>
+        <div>
+          <%= form.label field, label, class: "mb-2 block text-sm font-medium text-ink" %>
+          <%= form.text_field field, class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
+        </div>
+      <% end %>
     </div>
-    <p class="mt-1 text-xs text-mute">Feeds the bottle's "what people pay" range.</p>
-  </div>
 
-  <div>
-    <%= form.label :notes, "Your tasting, in your words", class: "mb-2 block text-sm font-medium text-ink" %>
-    <%= form.text_area :notes, rows: 5, placeholder: "What the pour was like, what it reminded you of, whether you'd pour it again…", class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
-  </div>
-
-  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-    <% { nose: "Nose", palate: "Palate", finish: "Finish", body_notes: "Body" }.each do |field, label| %>
-      <div>
-        <%= form.label field, label, class: "mb-2 block text-sm font-medium text-ink" %>
-        <%= form.text_field field, class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
+    <div>
+      <%= form.label :price_paid, "What did you pay? (optional)", class: "mb-2 block text-sm font-medium text-ink" %>
+      <div class="relative w-40">
+        <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-mute">$</span>
+        <%= form.number_field :price_paid, step: 0.01, min: 0, placeholder: "45.00",
+            class: "w-full rounded-2xl border border-hairline bg-white py-3 pl-8 pr-4 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
       </div>
-    <% end %>
-  </div>
+      <p class="mt-1 text-xs text-mute">Feeds the bottle's "what people pay" range.</p>
+    </div>
 
-  <div>
-    <p class="mb-2 block text-sm font-medium text-ink">The wheel <span class="font-normal text-mute">(optional)</span></p>
-    <%= render "reviews/wheel_input", form: form, review: review %>
-  </div>
+  </details>
+  <details class="border-t border-hairline" <%= "open" if (review.errors.attribute_names & %i[flavor_wheel images]).any? %>>
+    <summary class="cursor-pointer py-3 text-sm font-semibold">Flavor wheel and photos</summary>
+    <div>
+      <p class="mb-2 block text-sm font-medium text-ink">The wheel <span class="font-normal text-mute">(optional)</span></p>
+      <%= render "reviews/wheel_input", form: form, review: review %>
+    </div>
 
-  <div>
-    <p class="mb-2 block text-sm font-medium text-ink">Photos <span class="font-normal text-mute">(optional, up to 3, the first becomes this tasting's cover photo)</span></p>
-    <% if review.persisted? && review.images.attached? %>
-      <div class="mb-4 flex flex-wrap gap-3">
-        <% review.images.each do |image| %>
-          <% if image.content_type.in?(Review::ALLOWED_IMAGE_TYPES) %>
-            <%= image_tag image.variant(:thumb), class: "h-20 w-20 rounded-lg object-cover ring-1 ring-hairline" %>
+    <div>
+      <p class="mb-2 block text-sm font-medium text-ink">Photos <span class="font-normal text-mute">(optional, up to 3, the first becomes this tasting's cover photo)</span></p>
+      <% if review.persisted? && review.images.attached? %>
+        <div class="mb-4 flex flex-wrap gap-3">
+          <% review.images.each do |image| %>
+            <% if image.content_type.in?(Review::ALLOWED_IMAGE_TYPES) %>
+              <%= image_tag image.variant(:thumb), class: "h-20 w-20 rounded-lg object-cover ring-1 ring-hairline" %>
+            <% end %>
           <% end %>
-        <% end %>
-      </div>
-    <% end %>
-    <%= form.file_field :images, multiple: true, accept: "image/jpeg,image/jpg,image/png,image/gif,image/webp",
-        class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
-  </div>
+        </div>
+      <% end %>
+      <%= form.file_field :images, multiple: true, accept: "image/jpeg,image/jpg,image/png,image/gif,image/webp",
+          class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ink/30" %>
+    </div>
 
+  </details>
   <div class="flex flex-wrap items-center gap-3 pt-2">
-    <%= form.submit (form.object.new_record? ? "Create review" : "Update review"), class: "btn btn-primary cursor-pointer" %>
-    <%= link_to "Cancel", bottle_path(review.bottle), class: "btn btn-secondary" %>
+    <% if @next_bottle %>
+      <%= button_tag "Save and next", name: :advance, value: "1", class: "btn btn-primary" %>
+    <% end %>
+    <%= form.submit (form.object.new_record? ? "Create review" : "Update review"), class: @next_bottle ? "btn btn-secondary" : "btn btn-primary cursor-pointer" %>
+    <%= link_to "Cancel", (@event ? event_path(@event) : bottle_path(review.bottle)), class: "btn btn-secondary" %>
   </div>
 <% end %>

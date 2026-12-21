@@ -8,9 +8,13 @@ The Whiskey Share Society
 
 What "bottled in bond" means and the 1897 law it comes from. Four pours, 17 slides, about 45 minutes.
 
-**Running order:** slides 1 to 3 (8 min) · pour one (5 min) · slides 5 to 9 (10 min) · pour two (5 min) · slides 11 and 12 (5 min) · pour three (5 min) · slide 14 (3 min) · pour four (5 min) · close (2 min).
+**Running order:** slides 1–3 (6 min) · pour 1 (5 min) · slides 5–9 (9 min) · pour 2 (5 min) · slides 11–12 (5 min) · pour 3 (5 min) · slide 14 (3 min) · pour 4 (5 min) · slides 16–17 (2 min).
 
-**Before people arrive:** put the four bottles out in the order you will pour them. Evan Williams Bottled-in-Bond, Old Grand-Dad Bonded, Rittenhouse Rye Bottled-in-Bond, Old Forester 1897. Put water and a dropper on the table. All four are 100 proof, so keep the pours small.
+**Pouring order**
+
+Evan Williams Bottled-in-Bond, Old Grand-Dad Bonded, Rittenhouse Rye Bottled-in-Bond, Old Forester 1897.
+
+Put water and a dropper on the table. All four are 100 proof, so keep the pours small.
 
 ---
 
@@ -18,15 +22,13 @@ What "bottled in bond" means and the 1897 law it comes from. Four pours, 17 slid
 
 ## [SLIDE 1] Bottled in Bond
 
-Thanks for coming. Tonight is about the words "bottled in bond". They are printed on some whiskey labels. They come from a law passed in 1897, and they still have a legal meaning today.
+_Set the four bottles together._
 
-All four bottles tonight are bottled in bond. That means they are all 100 proof and they all follow the same rules.
+Three bourbons and a rye, all exactly 100 proof. That’s one of the rules for bottling in bond.
 
 ## [SLIDE 2] In the 1870s, whiskey was sold from the barrel
 
-In the 1870s and 1880s very little whiskey came in a bottle with a brand on it. The distillery filled barrels and sold them to a wholesaler. The wholesaler sold them to saloons and grocers. If you wanted whiskey, you brought a jug or you bought it by the glass.
-
-You might know which distillery filled the barrel. You could not know what had happened to it after that. It had been in other people's storerooms, and any of them could have watered it down or added something to it.
+A barrel could pass through a wholesaler and a saloon before anyone poured a glass. Either one could water it down.
 
 ## [SLIDE 3] Straight whiskey and rectified whiskey
 
@@ -40,13 +42,11 @@ The rectifiers said blending was a skill and their customers liked what they mad
 
 ## [SLIDE 4] Pour 1 of 4: Evan Williams Bottled-in-Bond
 
-_Pour glass 1 now._
+_Pour Evan Williams Bottled-in-Bond._
 
-This is Evan Williams Bottled-in-Bond, the one with the white label. Heaven Hill makes it. It is usually the cheapest of the four.
+Start with the white label. Try a small sip, then add a few drops of water if you like. Keep some of it for the Old Grand-Dad.
 
-Try it with nothing added first. Then add a few drops of water and try it again. 100 proof can feel hot if you are used to 80 or 90.
-
-Look at the front label and find the words "bottled in bond".
+Look for the words “bottled in bond.” A few decades before those words appeared, one of the men behind our last bottle had a different idea for getting people to trust his whiskey.
 
 ## [SLIDE 5] 1870: Old Forester goes on sale in sealed bottles
 
@@ -66,49 +66,31 @@ The government put its own officer in each warehouse. He controlled who went in,
 
 ## [SLIDE 7] The two men behind the Act
 
-Two men get most of the credit for the law.
+Colonel E. H. Taylor made straight whiskey in Frankfort. He wanted customers to know that the whiskey they bought was the same stuff he’d put in the barrel. John Carlisle, the Treasury Secretary, already had people keeping track of those barrels.
 
-The first is Colonel Edmund Haynes Taylor Junior. He had a distillery in Frankfort, Kentucky, and his name is still on Old Taylor and the E.H. Taylor bottles. He had been campaigning against the rectifiers for years.
+So why would George Garvin Brown, the man who sold whiskey in sealed bottles, object to a government stamp?
 
-The second is John G. Carlisle, also from Kentucky. He was Secretary of the Treasury under President Cleveland, and the bonded warehouses came under his department. Taylor organized the distillers and Carlisle got the bill through.
-
-The rectifiers argued against it. They said it gave the straight whiskey distillers an unfair advantage. Two of the men who said so were Isaac Bernheim and George Garvin Brown, the man who started Old Forester.
-
-Taylor stood to make money from this. He made straight whiskey and the rectifiers were his competitors. A law that put a government stamp on his bottles and not on theirs was good for his sales.
+Brown bought and blended other people’s whiskey. A stamp that Taylor could get and Brown couldn’t was a pretty good advertisement for Taylor.
 
 ## [SLIDE 8] 3 March 1897: The Bottled-in-Bond Act becomes law
 
-The law was signed on the third of March 1897. Grover Cleveland signed it on his last full day as president. McKinley took office the next day.
-
-Its full title is "An Act to allow the bottling of distilled spirits in bond". It was voluntary. A distiller who wanted the government stamp could bottle under government supervision. A distiller who did not want it carried on as before.
-
-People often call this the first consumer protection law in America. There were earlier ones: a federal law on imported drugs in 1848 and one on margarine in 1886. The Bottled-in-Bond Act did come nine years before the Pure Food and Drug Act.
+Grover Cleveland signed the bill on his last full day in office, March 3, 1897. The next morning the distillers had a choice. They could keep bottling as before, or follow a new set of rules and get the government stamp.
 
 ## [SLIDE 9] What a bonded label guarantees
 
-The rules are almost the same today as in 1897.
+June 30 and July 1 are a day apart. For bonded whiskey, they’re in different distilling seasons. They can’t go into the same bonded bottle.
 
-The whiskey has to come from one distillery and one distiller. It cannot be a mix of barrels bought from different places.
-
-It has to come from one season. There are two seasons a year. Spring is January to June and fall is July to December. So everything in the bottle was made in the same six months.
-
-It has to be aged at least four years in a bonded warehouse.
-
-It has to be bottled at 100 proof, which is 50 percent alcohol. It has to be exactly 100. A whiskey at 101 does not count.
-
-Nothing can be added except water. Filtering is allowed.
-
-The label also has to say which distillery made it.
+Both barrels also need at least four years in a bonded warehouse. You can add water to bring the whiskey to exactly 100 proof.
 
 ## [SLIDE 10] Pour 2 of 4: Old Grand-Dad Bonded
 
-_Pour glass 2 now._
+_Pour Old Grand-Dad Bonded._
 
-This is Old Grand-Dad Bonded. Jim Beam makes it. It is about 27 percent rye. The Evan Williams is about 10. So this one should taste spicier.
+The small print includes the letters DSP.
 
-Before you taste it, pick up the bottle and find three things. The first is "bonded" or "bottled in bond". The second is "100 proof". The third is in the small print, usually on the back or the side. Look for the letters DSP, then a state, then a number. DSP stands for Distilled Spirits Plant. The number tells you which distillery made the whiskey.
+That stands for Distilled Spirits Plant. The number next to those letters identifies the plant. Look for the one marked “distilled at.”
 
-Now taste it next to the first one. They are the same proof and follow the same rules. What is different is the recipe and the distillery.
+Now taste the two bourbons together.
 
 ## [SLIDE 11] 1906: The Pure Food and Drug Act starts an argument: what is whisky?
 
@@ -128,44 +110,34 @@ A bonded bourbon or rye is also a straight whiskey. It has had at least four yea
 
 ## [SLIDE 13] Pour 3 of 4: Rittenhouse Rye Bottled-in-Bond
 
-_Pour glass 3 now._
+_Pour Rittenhouse Rye._
 
-This one is a rye. It is Rittenhouse Bottled-in-Bond.
+Heaven Hill makes this and the Evan Williams we started with. They’re both bonded, both 100 proof. This time the main grain is rye.
 
-The law says "distilled spirits", so it covers rye and other spirits as well as bourbon.
-
-Heaven Hill makes Rittenhouse in Kentucky. The label is based on the one the brand used in the 1930s. It spells "whisky" without the e.
-
-It should taste drier and more peppery than the two bourbons, with less caramel. Find the DSP number on this bottle too.
+Go back to the Evan Williams. What happens to the sweetness when you switch glasses?
 
 ## [SLIDE 14] What happened to bonded whiskey
 
-Prohibition started in January 1920. You could still buy whiskey legally if a doctor prescribed it. Six companies had a license to sell it. The pints sold in pharmacies were bottled in bond at 100 proof. Until Prohibition ended in December 1933, that was about the only legal American whiskey.
+_Point to the prescription form._
 
-From the 1960s bonded whiskey sold less. People were drinking more vodka. In the 1970s prices rose and distillers lowered their proofs to save money. Bonded bottles ended up on the bottom shelf. The green tax stamp that used to go over the cork was dropped in the early 1980s.
+During Prohibition you could take a prescription to a pharmacy and come home with a pint of bonded whiskey.
 
-It came back in the 2010s. Bartenders wanted a cheap 100 proof whiskey that still tasted of something in a cocktail. And many of the small distilleries that opened in the 2000s now had whiskey that was four years old. A bonded label showed they had made it themselves and had not bought it from someone else.
+Decades later, as vodka caught on and distillers cut costs by lowering the proof, a lot of bonded bottles ended up on the bottom shelf. The federal strip stamps disappeared in the 1980s.
+
+In the 2010s, bartenders started reaching for bonded whiskey again. It was affordable, and at 100 proof you could still taste it through the sugar and bitters in a cocktail.
 
 ## [SLIDE 15] Pour 4 of 4: Old Forester 1897
 
-_Pour glass 4 now._
+_Pour Old Forester 1897._
 
-This is Old Forester 1897 Bottled in Bond.
-
-Old Forester is the brand George Garvin Brown started selling in sealed bottles in 1870. This bottle is named after the year of the Bottled-in-Bond Act, which Brown argued against.
-
-It costs the most of the four. When you have finished it, go back to any of the others you liked. 
-
-_Ask for a show of hands: "Which one would you buy for yourself?"_
+George Garvin Brown argued against the Bottled-in-Bond Act. Now his company sells a bonded bourbon named for the year it passed.
 
 ## [SLIDE 16] Reading an American whiskey label
 
-"Bottled in bond" means the rules we went through. "Straight" has a legal meaning too. A straight bourbon or rye has been aged at least two years in new charred oak. An age statement has to give the age of the youngest whiskey in the bottle. Any whiskey under four years old has to have one.
-
-"Small batch", "reserve" and "handcrafted" have no legal meaning. A company can use them any way it likes.
-
-A bonded label tells you who made the whiskey, where, and about when. It tells you the whiskey is at least four years old and has nothing added but water.
+“Small batch” leaves the barrel count up to the distiller. “Bonded” gives us an exact proof, even before we turn the bottle around.
 
 ## [SLIDE 17] Sláinte
 
-That's all from me. Thank you for coming, and thank you to everyone who brought a bottle. Sláinte.
+_Raise your glass._
+
+Sláinte.

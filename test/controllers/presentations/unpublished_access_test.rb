@@ -1,9 +1,7 @@
 require "test_helper"
 
 # Unpublishing hides a deck from the library, search, featured lists and new
-# purchases. It does not take the deck away from people who own it: anyone
-# with working access (a direct owner, or a credit owner with an active
-# membership, per User#can_access_presentation?) still opens its page,
+# purchases. Any existing owner still opens its page,
 # presents it and downloads its files. Everyone else gets the 404 a draft gives.
 class Presentations::UnpublishedAccessTest < ActionDispatch::IntegrationTest
   setup do
@@ -23,7 +21,8 @@ class Presentations::UnpublishedAccessTest < ActionDispatch::IntegrationTest
   def assert_opens_everything
     get presentation_path(@deck)
     assert_response :success
-    assert_match "The whole story.", response.body
+    assert_select "details:not([open]) .prose-deck", text: /The whole story/
+    assert_select "#deck-story", count: 0
     get present_presentation_path(@deck)
     assert_response :success
     get full_presentation_presentation_downloads_path(@deck)
@@ -56,11 +55,11 @@ class Presentations::UnpublishedAccessTest < ActionDispatch::IntegrationTest
     assert_opens_everything
   end
 
-  test "a lapsed credit owner has no access, as for a published deck, so the draft is a 404" do
+  test "a former member keeps access to a withdrawn deck bought with a credit" do
     @owner.update!(subscription_status: "canceled", subscription_ends_at: 1.day.ago)
     own(@owner, "credit")
     sign_in @owner
-    assert_not_found_everywhere
+    assert_opens_everything
   end
 
   test "a signed-out visitor gets a 404" do

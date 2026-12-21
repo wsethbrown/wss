@@ -10,9 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+  enable_extension "pg_trgm"
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
@@ -59,6 +60,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.index ["user_id"], name: "index_activity_logs_on_user_id"
   end
 
+  create_table "bottle_aliases", force: :cascade do |t|
+    t.bigint "bottle_id", null: false
+    t.string "name", null: false
+    t.string "normalized", null: false
+    t.string "source", default: "admin", null: false
+    t.bigint "created_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["bottle_id", "normalized"], name: "index_bottle_aliases_on_bottle_id_and_normalized", unique: true
+    t.index ["bottle_id"], name: "index_bottle_aliases_on_bottle_id"
+    t.index ["created_by_id"], name: "index_bottle_aliases_on_created_by_id"
+    t.index ["normalized"], name: "index_bottle_aliases_on_normalized_trgm", opclass: :gin_trgm_ops, using: :gin
+  end
+
   create_table "bottle_edits", force: :cascade do |t|
     t.bigint "bottle_id", null: false
     t.bigint "user_id", null: false
@@ -76,6 +91,31 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.index ["user_id"], name: "index_bottle_edits_on_user_id"
   end
 
+  create_table "bottle_photos", force: :cascade do |t|
+    t.bigint "bottle_id", null: false
+    t.bigint "user_id"
+    t.bigint "reviewer_id"
+    t.string "status", default: "pending", null: false
+    t.string "submitted_name", null: false
+    t.datetime "consented_at", null: false
+    t.datetime "reviewed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["bottle_id", "user_id"], name: "index_bottle_photos_on_bottle_id_and_user_id", unique: true, where: "((status)::text = 'pending'::text)"
+    t.index ["bottle_id"], name: "index_bottle_photos_on_bottle_id"
+    t.index ["reviewer_id"], name: "index_bottle_photos_on_reviewer_id"
+    t.index ["user_id"], name: "index_bottle_photos_on_user_id"
+  end
+
+  create_table "bottle_slug_redirects", force: :cascade do |t|
+    t.string "slug", null: false
+    t.bigint "bottle_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["bottle_id"], name: "index_bottle_slug_redirects_on_bottle_id"
+    t.index ["slug"], name: "index_bottle_slug_redirects_on_slug", unique: true
+  end
+
   create_table "bottles", force: :cascade do |t|
     t.string "name", null: false
     t.string "distillery"
@@ -86,9 +126,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.bigint "created_by_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "name_key", default: "", null: false
+    t.string "source"
+    t.datetime "catalog_checked_at"
+    t.bigint "catalog_checked_by_id"
     t.index "lower((name)::text), lower((COALESCE(distillery, ''::character varying))::text)", name: "index_bottles_on_lower_name_distillery"
+    t.index "lower(btrim((name)::text))", name: "index_bottles_on_folded_name"
+    t.index ["catalog_checked_by_id"], name: "index_bottles_on_catalog_checked_by_id"
     t.index ["created_by_id"], name: "index_bottles_on_created_by_id"
+    t.index ["name_key"], name: "index_bottles_on_name_key_trgm", opclass: :gin_trgm_ops, using: :gin
     t.index ["slug"], name: "index_bottles_on_slug", unique: true
+    t.index ["source"], name: "index_bottles_on_source"
   end
 
   create_table "credit_transactions", force: :cascade do |t|
@@ -131,6 +179,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "notes"
+    t.datetime "revealed_at"
     t.index ["bottle_id"], name: "index_event_bottles_on_bottle_id"
     t.index ["event_id", "bottle_id"], name: "index_event_bottles_on_event_id_and_bottle_id", unique: true
     t.index ["event_id", "position"], name: "index_event_bottles_on_event_id_and_position"
@@ -146,6 +195,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.index ["event_id", "created_at"], name: "index_event_comments_on_event_id_and_created_at"
     t.index ["event_id"], name: "index_event_comments_on_event_id"
     t.index ["user_id"], name: "index_event_comments_on_user_id"
+  end
+
+  create_table "event_drafts", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "society_id", null: false
+    t.jsonb "plan", default: {}, null: false
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["society_id"], name: "index_event_drafts_on_society_id"
+    t.index ["user_id"], name: "index_event_drafts_on_user_id"
   end
 
   create_table "event_rsvps", force: :cascade do |t|
@@ -177,6 +237,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.string "host_name"
     t.string "time_zone"
     t.integer "calendar_sequence", default: 0, null: false
+    t.bigint "current_pour_id"
+    t.datetime "tasting_finished_at"
+    t.integer "yes_cutoff_hours", default: 24, null: false
     t.index ["host_id"], name: "index_events_on_host_id"
     t.index ["location"], name: "index_events_on_location"
     t.index ["organizer_id"], name: "index_events_on_organizer_id"
@@ -239,6 +302,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.text "origin"
     t.text "style"
     t.text "notes"
+    t.boolean "flexible", default: false, null: false
     t.index ["bottle_id"], name: "index_presentation_bottles_on_bottle_id"
     t.index ["presentation_id", "bottle_id"], name: "index_presentation_bottles_on_presentation_id_and_bottle_id", unique: true
     t.index ["presentation_id"], name: "index_presentation_bottles_on_presentation_id"
@@ -299,6 +363,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.jsonb "sections", default: [], null: false
     t.string "subtitle"
     t.boolean "included_with_membership", default: false, null: false
+    t.string "tasting_guide"
     t.index ["author_id"], name: "index_presentations_on_author_id"
     t.index ["category"], name: "index_presentations_on_category"
     t.index ["download_count"], name: "index_presentations_on_download_count"
@@ -306,6 +371,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.index ["price"], name: "index_presentations_on_price"
     t.index ["title"], name: "index_presentations_on_title"
     t.index ["whiskey_recommendations_json"], name: "index_presentations_on_whiskey_recommendations_json", using: :gin
+  end
+
+  create_table "reference_bottles", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "raw_name", null: false
+    t.string "name_key", default: "", null: false
+    t.string "producer"
+    t.string "category"
+    t.string "style"
+    t.integer "age"
+    t.decimal "proof", precision: 5, scale: 1
+    t.integer "size_ml"
+    t.string "source", null: false
+    t.string "source_ref", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name_key"], name: "index_reference_bottles_on_name_key_trgm", opclass: :gin_trgm_ops, using: :gin
+    t.index ["source", "source_ref"], name: "index_reference_bottles_on_source_and_source_ref", unique: true
   end
 
   create_table "review_reports", force: :cascade do |t|
@@ -577,6 +660,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.index ["name"], name: "index_tags_on_name", unique: true
   end
 
+  create_table "tasting_scores", force: :cascade do |t|
+    t.bigint "event_bottle_id", null: false
+    t.bigint "user_id", null: false
+    t.decimal "rating", precision: 2, scale: 1, null: false
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["event_bottle_id", "user_id"], name: "index_tasting_scores_on_event_bottle_id_and_user_id", unique: true
+    t.index ["event_bottle_id"], name: "index_tasting_scores_on_event_bottle_id"
+    t.index ["user_id"], name: "index_tasting_scores_on_user_id"
+  end
+
   create_table "user_presentations", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "presentation_id", null: false
@@ -655,12 +750,43 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
     t.index ["stripe_customer_id"], name: "index_users_on_stripe_customer_id_unique", unique: true, where: "(stripe_customer_id IS NOT NULL)"
   end
 
+  create_table "visitor_journeys", force: :cascade do |t|
+    t.string "token", null: false
+    t.bigint "user_id"
+    t.bigint "presentation_id"
+    t.string "source", null: false
+    t.string "landing", null: false
+    t.string "device", null: false
+    t.string "plan"
+    t.datetime "library_at"
+    t.datetime "deck_at"
+    t.datetime "slides_at"
+    t.datetime "script_at"
+    t.datetime "pricing_at"
+    t.datetime "signup_at"
+    t.datetime "checkout_at"
+    t.datetime "paid_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_visitor_journeys_on_created_at"
+    t.index ["presentation_id"], name: "index_visitor_journeys_on_presentation_id"
+    t.index ["token"], name: "index_visitor_journeys_on_token", unique: true
+    t.index ["user_id"], name: "index_visitor_journeys_on_user_id", unique: true
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "activity_logs", "users"
+  add_foreign_key "bottle_aliases", "bottles"
+  add_foreign_key "bottle_aliases", "users", column: "created_by_id", on_delete: :nullify
   add_foreign_key "bottle_edits", "bottles"
   add_foreign_key "bottle_edits", "users"
   add_foreign_key "bottle_edits", "users", column: "applied_by_id"
+  add_foreign_key "bottle_photos", "bottles"
+  add_foreign_key "bottle_photos", "users", column: "reviewer_id", on_delete: :nullify
+  add_foreign_key "bottle_photos", "users", on_delete: :nullify
+  add_foreign_key "bottle_slug_redirects", "bottles"
+  add_foreign_key "bottles", "users", column: "catalog_checked_by_id", on_delete: :nullify
   add_foreign_key "bottles", "users", column: "created_by_id"
   add_foreign_key "credit_transactions", "presentations"
   add_foreign_key "credit_transactions", "users"
@@ -670,6 +796,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
   add_foreign_key "event_bottles", "events"
   add_foreign_key "event_comments", "events"
   add_foreign_key "event_comments", "users"
+  add_foreign_key "event_drafts", "societies", on_delete: :cascade
+  add_foreign_key "event_drafts", "users", on_delete: :cascade
   add_foreign_key "event_rsvps", "events"
   add_foreign_key "event_rsvps", "users"
   add_foreign_key "events", "presentations"
@@ -712,9 +840,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_120000) do
   add_foreign_key "solid_queue_ready_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
+  add_foreign_key "tasting_scores", "event_bottles"
+  add_foreign_key "tasting_scores", "users", on_delete: :cascade
   add_foreign_key "user_presentations", "presentations"
   add_foreign_key "user_presentations", "users"
   add_foreign_key "user_tags", "tags"
   add_foreign_key "user_tags", "users"
   add_foreign_key "users", "users", column: "invited_by_id"
+  add_foreign_key "visitor_journeys", "presentations", on_delete: :nullify
+  add_foreign_key "visitor_journeys", "users", on_delete: :cascade
 end

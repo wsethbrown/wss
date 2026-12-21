@@ -1,23 +1,14 @@
 # MGP Rye
 
-Research outline: one Indiana distillery and the American rye revival
+Research outline
 
-_This is the other half of the speaker notes. It does not tell you what to say; it tells you where to look, what is settled, what is still moving, and which widely repeated claims will trip you up. Facts were checked in November 2026 against the documents listed at the end, each marked with how much of it was read. Which brands buy from which distillery, and what the distillery calls itself, change quickly: re-check anything about a current bottle against its label._
-
-> **THE SPINE OF THE STORY**
-> George Ross and two partners build the Rossville distillery at Lawrenceburg, Indiana (1847) → N. J. Walsh rebuilds it into one of the biggest in the country (from 1877); the Squibb brothers open a second distillery nearby (1869) → Prohibition: Rossville makes industrial alcohol, and the bootlegger George Remus takes control of the Squibb plant until it is padlocked (1923) → the industrial-alcohol company renames itself Rossville Union Distilleries (August 1933) and sells the plant to Seagram the day after repeal (December 1933) → for nearly seventy years it makes whiskey for Seagram's blends, and a 95% rye is worked out for them → Pernod Ricard plans to close it (2006) → sold to CL Financial of Trinidad and Tobago, as Lawrenceburg Distillers Indiana (2007) → bought by MGP Ingredients (December 2011), which sells its whiskey to other brands → the rye revival → the plant's own Rossville Union rye (2018), the Ross & Squibb name (2021–2026), then MGP Distillery (2026), and the owner renames itself Sempreon (2 November 2026).
-
-## How to use this
-
-Each module gives you the question worth answering, the facts that are nailed down (with dates, so you can check them), the sources, threads worth pulling, and the traps. The old history comes from an 1885 county history, Indiana and Washington newspapers of the 1920s and 1930s, and trade journals, all free online. The modern history comes from SEC filings, press releases and the trade press. Where a claim rests on one secondary source, or on a source that could not be read, it is in **Not confirmed** at the end and said aloud as "the story goes" or "one account says".
-
----
+Start with the small print on the back of each bottle. Where was the rye distilled? Where was it bottled? Trace the Indiana address through the changes in ownership at Lawrenceburg.
 
 ## Module 1. George Ross and the Rossville distillery
 
 _Who built the first distillery on this ground, and what kind of town was it?_
 
-### What's established
+### Evidence
 
 - **1845.** George Ross starts Lawrenceburg's first brewery, in the building known as the Old Cotton Mill (1885 county history, p. 288).
 - **1847.** "The old Rossville distillery was built in 1847 by George Ross, Gid Renner and Antony Swartz, and they ran it till Ross' death" (1885 county history, p. 287). The same book, three pages earlier, says "In 1847 or 1848" and spells the partner Gid Benner. It gives the capacity as 600 bushels a day. Rossville was a settlement next to Lawrenceburg, later annexed to the city.
@@ -27,12 +18,12 @@ _Who built the first distillery on this ground, and what kind of town was it?_
 - **The work.** Distilleries here were also feedlots: the spent grain ("slop") fattened cattle and hogs in pens beside the stills. A Rossville bookkeeper of the 1860s had "an interest in the cattle fed at the establishment" and then bought grain for the distillery.
 - **1897.** "Rossville distillery, in Newtown, the largest in the state, burned today. It was worth $200,000" (Portsmouth Daily Times, 21 October 1897, a telegraph item from Lawrenceburg).
 
-### Go to the source
+### Sources to consult
 
 - › _History of Dearborn and Ohio Counties, Indiana (F. E. Weakley & Co., Chicago, 1885), pp. 283–288, "The Manufacture of Distilled Liquors": every distillery in the city, who built it and who ran it. Free on the Internet Archive (historyofdearbor00chic). Read in part: the city chapter, pp. 270–290, and the biographies that mention Ross, Squibb and the Rossville distillery._
 - › _Portsmouth Daily Times, 21 October 1897, on the Internet Archive: the fire._
 
-### Threads worth pulling
+### Further questions
 
 - When did George Ross die, and who was he before 1845? The county's probate abstracts (Internet Archive, "Dearborn County, Indiana probate order book abstracts") and Lawrenceburg newspapers of the 1850s are the place to look.
 - Who worked the Rossville distillery? The census of 1850–1880 lists occupations by household; the revenue service kept storekeepers and gaugers at each plant (one is named in the Seymour Daily Republican of 6 June 1902).
@@ -47,14 +38,14 @@ _Who built the first distillery on this ground, and what kind of town was it?_
 
 _Where does the "Squibb" in Ross & Squibb come from?_
 
-### What's established
+### Evidence
 
 - **1868–1869.** Kosmos Frederick starts building a distillery in Greendale, beside Lawrenceburg, and before it is finished takes William P. and George W. Squibb as partners; it opens in January 1869. Frederick sells out to the brothers on 1 September 1871 (1885 county history, p. 286; Registered Distillery No. 8).
 - **The Squibbs.** William Pinckney Squibb was born on Laughery Creek in 1831. His father was killed by an explosion during the celebration of the first train to reach Aurora; W. P. started a wholesale liquor and rectifying business at seventeen. George W. died in February 1913 and William in October 1913; their sons ran W. P. Squibb & Company as a corporation and built a new concrete and brick distillery in 1915 (1915 county history).
 - **1921.** The company's own timeline says George Remus bought the Squibb distillery in 1921. A 1926 newspaper confirms the core: Remus "held the controlling interest in the distillery a few years ago" (Module 3).
 - **1937.** The company's timeline says the former Squibb plant passed to the Old Quaker Company. Later owners of the Lawrenceburg plant bought the other old distillery sites, Squibb's among them (company claim).
 
-### Go to the source
+### Sources to consult
 
 - › _History of Dearborn and Ohio Counties (1885), p. 286: the Squibb distillery. Read in part._
 - › _Archibald Shaw (ed.), History of Dearborn County, Indiana (B. F. Bowen, 1915), biographies of William P., Nathaniel E. and George L. P. Squibb. Internet Archive, historyofdearbor02shaw. Read in part: those biographies._
@@ -69,7 +60,7 @@ _Where does the "Squibb" in Ross & Squibb come from?_
 
 _How did the distillery survive Prohibition, and where does "Rossville Union" come from?_
 
-### What's established
+### Evidence
 
 - **1919.** The company's timeline says the Rossville distillery began making industrial alcohol. A trade journal of January 1929 confirms that the Rossville Company made grain alcohol at Lawrenceburg through the 1920s, and that "the Walsh interests were sold" in 1919 (the scan is damaged around that sentence). In 1924 the Rossville Company built a molasses-alcohol plant near New Orleans. In late 1928 it merged with other alcohol makers as the Rossville Commercial Alcohol Corporation.
 - **1923–1926, the Squibb plant.** In December 1923 the Lawrenceburg distillery and other distilleries "operated by Remus" were padlocked after Prohibition Director Bert Morgan exposed the "Death Valley" cache. About 1,500 cases were seized from "the Squibb distillery, Lawrenceburg" after George Remus's conviction and stored in the Federal Building in Indianapolis. On 24 March 1926 Representative La Guardia told the House that 350 cases had "mysteriously disappeared": "Whisky does not walk off by itself." The whiskey was described as "110-proof whisky, reputed as being the best in the country" (Indianapolis Times, 24 March 1926, p. 1).
@@ -77,7 +68,7 @@ _How did the distillery survive Prohibition, and where does "Rossville Union" co
 - **28 August 1933.** "Coincident with its entry into the manufacture of whisky", the Rossville Alcohol & Chemical Co. changes its name to **Rossville Union Distilleries, Inc.** (Evening Star, Washington, 28 August 1933). That is the first use of the "Rossville Union" name found.
 - **6 December 1933,** the day after repeal took effect. Distillers Corporation-Seagrams Ltd of Montreal announces it has bought the Lawrenceburg plant from Rossville Union Distilleries for $2,400,000 and 172,623 Seagram shares, "one of the largest in North America". The deal "marks the entrance of the Canadian company into the American field", and the plant is already distilling under a government permit (Indianapolis Times, 6 December 1933, p. 1; Evening Star, 6 December 1933, p. 13, which describes the cash and shares slightly differently).
 
-### Go to the source
+### Sources to consult
 
 - › _Indianapolis Times, 24 March 1926, p. 1, "Remus Booze Missing Here, Charge". Library of Congress, Chronicling America. Read in full (the article)._
 - › _Evening Star (Washington), 28 August 1933, p. 14, "Firm Changes Name". Chronicling America. Read in full._
@@ -85,7 +76,7 @@ _How did the distillery survive Prohibition, and where does "Rossville Union" co
 - › _The American Perfumer and Essential Oil Review, January 1929, on the Rossville Commercial Alcohol Corporation, with an interview with its president, Victor M. O'Shaughnessy. Internet Archive (sim_cosmetics-toiletries_1929-01_23_11). Read in part; the OCR is broken across columns._
 - › _Chemical Markets, August 1930, "New Plant Construction". Internet Archive. Read the item._
 
-### Threads worth pulling
+### Further questions
 
 - Why "Union"? Nothing found explains it. The 1930 item pairs "Rossville Distillery and Greendale Co."; a union of the two is a guess, not a finding.
 - Fred C. Kelly, One Thing Leads to Another: The Growth of an Industry (Houghton Mifflin, 1936), is a company history that, by its search snippet, covers George Ross and the Rossville distillery. It is a lending-only scan on the Internet Archive and was not read. See Worth getting.
@@ -100,7 +91,7 @@ _How did the distillery survive Prohibition, and where does "Rossville Union" co
 
 _Why did one plant make such an unusual rye, and who designed it?_
 
-### What's established
+### Evidence
 
 - **1933–2001.** Seagram owns the plant. Its whiskey went largely into blends such as Seagram's 5 Crown and 7 Crown; it also made Seagram's gin and vodka. Seagram's other American plant for blending stock was at Lawrenceburg, Kentucky, now Four Roses.
 - **Larry Ebersold.** Born 1950; a master's in chemical engineering from the University of Louisville; started at the Lawrenceburg plant in 1972 and was master distiller there for more than twenty years; retired in 2010; inducted into the Kentucky Bourbon Hall of Fame in 2025 (Whiskey University profile; VinePair, 2025).
@@ -109,7 +100,7 @@ _Why did one plant make such an unusual rye, and who designed it?_
 - **Greg Metze**, Ebersold's protégé, ran the distillery for 38 years and left in 2016; Ian Stirsman has been master distiller since 2021 (Whisky Advocate, 2026).
 - The owner's product page today lists a 95% rye whiskey: rye 95%, barley malt 5% (sempreon.com, November 2026).
 
-### Go to the source
+### Sources to consult
 
 - › _Aaron Goldfarb, "How the '95/5' Rye Mash Bill Went From MGP Signature to Craft Staple", VinePair, 9 October 2025. Read in full._
 - › _Whiskey University, "Larry Ebersold". Read in full._
@@ -125,7 +116,7 @@ _Why did one plant make such an unusual rye, and who designed it?_
 
 _How did the distillery go from Seagram workhorse to contract supplier, and what happened to the people who worked there?_
 
-### What's established
+### Evidence
 
 - **2001.** Pernod Ricard USA acquires the Seagram plant and brands when Seagram's drinks business is broken up (IBJ, 16 February 2007).
 - **Early 2006.** Pernod says the distillery will close in phases over two years, "putting about 400 workers out of jobs" (IBJ, 16 February 2007). The exact date of the announcement was not found in a document.
@@ -134,14 +125,14 @@ _How did the distillery go from Seagram workhorse to contract supplier, and what
 - **20 October 2011.** MGP Ingredients' subsidiary signs the agreement; **27 December 2011** it acquires the distillery's assets in Lawrenceburg and Greendale, paying cash estimated at $11 million (MGP 10-K for 2011; press releases of 21 October and 28 December 2011).
 - **2012.** The plant's workers sign a multi-year contract with Local 13D of the United Food and Commercial Workers, covering 40 employees; the local radio station notes the plant had been unionised "for much of its modern history" (Eagle Country, 15 March 2012).
 
-### Go to the source
+### Sources to consult
 
 - › _Indianapolis Business Journal, "Lawrenceburg bottling plant sold, saved from closure", 16 February 2007, and "Pernod to lay off 405 in Lawrenceburg distillery", 27 April 2007. Both read in full._
 - › _drinks international, "New era for Angostura in wake of US distillery acquisition", 27 August 2008. Read in full._
 - › _MGP Ingredients, Form 8-K, 21 October 2011 (press release) and 28 December 2011 (asset purchase agreement, Exhibit 2.1, and press release); Form 10-K filed 13 March 2012. sec.gov. Releases read in full; the agreement and 10-K read in part._
 - › _Eagle Country 99.3, "L'burg Distillery Signs Contract With Union", 15 March 2012. Read in full._
 
-### Threads worth pulling
+### Further questions
 
 - 400 jobs planned to go, 405 layoff notices, 150 saved, 40 union members in 2012: the plant's workforce shrank to a fraction. Local coverage in the Dearborn County Register and the Cincinnati Enquirer (not searched here) would tell what that meant in the town.
 
@@ -154,20 +145,20 @@ _How did the distillery go from Seagram workhorse to contract supplier, and what
 
 _What did each brand do with the same rye?_
 
-### What's established
+### Evidence
 
 - **Templeton was first.** Cowdery (2012): Templeton "was the first to bring LDI's unique 95% rye to market"; since then the rye had appeared from High West, Redemption, Filibuster, Smooth Ambler, James E. Pepper, Bulleit and George Dickel. Diageo, which owns Bulleit and Dickel, was the plant's biggest customer.
 - **Bulleit 95 Rye.** Launched 2011; 95% rye, 5% malted barley from the Indiana plant, "as all Bulleit ryes have been, and will be"; Bulleit's two Kentucky distilleries make bourbon, not rye (Whisky Advocate, 9 July 2026). 90 proof; no age statement.
 - **George Dickel Rye.** 90 proof; the same 95/5 rye. In 2012 Dickel's master distiller John Lunn said the aged whiskey was trucked from Indiana to Diageo's bottling plant at Plainfield, Illinois, where it was chilled to 40°F and filtered through sugar-maple charcoal sent from the Dickel distillery near Tullahoma, Tennessee: the same process as Dickel's Tennessee whisky, but after aging rather than before (Cowdery, 2012). Retailer pages in 2026 variously say Tennessee or Plainfield; nothing newer than 2012 from the company was found.
 - **Redemption, Smooth Ambler Old Scout, High West, Filibuster, James E. Pepper** are named in Cowdery's 2012 list. Angel's Envy Rye is named only in Wikipedia's list.
 
-### Go to the source
+### Sources to consult
 
 - › _Julia Higgins, "Bulleit Celebrates Rye With a 20 Year Old Release", Whisky Advocate, 9 July 2026. Read in full._
 - › _Chuck Cowdery, "George Dickel Gives A Different Taste To LDI Rye", 26 October 2012. Read in full._
 - › _Whisky Advocate, "High West Is Making a Big Change to Double Rye"; Difford's Guide on Smooth Ambler Old Scout; Paste (April 2015) and Beverage Dynamics (March 2019) on Redemption. Not re-read in this pass; seen in the first round of research._
 
-### Threads worth pulling
+### Further questions
 
 - Taste two of these blind against each other. Same recipe, same still: what is left to tell them apart is what each brand chose.
 - Is Dickel Rye still filtered at Plainfield? A current back label (bottler's address) would answer it.
@@ -181,7 +172,7 @@ _What did each brand do with the same rye?_
 
 _A town's legend, a label, and a distillery of its own._
 
-### What's established
+### Evidence
 
 - **The brand.** Introduced legally in 2006 (Beverage Dynamics, 2018); Cowdery says it "debuted in 2005". Founder Keith Kerkhoff. Marketed on the town's Prohibition reputation for illegal whiskey.
 - **The whiskey.** Distilled and aged in Indiana, finished and bottled in Iowa (Beverage Dynamics, 2018). Kerkhoff acknowledged the Indiana source in a 2010 Chicago Tribune article.
@@ -190,7 +181,7 @@ _A town's legend, a label, and a distillery of its own._
 - **Templeton Straight Rye (November 2024).** 95% rye, 5% malted barley, 90 proof, "selected from sourced rye whiskey inventory", aged at least four years, bottled at Templeton, $29.99 suggested (Fred Minnick, 8 November 2024). The release does not say where the whiskey was distilled.
 - **30 October 2025.** Templeton's first rye distilled, aged and bottled at its own distillery: a limited single barrel, 95/5, barrel proof, $49.99 (Infinium Spirits press release).
 
-### Go to the source
+### Sources to consult
 
 - › _Josh Noel, "Templeton Rye reaches lawsuit settlement, will pay refunds", Chicago Tribune, 14 July 2015. Read in full._
 - › _Top Class Actions, "Templeton Reaches Rye Whiskey Class Action Settlement", July 2015. Read in full._
@@ -199,7 +190,7 @@ _A town's legend, a label, and a distillery of its own._
 - › _Infinium Spirits, "Templeton Brings It Home: First Single Barrel Rye Crafted in Iowa from Grain to Glass", PR Newswire, 30 October 2025. Read in full._
 - › _Chuck Cowdery, "Templeton Tale Gets Curiouser and Curiouser", 3 October 2014. Not re-read in this pass._
 
-### Threads worth pulling
+### Further questions
 
 - The Prohibition legend itself. Iowa newspapers of the 1920s are digitised; is there contemporary evidence of Templeton bootleggers?
 - Compare a pre-2015 back label with a current one, in TTB's COLA registry.
@@ -213,7 +204,7 @@ _A town's legend, a label, and a distillery of its own._
 
 _What does federal law require a whiskey label to say about where it was distilled?_
 
-### What's established
+### Evidence
 
 - **27 CFR 5.66(f)(1), state of distillation for whisky.** "The State of distillation, which is the State in which original distillation takes place, must appear on the label of any type of whisky defined in § 5.143(c)(2) through (7), (15), and (16), which is distilled in the United States." It may be shown in one of four ways: a "distilled by" statement with a single location; a "bottled by" address that is in the state of distillation; the state next to the type ("Kentucky bourbon whisky"), only if distilled and aged there; or a separate statement "such as 'Distilled in [name of State].'" Types (2) to (7) include bourbon, rye, wheat, malt and corn whisky.
 - **5.66(f)(2).** TTB may require the state of distillation even where it already appears in the name and address, "to negate any misleading or deceptive impression".
@@ -221,7 +212,7 @@ _What does federal law require a whiskey label to say about where it was distill
 - **27 CFR 5.88(c), bottled in bond.** A domestic bonded whisky "must bear the real name of the distillery or the trade name under which the distiller distilled and warehoused the spirits, and the number of the distilled spirits plant in which distilled, and the number of the distilled spirits plant in which bottled."
 - **The COLA registry.** TTB publishes approved labels in its public online registry, COLAs Online.
 
-### Go to the source
+### Sources to consult
 
 - › _eCFR, 27 CFR 5.66 and 5.88, ecfr.gov (text current to 19 November 2026), and the version history of 5.66. Read in full (those sections)._
 - › _Federal Register, "Modernization of the Labeling and Advertising Regulations for Distilled Spirits and Malt Beverages", 9 February 2022 (FR Doc. 2022-00841); "Addition of American Single Malt Whisky to the Standards of Identity for Distilled Spirits", 18 December 2024 (FR Doc. 2024-29938). Titles and dates read; rule texts not read._
@@ -236,7 +227,7 @@ _What does federal law require a whiskey label to say about where it was distill
 
 _What does the distillery sell under its own name, and what is it called now?_
 
-### What's established
+### Evidence
 
 - **9 May 2018.** MGP announces Rossville Union, its first proprietary rye, "named after the founding distillery", with "1847" embossed on the flask. Master Crafted Straight Rye, at least four years old, 94 proof, $39.99, from 159 barrels; Barrel Proof, 112.6 proof, $69.99, from 83 barrels; in twelve Midwest and Mountain states from June 2018 (PR Newswire).
 - **The recipe.** MGP's own FAQ, quoted by Bourbon & Banter in June 2018: "We have focused this bottling on a combination of our 51% and 95% rye mash bills", aged five to six years.
@@ -246,7 +237,7 @@ _What does the distillery sell under its own name, and what is it called now?_
 - **November 2026.** The Rossville Union site still lists the Master Crafted rye at 94 proof; the MGP Distillery brands page lists MGP, Remus and Penelope, not Rossville Union.
 - Templeton (Iowa, since 2018) and High West (Utah) now make some of their own rye; Bulleit makes bourbon in Kentucky and keeps its rye from Indiana.
 
-### Go to the source
+### Sources to consult
 
 - › _MGP Ingredients, "MGP Ingredients Launches Rossville Union Master Crafted Straight Rye Whiskey", PR Newswire, 9 May 2018. Read in full._
 - › _Patrick Garrett, "Rossville Union Master Crafted Straight Rye Whiskey Review", Bourbon & Banter, 21 June 2018. Read in full._
@@ -358,7 +349,17 @@ Each is marked with how much of it was read for this outline.
 ## Image credits
 
 - **Slides 1 and 6.** "Seagrams Distillers, Ridge Avenue (Lawrenceburg, Ind.)". Indiana Landmarks; contributed by IUPUI University Library via DPLA. CC BY 4.0. Wikimedia Commons, File:Seagrams Distillers, Ridge Avenue (Lawrenceburg, Ind.) - DPLA - 8e5749164388f5e4505d3f3fbe6329a3.jpg. Cropped and printed in two inks (green and cream). On slide 1 the attribution is printed under the photograph, as the license asks.
-- **Slide 8.** "Bulleit 95 Rye Frontier Whiskey", 9 April 2022. David (Flickr: brokentaco). CC BY 2.0. Wikimedia Commons, File:Bulleit 95 Rye Frontier Whiskey (52057370044).jpg. Cropped.
-- **Slide 10.** "Templeton Rye Whiskey", 12 February 2022. David (Flickr: brokentaco). CC BY 2.0. Wikimedia Commons, File:Templeton Rye Whiskey (52540441445).jpg. Cropped. The bottle pictured is Templeton Rye 6 Year, not the Straight Rye poured.
-- **Slides 1 and 14.** The Whiskey Share Society logo.
-- **No free photograph found:** George Dickel Rye (slide 9) and Rossville Union Straight Rye (slide 12). Those slides carry a plain bottle-shaped placeholder until a freely licensed or owner-taken photograph is available.
+- **Slide 10.** "Bulleit 95 Rye Frontier Whiskey", 9 April 2022. David (Flickr: brokentaco). CC BY 2.0. Wikimedia Commons, File:Bulleit 95 Rye Frontier Whiskey (52057370044).jpg. Cropped.
+- **Slide 12.** "Templeton Rye Whiskey", 12 February 2022. David (Flickr: brokentaco). CC BY 2.0. Wikimedia Commons, File:Templeton Rye Whiskey (52540441445).jpg. Cropped. The bottle pictured is Templeton Rye 6 Year, not the Straight Rye poured.
+- **Slides 1 and 16.** The Whiskey Share Society logo.
+- **Slide 11.** George Dickel Rye. “I highly recommend this George Dickel rye. And don't worry, i didn't drink it all myself” by Kristian Bjornard. CC BY-SA 2.0. Shown in full.
+
+  https://www.flickr.com/photos/64519085@N00/8834094910
+
+  https://creativecommons.org/licenses/by-sa/2.0/
+
+- **Slide 14.** Lawrenceburg, Indiana, 2010. “2010-08-29_13-56-32” by joannapoe. CC BY-SA 2.0. Shown in full.
+
+  https://www.flickr.com/photos/94661162@N00/4939665903
+
+  https://creativecommons.org/licenses/by-sa/2.0/

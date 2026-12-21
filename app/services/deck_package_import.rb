@@ -98,6 +98,7 @@ class DeckPackageImport
         content: story,
         slide_script: slide_script
       )
+      deck.tasting_guide = meta["tasting_guide"] if meta.key?("tasting_guide")
       deck.subtitle = subtitle if meta.key?("subtitle")
       deck.takeaways = takeaways unless takeaways.nil?
       deck.sections = sections unless sections.nil?
@@ -197,7 +198,7 @@ class DeckPackageImport
   # one { "title", "body" } per "## [SLIDE n] Title" section, in the order the
   # sections appear (the slides are in order too). The body is the section's
   # Markdown, with a closing "---" rule dropped. Empty when the script has no
-  # slide sections. Paid content: admin pages only, never a buyer page.
+  # slide sections. Only Presentation#public_script_samples can supply buyer samples.
   def slide_script
     @slide_script ||= begin
       parts = script.split(SLIDE_HEADING, -1)

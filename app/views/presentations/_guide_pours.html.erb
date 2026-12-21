@@ -1,0 +1,44 @@
+<% pours = deck_pour_list(deck) %>
+<% if pours.any? %>
+  <details name="guide-info">
+    <summary><%= guide.heading %></summary>
+    <% if guide.mode == :recipe %>
+      <div class="guide-scale">
+        Guests including you
+        <span>
+          <button type="button" aria-label="One fewer guest" disabled data-guide-target="minus" data-action="guide#decrease">−</button>
+          <output aria-live="polite" data-guide-target="guests">1</output>
+          <button type="button" aria-label="One more guest" data-guide-target="plus" data-action="guide#increase">+</button>
+        </span>
+      </div>
+      <p><b>A / Virginia julep</b><span data-guide-target="first">1½ oz cognac, ½ oz peach brandy and optional berries.</span></p>
+      <p><b>B / Kentucky julep</b><span data-guide-target="second">2 oz bourbon.</span></p>
+      <p><b>For both rounds</b><span data-guide-target="both">½ oz simple syrup, 16 mint leaves and crushed ice.</span> Split equally between rounds.</p>
+      <small>Quantities are for full recipes. You supply the ingredients.</small>
+    <% elsif guide.mode == :blind %>
+      <p>Label the glasses A through F. Keep the bottles and your price list in another room. Give everyone a pencil, a scorecard and water.</p>
+      <p>Pick two bottles from one distillery at different prices. Keep that pair if you shorten the tasting.</p>
+    <% elsif guide.mode == :flight %>
+      <p>Set out three glasses per person. You’ll compare three sherry cask whiskies from Fukuoka, aged 10, 12 and 16 years. All three are 84 proof.</p>
+    <% end %>
+    <% list = capture do %>
+      <% pours.each_with_index do |pour, i| %>
+        <p>
+          <% if pour.linked? %><%= deck_bottle_photo(pour.bottle) %><% end %>
+          <b><%= "#{('A'.ord+i).chr}. " if guide.mode == :blind && i < 26 %><%= pour.linked? ? link_to(pour.title, bottle_path(pour.bottle)) : pour.title %></b>
+          <%= meta_line(pour.label, pour.price) %>
+          <% if @shelf_ids&.include?(pour.bottle_id) %><strong class="block text-sm">On your shelf</strong><% end %>
+          <% if pour.linked? && pour.bottle.average_rating.present? %>
+            <%= render "shared/score", value: pour.bottle.average_rating %> overall
+          <% end %>
+          <% if pour.notes.present? %><span class="guide-note"><%= pour.notes %></span><% end %>
+        </p>
+      <% end %>
+    <% end %>
+    <% if guide.mode == :bottles %>
+      <%= list %>
+    <% else %>
+      <details class="guide-secret"><summary><%= guide.mode == :recipe ? "Serving notes" : "Show the host’s bottle list" %></summary><%= list %></details>
+    <% end %>
+  </details>
+<% end %>

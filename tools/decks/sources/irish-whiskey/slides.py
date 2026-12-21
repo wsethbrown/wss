@@ -57,11 +57,11 @@ def strip(s, y, h, t, size=19):
 
 
 def pour_slide(n, pour, name, note, maker, style, abv, two_line_name=False,
-               widths=(2.6, 3.3, 0.75), val_size=18, photo=None, credit=None):
-    """One pour: the bottle's photograph (or the placeholder card when there is none),
+               widths=(2.6, 3.3, 0.75), val_size=18, photo=None, credit=None, question=None):
+    """One pour: a bottle photograph or tasting question,
     the pour line, the name, the old slide's note, and Maker / Style / ABV."""
     s = new_slide()
-    bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit)
+    bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit, question=question)
     x, w = 4.85, 7.63
     kicker(s, pour, x=x)
     name_h = 1.55 if two_line_name else 0.85
@@ -192,7 +192,9 @@ footer(s, 7)
 # ---------------------------------------------------------------- 8 pour 2
 pour_slide(8, 'Pour 2 of 4', ['Bushmills', '10 Year Old'],
            ['Malted barley only, distilled three times.'],
-           ['Bushmills,', 'County Antrim'], ['Single malt', 'Irish whiskey'], '40%', two_line_name=True)
+           ['Bushmills,', 'County Antrim'], ['Single malt', 'Irish whiskey'], '40%', two_line_name=True,
+           photo='bushmills-10.jpg',
+           credit='Bushmills 10 and gift box. Datenralfi, CC BY-SA 3.0.')
 
 # ---------------------------------------------------------------- 9 export markets
 s = new_slide()
@@ -248,7 +250,10 @@ footer(s, 12)
 # ---------------------------------------------------------------- 13 pour 3
 pour_slide(13, 'Pour 3 of 4', 'Powers Gold Label',
            ['Pot still whiskey blended with grain whiskey from a column still.'],
-           ['Irish Distillers,', 'Midleton'], ['Blended', 'Irish whiskey'], '43.2%')
+           ['Irish Distillers,', 'Midleton'], ['Blended', 'Irish whiskey'], '43.2%',
+           photo='powers-glass.jpg',
+           credit='Powers Gold Label glass. Amber DeGrace, CC BY 2.0.',
+           question='John Power and Son fought against calling column-still spirit whiskey. Today it goes into Powers Gold Label.')
 
 # ---------------------------------------------------------------- 14 the revival
 s = new_slide()

@@ -332,6 +332,13 @@ class DeckPackageImportTest < ActiveSupport::TestCase
     assert_includes importer.warnings, "deck.json lists no takeaways, so the deck page has no \"What you'll learn\" section."
   end
 
+  test "older packages preserve the selected guide" do
+    deck = live_deck
+    deck.update!(tasting_guide: "mgp-rye")
+    DeckPackageImport.call(@dir, author: users(:admin), into: deck)
+    assert_equal "mgp-rye", deck.reload.tasting_guide
+  end
+
   # --- The subtitle from deck.json ---
 
   test "the package's subtitle fills the deck's" do

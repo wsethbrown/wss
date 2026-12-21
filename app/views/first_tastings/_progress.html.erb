@@ -1,0 +1,10 @@
+<nav aria-label="Your first tasting" class="mb-6">
+  <ol class="grid grid-cols-4 gap-2">
+    <% %w[Society Deck Schedule Invite].each_with_index do |name, index| %>
+      <li aria-current="<%= index + 1 == step ? 'step' : 'false' %>"
+          class="border-t-2 pt-2 text-sm <%= index + 1 == step ? 'border-whiskey-600 font-bold text-ink' : (index < step ? 'border-ink text-ink' : 'border-hairline text-mute') %>">
+        <span class="hidden sm:inline"><%= index < step ? "✓" : index + 1 %> </span><%= name %>
+      </li>
+    <% end %>
+  </ol>
+</nav>

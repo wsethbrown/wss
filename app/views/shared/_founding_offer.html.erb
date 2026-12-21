@@ -1,0 +1,46 @@
+<% if founding_offers_available? %>
+  <div id="founding-offer" class="card mb-8 p-5 sm:p-8">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 class="font-display text-2xl font-semibold text-ink">Join the first fifty founding members</h2>
+      <span class="text-sm font-semibold tabular-nums text-ink"><%= User.founding_slots_remaining %> of <%= User::FOUNDING_MEMBER_CAP %> founding spots left</span>
+    </div>
+    <p class="mt-2 text-mute">Start a society and keep your founding rate until you cancel.</p>
+    <div class="mt-6 grid gap-4 md:grid-cols-3">
+      <% SubscriptionProducts.founding.each do |offer| %>
+        <% annual = offer[:id] == "founding_yearly" %>
+        <% selected = params[:plan] == offer[:id] %>
+        <div id="<%= offer[:id] %>" class="flex scroll-mt-28 flex-col rounded-[18px] bg-paper p-5 <%= 'ring-2 ring-ink' if selected %>">
+          <h3 class="font-display text-lg font-semibold text-ink"><%= offer[:name] %></h3>
+          <p class="mt-1 font-display text-3xl font-semibold tabular-nums text-ink">
+            <%= number_to_currency(offer[:billed_price] / 100.0, strip_insignificant_zeros: true) %><span class="text-base font-normal text-mute">/<%= annual ? 'year' : 'month' %></span>
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-mute">
+            <% if offer[:id] == "founding_society" %>
+              Run your society with your own tastings. No monthly deck credits.
+              <% if @starting_deck && !@starting_deck.free? && !current_user&.owns_presentation?(@starting_deck.id) && !@starting_deck.included_with_membership? %>
+                <%= @starting_deck.title %> costs <%= @starting_deck.formatted_price %> separately.
+              <% end %>
+            <% elsif annual %>
+              Pay once a year. Get your first credit now and another each month.
+            <% else %>
+              Get your first deck credit now and another each month. Cancel anytime.
+            <% end %>
+          </p>
+          <div class="mt-auto pt-5">
+            <% if user_signed_in? %>
+              <%= form_with url: subscriptions_checkout_path, method: :post, local: true, data: { turbo: false } do |f| %>
+                <%= f.hidden_field :deck, value: @starting_deck.id if @starting_deck %>
+                <%= f.hidden_field :price_id, value: offer[:id] %>
+                <%= f.submit "Choose #{offer[:name].delete_prefix('Founding ')}", class: "btn btn-primary w-full cursor-pointer" %>
+              <% end %>
+            <% else %>
+              <%= link_to "Sign in to claim a spot", sign_in_path_returning(membership_path(plan: offer[:id], deck: @starting_deck&.id, anchor: offer[:id])),
+                    class: "btn btn-primary w-full", aria: { label: "Sign in for #{offer[:name]}" } %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <p class="mt-4 text-sm text-mute">A credit buys a deck you keep. You can spend unused credits after cancellation.</p>
+  </div>
+<% end %>

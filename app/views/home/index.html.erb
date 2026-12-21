@@ -16,18 +16,18 @@
   # The reel's length names its keyframes in home/index.css (.reel--3).
   reel = [ showcase_slides.size, 1 ].max
   rules = [
-    "One presenter a month, everyone takes a turn.",
-    "Research your topic like you mean it.",
-    "Choose the bottles that belong to the story.",
-    "No dry fact sheets. Follow the narrative threads."
+    "Take turns hosting each month.",
+    "Pick a question worth looking into.",
+    "Choose bottles you can compare.",
+    "Leave time to talk between pours."
   ]
   faqs = [
-    [ "What if I'm a complete whiskey beginner?", "Perfect. The decks are written for every experience level. Each one covers the fundamentals and makes you sound like you've done this before." ],
-    [ "How long is a deck?", "Most run 15–20 minutes, built for a relaxed evening. The structure bends: linger on a tasting when the room is into it, or trim sections for a casual night." ],
-    [ "What equipment do I need?", "Glasses, water for rinsing, and the bottles from the deck's list. Tasting mats and notes come as downloadable PDFs. Nothing fancy required." ],
-    [ "Can I customize a deck?", "Yes. Swap bottles for budget or availability, skip sections, or add a chapter of your own. The deck is a starting point." ],
-    [ "How much do the whiskeys cost?", "Every deck recommends bottles across price ranges. You can host a full tasting for $60–80 total, or go deep with bottles north of $200, there's a version of the night for both." ],
-    [ "What's the Century badge?", "The amber star beside certain tasters and societies. It marks anyone followed by 100 or more members, a signal that the room trusts their palate. There's no fee and no application: reach a hundred followers and it appears." ]
+    [ "What if I'm a complete whiskey beginner?", "Try Bourbon Basics. The script walks you through the first sip and explains the words on each label." ],
+    [ "How long is a deck?", "Check the running time on each deck. Bourbon Basics takes about 45 minutes. Allow extra time if you want to compare notes between pours." ],
+    [ "What equipment do I need?", "Bring glasses, water and the bottles on the list. Use a laptop or TV to show the slides." ],
+    [ "Can I customize a deck?", "Yes. You can substitute a similar bottle or skip slides. If you change a pour, check the tasting notes before you read them aloud." ],
+    [ "How much do the whiskeys cost?", "It depends on the bottles. Check the list before buying a deck. You can split the cost or ask each guest to bring a bottle." ],
+    [ "What's the Century badge?", "The amber star appears when a taster or society reaches 100 followers." ]
   ]
 %>
 
@@ -50,10 +50,10 @@
       <!-- Beat 1: the pitch, with the real deck on screen -->
       <div class="beat b1" data-story-frame-target="beat">
         <h1>Every pour<br>has <em>a story.</em></h1>
-        <p class="lede" style="margin-top:26px">Narrative tasting decks for whiskey nights that hold together, the research done, the script written, the bottles picked.</p>
+        <p class="lede" style="margin-top:26px">Host a whiskey tasting with friends. Each deck includes slides, a script to read aloud and a list of bottles to buy.</p>
         <div class="acts">
           <%= link_to "Browse the decks", presentations_path, class: "btn2" %>
-          <a href="#how-it-works" class="btn2 btn2--quiet">See how it works</a>
+          <a href="#how-it-works" data-turbo="false" class="btn2 btn2--quiet">See how it works</a>
         </div>
         <p class="note">One credit a month with membership, or buy any deck outright.</p>
       </div>
@@ -84,7 +84,7 @@
         <div class="beat-body" data-appear-target="item">
           <span class="n">1 of 3</span>
           <h2>Pick <em>a deck</em></h2>
-          <p class="lede">Browse the library and choose the story you want to tell, bourbon, scotch, rye, or something stranger. Filter by difficulty and budget.</p>
+          <p class="lede">Each deck lists the bottles you’ll need and how long the tasting takes.</p>
           <%= link_to "See the full library", presentations_path, class: "more" %>
         </div>
       </div>
@@ -112,7 +112,7 @@
         <div class="beat-body" data-appear-target="item">
           <span class="n">2 of 3</span>
           <h2>Gather <em>your society</em></h2>
-          <p class="lede">Start a private society for your friends or join a public one near you. Schedule the night, share the link, and RSVPs take care of themselves.</p>
+          <p class="lede">Invite friends to a private club or join a public one for free. Pick a date and track who’s coming.</p>
           <%= link_to "Browse societies", societies_path, class: "more" %>
         </div>
       </div>
@@ -183,7 +183,7 @@
         <div class="beat-body" data-appear-target="item">
           <span class="n">3 of 3</span>
           <h2>Pour <em>and present</em></h2>
-          <p class="lede">Open the deck, pour the first bottle, and tell the story. Everyone rates each whiskey as you go, and the scores are saved to your society's record.</p>
+          <p class="lede">Show the slides and read the story as you pour. Everyone can rate each whiskey on their phone and compare notes afterward.</p>
           <%= link_to "Read the record", reviews_path, class: "more" %>
         </div>
       </div>
@@ -300,8 +300,7 @@
 
       <!-- The close: the end of the three steps, in the same column -->
       <div class="beat beat--close" data-story-frame-target="beat">
-        <h2>Start your own <em>ritual.</em></h2>
-        <p class="lede">Pick your first deck and set a date. The deck recommends some bottles to buy.</p>
+        <h2>Host your first <em>tasting.</em></h2>
         <div class="acts"><%= link_to "Browse the decks", presentations_path, class: "btn2" %></div>
       </div>
     </div>
@@ -345,8 +344,8 @@
               alt: "Six friends around a kitchen table under a pendant lamp, with three bottles and tasting glasses between them. One is mid-story, one is laughing, and the others listen." %>
         <div class="panel-body">
           <div class="panel-story" data-appear-target="item">
-            <h2>Born from a <em>real society.</em></h2>
-            <p class="lede">The first Whiskey Share Society started as a circle of friends in 2019. Each month one of us drew a topic, did the research, bought the bottles, and told its story over a deck of slides and a glass of whiskey.</p>
+            <h2>Our <em>whiskey club</em></h2>
+            <p class="lede">In 2019 a few of us started a whiskey club. Each month one friend drew a topic, picked the bottles and made slides for the rest of us.</p>
             <div class="acts"><%= link_to "Find your society", societies_path, class: "btn2 btn2--light" %></div>
           </div>
           <div class="panel-charter" data-appear-target="item">
@@ -367,28 +366,34 @@
     </div>
   </section>
 
+  <% founding = founding_offers_available? ? SubscriptionProducts.founding : nil %>
   <section id="pricing">
     <div class="wrap split">
       <div data-appear-target="item">
-        <h2>Choose <em>your pour.</em></h2>
-        <p class="lede" style="margin-top:18px">One membership, three ways to pay it. Every plan unlocks the same thing, a deck credit every month and a society of your own.</p>
+        <h2>Membership</h2>
+        <p class="lede" style="margin-top:18px"><% if founding %>
+          Start a society for <%= number_to_currency(founding.first[:billed_price] / 100.0) %> a month. Get one deck credit every month and keep the decks you choose.
+        <% else %>
+          Start a society and choose one deck every month. Keep each deck you buy with a credit.
+        <% end %></p>
         <div class="acts"><%= link_to "See the plans", membership_path, class: "btn2" %></div>
       </div>
       <%# One row per plan, each a link to /membership. Names, prices,
           billing lines and the "Best value" mark match that page; savings
           are worked out from the live per-month prices (HomeHelper). %>
       <div class="plans">
-        <% @stripe_products.each do |product| %>
-          <% savings = plan_savings_percent(product, @stripe_products) %>
+        <% (founding || @stripe_products).each do |product| %>
+          <% savings = plan_savings_percent(product, @stripe_products) unless founding %>
           <%= link_to membership_path, class: "plan #{'plan--pick' if product[:popular]}", data: { appear_target: "item" } do %>
             <span class="plan-head">
               <h3><%= product[:name].to_s.gsub(" Membership", "") %></h3>
               <% if product[:popular] %><span class="plan-tag">Best value</span><% end %>
             </span>
             <span class="plan-bill"><%= plan_billing_line(product) %></span>
-            <span class="plan-price">$<%= sprintf("%.2f", product[:price] / 100.0) %><small>/mo</small></span>
-            <% if savings %><span class="plan-save">Save <%= savings %>%</span><% end %>
-            <span class="plan-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="plan-cost">
+              <span class="plan-price">$<%= sprintf("%.2f", (product[:id] == "founding_yearly" ? product[:billed_price] : product[:price]) / 100.0) %><small>/<%= product[:id] == "founding_yearly" ? "yr" : "mo" %></small></span>
+              <% if savings %><span class="plan-save">Save <%= savings %>%</span><% end %>
+            </span>
           <% end %>
         <% end %>
         <p class="plans-note" data-appear-target="item">Joining a society is free. Running one takes a membership.</p>

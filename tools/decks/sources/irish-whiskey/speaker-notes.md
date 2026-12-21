@@ -8,9 +8,13 @@ The Whiskey Share Society
 
 Irish whiskey from 1880 to now. Four pours, 17 slides, about 45 minutes.
 
-**Running order:** slides 1 to 3 (7 min) · pour one (5 min) · slides 5 to 7 (8 min) · pour two (5 min) · slides 9 to 12 (8 min) · pour three (5 min) · slide 14 (3 min) · pour four (5 min) · close (2 min).
+**Running order:** slides 1–3 (6 min) · pour 1 (5 min) · slides 5–7 (7 min) · pour 2 (5 min) · slides 9–12 (7 min) · pour 3 (5 min) · slide 14 (3 min) · pour 4 (5 min) · slides 16–17 (2 min).
 
-**Before people arrive:** put the four bottles out in the order you will pour them. Redbreast 12 Year Old, Bushmills 10 Year Old, Powers Gold Label, Connemara Original Peated Single Malt. Give each person a spare glass if you can, so they can taste pours one and three side by side. Put water on the table.
+**Pouring order**
+
+Redbreast 12 Year Old, Bushmills 10 Year Old, Powers Gold Label, Connemara Original Peated Single Malt.
+
+Give each person a spare glass if you can, so they can taste pours one and three side by side. Put water on the table.
 
 ---
 
@@ -18,39 +22,27 @@ Irish whiskey from 1880 to now. Four pours, 17 slides, about 45 minutes.
 
 ## [SLIDE 1] Irish Whiskey
 
-Tonight is about Irish whiskey over the last 140 years.
+That’s Locke’s distillery in Kilbeggan around the end of the 1800s. It closed in 1954. By 1980 you could count the working distilleries in Ireland on two fingers, and one company owned both.
 
-In the 1880s Irish whiskey had the best reputation of any whiskey, and a lot of it was made in Dublin. A hundred years later there were two working distilleries left in the whole of Ireland, and one company owned both. Today there are dozens again. There are four whiskeys to taste tonight.
-
-The photograph is Locke's distillery at Kilbeggan. It was taken between 1880 and 1900. The distillery stopped in 1954.
+How do you get from there to the selection of Irish whiskey you see in shops now? Let’s start in Dublin.
 
 ## [SLIDE 2] Dublin's four big distillers in the 1880s
 
-In the 1880s four firms made most of the whiskey in Dublin. John Jameson was at Bow Street, north of the river. William Jameson was a separate firm at Marrowbone Lane. John Power was at John's Lane. George Roe was at Thomas Street.
+See the size of that place? That’s Bow Street in Dublin, drawn for a visiting writer in the 1880s. John Jameson made whiskey there. Across the river there was another Jameson, William, running a separate business.
 
-The picture is the Bow Street distillery. It was drawn for a journalist called Alfred Barnard, who visited the distilleries of Britain and Ireland in the 1880s and published a book about them in 1887.
-
-These were big factories in the middle of the city. They made whiskey in copper pot stills and sold it by the cask to merchants, who bottled it. It was sold all over Britain, the Empire and America.
+If you bought a bottle back then, chances are the name on it belonged to the merchant who bought the cask. Our first whiskey started out that way.
 
 ## [SLIDE 3] Single pot still: malted and unmalted barley
 
-The whiskey these distilleries made is now called single pot still.
-
-It is made from barley. Some of the barley is malted and some is not. Malting means soaking the grain and letting it start to sprout, which turns its starch into sugar. The Dublin distillers malted part of their barley and used the rest raw. Then they distilled it in big copper pot stills, usually three times.
-
-The usual explanation is tax. From 1785 malted barley was taxed in Ireland, so a distiller who used less malt paid less tax. Distillers were already using some raw barley before then, so the tax is probably only part of the reason.
-
-Raw barley makes a different whiskey from malt. People describe it as oily or creamy, with some spice.
+The Dublin distillers let some of their barley sprout and kept the rest raw. When Ireland started taxing malt in 1785, every sack of raw barley saved them money. They’d been doing it before the tax, though. And you can still buy whiskey made that way today.
 
 ## [SLIDE 4] Pour 1 of 4: Redbreast 12 Year Old
 
 _Pour glass 1 now._
 
-This is Redbreast 12. It is made at Midleton, in County Cork, by Irish Distillers. It is a single pot still whiskey. That means malted and unmalted barley, made in pot stills at one distillery.
+Start with a sip of Redbreast. Pay attention to how it feels on your tongue. Hang on to a little for the next couple of pours.
 
-Redbreast started as a merchant's brand. Gilbey's were wine and spirit merchants in Dublin. They bought pot still whiskey from the Bow Street distillery, aged it in their own casks and bottled it. They were using the name Redbreast by 1912. Irish Distillers bought the brand in 1986.
-
-Taste it with nothing added. Notice how it feels in your mouth before you think about the flavour. Keep a little in the glass to compare with pour three.
+Gilbey’s, a Dublin wine merchant, used to buy whiskey from that huge place on Bow Street and age it in its own casks. By 1912 Gilbey’s was selling it as Redbreast. Today it comes from Midleton in County Cork.
 
 ## [SLIDE 5] Pot still and Coffey still
 
@@ -62,35 +54,23 @@ The Dublin distillers did not want it. They thought the spirit it made was hardl
 
 ## [SLIDE 6] 1909: A Royal Commission declines to limit whisky to the pot still
 
-The Dublin firms argued against this in public. In 1878 the four big distillers published a book called "Truths about Whisky". It said spirit from a Coffey still was not whiskey. It called it "pure alcohol and water, or nearly so, without distinctive flavour or quality".
+In 1878 four Dublin firms published a book about whisky from a Coffey still. Here’s their verdict on the spirit. “Pure alcohol and water, or nearly so, without distinctive flavour or quality.”
 
-In 1908 the British government set up a Royal Commission to decide what could be called whisky. It reported in August 1909. It did not rule against the Coffey still. It said whisky could be made in any kind of still. So spirit from a Coffey still was whisky, and so was a blend.
-
-The Dublin distillers had lost the argument. By then the Scotch blends were already selling well in England and abroad.
-
-The picture is the John's Lane distillery. It is from Alfred Barnard's book of 1887.
+A Royal Commission eventually decided that whisky could come from either kind of still.
 
 ## [SLIDE 7] From 1922, two jurisdictions
 
-In 1922 Ireland was divided. Twenty-six counties became the Irish Free State. Northern Ireland stayed in the United Kingdom.
+That’s Bushmills in County Antrim. When the Irish Free State was formed, Bushmills was still in the UK. A tariff that would make life difficult for Dublin distillers a decade later left Bushmills on the other side of the border.
 
-That put the distilleries in two different countries. Most of them were now in the Free State. That included Dublin, Cork, Tullamore and Kilbeggan. Bushmills, on the north coast, and the big Belfast distilleries were still in the UK. They went on selling in Britain as before.
+_Pass the Bushmills bottle around._
 
-The photograph is Bushmills. It was taken some time before the First World War.
-
-Bushmills bottles carry the year 1608. In 1608 King James I gave a local landowner a licence to distil in that part of County Antrim. The licence was not for this distillery. The company that ran Bushmills was formed in 1784.
+See the 1608 on there? That’s the year a local landowner got permission to distil in the area. The company behind this distillery came along in 1784.
 
 ## [SLIDE 8] Pour 2 of 4: Bushmills 10 Year Old
 
 _Pour glass 2 now._
 
-This is Bushmills 10 Year Old. It is a single malt. All the barley is malted and there is no raw barley in it. It is distilled three times.
-
-Compare it with the Redbreast. Both are made in pot stills. Both are distilled three times. Both are 40 percent. The main difference is the raw barley in the Redbreast.
-
-_Ask: "Does this one feel lighter in your mouth?"_
-
-Bushmills has had several owners. Irish Distillers owned it from 1972 to 2005. Then it was sold to Diageo. In 2014 Diageo swapped it with the owners of Jose Cuervo for the other half of Don Julio tequila.
+Try the Bushmills beside the Redbreast. Two Irish whiskeys, both triple distilled in pot stills, both at 40 percent. Only the Redbreast uses raw barley. How would you describe the difference in texture, if you felt one?
 
 ## [SLIDE 9] The export markets close, 1920 to 1938
 
@@ -118,31 +98,21 @@ Irish Distillers decided to leave Dublin. Bow Street stopped distilling in 1971 
 
 ## [SLIDE 12] 2 working distilleries on the island by 1980
 
-Irish Distillers also owned a distillery at Coleraine in the north. By then it made only grain whiskey. The new Midleton could make grain whiskey too, so Coleraine closed in 1978. By 1980 there were two working whiskey distilleries in Ireland, Midleton and Bushmills. Irish Distillers owned both.
+Once the grain stills at Coleraine stopped in 1978, that left Midleton and Bushmills. Think of all those names we started with. By 1980 you could buy Powers, Paddy and Redbreast, and every drop of new whiskey for all three came from the same place.
 
-The new Midleton was built to make every kind of whiskey in one place. It has pot stills and column stills. Powers, Paddy and Redbreast had once come from different distilleries in different cities. Now they were all made at Midleton.
-
-Through the 1980s all new Irish whiskey was made at one of those two distilleries.
+Midleton had room for both kinds of still.
 
 ## [SLIDE 13] Pour 3 of 4: Powers Gold Label
 
-_Pour glass 3 now._
+_Pour Powers Gold Label._
 
-This is Powers Gold Label. Powers was made by John Power and Son at John's Lane in Dublin. When John's Lane closed in 1976 the brand moved to Midleton.
-
-Today Gold Label is a blend. It is pot still whiskey mixed with grain whiskey from the column stills at Midleton. In 1878 John Power and Son was one of the four firms that said whiskey like this should not be called whiskey. It is 43.2 percent, a little stronger than most blends.
-
-Taste it next to the Redbreast you kept. They come from the same distillery and both have pot still whiskey in them. The grain whiskey makes the Powers lighter and less spicy.
+Midleton blends pot still whiskey with grain whiskey from a column still to make Powers Gold Label. Try it beside the Redbreast you saved. How do the two feel on your tongue?
 
 ## [SLIDE 14] The revival starts at Cooley in 1987
 
-In 1987 a businessman called John Teeling bought an old factory at Riverstown in County Louth. It had belonged to the state and had made alcohol from potatoes. It already had column stills. He added pot stills and started making whiskey. The distillery was called Cooley. Around then Cooley also took over the Locke's name and the old distillery at Kilbeggan.
+It took an old potato alcohol plant to give Irish Distillers some competition. John Teeling bought it in 1987. It came with column stills, so he added pot stills and called it Cooley.
 
-In 1988 the French company Pernod Ricard bought Irish Distillers, and it still owns it. In 1993 Irish Distillers tried to buy Cooley. The competition regulator blocked the sale.
-
-Whiskey has to spend three years in a cask before it can be sold as Irish whiskey. So a new distillery spends money for years before it earns any. Cooley stayed independent until the end of 2011, when the American company Beam agreed to buy it for about 95 million dollars. It now belongs to Suntory.
-
-After that a lot of new distilleries opened. John Teeling's sons opened one in Dublin in 2015. It was the first new distillery in the city in more than 125 years. By the 2020s there were dozens across Ireland.
+Six years later Irish Distillers tried to buy Cooley. The competition regulator blocked the deal. In 2015 Teeling’s sons opened a distillery back in Dublin, the first new one in the city in over a century. By the 2020s Ireland had dozens of distilleries again.
 
 ## [SLIDE 15] Pour 4 of 4: Connemara Original Peated Single Malt
 
@@ -156,12 +126,12 @@ The smoke in the taste comes from the peat. It is a single malt like the Bushmil
 
 ## [SLIDE 16] Reading an Irish whiskey label
 
-By law Irish whiskey has to be distilled in Ireland and aged there for at least three years in wooden casks.
+_Set Bushmills and Connemara side by side._
 
-Single pot still means malted and unmalted barley, at least 30 percent of each, made in pot stills at one distillery. The Redbreast is one. Single malt means malted barley only, made in pot stills at one distillery. The Bushmills and the Connemara are single malts. Blended means two or more of these kinds mixed together. Usually one of them is grain whiskey. The Powers is a blend.
+Those two can both put “single malt” on the label. Think how far apart they tasted.
 
-The last line is about who made the whiskey. A lot of the brands in the shops are newer than the whiskey in the bottle. If a brand started in 2015 and sells a ten-year-old whiskey, it bought that whiskey from someone else. For years the only places to buy it were Midleton, Bushmills and Cooley. Some back labels name the distillery where the whiskey was made. If the label names only a company, the whiskey was probably bought in.
+Here’s something to try next time you see a new Irish brand. Turn the bottle around. Can you find out who distilled it? A company can sell a ten-year-old whiskey the day it opens if it buys the right casks.
 
 ## [SLIDE 17] Sláinte
 
-That's all from me. Thank you for coming. Sláinte.
+To the people who kept the stills running. Sláinte.

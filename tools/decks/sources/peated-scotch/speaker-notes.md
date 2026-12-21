@@ -8,9 +8,13 @@ The Whiskey Share Society
 
 Peat smoke in Scotch whisky. Four pours, 18 slides, about 45 minutes.
 
-**Running order:** slides 1 to 4 (9 min) · pour one (4 min) · slides 6 and 7 (6 min) · pour two (5 min) · slides 9 to 11 (8 min) · pour three (5 min) · slides 13 to 15 (6 min) · pour four (5 min) · close (2 min).
+**Running order:** slides 1–4 (8 min) · pour 1 (4 min) · slides 6–7 (4 min) · pour 2 (5 min) · slides 9–11 (6 min) · pour 3 (5 min) · slides 13–15 (6 min) · pour 4 (5 min) · slides 17–18 (2 min).
 
-**Before people arrive:** put the four bottles out in pouring order. Glenmorangie The Original, Bowmore 12, Caol Ila 12, Ardbeg Ten. Put water on the table and something plain to eat, such as oatcakes or bread. The taste of the last two pours stays in your mouth for a long time. Pour the Ardbeg last, even if someone asks for it early.
+**Pouring order**
+
+Glenmorangie The Original, Bowmore 12, Caol Ila 12, Ardbeg Ten.
+
+Put water on the table and something plain to eat, such as oatcakes or bread. The taste of the last two pours stays in your mouth for a long time. Pour the Ardbeg last, even if someone asks for it early.
 
 ---
 
@@ -18,15 +22,15 @@ Peat smoke in Scotch whisky. Four pours, 18 slides, about 45 minutes.
 
 ## [SLIDE 1] Peated Scotch
 
-Thanks for coming. Tonight is about peat smoke in Scotch whisky. The old Scots name for it is "peat reek".
+See the Glenmorangie on the left? That’s our mainland whisky. The other three come from Islay.
 
-There are four distilleries and four glasses. Glenmorangie is on the mainland and uses almost no peat now. Bowmore is on Islay and never stopped using it. Caol Ila is on Islay too. It was rebuilt in the 1970s to make whisky for blends. Ardbeg, also on Islay, was closed for most of the 1980s and started again in 1997 with new owners.
+When we get to the Ardbeg, I want you to smell the first glass again. The difference starts with the fuel used to dry the barley. The old Scots name for that smell is “peat reek.”
 
 ## [SLIDE 2] Peat, the fuel of a country with few trees
 
-Peat is dead plants that never finished rotting. It forms in wet, cold, acid ground. The plants are mostly moss, with some heather. They sit under water where there isn't enough oxygen for them to break down, so they pile up. Peat grows about a millimetre a year. A bank of peat as tall as you are took well over a thousand years to form. Some of Scotland's deepest bogs are about ten thousand years old.
+That bank of peat grows about a millimetre a year. If you can stand up in a cut and the top comes up to your head, you’re looking at well over a thousand years of moss and heather.
 
-Much of the Highlands and nearly all of the islands had very few trees. For centuries people there burned peat. They cut it from the face of a bank with a narrow spade called a tusker. Usually two people worked together. One cut the slabs and the other threw them out onto the ground to dry. When the slabs were dry enough, they were stacked and carried home. Fresh peat is mostly water, and it has to lose most of that water before it will burn.
+The ground stays so wet that the plants never quite rot away. To get fuel out of it, one person would cut slabs with a narrow spade called a tusker and another would toss them up onto the bank. Then you waited for the wind to dry them.
 
 ## [SLIDE 3] Drying malt over a peat fire
 
@@ -38,27 +42,17 @@ Peat gives off a lot of smoke for the heat it makes. A distiller in 1800 who dri
 
 ## [SLIDE 4] Glenmorangie kept burning peat long after the railway came
 
-The first distillery is Glenmorangie. It's in Tain, on the Dornoch Firth, north of Inverness. A farmer called William Matheson applied for a licence there in 1843. The farm had had a brewery on it since the 1700s. The distillery made its first spirit in 1849.
+You’ll sometimes hear that the railway put an end to smoky whisky on the mainland. Once you could bring in coal, why bother cutting peat?
 
-The railway reached Tain in June 1864. People often say the railways ended peat on the mainland, because they brought in coal and coke. Some distilleries did start mixing coke into their kilns, but the change was slow. A writer called Alfred Barnard toured Britain's distilleries in the mid-1880s, twenty years after the trains reached Tain. He wrote that the only fuel used at Glenmorangie was peat. One account says the distillery went on using peat until about 1940.
+Well, the train reached Tain in 1864. More than twenty years later, a writer called Alfred Barnard visited Glenmorangie and found them burning peat. In fact, it was the only fuel he recorded there.
 
-In those same years blended Scotch took over. A blend is malt whisky mixed with lighter grain whisky. From 1860 the law made blending easier, and blends became the Scotch most of the world bought.
-
-The bigger change came after the Second World War. In the 1960s distilleries were making more whisky. They closed their own maltings and bought malt from large malting plants. The largest company, the Distillers Company, stopped using lightly peated malt at all its distilleries except the ones on Islay and Skye. That was the end of the lightly smoky mainland style. Blenders who wanted smoke used more Islay malt.
-
-Glenmorangie did the same. It closed its own maltings in about 1977. Now it buys malt with no more than 2 parts per million of phenols. In the whisky business that counts as unpeated.
+What really changed things at Glenmorangie was buying malt from somebody else. By the late seventies they’d closed their own maltings. Today they order malt with barely a trace of smoke.
 
 ## [SLIDE 5] Pour 1 of 4: Glenmorangie The Original
 
 _Pour glass 1 now._
 
-This is Glenmorangie The Original, from Tain. It's made from unpeated malt. It was a ten-year-old for decades and became a twelve-year-old in 2024.
-
-Smell it and taste it. There is little or no smoke in it. When Barnard visited, this distillery burned nothing but peat.
-
-_Ask: "Can anyone find any smoke in this at all?"_
-
-Keep a little in the glass to compare with the Ardbeg, pour four.
+Here’s Glenmorangie as they make it today. What’s the first thing you smell? We’ll come back to it after the Ardbeg, so keep a little in the glass.
 
 ## [SLIDE 6] Islay kept burning peat
 
@@ -82,13 +76,7 @@ Malting on a floor is slow and takes a lot of people. Bowmore makes only part of
 
 _Pour glass 2 now._
 
-This is Bowmore 12.
-
-Bowmore is usually described as medium peated. A lot of people find its smoke softer and sweeter than the smoke in Caol Ila or Ardbeg.
-
-Taste it next to the Glenmorangie. Both are twelve years old and both are 40 percent. The smoke is the biggest difference between them. The stills and the casks are different too.
-
-_Ask: "Where do you notice the smoke first, on the nose or after you swallow?"_
+Bowmore and Glenmorangie are both twelve years old and both at 40 percent. Try them side by side. If you caught smoke in the Bowmore, when did you first notice it? Before you took a sip, or afterwards?
 
 ## [SLIDE 9] The ppm figure measures the malt
 
@@ -100,47 +88,31 @@ Ardbeg is an example. Its malt is usually quoted at about 50 to 55 ppm. Its new 
 
 ## [SLIDE 10] 1973: the Port Ellen maltings open on Islay
 
-In 1973 the Distillers Company opened a large maltings on Islay. The Distillers Company was the biggest firm in Scotch at the time, and it later became part of Diageo. The maltings stand beside the company's Port Ellen distillery, on the south coast. They were built to make heavily peated malt for the company's own Islay distilleries.
-
-Caol Ila and Lagavulin get most or all of their malt from there. Over the years most of the other distilleries on the island have bought some malt there too, both peated and unpeated. So a lot of the smoke in Islay whisky comes from one building. The whiskies differ because each distillery orders its own level of smoke and has its own stills.
-
-The maltings are still running today.
+A lot of the smoke in Islay whisky comes from one building. The maltings at Port Ellen opened in 1973. Both Caol Ila and Lagavulin get much of their malt from there. Each can order the level of smoke it wants and then decide how much to keep when it runs the stills.
 
 ## [SLIDE 11] Caol Ila, rebuilt 1972–74
 
-Caol Ila is on the north-east coast of Islay, near Port Askaig. It looks across the water to the island of Jura. A Glasgow businessman, Hector Henderson, founded it in 1846. By the 1970s the Distillers Company owned it. Between 1972 and 1974 the company knocked most of it down and rebuilt it. It went from two stills to six.
-
-The company rebuilt it to make whisky for blends, including Johnnie Walker. Most of its whisky still goes into blends.
+You can stand at Caol Ila and look straight across the water to Jura. In the seventies the owners knocked down most of the distillery and tripled the number of stills. They needed all that extra whisky for blends like Johnnie Walker.
 
 ## [SLIDE 12] Pour 3 of 4: Caol Ila 12
 
 _Pour glass 3 now._
 
-This is Caol Ila 12. The malt was made at Port Ellen.
-
-People often find the smoke cleaner and drier than the Bowmore, with less sweetness. That probably has more to do with the stills than with the malt.
-
-The malt is usually given as about 35 parts per million, a little more than Bowmore's.
-
-_Ask: "If you drink Johnnie Walker, can you recognise any of this in it?"_
+Here’s the Caol Ila on its own. Smell it alongside the Bowmore. If you were trying to tell the two glasses apart with your eyes closed, what would you go by?
 
 ## [SLIDE 13] Closures on Islay, 1981–1996
 
-In the early 1980s the whisky industry was in trouble. In the 1960s and early 1970s it had made far more whisky than people were buying, and the warehouses were full. In 1983 the Distillers Company closed eleven of its forty-five malt distilleries. It closed more in 1985.
+In the early 1980s the whisky industry was in trouble. In the 1960s and early 1970s it had made far more whisky than people were buying, and the warehouses were full. In 1983 the Distillers Company closed at least eleven malt distilleries, including Port Ellen. It closed more in 1985.
 
-Port Ellen distillery was one of the eleven. It shut in 1983. The maltings next door kept working.
+The maltings next door kept working.
 
 Ardbeg is a few miles east of Port Ellen on the same coast. It had already stopped. Its owner, Hiram Walker, stopped production in March 1981. Ardbeg had made its own malt until then, and its maltings closed for good. The distillery started again at a low level in 1989 and stopped again late in 1996. By then the owner was Allied Domecq, and it put Ardbeg up for sale.
 
 ## [SLIDE 14] 1997: Glenmorangie buys Ardbeg
 
-In 1997 Glenmorangie bought Ardbeg for £7 million. That price included the distillery and its stock of whisky. Glenmorangie made its own whisky from unpeated malt. Now it also owned one of the most heavily peated distilleries in Scotland.
+Who bought Ardbeg? The people who made our first glass. In 1997 Glenmorangie paid seven million pounds for the distillery and the whisky in its warehouses.
 
-It started Ardbeg up again that year. The stock had gaps in it, from the years when the distillery was closed or hardly working. That limited what Ardbeg could release for the next ten years. Ardbeg Ten became the main bottle.
-
-Ardbeg gives its own founding date as 1815, when John MacDougall took out a licence. Whisky was probably made there before that.
-
-At the end of 2004 the French luxury group LVMH bought Glenmorangie, and Ardbeg with it. The same company still owns both.
+They could get the stills going again that year. The trickier part was finding enough mature whisky to bottle while they waited for the new spirit to age. Every year the stills had sat idle left a gap in the warehouse.
 
 ## [SLIDE 15] Peat in the malt, in ppm
 
@@ -154,26 +126,16 @@ The numbers for tonight's four are the ones usually published, and they change f
 
 _Pour glass 4 now._
 
-This is Ardbeg Ten, the main bottle since the distillery restarted in 1997.
+Ardbeg Ten comes in at 46 percent. Give it a try neat and then with a few drops of water. What happens to the smoke?
 
-The malt is usually given as about 55 ppm, the highest of tonight's four. Since the restart all of it has come from Port Ellen.
-
-Taste it, then go back to the Glenmorangie you kept. The two distilleries have the same owner. The two whiskies are different ages and strengths, so the peat isn't the only difference between them.
-
-Ardbeg is bottled at 46 percent and isn't chill-filtered. A few drops of water will change it quite a lot. Try it both ways.
-
-_Ask: "Which of the four would you buy a bottle of?"_
+_Take a moment to let everyone compare the three Islay glasses. Leave the Glenmorangie for the end._
 
 ## [SLIDE 17] Reading peat on a Scotch label
 
-"Peated", "heavily peated" and "smoky" have no legal meaning for Scotch. They are the producer's own description.
-
-If the label gives a ppm figure, it was measured in the malt. The whisky in the bottle has less, and the label doesn't tell you how much less.
-
-The region doesn't tell you much. Several Islay distilleries make unpeated whisky. The Port Ellen maltings sell unpeated malt as well as peated. There are peated whiskies made on the mainland.
-
-Smoke fades in the cask, so a younger whisky usually tastes smokier than an older one from the same distillery.
+How closely did your three glasses follow the numbers on that chart? A maltster can fill an order for 55 parts per million. By the time the spirit has gone through the still and spent ten years in a barrel, you’ll have to go by your nose.
 
 ## [SLIDE 18] Sláinte
 
-Thanks for coming, and thanks to everyone who brought a bottle. Sláinte.
+Smell the Glenmorangie again while you’ve still got the Ardbeg in front of you.
+
+Sláinte.

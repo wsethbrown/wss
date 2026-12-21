@@ -147,7 +147,7 @@ class Admin::PresentationPageTest < ActionDispatch::IntegrationTest
     assert_select "header", text: /Draft/
     assert_select "header p", text: "$17.99 · 45 min · 3 slides · 1 pour · 0 purchases"
     assert_select "header button[type=submit][form=deck-form]", text: "Save deck"
-    assert_select "header a[href=?]", presentation_path(@deck), text: /Preview as buyer/
+    assert_select "header a[href=?]", presentation_path(@deck, preview: "buyer"), text: /Preview as buyer/
     assert_select "header", text: /Publish to the library/
     assert_select "title", text: /Page Deck/
   end
@@ -337,7 +337,7 @@ class Admin::PresentationPageTest < ActionDispatch::IntegrationTest
 
   PERMITTED = %w[title description content category tag_names price duration difficulty what_youll_learn
                  featured_image pdf_file preview_slide_count speaker_notes outline_file scorecard featured free_confirmed
-                 supplemental_materials presentation_bottles_attributes sections subtitle included_with_membership].freeze
+                 supplemental_materials presentation_bottles_attributes sections subtitle included_with_membership tasting_guide].freeze
   # Permitted but never on this form: legacy columns and a legacy upload slot.
   NOT_ON_THE_FORM = %w[tasting_notes image recommendations_sheet].freeze
   # The four tasting boxes the extra sections replaced: no longer on the form

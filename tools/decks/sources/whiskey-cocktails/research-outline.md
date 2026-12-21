@@ -1,20 +1,14 @@
 # Whiskey Cocktails
 
-Research outline: The Old Fashioned, the Manhattan and the Sazerac
+Research outline
 
-The Old Fashioned, the Manhattan and the Sazerac. A guide for anyone who wants to research the subject and build a talk of their own.
-
----
-
-**Sources.** The facts in this deck were checked in November 2026 against the sources listed under each module: transcriptions of the 1806 newspaper and the early bar books, the Oxford Companion to Spirits and Cocktails, the work of David Wondrich and Barry Popik, and the Library of Congress and Wikimedia Commons records for the images. What could not be confirmed is listed under "Not confirmed", with what would settle it; nothing in that list appears on a slide.
-
----
+Lay the earliest printed recipes next to the drinks you make today. Mark when the vermouth, bitters or base spirit changes. A recipe can tell you when a drink was in print. Who first mixed it is harder to pin down.
 
 ## Module 1. The 1806 definition
 
-**The question.** What did "cock-tail" mean when it first appeared in print, and what was in it?
+What did "cock-tail" mean when it first appeared in print, and what was in it?
 
-### Nailed down
+### Evidence
 
 - The Balance and Columbian Repository (Hudson, New York), edited by Harry Croswell, a Federalist, printed the definition on 13 May 1806 (Vol. V, No. 19, p. 146) in reply to a reader: "a stimulating liquor, composed of spirits of any kind, sugar, water, and bitters", "vulgarly called bittered sling", "an excellent electioneering potion, inasmuch as it renders the heart stout and bold, at the same time that it fuddles the head". Transcriptions differ slightly in punctuation and in whether "a" precedes "bittered sling".
 - The question arose from a mock list of a losing candidate's election expenses printed on 6 May 1806.
@@ -34,15 +28,15 @@ The Old Fashioned, the Manhattan and the Sazerac. A guide for anyone who wants t
 - American Dialect Society list, "cocktail (1803)": https://listserv.linguistlist.org/pipermail/ads-l/2006-January/056938.html
 - Word Histories, second-earliest mentions: https://wordhistories.net/2019/09/17/cocktail-second-occurrences/
 
-### Traps
+### Points to check
 
 - The etymology of "cocktail" is unknown. Horse-docking, the egg-cup (coquetier) story and a dozen others are theories without documentary support.
 
 ## Module 2. American whiskey around 1806
 
-**The question.** What did a drinker in New York State mean by whiskey at the time of the definition?
+What did a drinker in New York State mean by whiskey at the time of the definition?
 
-### Nailed down
+### Evidence
 
 - Rye was the prevalent whiskey of Pennsylvania, New York and Maryland; Pittsburgh was the center of rye production in the late 1700s and early 1800s.
 - Early Monongahela rye was sold young; aging was largely a by-product of storage and transport. Barrel aging was known by the 1790s, but long aging in charred barrels as standard practice came later (the exact date is not settled).
@@ -66,16 +60,16 @@ The Old Fashioned, the Manhattan and the Sazerac. A guide for anyone who wants t
 
 - Tench Coxe, A Statement of the Arts and Manufactures of the United States of America for the Year 1810 (Philadelphia, 1814).
 
-### Traps
+### Points to check
 
 - "The cocktail was invented to hide bad whiskey" is an inference. Nobody in 1806 says so.
 - The 1810 distillery count is often quoted (over 14,000). It was not checked here and is not in the deck.
 
 ## Module 3. Jerry Thomas and the "improvements"
 
-**The question.** When was the whiskey cocktail first printed as a recipe, and how did it change?
+When was the whiskey cocktail first printed as a recipe, and how did it change?
 
-### Nailed down
+### Evidence
 
 - Jerry Thomas, How to Mix Drinks, or The Bon-Vivant's Companion (New York, 1862). The Whiskey Cocktail as printed: "(Use small bar glass.) 3 or 4 dashes of gum syrup. 2 do. bitters (Bogart's). 1 wine-glass of whiskey, and a piece of lemon peel. Fill one-third full of fine ice; shake and strain in a fancy red wine-glass." "Bogart's" is generally read as Boker's; no Bogart's brand is known. The same wording is in the 1876 edition.
 - The 1876 edition adds "Improved" brandy, whiskey and gin cocktails. The Improved Whiskey Cocktail: 2 dashes Boker's bitters, 3 dashes gum syrup, 2 dashes maraschino, 1 dash absinthe, a piece of lemon peel, a small wine-glass of whiskey, the glass rim moistened with lemon.
@@ -93,16 +87,16 @@ The Old Fashioned, the Manhattan and the Sazerac. A guide for anyone who wants t
 - Difford's Guide, "Improved Whiskey Cocktail": https://www.diffordsguide.com/cocktails/recipe/5083/improved-whiskey-cocktail
 - Imbibe Magazine, "History Lesson: Improved Cocktails": https://imbibemagazine.com/?p=30063
 
-### Traps
+### Points to check
 
 - Thomas is often called the inventor of the cocktail. He printed recipes that were already in use.
 - Thomas's biography includes stories he told about himself. Treat his travels as his account.
 
 ## Module 4. "Old-fashioned" and the Pendennis Club
 
-**The question.** When did people start asking for the old-fashioned cocktail, and who claims to have invented it?
+When did people start asking for the old-fashioned cocktail, and who claims to have invented it?
 
-### Nailed down
+### Evidence
 
 - The Chicago Daily Tribune of 15 February 1880 ("The Democracy in Trouble", p. 4) mentions old-fashioned cocktails. In 1882 a Chicago barman told the Tribune that the old-fashioned cocktails in vogue were made with whiskey, rye more popular than bourbon. Wondrich points to an 1886 item in Comment and Dramatic Times as the earliest description of the drink by that name.
 - George Kappeler, Modern American Drinks (New York, 1895), is credited with the earliest published Old-Fashioned recipes, for whiskey, brandy, Holland gin and Old Tom gin. The whiskey one dissolves a small lump of sugar in a little water with Angostura, then adds ice, lemon peel and a jigger of whiskey (as quoted by the Chanticleer Society; full text on Project Gutenberg).
@@ -127,16 +121,16 @@ The Old Fashioned, the Manhattan and the Sazerac. A guide for anyone who wants t
 - Old Forester, history fact sheet: https://www.oldforester.com/wp-content/uploads/2022/06/FactSheet_OFD_History.docx-2.pdf
 - Kentucky Historical Society, "Bottled Bourbon": https://explorekyhistory.ky.gov/items/show/416
 
-### Traps
+### Points to check
 
 - The Pendennis claim is repeated by the city of Louisville and in brand marketing. Treat it as a legend.
 - Old Forester's sealed bottles from 1870 are Brown-Forman's own account; the script attributes it.
 
 ## Module 5. The Manhattan and vermouth
 
-**The question.** When was the Manhattan first recorded, and what was in it?
+When was the Manhattan first recorded, and what was in it?
 
-### Nailed down
+### Evidence
 
 - The earliest known mention is a syndicated New York gossip column of late summer 1882: Lyndon (Kansas) Leader, 31 August 1882; Olean Democrat (New York), 5 September 1882. It names the drink a Manhattan, Turf Club or Jockey Club cocktail.
 - An 1883 Boston Sunday Herald item describes the vermouth cocktail made with bourbon.
@@ -159,16 +153,16 @@ The Old Fashioned, the Manhattan and the Sazerac. A guide for anyone who wants t
 - EUVS, Byron (1884) scan: https://euvs-vintage-cocktail-books.cld.bz/1884-The-Modern-Bartenders-Guide-by-O-H-Byron
 - Wikimedia Commons record for the Penabert photograph (wedding date): https://commons.wikimedia.org/wiki/File:Lord_Randolph_Churchill_and_Lady_Jennie_Jerome_(1874)_(A).jpg
 
-### Traps
+### Points to check
 
 - The Manhattan Club itself has repeated the Jerome story. A club's own history is not evidence.
 - Some secondary sources say all the 1884 recipes are equal parts. Byron's No. 1 is two parts vermouth to one of whiskey.
 
 ## Module 6. The Sazerac
 
-**The question.** Was the Sazerac ever a cognac drink, and how did it become a rye drink?
+Was the Sazerac ever a cognac drink, and how did it become a rye drink?
 
-### Nailed down
+### Evidence
 
 - Sewell Taylor ran the Merchants Exchange Coffee House (Royal Street, back entrance on Exchange Alley) and later imported Sazerac-de-Forge et Fils cognac. Aaron Bird renamed it the Sazerac Coffee House, usually dated 1852.
 - Thomas H. Handy, formerly Taylor's clerk, took over around 1869–1870 and acquired the Peychaud's bitters business, usually dated 1873. These come from secondary histories that disagree by a year or two.
@@ -196,7 +190,7 @@ The Old Fashioned, the Manhattan and the Sazerac. A guide for anyone who wants t
 - Wikipedia, "Herbsaint": https://en.wikipedia.org/wiki/Herbsaint
 - Bevlaw, "Absinthe in America": https://www.bevlaw.com/absintheinamerica/absinthe-america.htm
 
-### Traps
+### Points to check
 
 - The Sazerac Company, which owns the brand and Peychaud's, publishes a company history. It is marketing.
 - The coquetier derivation of "cocktail" is false: the word is in print in 1803 and 1806.
@@ -204,9 +198,9 @@ The Old Fashioned, the Manhattan and the Sazerac. A guide for anyone who wants t
 
 ## Module 7. Prohibition and after
 
-**The question.** What did Prohibition do to these drinks, and when were the origin stories written?
+What did Prohibition do to these drinks, and when were the origin stories written?
 
-### Nailed down
+### Evidence
 
 - National Prohibition took effect on 17 January 1920 and ended with ratification of the Twenty-first Amendment on 5 December 1933.
 - Fruit appears in Old Fashioned recipes in 1933 (Julien Proskauer, What'll You Have?: orange slice and cherry, not muddled); a 1935 bar guide decorates with orange, lemon peel and a cherry. Wikipedia argues muddling began after the Second World War.
@@ -222,7 +216,7 @@ The Old Fashioned, the Manhattan and the Sazerac. A guide for anyone who wants t
 - Tasting Table, "The History Of The Old Fashioned Cocktail Is A Bit Blurry": https://tastingtable.com/968396/the-history-of-old-fashioned-cocktail-is-a-bit-blurry
 - Bourbon Veach, "American blended whiskey": https://bourbonveach.com/2019/01/14/american-blended-whiskey-a-dying-category/
 
-### Traps
+### Points to check
 
 - "Fruit was added to hide bootleg liquor" is the usual explanation and is not proven; the earliest fruit is a garnish.
 - Dates for the revival depend on whose bar you count. Avoid naming a single "first" bar.

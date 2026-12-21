@@ -56,7 +56,9 @@ class ReviewTest < ActiveSupport::TestCase
 
     event.event_bottles.create!(bottle: bottle, position: 1)
     event.event_rsvps.create!(user: users(:john), status: "yes")
-    newer_review = Review.create!(user: users(:john), bottle: bottle, event: event, rating: 2.0)
+    newer_review = travel_to(event.end_time + 1.hour) do
+      Review.create!(user: users(:john), bottle: bottle, event: event, rating: 2.0)
+    end
     newer_review.update_column(:created_at, 1.day.ago)
 
     assert_in_delta 2.0, bottle.average_rating, 0.001

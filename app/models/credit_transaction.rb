@@ -182,16 +182,11 @@ class CreditTransaction < ApplicationRecord
   # (or two tabs) cannot spend two credits on one deck; the unique index on
   # user_presentations is the backstop and rolls the whole spend back.
   #
-  # Credits are kept when a membership ends but can only be spent while it is
-  # active (owner rule), so a lapsed member's balance waits for them to rejoin.
-  # Checked here as well as in the purchase controller, so no caller can spend
-  # a lapsed balance.
+  # Membership controls new grants, never a previously earned balance.
   def self.use_credit(user, presentation)
-    user.with_lock do
-      unless user.subscription_active?
-        Rails.logger.info "Credit not spent by user #{user.id} on presentation #{presentation.id}: no active membership (status #{user.subscription_status.inspect}, balance #{user.credits.to_i} kept)"
-        return false
-      end
+    # Roll back the debit on an ownership conflict even inside a larger transaction.
+    user.with_lock(requires_new: true) do
+      return false if presentation.free? || presentation.included_for?(user)
 
       unless user.credits.to_i.positive?
         Rails.logger.info "Credit not spent by user #{user.id} on presentation #{presentation.id}: no credits"

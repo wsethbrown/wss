@@ -7,14 +7,9 @@ class SubscriptionsController < ApplicationController
   def create_checkout_session
     price_id = params[:price_id]
 
-    # Define price IDs for each plan (these will be your Stripe Price IDs)
-    price_ids = {
-      "monthly" => ENV.fetch("STRIPE_MONTHLY_PRICE_ID", "price_monthly"),
-      "quarterly" => ENV.fetch("STRIPE_QUARTERLY_PRICE_ID", "price_quarterly"),
-      "yearly" => ENV.fetch("STRIPE_YEARLY_PRICE_ID", "price_yearly"),
-      "founding_society" => ENV.fetch("STRIPE_FOUNDING_SOCIETY_PRICE_ID", "price_founding_society"),
-      "founding_monthly" => ENV.fetch("STRIPE_FOUNDING_MONTHLY_PRICE_ID", "price_founding_monthly")
-    }
+    price_ids = User::PLAN_PRICE_ENV.to_h do |plan, name|
+      [ plan, ENV.fetch(name, "price_#{plan}") ]
+    end
 
     unless price_ids.key?(price_id)
       redirect_to account_path(anchor: "subscription"), alert: "Invalid subscription plan"
@@ -98,7 +93,7 @@ class SubscriptionsController < ApplicationController
         # in the Stripe dashboard (Products -> Coupons -> promotion codes);
         # this exposes the "Add promotion code" field at checkout.
         allow_promotion_codes: true,
-        success_url: account_url + "?subscription=success#subscription",
+        success_url: account_url(subscription: "success", setup: "first", deck: (params[:deck] if params[:deck].to_s.match?(/\A[0-9]{1,18}\z/))),
         cancel_url: account_url + "?subscription=cancelled#subscription",
         metadata: {
           # Stripe stores metadata values as strings; be explicit so the value
@@ -108,6 +103,7 @@ class SubscriptionsController < ApplicationController
         }
       })
 
+      track_step(:checkout)
       redirect_to session.url, allow_other_host: true
     rescue Stripe::StripeError => e
       Rails.logger.error "Stripe error: #{e.message}"

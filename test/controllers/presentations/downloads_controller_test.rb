@@ -59,12 +59,12 @@ class Presentations::DownloadsControllerTest < ActionDispatch::IntegrationTest
       assert_redirected_to new_presentation_purchase_path(@deck)
     end
 
-    test "#{action}: lapsed credit owner is sent to pricing" do
+    test "#{action}: credit owner can download after cancellation" do
       lapse!
       own("credit")
       sign_in @user
       get download_path(action)
-      assert_redirected_to membership_path(anchor: "pricing")
+      assert_short_lived_service_url
     end
 
     test "#{action}: active credit owner gets a short-lived service URL" do
@@ -215,12 +215,12 @@ class Presentations::DownloadsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_presentation_purchase_path(@deck)
   end
 
-  test "supplemental: lapsed credit owner is sent to pricing" do
+  test "supplemental: credit owner can download after cancellation" do
     lapse!
     own("credit")
     sign_in @user
     get supplemental_path(attach_extra)
-    assert_redirected_to membership_path(anchor: "pricing")
+    assert_short_lived_service_url
   end
 
   test "supplemental: active credit owner, direct owner and admin get a short-lived URL" do

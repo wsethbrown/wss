@@ -1,20 +1,14 @@
 # Canadian Whisky
 
-Research outline: Canadian whisky and the American market
+Research outline
 
-Canadian whisky and the American market. A guide for anyone who wants to research the subject and build a talk of their own.
-
----
-
-**Sources.** The facts in this deck were checked in November 2026 against the sources listed under each module. What could not be confirmed is listed under "Not confirmed", with what would settle it.
-
----
+A Canadian bottle can say “rye” and tell you very little about the grain inside. Compare the label with the producer’s recipe, then look at who was buying the whisky across the border.
 
 ## Module 1. The Ontario millers
 
-**The question.** Who started commercial distilling in Canada, and why did millers do it?
+Who started commercial distilling in Canada, and why did millers do it?
 
-### Nailed down
+### Evidence
 
 - Gooderham & Worts: William Gooderham and James Worts built a windmill on Toronto Bay in 1832; Worts died in 1834; Gooderham added a distillery in 1837 to use surplus and second-grade grain.
 - J.P. Wiser (1825–1911) came to run a distillery at Prescott in 1857 and was sole owner by 1862. Accounts differ on whether he arrived as a manager or a partner.
@@ -40,16 +34,16 @@ Canadian whisky and the American market. A guide for anyone who wants to researc
 - Dictionary of Canadian Biography entries for Gooderham, Worts, Walker, Wiser, Corby and Seagram (free online).
 - Toronto and county directories of the period; Library and Archives Canada.
 
-### Traps
+### Points to check
 
 - "The largest distillery in the world" (Gooderham & Worts, 1870s) is widely repeated and unmeasured. The talk says "one of the largest".
 - Founding dates on modern labels are company dates and sometimes mark a purchase or a mill rather than the first distillation.
 
 ## Module 2. Hiram Walker and the Civil War
 
-**The question.** How did Canadian whisky first reach American buyers in volume?
+How did Canadian whisky first reach American buyers in volume?
 
-### Nailed down
+### Evidence
 
 - Hiram Walker (1816–1899), born East Douglas, Massachusetts; Detroit from 1838. Walkerville became a village in 1869, was incorporated in 1890 and joined Windsor in 1935. Canadian Club was introduced in 1884. (DCB; The Canadian Encyclopedia, "Hiram Walker": https://thecanadianencyclopedia.ca/en/article/hiram-walker; Library and Archives Canada heirloom series: https://epe.lac-bac.gc.ca/100/205/301/ic/cdc/heirloom_series/volume4/359.html)
 - US federal excise on distilled spirits, per proof gallon: 20¢ from 1 August 1862; 60¢ from 7 March 1864; $1.50 from 1 July 1864; $2.00 from 1 January 1865 to 20 July 1868, then 50¢.
@@ -65,7 +59,7 @@ Canadian whisky and the American market. A guide for anyone who wants to researc
 - Annual Reports of the Commissioner of Internal Revenue, for whiskey production and imports.
 - US customs tariffs of the 1860s, for the duty on imported spirits.
 
-### Traps
+### Points to check
 
 - "The $2 tax was several times the cost of the whiskey" is often said; no production-cost figure was found. The talk says so and the slide no longer claims it.
 - The story that American distillers forced Walker to add "Canadian" to "Club" by law is the company's account.
@@ -73,9 +67,9 @@ Canadian whisky and the American market. A guide for anyone who wants to researc
 
 ## Module 3. The ageing law of 1890
 
-**The question.** When did Canada require whisky to be aged, and who did it suit?
+When did Canada require whisky to be aged, and who did it suit?
 
-### Nailed down
+### Evidence
 
 - An ageing requirement was introduced in 1887 and phased in, with two years in wood required from 1890 (Oxford Companion to Spirits and Cocktails; de Kergommeaux). Whether 1887 first set a one-year minimum is disputed (Mental Floss says so; the others describe a phase-in).
 - The current rule is at least three years in small wood (casks of 700 litres or less), Food and Drug Regulations B.02.023, with exceptions for bourbon and Tennessee whisky.
@@ -94,7 +88,7 @@ Canadian whisky and the American market. A guide for anyone who wants to researc
 - Statutes of Canada, 1887 and 1890 (Inland Revenue amendments). Canadiana.org has scans.
 - Reports of the Department of Inland Revenue.
 
-### Traps
+### Points to check
 
 - Sources differ on whether the 1887 law set a one-year minimum first. The talk says accounts differ.
 - "The first country to require ageing" is common and unproven. The talk says Canada was well ahead of the US.
@@ -102,9 +96,9 @@ Canadian whisky and the American market. A guide for anyone who wants to researc
 
 ## Module 4. How Canadian whisky is made
 
-**The question.** What does Canadian blending mean in practice?
+What does Canadian blending mean in practice?
 
-### Nailed down
+### Evidence
 
 - No legal recipe exists for base and flavouring whiskies; the Canadian standard sets grain, place, ageing and strength, not the split.
 
@@ -113,16 +107,16 @@ Canadian whisky and the American market. A guide for anyone who wants to researc
 - Davin de Kergommeaux, _Canadian Whisky: The Portable Expert_ (2012; second edition 2017). The standard modern reference.
 - Distillery technical descriptions from Hiram Walker, Crown Royal (Gimli) and Forty Creek.
 
-### Traps
+### Points to check
 
 - Practice varies by distillery. Distillation strengths quoted in books are typical, not required.
 - "Blended" on a Canadian label does not mean whisky cut with neutral spirit, as it can on an American blended whiskey.
 
 ## Module 5. Prohibition and the export trade
 
-**The question.** How did Canadian whisky reach the United States between 1920 and 1933, legally on one side and illegally on the other?
+How did Canadian whisky reach the United States between 1920 and 1933, legally on one side and illegally on the other?
 
-### Nailed down
+### Evidence
 
 - National Prohibition in the US ran from January 1920 to December 1933.
 - An amendment to the Export Act received royal assent on 30 May 1930. It added a section requiring officials to refuse release from bond and to refuse clearance to vessels where that would help bring liquor into a country that banned its import. It was general in its terms; its target was the United States. The same prohibition remains in the current Export Act.
@@ -139,7 +133,7 @@ Canadian whisky and the American market. A guide for anyone who wants to researc
 - Canadian export clearance records; Windsor and Detroit newspapers (Chronicling America for Detroit, free).
 - US Coast Guard and Prohibition Bureau annual reports.
 
-### Traps
+### Points to check
 
 - "75 percent of smuggled liquor crossed the Detroit River" has no source. The talk says so.
 - Stories of cars driven across the frozen river are common; find a dated newspaper report before telling one as fact.
@@ -147,9 +141,9 @@ Canadian whisky and the American market. A guide for anyone who wants to researc
 
 ## Module 6. The Bronfmans, Hatch and Repeal
 
-**The question.** Who came out of Prohibition with the largest share of the North American whisky trade, and how?
+Who came out of Prohibition with the largest share of the North American whisky trade, and how?
 
-### Nailed down
+### Evidence
 
 - Sam Bronfman's Distillers Corporation Limited opened a distillery at LaSalle, Quebec, in 1924, and bought Joseph E. Seagram & Sons of Waterloo from the Seagram heirs in 1928 (one source says 1927; 1928 is the usual date). The merged firm was Distillers Corporation-Seagrams Limited.
 - In 1934 Sam Bronfman and his brothers were charged with evading customs duties; the case came to court in 1935 and was thrown out, with shipping records and account books unavailable.
@@ -175,7 +169,7 @@ Canadian whisky and the American market. A guide for anyone who wants to researc
 - Michael R. Marrus, _Mr. Sam: The Life and Times of Samuel Bronfman_ (1991).
 - Seagram Company records, Hagley Museum and Library, Wilmington, Delaware.
 
-### Traps
+### Points to check
 
 - The Bronfmans' own account and the prosecutors' account differ. Present both.
 - The 1934–35 case is often called an acquittal; the sources describe it being thrown out of court. Do not name the judge without a court record.
@@ -184,9 +178,9 @@ Canadian whisky and the American market. A guide for anyone who wants to researc
 
 ## Module 7. "Rye", the 9.09% rule and the regulations
 
-**The question.** What does Canadian law say Canadian whisky is?
+What does Canadian law say Canadian whisky is?
 
-### Nailed down
+### Evidence
 
 - From 2006 until 17 December 2024 the standard was Food and Drug Regulations s. B.02.020, titled "Canadian Whisky, Canadian Rye Whisky or Rye Whisky": a grain distillate, mashed, distilled and aged in Canada, aged in small wood for not less than three years, at least 40% alcohol by volume, and allowed to contain caramel and flavouring. No minimum rye content.
 - SOR/2024-244 (in force 18 December 2024) repealed B.02.020 and moved the standard, unchanged in substance, into the Canadian Food Compositional Standards, Volume 2, section 2.1.3, incorporated by reference.
@@ -211,7 +205,7 @@ Canadian whisky and the American market. A guide for anyone who wants to researc
 - Canadian Food Compositional Standards, Volume 2, 2.1.3 (CFIA).
 - US 27 CFR Part 5 for the American rye standard (51% rye) and the US standard for Canadian whisky.
 
-### Traps
+### Points to check
 
 - The regulation section numbers changed in December 2024. Cite the Compositional Standards for current law.
 - The origin of "rye" as a name for all Canadian whisky, and its link to German and Dutch settlers, is told often with little evidence. Present it as the usual account.
@@ -219,9 +213,9 @@ Canadian whisky and the American market. A guide for anyone who wants to researc
 
 ## Module 8. The reputation for lightness
 
-**The question.** Where did "Canadian whisky is light and bland" come from, and is it fair?
+Where did "Canadian whisky is light and bland" come from, and is it fair?
 
-### Nailed down
+### Evidence
 
 - Nothing in this module was independently confirmed in this pass; it is interpretation, kept in the talk as such.
 
@@ -230,7 +224,7 @@ Canadian whisky and the American market. A guide for anyone who wants to researc
 - Distilled Spirits Council and Spirits Canada volume statistics by category.
 - Mid-century US magazine advertising for Canadian Club, Seagram's V.O. and Crown Royal.
 
-### Traps
+### Points to check
 
 - Avoid claiming specific sales rankings by year without the statistics. (The talk no longer says Canadian Club and Crown Royal are among the best-selling whiskies in the US.)
 - Light is a style choice that suited a market. Do not present it as a fault in the method.
@@ -286,4 +280,8 @@ Pour-slide photographs, added 23 November 2026.
 - **Slide 5.** "Canadian Club 1.14L, Canada (obverse), 2026-03-11.jpg", by Chris Woodrich (Crisco 1492), 11 March 2026, Wikimedia Commons (commons.wikimedia.org/wiki/File:Canadian_Club_1.14L,_Canada_(obverse),_2026-03-11.jpg). CC BY 4.0. Cropped. It shows the 1.14 litre bottle; the label reads "C.C., Est. 1858, Canadian Club 1858 Original, Canadian Whisky Canadien". The licence was read on the file's Commons page on 23 November 2026. The page's licence is CC BY 4.0; the file's embedded data says "CC-BY-SA 4.0 where possible".
 - **Slide 9.** "Lot40whisky.jpg", by Belenois, 28 February 2024, Wikimedia Commons (commons.wikimedia.org/wiki/File:Lot40whisky.jpg). CC BY-SA 4.0. Cropped. It shows two bottles on a shop counter in Turkey, with the tops of the bottles out of frame; the label reads "Lot No. 40 Rye Whisky, 100% Rye, Copper Pot Distilled, 43% vol". The licence was read on the file's Commons page on 23 November 2026.
 - **Slide 12.** "Crown Royal Whiskey Bottle on Wooden Shelf", by Marcelo Verfe, Pexels photo 32211773 (pexels.com/photo/crown-royal-whiskey-bottle-on-wooden-shelf-32211773). Pexels licence. Cropped. It shows an older one-litre bottle; the label reads "Crown Royal, Fine De Luxe Blended Canadian Whisky, a product of Joseph E. Seagram & Sons, Limited, Waterloo, Ontario, Canada, 1 litre, 40° GL". The photographer's name is also in the file's own data. The Pexels page could not be opened from the build machine, so the licence was not read there.
-- **Slide 16.** No freely licensed photograph of Forty Creek Copper Pot Reserve was found, so the slide keeps the bottle placeholder. Searched on 23 November 2026: Wikimedia Commons (about forty photographs taken at the distillery, none of this bottle), Flickr (CC BY, CC BY-SA, CC0 and public-domain photos), Openverse, and a web search of Pexels. A Flickr photo by Jean-Francois Pilon (CC BY-SA 2.0, flickr.com/photos/jfpilon/8252626718) includes the bottle among three others, but it is too small in the frame to use. Photographs of Forty Creek Double Barrel Reserve were not used because it is a different whisky. Unsplash could not be reached from the build machine.
+- **Slide 16.** Barrels at Forty Creek. “Whisky maturation in barrels at the Forty Creek Distillery 4” by Gogerr. CC BY-SA 4.0. Shown in full.
+
+  https://commons.wikimedia.org/w/index.php?curid=199836873
+
+  https://creativecommons.org/licenses/by-sa/4.0/

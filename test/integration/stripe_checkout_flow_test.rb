@@ -118,7 +118,7 @@ class StripeCheckoutFlowTest < ActionDispatch::IntegrationTest
 
     Stripe::Checkout::Session.expects(:create).with(
       has_entries(
-        success_url: account_url + "?subscription=success#subscription",
+        success_url: account_url(subscription: "success", setup: "first"),
         cancel_url: account_url + "?subscription=cancelled#subscription"
       )
     ).returns(mock_session)

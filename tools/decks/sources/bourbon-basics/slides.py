@@ -116,7 +116,7 @@ footer(s, 6)
 # ---------------------------------------------------------------- 7 glass 2
 glass_slide(7, 'Glass 2', 'Old Grand-Dad Bonded',
             'Made by Jim Beam in Kentucky  ·  100 proof  ·  about $25',
-            ['The second grain is rye, where glass 1 has wheat. It is 100 proof, where glass 1 is 90.',
+            ['Compared with Maker’s Mark, the second grain changes from wheat to rye and the proof goes up by ten.',
              [('The label says “Bonded”. The rule behind that word dates from 1897.', {'bold': True})]],
             [('The word', 'Bonded'), ('Second grain', 'Rye'), ('Age', 'At least four years')],
             photo='old-grand-dad-crop.jpg',
@@ -216,7 +216,7 @@ footer(s, 12)
 
 # ---------------------------------------------------------------- 13 words with rules, and without
 s = new_slide()
-heading(s, 0.85, 'Label words with a federal rule, and without.', size=38, w=11.6, h=1.0)
+heading(s, 0.85, 'Which words have a legal definition?', size=38, w=11.6, h=1.0)
 cols = [('A federal rule', ['Bourbon', 'Straight', 'Bonded', 'An age', 'Barrel proof'], WHITE, 1.85),
         ('No federal definition', ['Small batch', 'Single barrel', 'Reserve', 'Handmade'], W100, 1.85)]
 for i, (label, words, fill, y0) in enumerate(cols):
@@ -245,7 +245,7 @@ rows = [('Maker’s Mark', '“Kentucky Straight Bourbon Whisky”',
          'At least 51% corn, new charred oak, at least two years, nothing added.'),
         ('Old Grand-Dad', '“Bonded”', 'One distillery, one season, at least four years, 100 proof.'),
         ('Knob Creek', '“Aged Nine Years”', 'Nothing in the bottle is younger than nine.'),
-        ('Rare Breed', '“Barrel Proof”', 'The strength it came out of the barrel.')]
+        ('Rare Breed', '“Barrel Proof”', 'Within two proof points of barrel strength.')]
 yy = 2.12
 for i, (name, words, means) in enumerate(rows):
     if i:
@@ -257,4 +257,4 @@ for i, (name, words, means) in enumerate(rows):
 footer(s, 15)
 
 # ---------------------------------------------------------------- 16 Sláinte
-slainte_slide('To the people who made these four bourbons.')
+slainte_slide('')

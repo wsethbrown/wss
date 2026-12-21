@@ -2,8 +2,10 @@
     The inside of one pour card. Rendered inside an <a> when the pour is linked
     to a catalog bottle, so it must contain NO links of its own: a nested <a> is
     invalid HTML and swallows the click target the whole card is meant to be. %>
+<% if pour.linked? %><%= deck_bottle_photo(pour.bottle) %><% end %>
+<% if @shelf_ids&.include?(pour.bottle_id) %><strong class="text-sm">On your shelf</strong><% end %>
 <div class="flex items-baseline justify-between gap-4">
-  <h3 class="font-display text-xl font-semibold text-ink">
+  <h3 class="font-display text-xl font-semibold text-ink group-hover:underline underline-offset-4 [overflow-wrap:anywhere]">
     <%= pour.title %>
   </h3>
   <% if pour.price.present? %>

@@ -5,8 +5,7 @@
     first slide shows large, each thumbnail opens its slide, and every
     slide's script is listed.
 
-    The script is paid content: it is only ever rendered here, on an admin
-    page. Locals: form, presentation, slides, script, saved (optional: the deck
+    Only the approved opening samples on a tasting guide can appear on the public page. Locals: form, presentation, slides, script, saved (optional: the deck
     as stored, after a refused save) %>
 <% saved = local_assigns[:saved] || presentation %>
 <% total = slides.size %>
@@ -98,7 +97,7 @@
   <% elsif saved.pdf_file.attached? %>
     <div class="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700">
       <span class="font-semibold">No slide previews yet.</span> Use
-      <a href="#publish" class="font-semibold underline underline-offset-4">"Re-render slide previews"</a>, or re-upload the deck file in
+      <a href="#pane-files" class="font-semibold underline underline-offset-4">"Re-render slide previews"</a>, or re-upload the deck file in
       <a href="#pane-files" class="font-semibold underline underline-offset-4">Files</a>.
     </div>
   <% else %>

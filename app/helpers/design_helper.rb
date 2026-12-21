@@ -24,6 +24,10 @@ module DesignHelper
     [ category, (category ? level&.downcase : level) ]
   end
 
+  def suggested_pours(count)
+    pluralize(count, "suggested pour") if count.positive?
+  end
+
   # A deck's price for a meta line: "$9.99", or "free" ("Free" when it opens the line).
   def deck_price_part(deck, first: false)
     return number_to_currency(deck.price) unless deck.price.to_f.zero?
@@ -41,7 +45,7 @@ module DesignHelper
     safe_join([ text, " ", content_tag(:span, "→", class: "arrow") ])
   end
 
-  # A deck's cover: its first rendered slide, else its featured image, else a plain
+  # Use catalog art, then the first rendered slide, featured image or plain
   # green block. Always 16:9, 18px radius, hairline edge. Never the title on a box.
   #
   # Options:
@@ -52,13 +56,18 @@ module DesignHelper
   def deck_cover(deck, preloaded: nil, class: nil, alt: nil, loading: "lazy")
     extra = binding.local_variable_get(:class)
     wrapper = [ "deck-cover relative aspect-video w-full overflow-hidden rounded-[18px] border border-hairline bg-char", extra ].compact.join(" ")
-    image = preloaded || deck_cover_attachment(deck)
+    art = DeckCoverArt.for(deck)
+    image = preloaded || deck_cover_attachment(deck) unless art
 
     content_tag(:div, class: wrapper) do
-      if image
+      if art || image
+        style = if art
+          art.image.end_with?(".svg") ? "object-fit: contain; background: #e6ce99" : "object-position: 50% #{art.position}%"
+        end
         # Fades in if it is still loading when the page starts (the appear
         # controller's image target; cached covers are left alone).
-        image_tag image_variant(image, :card), alt: alt || deck.title, loading: loading,
+        image_tag (art ? art.image : image_variant(image, :card)),
+                  alt: alt || art&.alt || deck.title, loading: loading, style: style,
                   class: "absolute inset-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]",
                   data: { appear_target: "image" }
       else

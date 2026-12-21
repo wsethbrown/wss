@@ -1,0 +1,4 @@
+<%# How closely another bottle's name matches (Bottles::NameKey relations).
+    Locals: relation (:same, :likely or :similar). %>
+<% label, tone = { same: [ "Same name", :ok ], likely: [ "Likely match", :ok ] }.fetch(relation.to_sym, [ "Similar", :attention ]) %>
+<%= render "admin/shared/status_chip", label: label, tone: tone %>

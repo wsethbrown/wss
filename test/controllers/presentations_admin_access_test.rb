@@ -20,6 +20,26 @@ class PresentationsAdminAccessTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "buyer preview hides paid content on a saved draft without changing admin access" do
+    @deck.update_columns(published: false, content: ("Opening line.\n" * 24) + "Owners only.")
+    sign_in users(:limited_admin)
+    get presentation_path(@deck, preview: "buyer")
+    assert_response :success
+    assert_select "#buyer-preview"
+    assert_select "#deck-actions", text: /Sign in to get this deck/
+    assert_select "#deck-actions", text: /\$17\.99/
+    assert_select "#deck-story", text: /Opening line/
+    assert_no_match "Owners only.", response.body
+    assert_no_owner_tools
+    assert_select "#deck-news-email[value=?]", users(:limited_admin).email, count: 0
+    get presentation_path(@deck)
+    assert_owner_tools
+    assert_no_match "Owners only.", response.body
+    sign_out :user
+    get presentation_path(@deck, preview: "buyer")
+    assert_response :not_found
+  end
+
   def download_hrefs
     FILES.keys.map { |a| public_send("#{a}_presentation_downloads_path", @deck) } +
       [ blank_scorecard_presentation_downloads_path(@deck) ]
@@ -29,7 +49,7 @@ class PresentationsAdminAccessTest < ActionDispatch::IntegrationTest
     assert_select "#deck-downloads"
     download_hrefs.each { |href| assert_select "a[href=?]", href }
     assert_select "a[href=?]", full_presentation_presentation_downloads_path(@deck), text: /Open the deck/
-    assert_select "a[href='#deck-story']", text: /Read the story/
+    assert_select "#deck-story, a[href='#deck-story']", count: 0
   end
 
   def assert_no_owner_tools
@@ -72,7 +92,7 @@ class PresentationsAdminAccessTest < ActionDispatch::IntegrationTest
     assert_no_owner_tools
   end
 
-  test "a lapsed credit owner still gets no downloads" do
+  test "a former member keeps owner tools for a credit purchase" do
     user = users(:john)
     user.update!(subscription_status: "canceled", subscription_ends_at: 1.day.ago)
     UserPresentation.create!(user: user, presentation: @deck, purchase_type: "credit", purchased_at: Time.current)
@@ -80,9 +100,9 @@ class PresentationsAdminAccessTest < ActionDispatch::IntegrationTest
     get presentation_path(@deck)
     assert_response :success
 
-    assert_select "#deck-actions", text: /Membership paused/
-    assert_select "a[href=?]", membership_path(anchor: "pricing"), text: /Reactivate membership/
-    assert_no_owner_tools
+    assert_select "#deck-actions", text: /Yours for good/
+    assert_select "a[href=?]", membership_path(anchor: "pricing"), text: /Reactivate membership/, count: 0
+    assert_owner_tools
   end
 
   test "an admin sees the owner tools on a draft deck" do

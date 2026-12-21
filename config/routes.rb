@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  resource :measurement, only: :create do
+    post :preview
+  end
   # Authentication is handled exclusively through Devise + OmniAuth (Google, Apple)
   # and the magic-link flow below. The Apple/Google OAuth callbacks are verified by
   # the OmniAuth strategies (signature-checked); we no longer hand-roll any callback.
@@ -50,6 +53,10 @@ Rails.application.routes.draw do
   get "dashboard", to: "dashboard#index", as: :dashboard
 
   # Account
+  resource :first_tasting, path: "first-tasting", only: [ :show, :create ] do
+    post :choose
+  end
+
   get "account", to: "account#index"
   patch "account/profile", to: "account#update_profile"
   patch "account/tags", to: "account#update_tags"
@@ -115,6 +122,11 @@ Rails.application.routes.draw do
   # Keep top-level event routes for existing functionality
   # but they should redirect to the society page
   resources :events, only: [ :show ] do
+    member do
+      get :tasting, controller: "tastings", action: :show
+      patch :tasting, controller: "tastings", action: :update
+      post :score, controller: "tastings", action: :score
+    end
     resources :event_rsvps, only: [ :create, :update, :destroy ]
     # The pour list (organizer/society admins manage it; everyone reads it).
     resources :event_bottles, only: [ :create, :update, :destroy ], module: :events
@@ -126,6 +138,7 @@ Rails.application.routes.draw do
 
   # Admin panel
   namespace :admin do
+    resources :pour_matches, only: [ :index, :update ]
     get "dashboard", to: "dashboard#index"
     # Finished deck packages (.zip): "Upload a package" creates a new draft;
     # "Replace with a package" updates that one deck in place.
@@ -176,10 +189,19 @@ Rails.application.routes.draw do
 
     # Bottles moderation
     resources :bottles, only: [ :index, :show, :edit, :update ] do
+      # Likely duplicate pairs across the catalog.
+      collection { get :duplicates }
       member do
+        patch :check_catalog
         patch :pin_image
         delete :unpin_image
+        # Merge another bottle (?other=<slug>) into this one: GET shows what
+        # will move, POST does it. Full admins only.
+        get :merge, action: :confirm_merge
+        post :merge
       end
+      resources :photos, only: :update, module: :bottles
+      resources :aliases, only: [ :create, :destroy ], module: :bottles
       resources :reviews, only: [ :destroy ], module: :bottles do
         member { delete :destroy_image }
       end
@@ -237,8 +259,16 @@ Rails.application.routes.draw do
 
   # Bottles
   resources :bottles, only: [ :show, :new, :create ], param: :id do
-    collection { get :search }
+    collection do
+      get :search
+      # "Fill in" suggestions for the add-a-bottle form, from the hidden
+      # reference list (JSON, signed-in only). Never bottles, never linked.
+      get :reference
+    end
+    # "Did you mean" answered yes: pick this bottle instead of adding a new one.
+    member { post :use }
     resources :reviews, only: [ :new, :create ], module: :bottles
+    resources :photos, only: :create, module: :bottles
     resources :edits, only: [ :new, :create ], module: :bottles
     # A society's verdict on this bottle: every individual card behind the
     # aggregate. Public societies only (the action re-checks).

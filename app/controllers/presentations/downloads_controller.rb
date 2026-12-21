@@ -127,11 +127,6 @@ class Presentations::DownloadsController < ApplicationController
 
     if !user_signed_in?
       redirect_to auth_path, alert: "Sign in to download this file"
-    elsif @presentation.purchased_by?(current_user)
-      # Owns the deck via a credit but the membership has lapsed, downloads
-      # come back when the membership does.
-      redirect_to membership_path(anchor: "pricing"),
-                  alert: "This deck was unlocked with a credit. Reactivate your membership to download it"
     else
       redirect_to new_presentation_purchase_path(@presentation),
                   alert: "Get this deck to download its files"

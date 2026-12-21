@@ -32,6 +32,7 @@ class HomeController < ApplicationController
   # Standalone membership page: the "start your own whiskey club" pitch plus
   # the same plan cards the homepage shows (shared partial).
   def membership
+    @starting_deck = Presentation.published.find_by(id: params[:deck]) if params[:deck].to_s.match?(/\A[0-9]{1,18}\z/)
     @stripe_products = fetch_stripe_products
   end
 

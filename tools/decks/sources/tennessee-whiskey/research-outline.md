@@ -1,18 +1,14 @@
 # Tennessee Whiskey
 
-Research outline: Tennessee whiskey and Nearest Green
+Research outline
 
-Tennessee whiskey and Nearest Green. A guide for anyone who wants to research the subject and build a talk of their own.
-
----
-
-**A note on confidence.** The facts in this deck were checked against the sources listed under each module, in November 2026. What could not be confirmed is listed under "Not confirmed" near the end, and the deck either leaves it out or says it is unconfirmed.
+Start with the charcoal. Then follow the accounts of who taught Jack Daniel to use it. Pay attention to when Nearest Green’s name appears and who recorded it.
 
 ## Module 1. The Lincoln County Process
 
-**The question.** What is the charcoal step, what does it do to the spirit, and where did it come from?
+What is the charcoal step, what does it do to the spirit, and where did it come from?
 
-### Nailed down
+### Evidence
 
 - New-make spirit runs through vats of sugar-maple charcoal before it is barreled. Jack Daniel's describes its vats as ten feet tall with about ten feet of packed charcoal; the spirit is pumped in at the top and runs down by gravity. The maple is burned on site in ricks.
 - The time the spirit takes is given variously as two to three days (Distiller, Difford's) and about ten days (one magazine). The script says only "days".
@@ -34,7 +30,7 @@ Tennessee whiskey and Nearest Green. A guide for anyone who wants to research th
 - Distillery technical descriptions (Jack Daniel's, Cascade Hollow).
 - Published sensory or chemical studies comparing charcoal-treated and untreated spirit.
 
-### Traps
+### Points to check
 
 - The claim that the method was invented by Alfred Eaton around 1825 rests on weak evidence. A search found nothing to support it. Name it as a story.
 - The claim that the method came from West African practice brought by enslaved people has no documentary support found. Present it as a theory or leave it out.
@@ -42,9 +38,9 @@ Tennessee whiskey and Nearest Green. A guide for anyone who wants to research th
 
 ## Module 2. Dan Call, Nearest Green and the young Jack Daniel
 
-**The question.** What do we know about Green, his position on Call's farm, and his teaching of Jack Daniel?
+What do we know about Green, his position on Call's farm, and his teaching of Jack Daniel?
 
-### Nailed down
+### Evidence
 
 - Nathan "Nearest" Green (sometimes spelled "Nearis") was enslaved and taught the young Jack Daniel to distil. This is the account the New York Times reported in 2016 and Jack Daniel's now tells.
 - Dan Call, a preacher and grocer, employed the young Jack Daniel; for over a century the company credited Call with teaching him.
@@ -75,7 +71,7 @@ Tennessee whiskey and Nearest Green. A guide for anyone who wants to research th
 - Lincoln and Moore County court, deed and tax records.
 - The archive assembled by Fawn Weaver and the Nearest Green Foundation.
 
-### Traps
+### Points to check
 
 - Do not say flatly that Green was Call's slave or that he was Landis & Green's; say the sources differ.
 - Green's dates of birth and death are not firmly established. Do not give them.
@@ -85,9 +81,9 @@ Tennessee whiskey and Nearest Green. A guide for anyone who wants to research th
 
 ## Module 3. Jack Daniel and the 1866 date
 
-**The question.** When did Jack Daniel's own distillery begin?
+When did Jack Daniel's own distillery begin?
 
-### Nailed down
+### Evidence
 
 - The company uses 1866 and calls it the first registered distillery in the United States.
 - Peter Krass, _Blood and Whiskey: The Life and Times of Jack Daniel_ (2004), puts the start at 1875, from registration records of a partnership with Dan Call effective November 27, 1875. An 1896 Nashville American article gave 1874 and a 1904 Bonfort's Wine and Spirit Circular gave 1872.
@@ -106,7 +102,7 @@ Tennessee whiskey and Nearest Green. A guide for anyone who wants to research th
 - Internal revenue assessment lists for the district covering Lynchburg (National Archives).
 - Moore County deed records for Cave Spring Hollow.
 
-### Traps
+### Points to check
 
 - The story that Daniel died from an infected toe after kicking his safe is told at the distillery and cannot be checked. Name it as a story.
 - The origin of "Old No. 7" has several competing explanations and no settled answer.
@@ -114,9 +110,9 @@ Tennessee whiskey and Nearest Green. A guide for anyone who wants to research th
 
 ## Module 4. Tennessee prohibition, 1909–1938
 
-**The question.** Why did Tennessee go dry so early, and how did Lynchburg get its distillery back?
+Why did Tennessee go dry so early, and how did Lynchburg get its distillery back?
 
-### Nailed down
+### Evidence
 
 - Edward Ward Carmack, prohibitionist and editor, was shot dead in Nashville on November 9, 1908, by Robin Cooper; Robin and his father Duncan Cooper, an ally of Governor Malcolm R. Patterson, were convicted of second-degree murder, and in April 1910 Patterson pardoned Duncan Cooper. Accounts differ on who fired first.
 - In January–February 1909 the legislature passed prohibition laws over Patterson's veto, including a ban on manufacture (chapter 10 of the Acts of 1909, passed over the veto on February 4, 1909, effective January 1, 1910).
@@ -143,16 +139,16 @@ Tennessee whiskey and Nearest Green. A guide for anyone who wants to research th
 - Tennessee Public Acts of 1937–1939 on manufacture and local option.
 - Nashville newspapers on the Carmack killing and the Cooper trial (Chronicling America).
 
-### Traps
+### Points to check
 
 - One popular account dates the Carmack killing to 1909; it was 1908.
 - Sources differ on whether the 1938 reopening followed a 1937 repeal or a 1938 special act; the deck says the law changed in 1937 and the county voted in 1938.
 
 ## Module 5. George Dickel and Cascade
 
-**The question.** Who was George Dickel, and what is the history of the Cascade distillery?
+Who was George Dickel, and what is the history of the Cascade distillery?
 
-### Nailed down
+### Evidence
 
 - George A. Dickel (born 1818 in Germany) was a Nashville merchant who ran a wholesale liquor business. He was not a distiller.
 - In 1888 his firm (through its partner, the Shwab family) bought into the Cascade distillery near Tullahoma and became its sole distributor. Dickel died in 1894; Victor E. Shwab later gained full control.
@@ -173,7 +169,7 @@ Tennessee whiskey and Nearest Green. A guide for anyone who wants to research th
 - Nashville city directories and newspaper advertising, 1870s–1900s.
 - Records of Geo. A. Dickel & Co. and the Shwab family's acquisition of Cascade.
 
-### Traps
+### Points to check
 
 - The story that Dickel founded the distillery on a trip in 1870 has no supporting evidence.
 - Sources name the 1888 buyer differently (John F. Shwab, Victor Shwab, the firm). The deck says "his firm".
@@ -181,9 +177,9 @@ Tennessee whiskey and Nearest Green. A guide for anyone who wants to research th
 
 ## Module 6. The 2013 law and the bourbon question
 
-**The question.** What does the law say Tennessee whiskey is, and is it bourbon?
+What does the law say Tennessee whiskey is, and is it bourbon?
 
-### Nailed down
+### Evidence
 
 - House Bill 1084, signed by Governor Bill Haslam on May 13, 2013 (2013 Tenn. Acts ch. 341, effective July 1, 2013), now Tenn. Code Ann. § 57-2-106: made in Tennessee; at least 51% corn; distilled to no more than 160 proof; aged in new charred oak barrels in Tennessee; filtered through maple charcoal before aging; barreled at no more than 125 proof; bottled at not less than 80 proof. Brown-Forman lobbied for it.
 - Benjamin Prichard's, Kelso, was exempted from the charcoal step. A later state attorney general's opinion said the exemption might be unconstitutional.
@@ -202,7 +198,7 @@ Tennessee whiskey and Nearest Green. A guide for anyone who wants to research th
 - GrayRobinson, "The USMCA and America's Alcohol Industry": https://www.gray-robinson.com/article/post/2639/the-usmca-and-americas-alcohol-industry
 - Distilled Spirits Council NAFTA comments (2017): https://www.distilledspirits.org/wp-content/uploads/2018/02/Distilled_Spirits_Council_-_NAFTA_Modernization_Written_Comments_HWM_2017.pdf
 
-### Traps
+### Points to check
 
 - The claim that charcoal treatment "disqualifies" Tennessee whiskey from being bourbon is marketing, not law.
 - "Sour mash" is a process term with no special legal meaning and is used by most bourbon distilleries.
@@ -210,9 +206,9 @@ Tennessee whiskey and Nearest Green. A guide for anyone who wants to research th
 
 ## Module 7. Recovering Green's story, 2016 onward
 
-**The question.** How did Green come back into the company's story, and how reliable is the modern account?
+How did Green come back into the company's story, and how reliable is the modern account?
 
-### Nailed down
+### Evidence
 
 - Clay Risen's article "Jack Daniel's Embraces a Hidden Ingredient: Help From a Slave" ran on the front page of the New York Times on June 25, 2016. It began with a pitch from a Jack Daniel's publicist tied to the 150th anniversary.
 - Fawn Weaver read it in Singapore, researched Green's life, set up a foundation in his name and founded the Uncle Nearest brand. Risen wrote a follow-up on her work in 2017.
@@ -235,7 +231,7 @@ Tennessee whiskey and Nearest Green. A guide for anyone who wants to research th
 - Brown-Forman and Jack Daniel's statements from 2016–2017.
 - Weaver's published research and the materials of the Nearest Green Foundation.
 
-### Traps
+### Points to check
 
 - Weaver's purchase of the Dan Call farm and the 2020 Nearest & Jack Advancement Initiative are unconfirmed (see Not confirmed); do not cite them without checking.
 - Uncle Nearest's ownership after the receiver's sale. Check before reinstating its bottle.
@@ -274,4 +270,14 @@ All photographs were taken from Wikimedia Commons. All are in the public domain 
 - **Slide 10.** "George-Dickel-by-Giers". Portrait of George A. Dickel by Carl Giers, Nashville, nineteenth century. Public domain (PD-old-100).
 - **Slide 7.** "W2408-JackDaniels No7 70 4263", 14 April 2016. Llann Wé² (the file's camera data names "Speedklown" as author and copyright holder; the Commons page gives it as the uploader's own work). CC BY-SA 4.0. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:W2408-JackDaniels_No7_70_4263.JPG. Cropped. The label reads "Jack Daniel's Old No. 7 Brand Tennessee Sour Mash Whiskey, 70cl 40% Vol.": a 70 cl bottle sold in Europe, at the same 80 proof as the US bottle, and the slide says so. The license was read on the file's Commons page on 23 November 2026.
 - **Slide 14.** "Buffalo Trace", 7 August 2010. Craiglduncan. CC BY-SA 3.0 (also GFDL). Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Buffalo_Trace.JPG. Cropped. The label reads "Buffalo Trace Kentucky Straight Bourbon Whiskey"; the bottle is part empty and a filled glass stands beside it. The license was read on the file's Commons page on 23 November 2026.
-- **No free photograph found:** George Dickel Signature Recipe (slide 11) and Jack Daniel's Bonded (slide 17). Those slides keep the bottle-shaped placeholder. Commons has one Dickel bottle photo, "Dickel No.8" (Mjdestroyerofworlds, 2022, CC BY-SA 4.0), but it shows Old No. 8 at 80 proof. Signature Recipe is the former No. 12 at 90 proof, a different whisky, so the photo was not used. Looked for on Wikimedia Commons (search and brand categories), Openverse (which timed out on most queries) and by web search for Pexels, Unsplash and Flickr pages; Flickr and Unsplash could not be opened from the build machine.
+- **Slide 11.** Earlier No. 12 label. “GEORGE Dickel” by inazakira. CC BY-SA 2.0. Shown in full.
+
+  https://www.flickr.com/photos/47573122@N05/4870636317
+
+  https://creativecommons.org/licenses/by-sa/2.0/
+
+- **Slide 17.** Barrel elevator at Jack Daniel’s. “Barrel elevator” by twinfountain. CC BY 2.0. Shown in full.
+
+  https://www.flickr.com/photos/69727762@N00/28251383905
+
+  https://creativecommons.org/licenses/by/2.0/

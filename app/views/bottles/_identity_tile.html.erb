@@ -21,7 +21,15 @@
   skin = dark ? "bg-oak ring-cream/15" : "bg-whiskey-50 ring-hairline"
 %>
 <div class="shrink-0 overflow-hidden rounded-xl ring-1 <%= skin %>">
-  <% if bottle.display_image %>
+  <% if (photo = catalog_photo_url(bottle)) %>
+    <% thumbnail = image_tag photo, class: "#{box} object-contain", alt: bottle.name, data: { appear_target: "image" } %>
+    <% if local_assigns[:expandable] %>
+      <%= link_to thumbnail, catalog_photo_url(bottle, large: true), target: "_blank", rel: "noopener",
+          aria: { label: "View full photo of #{bottle.name} in a new tab" }, class: "block cursor-zoom-in" %>
+    <% else %>
+      <%= thumbnail %>
+    <% end %>
+  <% elsif bottle.display_image %>
     <%= image_tag bottle.display_image.variant(:portrait),
         class: "#{box} object-cover", alt: bottle.name, data: { appear_target: "image" } %>
   <% else %>

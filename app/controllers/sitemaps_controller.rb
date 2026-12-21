@@ -9,7 +9,7 @@ class SitemapsController < ApplicationController
     @static_paths = [ "/", "/membership", "/reviews", "/societies", "/presentations", "/contact" ]
     @societies = Society.where(is_private: false).select(:id, :updated_at)
     @presentations = Presentation.published.select(:id, :updated_at)
-    @bottles = Bottle.select(:id, :slug, :updated_at)
+    @bottles = Bottle.on_the_record.select(:id, :slug, :updated_at)
     @reviews = Review.select(:id, :updated_at)
     render formats: :xml
   end

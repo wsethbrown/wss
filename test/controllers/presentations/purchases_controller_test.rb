@@ -1,7 +1,5 @@
 require "test_helper"
 
-# B7 / M2, M13: ownership is checked inside the lock, and a lapsed credit-owner
-# may buy the deck outright.
 class Presentations::PurchasesControllerTest < ActionDispatch::IntegrationTest
   setup do
     @user = users(:john)
@@ -39,44 +37,39 @@ class Presentations::PurchasesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to presentation_path(@deck)
   end
 
-  test "a lapsed credit owner can reach checkout and start a direct purchase" do
+  test "a former member cannot pay twice for a deck they already own" do
     @user.update!(subscription_status: "canceled", subscription_ends_at: 1.day.ago)
     own("credit")
+    CreditTransaction.record!(user: @user, amount: 1, transaction_type: "granted")
+    Stripe::Checkout::Session.expects(:create).never
+    get new_presentation_purchase_path(@deck)
+    assert_redirected_to presentation_path(@deck)
+    assert_no_difference [ "CreditTransaction.count", "UserPresentation.count" ] do
+      %w[direct credit].each do |method|
+        post presentation_purchases_path(@deck), params: { purchase_method: method }
+        assert_redirected_to presentation_path(@deck)
+      end
+    end
+  end
 
+  test "a former member can spend a saved credit from the deck page" do
+    CreditTransaction.record!(user: @user, amount: 1, transaction_type: "granted")
+    @user.update!(subscription_status: "canceled", subscription_ends_at: 1.day.ago)
+    get presentation_path(@deck)
+    assert_select "a[href=?]", new_presentation_purchase_path(@deck), text: /Use a credit/
     get new_presentation_purchase_path(@deck)
     assert_response :success
-
-    session = Struct.new(:url).new("https://checkout.stripe.test/c/pay")
-    Stripe::Checkout::Session.stubs(:create).returns(session)
-    @user.update_column(:stripe_customer_id, "cus_test_b7")
-    post presentation_purchases_path(@deck), params: { purchase_method: "direct" }
-    assert_redirected_to "https://checkout.stripe.test/c/pay"
-  end
-
-  test "a lapsed credit owner still cannot spend a credit" do
-    @user.update!(subscription_status: "canceled", subscription_ends_at: 1.day.ago)
-    own("credit")
-    assert_no_difference -> { CreditTransaction.count } do
-      post presentation_purchases_path(@deck), params: { purchase_method: "credit" }
-    end
-  end
-
-  test "a lapsed member keeps their credits but cannot spend them until they rejoin" do
-    CreditTransaction.record!(user: @user, amount: 2, transaction_type: "granted")
-    @user.update!(subscription_status: "canceled", subscription_ends_at: 1.day.ago)
-
-    assert_no_difference -> { CreditTransaction.count } do
-      post presentation_purchases_path(@deck), params: { purchase_method: "credit" }
-    end
-    assert_redirected_to new_presentation_purchase_path(@deck)
-    assert_equal 2, @user.reload.credits
-    assert_not UserPresentation.exists?(user: @user, presentation: @deck)
-
-    @user.update!(subscription_status: "active", subscription_ends_at: 1.month.from_now)
+    assert_select "input[value=credit][checked]"
+    assert_select "p", text: /Spend 1 credit and keep this deck/
+    Stripe::Checkout::Session.expects(:create).never
     post presentation_purchases_path(@deck), params: { purchase_method: "credit" }
     assert_redirected_to presentation_path(@deck)
-    assert_equal 1, @user.reload.credits
+    assert_equal 0, @user.reload.credits
+    assert @user.can_access_presentation?(@deck.id)
     assert UserPresentation.exists?(user: @user, presentation: @deck, purchase_type: "credit")
+    follow_redirect!
+    assert_select "#deck-actions", text: /Yours for good/
+    assert_select "a[href=?]", new_presentation_purchase_path(@deck), count: 0
   end
 
   test "claiming a free deck twice leaves one row" do

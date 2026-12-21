@@ -4,30 +4,18 @@ Speaker's notes
 
 The Whiskey Share Society
 
-_READ THIS FIRST. The title is how the Smith family saw it. They did not win. The other distilleries kept the right to use the word Glenlivet, and the script says so on slides 1 and 10._
-
 ## Part One: before the night
 
-### The one-sentence version
+Set out four Speyside malts with the labels facing your guests. Have The Glenlivet 12 ready for the opening. The title gives the Smith family’s side of the dispute. On slide 10, show which names the other distilleries could keep.
 
-In the 1880s the family that owned The Glenlivet took legal action to stop other distilleries calling their whisky Glenlivet. The case was settled in 1884, and the other distilleries were allowed to keep the word as long as it came after their own name.
-
-### What the night is
-
-Four Speyside single malts, all about 12 years old. The first is The Glenlivet. The other three come from distilleries that used "Glenlivet" after their own names. This is not a blind tasting. The bottles are on the table from the start.
-
-### How many bottles
-
-Four.
-
-### Cast the roles, then find the bottles
+### Pouring order
 
 - **Glass 1: The Glenlivet.** The distillery that took legal action. Suggested bottle: The Glenlivet 12 Year Old.
 - **Glass 2: a distillery the Smiths complained about by name.** Suggested bottle: Glenfarclas 12.
 - **Glass 3: a distillery listed in the 1884 settlement.** Suggested bottle: Aberlour 12 Double Cask.
 - **Glass 4: a distillery built after the settlement that used the name too.** Suggested bottle: Glen Moray 12.
 
-### Bottle ideas by role
+### Buying the bottles
 
 Prices are rough US shelf prices for 750 ml, checked on 22 November 2026 at online shops. They vary a lot by state. Buy what you can find.
 
@@ -49,7 +37,7 @@ Prices are rough US shelf prices for 750 ml, checked on 22 November 2026 at onli
 
 - **Glen Moray 12.** About $35 to $40. 80 proof.
 - **Tomintoul 10.** About $50. 80 proof. Built in the 1960s. Its company is still called Tomintoul Glenlivet Distillery.
-- **A Cadenhead's bottle with "-Glenlivet" on the label.** Price varies. Cadenhead's is an independent bottler that still prints the old names. Buy one if you see it.
+- **A Cadenhead’s bottle with “-Glenlivet” on the label** shows how the two names fit together. Price varies.
 
 ### How to order them
 
@@ -79,38 +67,31 @@ _SET UP: glass 1, The Glenlivet 12, poured. The other three bottles on the table
 
 ## [SLIDE 1] Glenlivet and the Name Thieves
 
-Welcome. Tonight is about the word Glenlivet and a court case over who could put it on a bottle.
+If your distillery was twenty miles from Glenlivet, could you still put Glenlivet on the label?
 
-Glenlivet is a place. It is the valley of a small river called the Livet, in Speyside. From 1824 a family called Smith ran a distillery there. In the 1880s they took legal action to stop other distilleries calling their whisky Glenlivet. The Smiths thought those distilleries were stealing the name, and that is the title of tonight's deck.
+The Smith family made whisky in Glenlivet, in Speyside. When their neighbours started putting Glenlivet on bottles too, the Smiths took them to court.
 
-The Smiths did not win. The case was settled in 1884, and the other distilleries were allowed to keep the word as long as it came after their own name.
-
-Tonight's four whiskies are The Glenlivet and three from distilleries that used the word after their own names.
+We’ll taste the Smiths’ whisky first. Then we’ll try three others that used the name, including one from a distillery that hadn’t even opened when the case was settled.
 
 ## [SLIDE 2] Pour 1 of 4: The Glenlivet 12
 
-_Glass 1 should already be poured. If not, pour it now and keep talking._
+_Pour The Glenlivet 12 if the first glasses are still empty._
 
-_Tell the room to keep a little of glass 1 back to compare with the other three._
+Take a sip and save a little. I want you to be able to come back to this one when we try the other three.
 
-This is The Glenlivet 12 Year Old. It is made at Minmore, in Glenlivet. It is aged in American and European oak and bottled at 40 percent.
-
-Look at the label. It says "The Glenlivet", with "The". Since 1884 this has been the only distillery allowed to use that name.
-
-_Ask: "What's the first thing you notice: the fruit, the sweetness or the oak?"_
+Now look at the first word on the bottle. “The.” Since 1884, this is the only distillery that’s been able to call its whisky The Glenlivet.
 
 ## [SLIDE 3] In 1822 "Glenlivet" meant smuggled Highland whisky
 
-In 1822 King George IV came to Edinburgh and asked for Glenlivet whisky. A woman called Elizabeth Grant wrote about it in her memoir. Her family had some in the cellar, and her father made her send it to the King. It was smuggled whisky. Nobody in Glenlivet had a licence yet.
+In 1822 King George IV came to Edinburgh looking for Glenlivet whisky. Elizabeth Grant tells the story in her memoir. Her family had some in the cellar, and her father made her send it to the King.
 
-At that time people said "Glenlivet" for any good smuggled whisky from that part of the Highlands. George Smith's distillery opened two years later, so the King never drank The Glenlivet.
+There was a small problem. It was smuggled.
 
-> **DO NOT OVERSELL IT**
-> People often say the King drank The Glenlivet. He did not. The distillery did not exist until 1824.
+Nobody in Glenlivet had a licence yet. The distillery that made the whisky you’re holding wouldn’t open for another two years. Back then “Glenlivet” could mean good smuggled whisky from that part of the Highlands.
 
 ## [SLIDE 4] George Smith licensed his still at Drumin in 1824
 
-George Smith was a farmer at Upper Drumin, in Glenlivet. Like his neighbours, he made whisky without a licence. In 1823 a new law made a licence cheap enough to be worth having, and in 1824 Smith took one. He was the first in Glenlivet to do it. A lot of books say he was the first in Scotland, and that is not true.
+George Smith was a farmer at Upper Drumin, in Glenlivet. Like his neighbours, he made whisky without a licence. In 1823 a new law made a licence cheap enough to be worth having, and in 1824 Smith took one. He was the first in Glenlivet to do it.
 
 Smith said later that his neighbours threatened him for going legal, and that his landlord, the Duke of Gordon, gave him two pistols to protect himself. We only have Smith's word for that.
 
@@ -123,8 +104,6 @@ Smith sold most of his whisky through an agent in Edinburgh, Andrew Usher. By 18
 Other people were using the word too. In 1862 the American bartender Jerry Thomas wrote that the whisky for a Scotch punch "should be Glenlivet or Islay". He was using Glenlivet as a type of Scotch.
 
 Usher also made a blend called Old Vatted Glenlivet. By the 1880s about 12 percent of it was Smith's whisky and about two-thirds was grain whisky.
-
-_Ask: "Can you think of another name on a label that started as a place and turned into a style?"_
 
 ## [SLIDE 6] 1868: the Smiths warn the trade
 
@@ -148,7 +127,7 @@ Glenfarclas sold its whisky as Glenfarclas-Glenlivet for a long time. It was sti
 
 The 12 is aged in sherry casks and bottled at 43 percent. It is a little stronger than glass 1.
 
-_Ask: "Taste it next to glass 1. Smith said this was a cheaper whisky of a different kind. Do you agree?"_
+Try it beside the first glass. If someone poured you one of these tomorrow, how would you tell them apart?
 
 ## [SLIDE 9] 1882 to 1884: the Glenlivet case
 
@@ -156,24 +135,24 @@ In 1882 John Gordon Smith went to the High Court in London. He had registered Gl
 
 The other distillers and merchants joined together against him. They said Glenlivet was the name of a district and a kind of whisky, the same as Islay, and that people had been using it since before Smith had a licence. They also pointed at Usher's blend, which was sold as Glenlivet and was two-thirds grain whisky.
 
-The case went on for two years. In 1884 the two sides settled out of court. No judge ever ruled on it. Some books give the date as 1880 or 1886 and say the court decided it. That is wrong.
+The case went on for two years. In 1884 the two sides settled out of court. No judge ever ruled on it.
 
 ## [SLIDE 10] What the 1884 settlement gave each side
 
-Smith kept his trade mark. From then on, only his whisky could be called The Glenlivet.
+_Hold the first two bottles up together._
 
-The other distilleries could use the word Glenlivet as long as it came after their own name. One account lists ten of them: Glenlossie, Macallan, Aberlour, Benrinnes, Cragganmore, Linkwood, Glenrothes, Glen Grant, Mortlach and Glenfarclas. Merchants could still sell "blended Glenlivet". Usher had to change his label to say his whisky was a blend of Glenlivet and other whiskies.
+The Smiths got to keep “The Glenlivet.” But Glenfarclas could put its own name first and add Glenlivet after it. So could Cragganmore and, according to one account, eight others.
 
-Smith and Usher also paid £3,000 of the other side's legal costs. Their own costs were up to £15,000.
+Usher had to spell out that his blend included other whiskies. And the Smiths and Usher ended up paying part of the other side’s legal bill.
 
-> **IF SOMEONE ASKS**
-> The hyphen, as in "Aberlour-Glenlivet", came later. The settlement only said the word could follow the distillery's name. The cost figures also differ between sources. One gives £30,000.
+> **What about the hyphen?**
+> The settlement specified the order of the names. The hyphen in names like Aberlour-Glenlivet came later. Accounts of the legal costs vary.
 
 ## [SLIDE 11] Pour 3 of 4: Aberlour 12 Double Cask
 
 _Pour glass 3 now._
 
-Aberlour was one of the ten on that list. A local banker, James Fleming, built it in the village of Aberlour, and it started making whisky at the end of 1880. It is about nine and a half miles from The Glenlivet.
+Aberlour was another distillery covered by the agreement. A local banker, James Fleming, built it in the village of Aberlour, and it started making whisky at the end of 1880. It is about nine and a half miles from The Glenlivet.
 
 The company was called Aberlour-Glenlivet until 2007. Today Aberlour and The Glenlivet have the same owner, Pernod Ricard.
 
@@ -183,7 +162,7 @@ _Ask: "Of the three so far, which is closest to glass 1?"_
 
 ## [SLIDE 12] In 1900 one Greenock firm owned two "-Glenlivet" distilleries
 
-After 1884, distilleries that had not been part of the settlement started using the name as well. This slide comes from a Scottish trade directory printed in 1900. One company, R. Thorne & Sons, advertised two distilleries: Aberlour-Glenlivet and Glen Moray-Glenlivet. In the same directory, The Glenlivet's own advertisement said "Only Distillery in Glenlivet".
+After 1884, distilleries that had not been part of the settlement started using the name as well. Look at these two ads from the same Scottish trade directory in 1900. One company, R. Thorne & Sons, advertised two distilleries: Aberlour-Glenlivet and Glen Moray-Glenlivet. In the same directory, The Glenlivet's own advertisement said "Only Distillery in Glenlivet".
 
 So many distilleries used the name that people in the whisky trade joked that Glenlivet was the longest glen in Scotland.
 
@@ -211,10 +190,10 @@ By the 1980s, 28 distilleries were using Glenlivet in their name. Most have stop
 
 It is still in use in a few places. Glen Moray and Tomintoul both have companies registered with Glenlivet in the name. The independent bottler Cadenhead's was still printing names like Linkwood-Glenlivet on its labels in 2022.
 
-_Ask: "Now that you've had all four, which one would you buy?"_
+
 
 ## [SLIDE 16] Sláinte
 
-Raise a glass to the Smiths and to their neighbours. Sláinte.
+_Return to the two advertisements on slide 12 for the toast._
 
-_Finish with whichever glass people want to go back to._
+To the Smiths and their neighbours. Sláinte.

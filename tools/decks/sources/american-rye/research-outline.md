@@ -1,20 +1,14 @@
 # American Rye
 
-Research outline: 1790s to now
+Research outline
 
-1790s to now. A guide for anyone who wants to research the subject and build a talk of their own.
-
----
-
-**Sources.** The facts in this deck were checked in November 2026 against the sources listed under each module. Most are the brand owners' and Mount Vernon's own published statements, court and settlement reporting, and the established whiskey press. What could not be confirmed is listed under "Not confirmed" near the end, with what would settle it.
-
----
+Read the address on a bottle of Old Overholt or Pikesville. To find out why both names ended up in Kentucky, follow the distilleries through the sale of each brand.
 
 ## Module 1. Why rye, and why the mid-Atlantic
 
-**The question.** Why did farmers in Pennsylvania and Maryland grow rye and distil it, rather than sell grain?
+Why did farmers in Pennsylvania and Maryland grow rye and distil it, rather than sell grain?
 
-### Nailed down
+### Evidence
 
 - Rye is the most winter-hardy of the small grains and tolerates acid, infertile and sandy soils better than wheat, oats or barley.
 - Pennsylvania German farmers grew rye: Benjamin Rush (1789) wrote that they sold their wheat and ate their rye or corn. Lewis Evans (1753) wrote that rye "thrives pretty well" in Pennsylvania.
@@ -28,7 +22,7 @@ Research outline: 1790s to now
 - Tench Coxe, _A View of the United States of America_ (1794), and the 1810 census of manufactures, which counts stills and output by county.
 - Benjamin Rush, _An Account of the Manners of the German Inhabitants of Pennsylvania_ (1789).
 
-### Traps
+### Points to check
 
 - The often-quoted comparison of how much grain a pack horse could carry as grain versus as whiskey varies between sources. Do not use a figure without a period source.
 - "Rye was used as money" is an approximation; whiskey was a common medium of exchange, not legal tender.
@@ -45,9 +39,9 @@ Research outline: 1790s to now
 
 ## Module 2. Washington's distillery at Mount Vernon
 
-**The question.** What did Washington's distillery make, how much, and how do we know?
+What did Washington's distillery make, how much, and how do we know?
 
-### Nailed down
+### Evidence
 
 - In 1797 Washington hired James Anderson, a Scottish farm manager, who urged him to distil beside the gristmill. Distilling began in February 1797 with two stills in the mill's cooperage.
 - Washington then built a stone still house for five copper pot stills (total capacity 616 gallons), in operation by spring 1798.
@@ -62,7 +56,7 @@ Research outline: 1790s to now
 - Washington's farm and distillery ledgers, held by Mount Vernon (Fred W. Smith National Library) and published in the _Papers of George Washington_, Retirement Series.
 - Mount Vernon's archaeological reports on the distillery excavation.
 
-### Traps
+### Points to check
 
 - "Largest distillery in America" has no national survey behind it. Mount Vernon makes the claim; say that it is theirs.
 - The mash bill is a reconstruction from ledger entries, not a written recipe. One magazine prints "15% malted barley", a typo (the figures would not add up).
@@ -81,9 +75,9 @@ Research outline: 1790s to now
 
 ## Module 3. Monongahela and Maryland
 
-**The question.** Were Pennsylvania and Maryland rye really two styles, and what was the difference?
+Were Pennsylvania and Maryland rye really two styles, and what was the difference?
 
-### Nailed down
+### Evidence
 
 - Beam currently sells a rye called A. Overholt Monongahela Mash, made in Kentucky: the regional name now describes a style, not a place.
 - The style descriptions on slide 4 are presented in the deck as later writers' descriptions, not as established fact.
@@ -94,7 +88,7 @@ Research outline: 1790s to now
 - Period trade papers, such as _Bonfort's Wine and Spirit Circular_.
 - Surviving labels and advertisements in museum and library collections.
 
-### Traps
+### Points to check
 
 - "Monongahela was all rye, Maryland was softer with corn" is mostly a twentieth-century description. Few period mash bills survive.
 - Brands used "Monongahela" and "Maryland" as quality words, not only as places of origin.
@@ -105,9 +99,9 @@ Research outline: 1790s to now
 
 ## Module 4. Overholt
 
-**The question.** How did a farm distillery become a national brand, and who owned it?
+How did a farm distillery become a national brand, and who owned it?
 
-### Nailed down
+### Evidence
 
 - Abraham Overholt (1784–1870), Westmoreland County, Pennsylvania. The brand dates itself to 1810 at West Overton and is described as America's oldest continually maintained whiskey brand.
 - His grandson Henry Clay Frick took over the business in the 1880s (1881 in some accounts) with Andrew Mellon and Charles W. Mauck as partners, each with a third. Mauck adopted "Old Overholt" as the name in 1888, with Abraham's portrait as the logo.
@@ -122,7 +116,7 @@ Research outline: 1790s to now
 - West Overton Village and Museum archives (the Overholt homestead).
 - Frick and Mellon papers; Westmoreland and Fayette county deed and business records.
 
-### Traps
+### Points to check
 
 - The size of Mellon's stake by the 1920s is disputed: Sotheby's calls him a minority partner, VinePair the majority owner. Do not give a figure.
 - Whether Mellon personally steered the medicinal license to Overholt is asserted by one source (Bourbon Veach) and loosely by others. The deck says only that the brand held one and that his stake drew criticism.
@@ -140,9 +134,9 @@ Research outline: 1790s to now
 
 ## Module 5. Maryland and Pikesville
 
-**The question.** What happened to Maryland's distilleries after Repeal?
+What happened to Maryland's distilleries after Repeal?
 
-### Nailed down
+### Evidence
 
 - Pikesville Rye began in the 1890s (1895 in several accounts) with the Winand family's distillery at Scott's Level, near Pikesville, north-west of Baltimore. Prohibition closed it.
 - The brand was revived in the 1930s (one account: bought by Baltimore businessman Andrew Merle in 1936) and made under contract at Baltimore distilleries, latterly Majestic.
@@ -154,7 +148,7 @@ Research outline: 1790s to now
 
 - Maryland state and Baltimore city business directories; Internal Revenue distillery registrations.
 
-### Traps
+### Points to check
 
 - Accounts disagree on who owned the brand at the 1972 closure (Majestic, or Standard Distillers Products) and on the date of the explosion at the Monumental plant (late 1930s or 1942).
 - Difford's Guide gives a different mash bill (65% rye). Most sources give 51%. Say "reported".
@@ -173,9 +167,9 @@ Research outline: 1790s to now
 
 ## Module 6. Prohibition and after
 
-**The question.** Why did rye fail to recover after 1933 when bourbon did?
+Why did rye fail to recover after 1933 when bourbon did?
 
-### Nailed down
+### Evidence
 
 - National Prohibition began on 17 January 1920 and ended with the ratification of the Twenty-first Amendment on 5 December 1933.
 - Six companies held medicinal whiskey licenses (American Medicinal Spirits, Schenley, James Thompson and Brother, Frankfort, Brown-Forman, A. Ph. Stitzel; lists vary slightly). Old Overholt was a medicinal brand.
@@ -191,7 +185,7 @@ Research outline: 1790s to now
 - Senate Finance Committee Report 88-496 on the bourbon resolution.
 - National Register nomination for Bomberger's Distillery (NPS, 75001649).
 
-### Traps
+### Points to check
 
 - Explanations for rye's decline (taste for blends, Canadian whisky, vodka) are reasonable but rarely backed by figures. The deck says so. Use sales data by category if you can find it.
 
@@ -211,15 +205,15 @@ Research outline: 1790s to now
 
 ## Module 7. The Kentucky holdouts
 
-**The question.** Which ryes survived until the revival, and who made them?
+Which ryes survived until the revival, and who made them?
 
-### Nailed down
+### Evidence
 
 - Before the revival the remaining ryes came from four Kentucky distillers: Beam (Old Overholt, Jim Beam Rye), Heaven Hill (Pikesville, Rittenhouse), Wild Turkey (Wild Turkey Rye) and Buffalo Trace (Sazerac Rye).
 - Rittenhouse began in 1934 at Continental Distilling, Philadelphia. Heaven Hill bought it in 1999 (Distiller says 1993; most sources say 1999).
 - A Heaven Hill-related trade piece says the company distilled rye only one or two days a year in the 1990s.
 
-### Traps
+### Points to check
 
 - Sazerac Rye's introduction date was not found; the deck gives none.
 - One writer remembers a point when only three ryes were left (Jim Beam, Wild Turkey 101, Old Overholt). Lists depend on the year.
@@ -235,9 +229,9 @@ Research outline: 1790s to now
 
 ## Module 8. The standard of identity
 
-**The question.** What does the law require of rye whisky?
+What does the law require of rye whisky?
 
-### Nailed down
+### Evidence
 
 - 27 CFR 5.143: rye whisky is from a mash of at least 51% rye, distilled at not more than 160 proof and stored at not more than 125 proof in charred new oak containers. Whisky of this kind stored two years or more may be called straight.
 - 27 CFR 5.74: whisky aged under four years must carry an age statement.
@@ -247,7 +241,7 @@ Research outline: 1790s to now
 
 - Title 27, Code of Federal Regulations, Part 5 (ecfr.gov), and the TTB Beverage Alcohol Manual.
 
-### Traps
+### Points to check
 
 - The pre-2022 rule (§ 5.36(d)) required the state only when it differed from the address; the current § 5.66(f) is worded as a general requirement with the address as one way to meet it.
 
@@ -260,9 +254,9 @@ Research outline: 1790s to now
 
 ## Module 9. Lawrenceburg, Indiana, and sourced rye
 
-**The question.** How did one Indiana distillery come to supply so many rye brands?
+How did one Indiana distillery come to supply so many rye brands?
 
-### Nailed down
+### Evidence
 
 - Founded as the Rossville distillery in 1847. Seagram bought it in 1933.
 - After Seagram's break-up it went to Pernod Ricard (2001; some sources date the beverage split to 2000). Pernod sold it in 2007 to CL Financial, the Trinidad parent of Angostura, and it ran as Lawrenceburg Distillers Indiana (LDI). A 2008 trade report dates the Angostura deal's completion to that June.
@@ -279,7 +273,7 @@ Research outline: 1790s to now
 - Court filings in _Aliano_ and _McNair_; the settlement notice.
 - TTB COLA Public Registry, for the approved Bulleit 95 Rye back label.
 
-### Traps
+### Points to check
 
 - Brands rarely announce sourcing and it changes. Check each brand's current label for its state of distillation before naming it.
 - "Sourced" is not a fault in itself. The complaint against Templeton was about the story on the label.
@@ -309,9 +303,9 @@ Research outline: 1790s to now
 
 ## Module 10. The revival
 
-**The question.** When and why did rye come back?
+When and why did rye come back?
 
-### Nailed down
+### Evidence
 
 - Mount Vernon's reconstructed still house opened in 2007 (Module 2 sources).
 - Old Forester Rye (2019) and Pikesville's relaunch (2015) are examples of established distillers adding higher-priced ryes.
@@ -320,7 +314,7 @@ Research outline: 1790s to now
 
 - Distilled Spirits Council annual economic briefings, which report rye volume.
 
-### Traps
+### Points to check
 
 - Growth percentages for rye in the 2010s are often quoted without a base year. Give volumes, not percentages, if you can.
 
@@ -354,4 +348,8 @@ All images were taken from Wikimedia Commons. All are in the public domain excep
 - **Slide 10.** "Bombergers LebCo PA 1", Bomberger's Distillery, Schaefferstown, Pennsylvania. Photo by Smallbones, 2011, released to the public domain (CC0).
 - **Slide 6.** "A bottle of Old Overholt Straight Rye Whiskey", 11 April 2017. Kenneth C. Zirkel (Commons user Kzirkel). CC0 1.0. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:A_bottle_of_Old_Overholt_Straight_Rye_Whiskey.jpg. Cropped; the photo is narrower than the slot, so its blurred background was extended at both sides. The label in the photo reads "Old Overholt Straight Rye Whiskey", "Since 1810", "40% alc/vol (80 proof)": it is the older label, not the current 86-proof bottle poured, and the slide says so. The license was read on the file's Commons page on 23 November 2026.
 - **Slide 16.** "Bulleit 95 Rye Frontier Whiskey", 9 April 2022. David (Flickr: brokentaco). CC BY 2.0. Wikimedia Commons, File:Bulleit 95 Rye Frontier Whiskey (52057370044).jpg. Cropped. The same photo as in the MGP rye deck, copied from that deck's assets; the label reads "Bulleit 95 Rye Frontier Whiskey". The license was not re-read in this pass; it is as recorded in that deck's outline.
-- **No free photograph found:** Pikesville Straight Rye (slide 8). The slide keeps the bottle-shaped placeholder. Looked for on Wikimedia Commons (search and brand categories), Openverse (which timed out on most queries) and by web search for Pexels, Unsplash and Flickr pages; Flickr and Unsplash could not be opened from the build machine.
+- **Slide 8.** Heaven Hill, Bardstown, Kentucky. “Bourbon0038” by Stephen Sullivan. CC BY 2.0. Shown in full.
+
+  https://www.flickr.com/photos/71915576@N00/3627617
+
+  https://creativecommons.org/licenses/by/2.0/

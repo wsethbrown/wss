@@ -1,0 +1,46 @@
+<details class="border-t border-hairline">
+  <summary class="cursor-pointer py-3 font-semibold text-ink hover:underline focus-visible:outline-2 focus-visible:outline-ink">Visitor conversion and referral sources</summary>
+  <p class="max-w-3xl text-sm text-mute">Opted-in browsers since <%= visitors.since.to_date.to_fs(:long) %>. Each gets 30 days to become a paying member. <%= visitors.pending %> pending. We retain up to 180 days.</p>
+  <% if visitors.pending.positive? %>
+    <h3 class="mt-4 font-semibold">First 30 days in progress</h3>
+    <dl class="my-3 flex flex-wrap gap-x-6 gap-y-2">
+      <% ["Browsers", "Opened a deck", "Signed up", "Started checkout", "Paid"].zip(visitors.in_progress).each do |label, count| %>
+        <div><dt class="text-sm text-mute"><%= label %></dt><dd class="text-lg font-semibold tabular-nums"><%= count %></dd></div>
+      <% end %>
+    </dl>
+  <% end %>
+  <% if (all = visitors.rows.dig("Overall", 0)) %>
+    <p class="mt-4 text-lg font-semibold text-ink"><%= all["members"] %> of <%= all["visitors"] %> became paying members (<%= number_to_percentage(100.0 * all["members"] / all["visitors"], precision: 1) %>).</p>
+    <dl class="my-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <% { library: "Browsed library", decks: "Opened deck", slides: "Viewed slide", scripts: "Read script", pricing: "Viewed plans", signups: "Signed up", checkouts: "Started checkout", members: "Paid" }.each do |key, label| %>
+        <div><dt class="text-sm text-mute"><%= label %></dt><dd class="text-lg font-semibold tabular-nums"><%= all[key.to_s] %></dd></div>
+      <% end %>
+    </dl>
+    <p class="mb-3 max-w-3xl text-sm text-mute">Each browser counts once per step up to payment. Repeat hosts finished two tastings in a society they created. Reviewers rated a bottle after paying. Both use the first 90 days from the visit. Choose 1 year or All time to see older visits.</p>
+    <% ["Source", "First deck", "Script", "Device", "Entry page", "Plan"].each do |segment| %>
+      <% next unless visitors.rows[segment] %>
+      <details class="border-t border-hairline pb-2">
+        <summary class="cursor-pointer py-3 font-medium"><%= segment %></summary>
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="<%= segment %> results">
+          <table class="w-full text-right text-sm tabular-nums">
+            <thead><tr><th class="py-2 text-left"><%= segment %></th><% unless segment == "Plan" %><th class="px-3">Paid / visits</th><th class="px-3">Rate</th><% end %><th class="px-3">Repeat hosts</th><th class="px-3">Reviewers</th></tr></thead>
+            <tbody><% visitors.rows[segment].each do |row| %>
+              <tr class="border-t border-hairline">
+                <th scope="row" class="py-2 text-left font-normal"><%= row["label"] %></th>
+                <% unless segment == "Plan" %>
+                  <td class="px-3"><%= row["members"] %> / <%= row["visitors"] %></td>
+                  <td class="px-3"><%= number_to_percentage(100.0 * row["members"] / row["visitors"], precision: 1) %></td>
+                <% end %>
+                <% %w[repeats reviewers].each do |stat| %>
+                  <td class="px-3"><%= row["mature"].positive? ? "#{row[stat]} / #{row['mature']}" : "—" %></td>
+                <% end %>
+              </tr>
+            <% end %></tbody>
+          </table>
+        </div>
+      </details>
+    <% end %>
+  <% else %>
+    <p class="my-4 font-medium">No visits have had the full 30 days yet.</p>
+  <% end %>
+</details>

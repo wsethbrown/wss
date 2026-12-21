@@ -1,5 +1,7 @@
 class PresentationsController < ApplicationController
   include ActivityLogger
+  include DesignPreview
+  before_action :set_guide_preview, only: [ :index, :show ]
 
   before_action :set_presentation, only: [ :show, :present ]
 
@@ -12,23 +14,21 @@ class PresentationsController < ApplicationController
     # automatically and an empty one never renders a dead filter.
     @categories = Presentation.published.where.not(category: [ nil, "" ])
                               .distinct.order(:category).pluck(:category)
-    @popular_tags = Tag.joins(:presentation_tags).group("tags.id")
-                       .order(Arel.sql("COUNT(presentation_tags.id) DESC")).limit(12)
     @difficulties = %w[Beginner Intermediate Advanced] &
                     Presentation.published.distinct.pluck(:difficulty).compact
 
-    @presentations = Presentation.published.includes(:author)
-    @presentations = @presentations.search(params[:search])
-    @presentations = @presentations.by_category(params[:category])
-    @presentations = @presentations.by_difficulty(params[:difficulty])
-    @presentations = @presentations.by_tag(params[:tag])
-
+    @presentations = DeckCatalog.new(Presentation.published, params, current_user).results
+                                .includes(:author).preload(:presentation_bottles)
     @presentations = case params[:sort]
     when "newest"     then @presentations.recent
     when "price_low"  then @presentations.order(:price)
     when "price_high" then @presentations.order(price: :desc)
-    # Default view pins featured decks to the top, then popularity.
-    else                   @presentations.order(featured: :desc).popular
+    when "popular"    then @presentations.popular
+    when "fewest"
+      @presentations.order(Arel.sql("(SELECT NULLIF(COUNT(*), 0) FROM presentation_bottles WHERE presentation_id = presentations.id) ASC NULLS LAST"), :title)
+    else
+      # Keep editor features first. Give the next places to contrasting formats.
+      @presentations.order(featured: :desc).in_order_of(:tasting_guide, %w[bourbon-basics mint-julep a-story-someone-else-wrote], filter: false).popular
     end
 
     @presentations = @presentations.page(params[:page]).per(12)
@@ -43,9 +43,28 @@ class PresentationsController < ApplicationController
     # refresh) instead of a banner the query string keeps resurrecting.
     return if handle_checkout_return
 
-    # Reading access: owners (with valid access) and admins read the whole
-    # story; everyone else gets a teaser that fades into the purchase CTA.
-    @full_story = user_signed_in? && @presentation.can_download_full_presentation?(current_user)
+    # Full access unlocks the presenter and downloads. The detail page
+    # keeps the same short preview for buyers and hosts.
+    # The visibility check above still uses the real account. Only the deck
+    # switches to a guest view. Never change Devise or the admin's session.
+    @buyer_preview = current_user&.admin? && params[:preview] == "buyer"
+    @deck_viewer = current_user unless @buyer_preview
+    @full_story = @presentation.can_download_full_presentation?(@deck_viewer)
+
+    if @full_story && @presentation.published? &&
+       (@deck_viewer.owns_presentation?(@presentation.id) || @presentation.included_for?(@deck_viewer))
+      @host_societies = @deck_viewer.hosting_societies.order(:name).to_a
+      @host_draft = EventDraft.where(user: @deck_viewer, society: @host_societies).for_deck(@presentation)
+        .includes(:society).order(updated_at: :desc).first
+      @planned_event = Event.upcoming.where(organizer: @deck_viewer, presentation: @presentation, society: @host_societies).first
+    end
+    @shelf_ids = @deck_viewer ? @deck_viewer.shelf_items.pluck(:bottle_id).compact.to_set : Set.new
+    @guide_key = @presentation.tasting_guide.presence
+    if @guide_preview && !@guide_key
+      @guide_key = TastingGuide.sample_key(@presentation.title)
+      @guide_sample = TastingGuide::SAMPLES[@guide_key]
+    end
+    @guide = TastingGuide::EDITIONS[@guide_key]
 
     @more_decks = Presentation.published.where.not(id: @presentation.id).recent.limit(3)
   end
@@ -97,6 +116,10 @@ class PresentationsController < ApplicationController
     Rails.logger.warn "Checkout return: user #{current_user.id} has no purchase row yet for presentation #{@presentation.id}; webhook pending"
     redirect_to presentation_path(@presentation),
                 alert: "Payment received. Your deck is still unlocking, refresh in a moment and it will be here." and return true
+  end
+
+  def set_guide_preview
+    @guide_preview = params[:design] == "next" && design_preview_allowed?
   end
 
   def set_presentation

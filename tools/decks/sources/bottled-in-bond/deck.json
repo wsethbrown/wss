@@ -1,11 +1,12 @@
 {
   "slug": "Bottled-in-Bond",
+  "tasting_guide": "bottled-in-bond",
   "title": "Bottled in Bond",
   "subtitle": "The 1897 law behind the label",
   "category": "Bourbon",
   "difficulty": "Beginner",
   "duration": "45 min",
-  "description": "What bottled in bond means on a whiskey label, and the 1897 law it comes from. Four pours.",
+  "description": "Three bourbons and a rye, all at 100 proof. The 1897 Bottled-in-Bond Act explains what else they have in common.",
   "pours": [
     {
       "name": "Evan Williams Bottled-in-Bond",
@@ -36,5 +37,20 @@
       "notes": "George Garvin Brown’s brand, in a bottling named after the year of the Act."
     }
   ],
-  "tags": "bourbon, bottled in bond, history, labels"
+  "tags": "bourbon, bottled in bond, history, labels",
+  "price": "16.99",
+  "takeaways": [
+    {
+      "title": "Two barrels a day apart",
+      "text": "June 30 and July 1 fall in different distilling seasons. Whiskey from those two days can’t go into the same bonded bottle."
+    },
+    {
+      "title": "Try two bonded bourbons",
+      "text": "Compare Evan Williams and Old Grand-Dad at the same proof. What differences can you taste?"
+    },
+    {
+      "title": "Change the grain",
+      "text": "Bring in Rittenhouse Rye, then return to bourbon with Old Forester 1897. Which glass stands out?"
+    }
+  ]
 }

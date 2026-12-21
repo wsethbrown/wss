@@ -1,0 +1,74 @@
+<% deck = @presentation %>
+<% samples = deck.public_script_samples(design_preview: @guide_sample.present?) %>
+<% frames = slide_list.first(deck.effective_preview_slide_count) %>
+<div class="guide" data-controller="guide" data-action="turbo:before-cache@document->guide#reset">
+  <div class="guide-media">
+    <%= render "presentations/guide_art", guide: @guide %>
+    <% if frames.any? %>
+      <%= render "presentations/guide_frames", frames: frames, samples: samples, deck: deck, total: slide_list.size %>
+    <% end %>
+  </div>
+  <div class="guide-copy">
+    <%= render "presentations/guide_title", deck: deck, slides_count: slide_list.size,
+               intro: @guide_sample ? @guide_sample["intro"] : deck.description %>
+    <% if @host_societies %>
+      <%= render "presentations/host_actions", deck: deck, slide_list: slide_list, owned_purchase: owned_purchase %>
+    <% else %>
+    <section id="deck-actions" aria-label="Get this deck" tabindex="-1" data-guide-target="offer">
+      <div class="guide-actions">
+        <% if owner_tools %>
+          <% if slide_list.any? %>
+            <%= link_to "Present", present_presentation_path(deck), class: "guide-main" %>
+          <% end %>
+          <a href="#deck-downloads" data-turbo="false">Downloads</a>
+        <% elsif deck.free? %>
+          <%= link_to get_label, get_path, class: "guide-main" %>
+        <% elsif viewer_can_credit || @deck_viewer&.subscription_active? %>
+          <%= link_to viewer_can_credit ? "Use a credit or buy for #{deck.formatted_price}" : "Buy for #{deck.formatted_price}", get_path, class: "guide-main" %>
+        <% else %>
+          <%= link_to with_arrow("Start a society"), @buyer_preview ? "#buyer-preview" : membership_path(deck: deck.id, anchor: "pricing"), class: "guide-main" %>
+          <%= link_to "Buy for #{deck.formatted_price}", get_path %>
+        <% end %>
+      </div>
+      <p class="guide-caption">
+        <% if admin_access %>
+          Admin access. <%= link_to "Preview as buyer", presentation_path(deck, preview: "buyer", design: ("next" if @guide_preview)) %>
+        <% elsif included_access %>
+          Included with your membership
+        <% elsif owned_purchase %>
+          Yours to keep.<%= " You used 1 credit for this deck." if owned_purchase.credit_purchase? %>
+        <% elsif deck.free? %>
+          Free for everyone.
+        <% elsif deck.included_with_membership? %>
+          Included with membership. No credit needed.
+        <% elsif viewer_can_credit %>
+          Either way, the deck is yours to keep.
+        <% elsif @deck_viewer&.subscription_active? %>
+          You’ve used your available credits. Buy this deck to keep it.
+        <% else %>
+          Pay by card or use a credit. The deck is yours to keep.
+        <% end %>
+      </p>
+      <% if deck.sneak_peek_file.attached? %>
+        <%= link_to "Download a sample", sneak_peek_presentation_downloads_path(deck) %>
+      <% end %>
+    </section>
+    <% end %>
+    <div class="guide-info">
+      <%= render "presentations/guide_pours", deck: deck, guide: @guide %>
+      <%= render "presentations/guide_steps", steps: @guide_sample ? @guide_sample["steps"] : deck.takeaways %>
+      <details name="guide-info">
+        <summary>What’s in the deck</summary>
+        <p><b><%= deck.subtitle %></b><%= @guide_sample ? deck.description : nil %></p>
+        <p><%= [("Presentation file" if deck.pdf_file.attached?), ("host script" if deck.speaker_notes.attached?),
+                 ("research outline" if deck.outline_file.attached?), ("scorecard" if deck.scorecard.attached?),
+                 ("printable bottle list" if deck.recommendations_sheet.attached?)].compact.to_sentence %></p>
+        <p>By <%= link_to deck.author.full_name, profile_path(deck.author) %></p>
+      </details>
+    </div>
+  </div>
+</div>
+<div class="guide-foot">
+  <%= link_to "← All tasting decks", presentations_path(design: ("next" if @guide_preview)) %>
+  <%= link_to "By #{deck.author.full_name}", profile_path(deck.author) %>
+</div>

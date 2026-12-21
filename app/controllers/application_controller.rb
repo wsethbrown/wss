@@ -11,6 +11,7 @@ class ApplicationController < ActionController::Base
 
   include Pundit::Authorization
   include ActivityLogger
+  include VisitorMeasurement
 
   # before_action :authenticate_user!
   around_action :set_timezone
@@ -36,6 +37,7 @@ class ApplicationController < ActionController::Base
     return unless request.get? && user_signed_in? && session[:pending_invite_token].present?
 
     token = session.delete(:pending_invite_token)
+    event_id = session.delete(:pending_invite_event)
     society = Society.find_by(invite_token: token)
     unless society
       # Token was regenerated or the society is gone; the invite dies here.
@@ -44,6 +46,7 @@ class ApplicationController < ActionController::Base
     end
 
     if society.has_member?(current_user)
+      redirect_to invite_destination(society, event_id) if event_id.present?
       return
     end
 
@@ -51,9 +54,16 @@ class ApplicationController < ActionController::Base
     Rails.logger.info "Pending invite consumed: user #{current_user.id} joined society #{society.id} via invite link"
     log_activity(:society_joined, society)
     notify_society_admins_of_join(society, current_user)
-    redirect_to society_path(society), notice: "Welcome to #{society.name}!"
+    redirect_to invite_destination(society, event_id), notice: "Welcome to #{society.name}!"
   rescue ActiveRecord::RecordInvalid => e
     Rails.logger.error "Pending invite failed for user #{current_user.id}, society #{society&.id}: #{e.message}"
+  end
+
+  def invite_destination(society, event_id)
+    if event_id.to_s.match?(/\A[0-9]{1,18}\z/) && (event = society.events.find_by(id: event_id))
+      return society_event_path(society, event) if policy(event).show?
+    end
+    society_path(society)
   end
 
   # Invite-link joins ring the admins' bells (owner rule: routine public

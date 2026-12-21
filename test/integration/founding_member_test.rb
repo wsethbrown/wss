@@ -1,7 +1,7 @@
 require "test_helper"
 require "minitest/mock"
 
-# Founding Members (owner rules, July 2026): 50 slots total across both
+# Founding Members (owner rules, July 2026): 50 slots total across all
 # founding shapes; the $5 society-only plan earns NO deck credits; status is
 # lost ONLY on cancel (pause keeps it) and revocation is permanent.
 class FoundingMemberTest < ActionDispatch::IntegrationTest
@@ -43,6 +43,30 @@ class FoundingMemberTest < ActionDispatch::IntegrationTest
   end
 
   # ---- webhook status grant / revoke ---------------------------------------
+  test "yearly founding members earn one credit per month and occupy a permanent spot" do
+    u = founding_user(plan: "founding_yearly", email: "annual@example.com")
+    u.update!(subscription_ends_at: 1.year.from_now)
+    assert CreditTransaction.grant_welcome_credit(u)
+    assert_equal :already_granted, CreditTransaction.grant_monthly_credit(u)
+    travel 1.month do
+      assert_equal :granted, CreditTransaction.grant_monthly_credit(u)
+    end
+    assert_equal 2, u.reload.credits
+    assert_equal 825, SubscriptionProducts.monthly_cents_by_plan["founding_yearly"]
+    u.update!(founding_member: false, founding_revoked_at: Time.current)
+    assert u.founding_recognition?
+    assert_equal 49, User.founding_slots_remaining
+  end
+
+  test "founding checkout offers separate invoices with monthly credits" do
+    sign_in users(:jane)
+    get membership_path
+    assert_select "#founding_monthly", text: /\$9\.99.*month/m
+    assert_select "#founding_yearly", text: /\$99.*year/m
+    assert_select "#founding_yearly input[name=price_id][value=founding_yearly]"
+    assert_select "#founding_society", text: /No monthly deck credits/
+  end
+
   test "taking a founding plan grants status, unless previously revoked" do
     controller = WebhooksController.new
     u = User.create!(email: "n@example.com", password: "password123", first_name: "N", last_name: "U")

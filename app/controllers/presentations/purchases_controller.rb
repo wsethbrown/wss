@@ -7,11 +7,11 @@ class Presentations::PurchasesController < ApplicationController
 
   # The single purchase flow for every deck:
   #   - free decks    → claimed instantly, no payment involved
-  #   - credit        → spends 1 credit (requires an active subscription)
+  #   - credit        → spends 1 saved credit for permanent access
   #   - direct        → Stripe Checkout; access granted on return (verified with
   #                     Stripe) and by the webhook as backstop, both idempotent
   def new
-    @can_use_credit = can_use_credit?
+    @can_use_credit = current_user.has_sufficient_credits?(1)
   end
 
   def create
@@ -40,32 +40,13 @@ class Presentations::PurchasesController < ApplicationController
     raise ActiveRecord::RecordNotFound unless @presentation.published? || current_user&.admin?
   end
 
-  # A direct owner, or a credit owner whose membership is active, already has
-  # the deck. A credit owner whose membership lapsed does not have working
-  # access, so they may still buy it outright (the paid checkout upgrades the
-  # row to a direct purchase; see Presentations::CheckoutFulfillment).
   def check_already_purchased
-    owned = current_user.user_presentations.find_by(presentation_id: @presentation.id)
-
-    # A member never pays for, or spends a credit on, a deck included with
-    # membership: they already have it while the membership lasts.
-    if !owned&.direct_purchase? && current_user.included_with_membership_access?(@presentation.id)
+    if current_user.owns_presentation?(@presentation.id)
+      redirect_to @presentation, notice: "This deck is already in your library"
+    elsif @presentation.included_for?(current_user)
       Rails.logger.info "Purchase of presentation #{@presentation.id} skipped for user #{current_user.id}: included with membership"
       redirect_to @presentation, notice: "Included with your membership"
-      return
     end
-
-    return unless owned
-    return if owned.credit_purchase? && !@presentation.free? && !current_user.can_access_presentation?(@presentation.id)
-
-    redirect_to @presentation, notice: "This deck is already in your library"
-  end
-
-  # Credits are a membership benefit: they can only be spent while the
-  # subscription that granted them is active (matching User#can_access_presentation?,
-  # which gates credit-purchased content on an active subscription).
-  def can_use_credit?
-    current_user.subscription_active? && current_user.credits > 0
   end
 
   def handle_free_claim
@@ -84,13 +65,7 @@ class Presentations::PurchasesController < ApplicationController
   end
 
   def handle_credit_purchase
-    unless current_user.subscription_active?
-      redirect_to new_presentation_purchase_path(@presentation),
-                  alert: "An active membership is required to spend credits"
-      return
-    end
-
-    unless current_user.credits > 0
+    unless current_user.has_sufficient_credits?(1)
       redirect_to new_presentation_purchase_path(@presentation), alert: "Insufficient credits"
       return
     end
@@ -98,7 +73,7 @@ class Presentations::PurchasesController < ApplicationController
     if CreditTransaction.use_credit(current_user, @presentation)
       log_activity(:presentation_purchased, @presentation, { purchase_type: "credit", price: 1 })
       log_activity(:credits_used, @presentation, { amount: 1 })
-      redirect_to @presentation, notice: "Deck unlocked with 1 credit."
+      redirect_to @presentation, notice: "Added to your library for 1 credit. This deck is yours to keep."
     else
       redirect_to new_presentation_purchase_path(@presentation), alert: "Failed to complete purchase"
     end

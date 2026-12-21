@@ -6,6 +6,16 @@ class AccountSubscriptionCardsTest < ActionDispatch::IntegrationTest
     sign_in @user
   end
 
+  test "former members can see and use their balance before the plan chooser" do
+    @user.update!(subscription_status: "canceled", subscription_ends_at: 1.day.ago)
+    CreditTransaction.record!(user: @user, amount: 2, transaction_type: "granted")
+    get account_path
+    assert_response :success
+    assert_select "h3", text: "You have 2 deck credits"
+    assert_select "a[href=?]", presentations_path, text: "Browse decks"
+    assert_select "p", text: /without restarting your membership/
+  end
+
   test "account page displays subscription cards for users without active subscription" do
     @user.update!(stripe_subscription_id: nil)
 

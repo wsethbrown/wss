@@ -16,7 +16,7 @@
     <% pours.sort_by { |_bottle, reviews| -reviews.sum(&:rating) / reviews.size } .each do |bottle, reviews| %>
       <% mean = (reviews.sum(&:rating) / reviews.size).to_f.round(2) %>
       <div class="flex items-start justify-between gap-3 py-2.5">
-        <%= link_to bottle.display_name, bottle_path(bottle), class: "min-w-0 font-semibold text-ink [overflow-wrap:anywhere] hover:underline" %>
+        <%= link_to bottle.display_name, pour_results_path(event, bottle), class: "min-w-0 font-semibold text-ink [overflow-wrap:anywhere] hover:underline" %>
         <span class="flex flex-none items-center gap-2 text-sm text-mute">
           <%= render "shared/score", value: mean %>
           <%= pluralize(reviews.map(&:user_id).uniq.size, "taster") %>
@@ -25,5 +25,5 @@
     <% end %>
   </div>
 
-  <%= link_to with_arrow("See the night"), society_event_path(event.society, event), class: "mt-4 inline-block text-sm font-semibold text-ink hover:underline" %>
+  <%= link_to with_arrow("See the night"), society_event_path(event.society, event, anchor: "verdict"), class: "mt-4 inline-block text-sm font-semibold text-ink hover:underline" %>
 </article>

@@ -13,4 +13,11 @@ class Users::PasswordsController < Devise::PasswordsController
   rate_limit to: EMAIL_LIMIT, within: WINDOW, only: :create, store: RateLimitStore,
              name: "password-reset-email", by: -> { rate_limit_email_key(params.dig(:user, :email)) },
              with: -> { rate_limit_response("email") }
+
+  # A passwordless member who sets a password here should see it on Account.
+  def update
+    super do |user|
+      user.update_column(:password_set_manually, true) if user.errors.empty? && !user.password_set_manually?
+    end
+  end
 end

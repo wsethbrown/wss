@@ -7,8 +7,10 @@ class Events::EventBottlesController < ApplicationController
 
   def create
     authorize @event, :manage_pours?
+    return redirect_to event_page, alert: "The lineup is locked once tasting begins." if @event.live? || @event.tasting_finished_at?
     bottle = Bottle.find_by(id: params.dig(:event_bottle, :bottle_id))
-    if bottle.nil?
+    query = params.dig(:event_bottle, :query)
+    if bottle.nil? || (query && query.to_s.strip != bottle.display_name)
       redirect_to event_page, alert: "Pick a bottle from the search results first."
       return
     end
@@ -31,6 +33,7 @@ class Events::EventBottlesController < ApplicationController
 
   def update
     authorize @event, :manage_pours?
+    return redirect_to event_page, alert: "The lineup is locked once tasting begins." if @event.live? || @event.tasting_finished_at?
     pour = @event.event_bottles.find(params[:id])
 
     if pour.update(pour_params)
@@ -44,6 +47,7 @@ class Events::EventBottlesController < ApplicationController
 
   def destroy
     authorize @event, :manage_pours?
+    return redirect_to event_page, alert: "The lineup is locked once tasting begins." if @event.live? || @event.tasting_finished_at?
     pour = @event.event_bottles.find(params[:id])
 
     if pour.destroy

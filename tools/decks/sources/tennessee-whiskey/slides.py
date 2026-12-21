@@ -58,11 +58,11 @@ def strip(s, y, h, t, size=19):
 
 
 def pour_slide(n, pour, name, note, maker, style, proof, two_line_name=False,
-               widths=(3.0, 2.8, 0.75), val_size=18, photo=None, credit=None):
-    """One pour: the bottle's photograph (or the placeholder card when there is none), the pour line,
+               widths=(3.0, 2.8, 0.75), val_size=18, photo=None, credit=None, question=None):
+    """One pour: a bottle photograph or tasting question, the pour line,
     the name, the old slide's note, and Maker / Style / Proof."""
     s = new_slide()
-    bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit)
+    bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit, question=question)
     x, w = 4.85, 7.63
     kicker(s, pour, x=x)
     name_h = 1.55 if two_line_name else 0.85
@@ -131,7 +131,7 @@ text(s, X, 1.75, CW, 0.5, 'Lynchburg’s county, Moore, was carved partly out of
      size=21, color=MUTE)
 rows_card(s, X, 2.55, CW, [
     ('What it does', 'The charcoal takes some of the oils and heavier flavors out of the new spirit.'),
-    ('What is argued', 'How much of that difference is still there after four years in' + NB + 'oak.'),
+    ('The debate', 'How much of that difference is still there after four years in' + NB + 'oak.'),
     ('Who started it', 'Nobody knows. Several names are put forward and none is' + NB + 'proved.'),
 ], label_w=3.1, row_h=1.2, label_size=23, size=21)
 footer(s, 3)
@@ -143,7 +143,7 @@ gap = 0.25
 cw3 = (CW - 2 * gap) / 3
 people = [('Dan Call', 'Storekeeper, preacher and distiller. He owned the' + NB + 'still.'),
           ('Nathan “Nearest” Green',
-           'Enslaved. Later research says he was owned by Landis & Green and hired out to' + NB + 'Call.'),
+           'Green was enslaved. Accounts differ on whether Call owned him or hired him from another enslaver.'),
           ('Jack Daniel', 'Still a boy, working for Call. Green taught him to make' + NB + 'whiskey.')]
 for i, (name, body) in enumerate(people):
     cx = X + i * (cw3 + gap)
@@ -180,7 +180,7 @@ footer(s, 6)
 
 # ---------------------------------------------------------------- 7 pour 1
 pour_slide(7, 'Pour 1 of 4', ['Jack Daniel’s', 'Old No. 7'],
-           'The charcoal is meant to make it' + NB + 'lighter.',
+           'How does it feel on your tongue?',
            ['Jack Daniel Distillery,', 'Lynchburg'], 'Tennessee whiskey', '80', two_line_name=True,
            photo='jack-daniels-old-no-7.jpg',
            credit='Pictured: a 70 cl bottle sold in Europe. Photograph: Llann Wé², CC BY-SA 4.0, '
@@ -221,8 +221,10 @@ footer(s, 10)
 
 # ---------------------------------------------------------------- 11 pour 2
 pour_slide(11, 'Pour 2 of 4', ['George Dickel', 'Signature Recipe'],
-           'The same process at another distillery.',
-           ['Cascade Hollow Distilling', 'Co., Tullahoma'], 'Tennessee whisky', '90', two_line_name=True)
+           'Chilled before it goes through the charcoal.',
+           ['Cascade Hollow Distilling', 'Co., Tullahoma'], 'Tennessee whisky', '90', two_line_name=True,
+           photo='dickel-no-12.jpg',
+           credit='Earlier No. 12 label. inazakira, CC BY-SA 2.0.')
 
 # ---------------------------------------------------------------- 12 the 2013 law
 s = new_slide()
@@ -323,7 +325,10 @@ footer(s, 16)
 pour_slide(17, 'Pour 4 of 4', ['Jack Daniel’s', 'Bonded'],
            ['Jack Daniel’s again, this time at 100 proof.'],
            ['Jack Daniel Distillery,', 'Lynchburg'], ['Tennessee whiskey,', 'bottled in bond'], '100',
-           two_line_name=True)
+           two_line_name=True,
+           photo='barrel-elevator.jpg',
+           credit='Barrel elevator at Jack Daniel’s. twinfountain, CC BY 2.0.',
+           question='What happens to the finish when you add a little water?')
 
 # ---------------------------------------------------------------- 18 reading the label
 s = new_slide()

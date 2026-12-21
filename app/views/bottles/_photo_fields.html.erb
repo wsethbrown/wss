@@ -1,0 +1,10 @@
+<p>Center the whole bottle in daylight against a plain background. Keep the label sharp and people out of frame.</p>
+<div>
+  <%= form.label field, label, class: "mb-2 block font-medium" %>
+  <%= form.file_field field, required: required, accept: "image/jpeg,image/png,image/webp", class: "block w-full min-w-0 text-sm file:mr-3 file:rounded-lg file:bg-white file:px-3 file:py-3 file:font-semibold file:ring-1 file:ring-inset file:ring-hairline" %>
+  <p class="mt-2 text-xs text-mute">JPEG, PNG or WebP up to 15 MB. At least 600 × 800 pixels.</p>
+</div>
+<label class="flex items-start gap-3">
+  <%= check_box_tag :consent, "1", false, required: required, class: "mt-0.5 size-5 shrink-0 accent-ink" %>
+  <span>I took this photo and give Whiskey Share Society permission to resize it and display it publicly on this site without payment or credit.</span>
+</label>

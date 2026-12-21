@@ -80,7 +80,7 @@ picture(s, LOGO_CREAM, 0.85, 0.75, 2.2, 2.2 * LOGO_RATIO)
 text(s, 0.85, 2.95, 6.2, 1.0, 'Mint Julep', size=60, font=SANS, bold=True, color=CREAM, ls=0.9)
 rect(s, 0.88, 4.12, 0.9, 0.045, fill=MARK)
 text(s, 0.85, 4.35, 6.45, 1.5,
-     'The history of the mint julep, with two versions to taste: the brandy original and the bourbon one.',
+     'Two juleps, about eighty years apart.',
      size=20, italic=True, color=CREAM_MUTE, ls=1.2)
 text(s, 0.85, 6.3, 6.2, 0.35, 'Cocktails, Chapter One  ·  The Whiskey Share Society',
      size=11, font=SANS, color=CREAM_MUTE)
@@ -92,7 +92,7 @@ text(s, 7.58, 6.43, 4.9, 0.4,
 # ---------------------------------------------------------------- 2 the drink in your hand
 s = new_slide()
 glass_line(s, 0.85, 0.85, 'Glass A')
-heading(s, 1.35, 'What goes into every julep.', size=40, w=6.2, h=1.6)
+heading(s, 1.35, 'What’s in Glass A?', size=40, w=6.2, h=1.6)
 rrect(s, 7.45, 0.85, 5.03, 5.65, r=0.36, fill=WHITE, line=HAIR)
 yy = 1.35
 for i, t in enumerate(['Sugar', 'Mint', 'Spirit',
@@ -146,12 +146,11 @@ text(s, 0.85, 6.6, 11.6, 0.3, 'Redrawn from the original deck’s map. Coastline
 
 # ---------------------------------------------------------------- 4 it's good for you
 s = new_slide()
-head(s, 'It’s good for you.', 'For most of its history a julep was a medicine.')
+head(s, 'A prescription for a julep.', 'For most of its history a julep was a medicine.')
 rows(s, 0.85, 2.3, 11.63, [
     ('A julep', 'A sweet liquid that medicine was mixed into. British medical books of the 1700s list camphor juleps, '
                 'balsam juleps and juleps with salt.'),
-    ('1784', 'A London doctor, writing in Medical Communications, prescribes a mint julep to a woman with a sick '
-             'stomach, with an emetic and some powders.'),
+    ('1784', 'A London doctor prescribes a mint julep along with an emetic and some powders.'),
     ('Antifogmatic', 'A dram taken before breakfast, meant to keep off damp and fever. The julep was drunk this '
                      'way.'),
 ], label_w=2.4, row_h=1.3, size=17)
@@ -239,7 +238,7 @@ jfooter(s, 7)
 
 # ---------------------------------------------------------------- 8 ice, ice, baby
 s = new_slide()
-head(s, 'Ice, ice, baby.', 'When ice went into the julep.')
+head(s, 'The hailstorm julep', 'When ice went into the julep.')
 rows(s, 0.85, 2.25, 11.63, [
     ('4 May 1807', 'The first known advertisement for an iced julep, placed by the Wig-Wam Gardens in a Norfolk newspaper.'),
     ('1817', 'Orsamus Willard of the City Hotel, New York, learns the iced julep from a visiting Virginian. '
@@ -253,7 +252,7 @@ jfooter(s, 8)
 
 # ---------------------------------------------------------------- 9 wholly american
 s = new_slide()
-head(s, 'Wholly American.', 'The best-known julep makers of the 1800s were Black men, free and enslaved.')
+head(s, 'Who made the juleps?', 'The best-known julep makers of the 1800s were Black men, free and enslaved.')
 people = [
     ('Cato Alexander', 'New York',
      [[('Freed in 1799. Kept a tavern four miles up the Harlem Road for about thirty years, among the most '
@@ -263,7 +262,7 @@ people = [
     ('Carter', 'Washington',
      'Kept the “Hole in the Wall” bar inside the United States Capitol.'),
     ('Tom Bullock', 'St. Louis',
-     'Wrote The Ideal Bartender (1917), the first cocktail book by a Black author in America. He is on slide 12.'),
+     'Wrote The Ideal Bartender (1917), the first cocktail book by a Black author in America.'),
 ]
 cw, ch = 5.7, 2.15
 for i, (name, place, body) in enumerate(people):
@@ -281,15 +280,12 @@ text(s, 0.85, 0.85, 7.0, 0.4, 'Richmond, October 1860. The Ballard House and Exc
      bold=True, color=CREAM_MUTE)
 heading(s, 1.3, 'The Prince’s julep.', size=42, color=CREAM, w=7.0, h=0.85)
 text(s, 0.85, 2.35, 6.75, 3.3, [
-    'The Prince of Wales, nineteen, the future Edward VII, is told Richmond holds the best compounder of cooling '
-    'drinks in the world.',
-    'What Jim Cook makes takes more than three hundred words to describe in the published record of the royal tour: '
-    'basins and obelisks of ice drilled through for straws, a tumbler holding a pint and a half, and flowers on top.',
+    'The Prince of Wales visits Richmond in October 1860.',
+    'The royal party gets a pint-and-a-half tumbler filled with sculpted ice. Holes run through the ice for straws. Flowers cover the top.',
     'He takes one sip and asks for the recipe. He finishes it, his party drains a second, and a third is booked '
     'for the following morning.',
 ], size=16, color=CREAM, ls=1.2, space_after=10)
-text(s, 0.85, 5.75, 6.75, 0.85, 'The story goes that, years later, it was the one thing he remembered about '
-     'Richmond.', size=17, italic=True, color=CREAM, ls=1.15)
+text(s, 0.85, 5.75, 6.75, 0.85, 'The tour account names Jim Cook. Other accounts credit John Dabney.', size=17, italic=True, color=CREAM, ls=1.15)
 rrect(s, 8.1, 0.85, 4.38, 5.65, r=0.4, fill=OAK, line=OAK_EDGE)
 rect(s, 8.6, 1.5, 0.9, 0.045, fill=MARK)
 text(s, 8.6, 1.75, 3.5, 1.7, '13', size=110, font=SANS, bold=True, color=CREAM, ls=0.9)
@@ -302,7 +298,7 @@ jfooter(s, 10, dark=True)
 # ---------------------------------------------------------------- 11 john dabney
 s = new_slide()
 portrait(s, 'dabney.jpg', 0.85, 0.85, 3.2, 4.0)
-text(s, 0.85, 4.98, 3.2, 0.62, ['He could not read.', ''], size=13, italic=True,
+text(s, 0.85, 4.98, 3.2, 0.62, ['Richmond, Virginia', ''], size=13, italic=True,
      color=MUTE, ls=1.1)
 text(s, 0.85, 5.6, 3.2, 0.42, 'The only known photograph of John Dabney. The Valentine, Richmond.', size=9.5,
      font=SANS, color=MUTE, ls=1.1)
@@ -315,7 +311,7 @@ ruled(s, 2.02, [
     ('Elizabeth', 'He bought his wife’s freedom with tips, because her owners were preparing to sell her away from him.'),
     ('The debt', 'He was still paying for his own freedom when Emancipation ended the debt. He paid the rest '
                  'anyway.'),
-    ('The recipe', 'Crushed ice, sugar, mint bruised with the ice, then brandy. Not bourbon.'),
+    ('The recipe', 'Crushed ice, sugar, mint bruised with the ice, then brandy.'),
 ], size=14.5, cpl=62)
 strip(s, 6.12, [[('The most celebrated julep maker of his time made it with brandy.', {'bold': True})]], h=0.6)
 jfooter(s, 11)
@@ -351,7 +347,7 @@ jfooter(s, 12)
 # ---------------------------------------------------------------- 13 damn the excise
 s = new_slide()
 glass_line(s, 0.85, 0.85, 'Glass B')
-heading(s, 1.3, 'Damn the excise.', size=38, w=5.4, h=0.75)
+heading(s, 1.3, 'Kentucky whiskey', size=38, w=5.4, h=0.75)
 text(s, 0.85, 2.05, 5.4, 0.75, 'In 1791 Congress put a tax on American-made spirits.',
      size=16, italic=True, color=MUTE, ls=1.12)
 yy = 2.8
@@ -366,7 +362,7 @@ picture(s, A / 'whiskey_rebellion.jpg', 6.73, 0.85, 5.75, 3.66, radius_in=0.22)
 text(s, 6.73, 4.6, 5.75, 0.6, 'Washington reviews the army raised to put down the Whiskey Rebellion, 1794. '
      'Attributed to Frederick Kemmelmeyer. The Metropolitan Museum of Art, public domain.',
      size=10.5, font=SANS, color=MUTE, ls=1.12)
-strip(s, 6.1, [[('Distillers did not move to Kentucky to escape the tax. It was a federal tax, and Kentucky did not pay it.',
+strip(s, 6.1, [[('The tax applied in Kentucky too. Grand juries there refused to indict distillers who resisted it.',
                   {'bold': True})]], h=0.66, size=15)
 jfooter(s, 13)
 
@@ -388,8 +384,8 @@ portrait(s, 'modjeska.jpg', 0.85, 0.85, 3.2, 4.0)
 text(s, 0.85, 4.98, 3.2, 0.35, 'Helena Modjeska', size=16, font=SANS, bold=True, color=INK)
 text(s, 0.85, 5.3, 3.2, 0.62, ['Polish actress', ''], size=13,
      italic=True, color=MUTE, ls=1.1)
-heading(s, 0.8, 'The woman who drank it all.', size=38, x=4.45, w=8.0, h=0.7)
-text(s, 4.45, 1.5, 8.0, 0.4, 'Louisville, 1877. A story, not a documented event.', size=17, italic=True, color=MUTE)
+heading(s, 0.8, 'A story from Churchill Downs', size=38, x=4.45, w=8.0, h=0.7)
+text(s, 4.45, 1.5, 8.0, 0.4, 'The story is usually set in Louisville in 1877.', size=17, italic=True, color=MUTE)
 text(s, 4.45, 2.1, 8.0, 1.3, 'Meriwether Lewis Clark Jr., grandson of William Clark, has built Churchill Downs and '
      'planted mint behind the clubhouse. He hands the visiting actress a very large julep, meant to be passed around '
      'the table.', size=16, ls=1.2)
@@ -440,8 +436,8 @@ for x, name, body in [
     rrect(s, x, 2.2, 5.7, 2.35, r=0.26, fill=WHITE, line=HAIR)
     text(s, x + 0.35, 2.42, 5.0, 0.4, name, size=18, font=SANS, bold=True, color=INK)
     text(s, x + 0.35, 2.88, 5.0, 1.6, body, size=15, ls=1.18)
-for i, (k, v) in enumerate([('Rule one', 'Use crushed ice, not cubes. The drink is meant to dilute as you drink it.'),
-                            ('Rule two', 'Bruise the mint. Do not grind it: ground mint tastes bitter.')]):
+for i, (k, v) in enumerate([('Rule one', 'Crushed ice melts into the drink as you sip.'),
+                            ('Rule two', 'Press the mint gently. Grinding it makes the drink bitter.')]):
     y = 4.85 + i * 0.85
     rrect(s, 0.85, y, 0.5, 0.5, r=0.13, fill=W100)
     text(s, 0.85, y, 0.5, 0.5, str(i + 1), size=16, font=SANS, bold=True, color=INK, align=PP_ALIGN.CENTER,
@@ -455,11 +451,10 @@ picture(s, LOGO_CREAM, SLIDE_W / 2 - 0.9, 0.35, 1.8, 1.8 * LOGO_RATIO)
 text(s, 0.8, 1.98, 11.733, 0.95, 'Sláinte', size=54, font=SANS, bold=True, color=CREAM, align=PP_ALIGN.CENTER,
      anchor=MSO_ANCHOR.MIDDLE)
 rect(s, SLIDE_W / 2 - 0.45, 3.0, 0.9, 0.045, fill=MARK)
-text(s, 1.8, 3.25, 9.733, 1.95, ['It began as a rose-water medicine in Persia.',
-                                 'It became a brandy drink in Virginia, made famous by men who were not free.',
-                                 'It became a bourbon drink in Kentucky.'],
+text(s, 1.8, 3.25, 9.733, 1.95, ['Rosewater in Persia.',
+                                 'Brandy in Virginia.',
+                                 'Bourbon in Kentucky.'],
      size=18, color=CREAM_MUTE, align=PP_ALIGN.CENTER, ls=1.2)
-text(s, 1.8, 5.35, 9.733, 0.85, ['Every drink you like has a story like this.',
-                                 'Most of them just haven’t been written down.'],
+text(s, 1.8, 5.35, 9.733, 0.85, ['Which julep would you make at home?'],
      size=20, italic=True, color=CREAM, align=PP_ALIGN.CENTER, ls=1.2)
 text(s, 0.8, 6.55, 11.733, 0.35, 'The Whiskey Share Society', size=11, font=SANS, color=CREAM_MUTE, align=PP_ALIGN.CENTER)

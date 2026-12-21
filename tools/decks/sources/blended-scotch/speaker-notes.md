@@ -8,9 +8,13 @@ The Whiskey Share Society
 
 1830 to 1910. Four pours, 18 slides, about 45 minutes.
 
-**Running order:** slides 1 to 3 (7 min) · pour one (4 min) · slides 5 and 6 (5 min) · pour two (5 min) · slides 8 and 9 (5 min) · pour three (5 min) · slides 11 to 13 (7 min) · pour four (5 min) · slides 15 to 17 (6 min) · close (1 min).
+**Running order:** slides 1–3 (6 min) · pour 1 (4 min) · slides 5–6 (4 min) · pour 2 (5 min) · slides 8–9 (4 min) · pour 3 (5 min) · slides 11–13 (6 min) · pour 4 (5 min) · slides 15–18 (6 min).
 
-**Before people arrive:** put the four bottles out in pouring order. Haig Club Clubman, The Glenlivet 12 Year Old, Johnnie Walker Black Label, Dewar's White Label. Put water on the table. For the fourth pour you also need a bottle of soda water, ice and a few tall glasses. All four whiskies are 40% alcohol, so pour a normal measure.
+**Pouring order**
+
+Haig Club Clubman, The Glenlivet 12 Year Old, Johnnie Walker Black Label, Dewar's White Label.
+
+Put water on the table. For the fourth pour you also need a bottle of soda water, ice and a few tall glasses. All four whiskies are 40% alcohol, so pour a normal measure.
 
 ---
 
@@ -18,11 +22,9 @@ The Whiskey Share Society
 
 ## [SLIDE 1] Blended Scotch
 
-Thanks for coming. Tonight is about blended Scotch. Most of the Scotch ever drunk has been blended.
+See the copper pot behind the girl on the right? Edwin Landseer painted that Highland still in 1829. Within a lifetime, grocers would be selling Scotch all over the world.
 
-Around 1830 Scotch was a local drink. By 1910 it was sold all over the world, and almost all of it was blended. A blend is malt whisky and grain whisky mixed. The four whiskies tonight are a grain whisky, a malt whisky and two blends.
-
-The painting on the slide is The Illicit Highland Whisky Still by Edwin Landseer, from 1829. The copper pot still is behind the girl on the right.
+We’ll taste the two kinds of whisky they mixed, grain and malt, then try two of the blends you can buy today.
 
 ## [SLIDE 2] Scotch in 1830: malt, sold by the cask
 
@@ -32,23 +34,23 @@ Distilleries bottled very little whisky. They sold it by the cask to merchants, 
 
 ## [SLIDE 3] 1830: Aeneas Coffey patents a continuous still
 
-Aeneas Coffey was an Irishman. He had been Inspector-General of Excise in Ireland, so he had spent years catching illegal distillers. He left that job in 1824 and started distilling in Dublin. In 1830 he patented a still with two tall columns.
+Aeneas Coffey spent years tracking down illegal stills in Ireland. Then he left the excise service, became a distiller and patented the still you see here.
 
-It's in the diagram. Steam goes in at the bottom of the left column, which is called the analyser. The wash is a kind of rough beer. It is warmed in pipes that run through the right column, then let in at the top of the analyser. It falls through a series of plates with holes in them, and the rising steam takes the alcohol out of it. The vapour then crosses to the right column, the rectifier, where it gets stronger. The spirit is drawn off near the top.
+_Trace the path with a finger._
 
-A pot still is filled, boiled and emptied, one batch at a time. A Coffey still keeps running as long as you keep feeding it. It makes a much stronger and lighter spirit, and it can use cheaper grains than malted barley.
+A rough beer called wash trickles down through holes in these plates. Steam rises to meet it and carries the alcohol up and over into the second column. That’s where the spirit gets stronger.
 
-Coffey wasn't the first. Robert Stein, from a Lowland distilling family, had patented a continuous still a few years earlier, and his relatives the Haigs used it at Cameronbridge in Fife. Coffey's worked better and replaced it. The big Dublin distillers didn't want Coffey's still. The first Scottish distillery to put one in was Grange, in 1834.
+With a pot still, you stop to empty it and start each new batch. Here you can keep feeding wash in and drawing spirit off.
 
 ## [SLIDE 4] Pour 1 of 4: Haig Club Clubman
 
-_Pour glass 1 now._
+_Pour Haig Club Clubman._
 
-This is what that kind of still makes. It's Haig Club Clubman, a single grain whisky from Cameronbridge in Fife. That's the Haig distillery that ran Stein's still. Today it uses column stills. It's 40%.
+This is grain whisky from Cameronbridge in Fife. Most grain whisky ends up in a blend, so take a minute to try it on its own.
 
-Single grain means it comes from one distillery, and it can be made from grains other than malted barley. Most grain whisky goes into blends, so you don't often get to taste it by itself.
+“Single” tells you it came from one distillery. It doesn’t tell you how many grains they used.
 
-Drink it neat. It's light and sweet.
+Save a little for the malt we’re pouring next.
 
 ## [SLIDE 5] Malt whisky and grain whisky
 
@@ -58,9 +60,9 @@ Malt whisky was made the old way, from malted barley, in a pot still, in small b
 
 ## [SLIDE 6] Andrew Usher vats Glenlivet, 1853
 
-Andrew Usher of Edinburgh usually gets the credit for mixing malt whisky and grain whisky. The Ushers were the Edinburgh agents for Smith's Glenlivet. In 1853 the law changed to let a merchant mix whiskies from the same distillery before paying the tax on them. That year Usher started selling Old Vatted Glenlivet. Vatting meant mixing young and old casks from one distillery, so that every bottle tasted about the same.
+Remember the grocer whose whisky tasted different every month? Andrew Usher had a way around that. In Edinburgh he sold whisky for the Smiths of Glenlivet. When the rules changed in 1853, he could mix younger and older casks from that one distillery before paying the tax.
 
-Now a customer could ask for a whisky by name and get the same thing twice. Later, when the law allowed it, Usher's firm started mixing grain whisky into the malt. People call him the father of blending for that. Other merchants were doing much the same at the time.
+He called it Old Vatted Glenlivet. If you liked a bottle, you could go back and ask for it by name.
 
 ## [SLIDE 7] Pour 2 of 4: The Glenlivet 12 Year Old
 
@@ -72,7 +74,7 @@ A single malt is still a mix of casks. This bottle is many casks of Glenlivet, a
 
 _Ask: "Taste it next to the grain whisky. Which one feels heavier in your mouth?"_
 
-You should get more fruit and more of the grain's own taste in the malt. The blenders had both of these to work with.
+Keep a little of each. When we get to the blend, I’ll ask which of these two you’d use more of.
 
 ## [SLIDE 8] 1860: the Spirits Act
 
@@ -84,23 +86,19 @@ The Act also meant a blender could mix cheap grain whisky with expensive malt an
 
 ## [SLIDE 9] The first big blenders were grocers
 
-Grocers and wine merchants were already buying whisky by the cask. Four of the first big blending firms were started by them.
+John Walker opened his grocery in Kilmarnock in 1820. His son Alexander built up the whisky business. In Aberdeen, the Chivas brothers sold groceries too.
 
-John Walker opened a grocery in Kilmarnock in 1820 and sold whisky along with everything else. His son Alexander built up the whisky side. James Chivas joined a grocery business on King Street in Aberdeen around 1838. The firm says it held a royal warrant to supply Queen Victoria from 1843. His brother John joined him in 1857. John Dewar set up as a wine and spirit merchant on the High Street in Perth in 1846. George Ballantine opened a grocer's in Edinburgh in 1827, and later a bigger shop in Glasgow.
-
-People often say grocers were good at blending whisky because they already blended tea. None of the four is on record saying so. They did have shops, regular customers, and credit with the distillers.
+People like to say they learned to blend whisky by blending tea. We do know they had regular customers, credit with the distillers and somewhere to sell the whisky.
 
 ## [SLIDE 10] Pour 3 of 4: Johnnie Walker Black Label
 
-_Pour glass 3 now._
+_Pour Johnnie Walker Black Label._
 
-This is Johnnie Walker Black Label. It's a blended Scotch, twelve years old, made by Diageo, at 40%.
+Try a sip of Black Label, then go back to the two glasses you saved. If you were trying to make something like this, would you start with more of the grain or more of the malt?
 
-The Walkers sold their blends as Old Highland Whisky, and customers asked for them by the colour of the label. In 1909 the firm renamed them Johnnie Walker. The one called Extra Special Old Highland became Black Label. The striding man on the label was drawn by a cartoonist, Tom Browne, the year before. The square bottle and the slanted label are older than that. The company dates the bottle to 1860.
+_Listen to what people want to keep from each glass._
 
-This is malt and grain together. Diageo says some of the malt comes from the islands.
-
-_Ask: "Can you find the fruit from the Glenlivet in this? The lightness of the Clubman? Any smoke?"_
+Customers used to order the Walkers’ whiskies by the colour of the label. You can see why. The old name for this one was Extra Special Old Highland.
 
 ## [SLIDE 11] 1860s: phylloxera reaches the vineyards of France
 
@@ -112,11 +110,9 @@ The cartoon is from Punch, in September 1890. It's called "The Phylloxera, a tru
 
 ## [SLIDE 12] From brandy and soda to whisky and soda
 
-In Victorian England a gentleman drank brandy, often with soda. Cognac got scarce and expensive, and people looked for something else. The blenders had a light Scotch that tasted the same every time and could be drunk the same way, with soda.
+Brandy got expensive just as the Scotch merchants had something ready to take its place in a glass of soda.
 
-People often say phylloxera made Scotch popular in England. But Britain already drank far more whisky than brandy in 1860, before the vines started dying. Scotch did boom in the 1880s and 1890s, and those were the years when brandy was hardest to get.
-
-The distillers built new distilleries to keep up. Glenfiddich made its first spirit on Christmas Day 1887. Dewar's opened Aberfeldy in 1898 to make malt for its blend.
+It’s tempting to credit that little insect with the whole Scotch boom. But Britain already drank more whisky than brandy in 1860, before the vines started dying. The shortage gave the blenders an opening in a market they knew well.
 
 ## [SLIDE 13] The salesmen of the 1890s
 
@@ -134,9 +130,9 @@ _Pour glass 4 now. Have the soda water, ice and tall glasses ready._
 
 This is Dewar's White Label, made by John Dewar and Sons. Bacardi owns the firm now. It's a blended Scotch at 40%. The company says its first master blender, A. J. Cameron, made the White Label blend in 1899.
 
-Try this one two ways. Have a little neat first. Then put some in a tall glass with ice and soda water. A lot of it was drunk that way in London in the 1890s.
+Try this one two ways. Have a little neat first. Then put some in a tall glass with ice and soda water. What can you smell now that you missed the first time?
 
-_Ask: "Go back to the Clubman. Can you pick out the grain whisky in the Dewar's now?"_
+
 
 ## [SLIDE 15] 1898: Pattisons of Leith fails
 
@@ -148,22 +144,18 @@ Several firms that had dealt with the Pattisons went down with them. Lenders got
 
 ## [SLIDE 16] 1908–09: a Royal Commission decides what whisky is
 
-The malt distillers had never liked the blenders using the word whisky for a drink that was mostly grain spirit from a Coffey still. In 1905 Islington Borough Council in London had whisky bought from local pubs and merchants, and took the sellers to court. The council said it wasn't whisky, because it had grain spirit in it. In February 1906 the magistrate agreed with the council. The sellers appealed, and the appeal ended without a decision.
+In 1905 the local council in Islington bought whisky from pubs and merchants and took the sellers to court. Their complaint was that some of it had come off a column still.
 
-So in February 1908 the government set up a Royal Commission to answer the question "What is whisky?" Its chairman was Lord James of Hereford. That's him on the slide, in a Vanity Fair caricature from 1874, when he was Sir Henry James.
+_Point to the first two glasses._
 
-The Commission reported in 1909, and it sided with the blenders. It said whisky is a spirit made from grain, where malt is used to turn the starch into sugar. The kind of still didn't matter. So grain whisky was whisky.
-
-The Commission didn't set a minimum age. That came in 1915, when a new law required three years in bond. It's still three years today.
+The malt distillers wanted to reserve the word “whisky” for the second glass. The blenders needed it to cover both. In 1909 a Royal Commission came down on the blenders’ side. The shape of the still didn’t decide what you could call the spirit.
 
 ## [SLIDE 17] Reading a Scotch label
 
-The rules for Scotch labels were set in 2009, and they still use the 1909 definition.
-
-Single malt comes from one distillery and is made only from malted barley, in pot stills. Single grain comes from one distillery but can use other grains and column stills, like our first pour. Blended malt is single malts from more than one distillery, with no grain whisky. Blended Scotch is malt and grain whisky mixed, like the last two pours. An age statement gives the age of the youngest whisky in the bottle.
-
-All Scotch has to be aged in oak casks in Scotland for at least three years. Caramel colouring is allowed in all of them. No other colouring is.
+The first two labels both say “single.” One distillery apiece. The last two are blends of grain and malt. A blended malt brings together single malts from several distilleries. There’s no grain whisky in it.
 
 ## [SLIDE 18] Sláinte
 
-Thanks for coming, and thanks to whoever brought the soda water. Sláinte.
+_See who preferred the Dewar’s with soda and who preferred it neat._
+
+Sláinte.

@@ -4,32 +4,18 @@ Speaker's notes
 
 The Whiskey Share Society
 
-_READ THIS FIRST. Two parts of this story come only from Laphroaig: that Peter Mackie cut off its water, and that he copied its stills. The script says "Laphroaig says" for both. Keep that in when you tell it._
-
 ## Part One: before the night
 
-### The one-sentence version
+Allow about 45 minutes for four whiskies. Save the two heavily peated ones for the end. When you get to the water supply and the stills, say who told each story. Both accounts come from Laphroaig.
 
-For about sixty years the firm that ran Lagavulin also sold all of Laphroaig's whisky. Laphroaig ended that in 1907. The next year Lagavulin's owner, Peter Mackie, built a small distillery inside Lagavulin to make whisky like Laphroaig. It never tasted like Laphroaig.
-
-### What the night is
-
-Four whiskies and fifteen slides, about 45 minutes. All four whiskies are connected to Peter Mackie. The first is from a Speyside distillery he invested in. The second is his blend. The third is from his own distillery, Lagavulin. The fourth is Laphroaig. This is not a blind tasting.
-
-Most of what we know about the quarrel comes from Laphroaig. Nobody has found Mackie's version.
-
-### How many bottles
-
-Four. Two of them are heavily peated, and after that much smoke it is hard to taste anything else.
-
-### Cast the roles, then find the bottles
+### Pouring order
 
 - **Glass 1: an unpeated malt from the Speyside distillery Mackie invested in.** Suggested bottle: Craigellachie 13.
 - **Glass 2: Mackie's blend, which was built on Lagavulin.** Suggested bottle: White Horse.
 - **Glass 3: Lagavulin, Mackie's own distillery.** Suggested bottle: Lagavulin 16.
 - **Glass 4: Laphroaig, the whisky Mackie sold and then tried to copy.** Suggested bottle: Laphroaig 10.
 
-### Bottle ideas by role
+### Buying the bottles
 
 Prices are rough US shelf prices from shop websites in November 2026. They vary by state and by shop. Buy what you can find.
 
@@ -78,35 +64,27 @@ _SET UP: four glasses each, numbered 1 to 4. Water on the table. Pour glass 1 du
 
 ## [SLIDE 1] Lagavulin vs Laphroaig
 
-Welcome, and thanks for coming.
+Lagavulin and Laphroaig sit about two miles apart on the same road. For sixty years the people running Lagavulin sold Laphroaig’s whisky too.
 
-Tonight is about two distilleries on the south coast of Islay. They are Lagavulin and Laphroaig, and they are about two miles apart on the same road.
-
-For about sixty years the firm that ran Lagavulin also sold all the whisky Laphroaig made. In 1907 Laphroaig's owners ended that. The next year the owner of Lagavulin, Peter Mackie, built a small distillery to make whisky like Laphroaig.
-
-We have four whiskies tonight. All four are connected to Mackie.
+In 1907 Laphroaig ended that deal. A year later Peter Mackie had built a small distillery inside Lagavulin to try to make his own Laphroaig. The last two glasses are the ones I want you to compare.
 
 ## [SLIDE 2] Peter Mackie, 1855 to 1924
 
-_Pour glass 1 now, the Craigellachie. Keep talking while you pour._
+_Pour Craigellachie 13._
 
-This is Peter Mackie. The drawing is from the magazine Vanity Fair in April 1908. The caption under it says "Restless Peter".
+Vanity Fair printed this drawing in 1908. The caption was “Restless Peter.”
 
-Mackie was born in 1855 near Stirling. His father was a farmer and grain merchant. At 23 he went to work for his uncle, who had a whisky business in Glasgow. The uncle's partners were the Graham family, who ran Lagavulin. Peter was sent to Lagavulin to learn how whisky was made. His uncle died in 1889 and Peter took over the firm.
+Peter Mackie was 23 when he went to work for his uncle’s whisky firm in Glasgow. They sent him to Lagavulin to learn the trade. By 1889 he was running the firm.
 
-The writer and diplomat Sir Robert Bruce Lockhart described him as "one third genius, one third megalomaniac and one third eccentric".
+Years later, the writer Bruce Lockhart described him as “one third genius, one third megalomaniac and one third eccentric.”
 
 ## [SLIDE 3] Glass 1: Craigellachie 13
 
-_Pour glass 1 now._
+Mackie invested in Craigellachie when it was built. Much of the whisky went into his blends, and we’re trying one of those next.
 
-Glass 1 is Craigellachie 13. It is bottled at 46 percent.
+Craigellachie cools the spirit in coils of copper pipe sitting in cold water. They call those worm tubs.
 
-Craigellachie is on Speyside. The distillery was built in 1890 and 1891 at a place where four railway lines met. Mackie was one of several investors. His firm bought the whole distillery in 1916, and most of its whisky went into his blends.
-
-There is no peat in this one, so we are having it first. The distillery cools its spirit the old way, in coils of copper pipe that sit in tanks of cold water. They are called worm tubs.
-
-_Ask: "What do you taste in it?"_
+Take a sip. Pay attention to how heavy or light it feels. Keep a little to compare with the blend.
 
 ## [SLIDE 4] Two distilleries two miles apart
 
@@ -138,13 +116,11 @@ The blend was built on Lagavulin, with Craigellachie in it as well.
 
 ## [SLIDE 7] Glass 2: White Horse
 
-_Pour glass 2 now, the White Horse._
+_Pour White Horse._
 
-This is White Horse. It is 40 percent. Diageo makes it now. Shops that sell it still say Lagavulin is a big part of it. Diageo does not publish the recipe.
+The original White Horse included both Craigellachie and Lagavulin. Diageo makes it now and keeps the recipe to itself.
 
-The Craigellachie was 46 percent and this is 40. The four glasses are in order of smoke, from least to most.
-
-_Ask: "Can you taste any smoke in it?"_
+Try it after the Craigellachie. Can you smell any smoke?
 
 ## [SLIDE 8] 1907: Laphroaig ends Mackie's agency
 
@@ -157,35 +133,28 @@ Laphroaig says Mackie then cut off the water to its distillery. The older versio
 
 ## [SLIDE 9] Glass 3: Lagavulin 16
 
-_Pour glass 3 now, the Lagavulin._
+_Pour Lagavulin 16._
 
-This is Lagavulin 16, from Mackie's own distillery. It is 43 percent.
+Mackie credited the water for the flavour of his whisky. It runs down from the lochs over peat and moss.
 
-Mackie always said Lagavulin got its flavour from its water, which runs down from the lochs over peat and moss. Barnard was told the same thing in the 1880s.
+Try the Lagavulin, then smell the White Horse again. Is it easier to pick out the smoke now?
 
-Mackie died in 1924. In 1927 his firm joined the Distillers Company, and Diageo owns Lagavulin today. In 1988 the 16 was chosen as one of six whiskies sold together as the Classic Malts.
-
-Keep some of this in the glass to compare with the Laphroaig, glass 4.
-
-_Ask: "What do you taste in this one?"_
+_Save enough Lagavulin to compare with the Laphroaig._
 
 ## [SLIDE 10] 1908: Malt Mill, inside Lagavulin
 
-In 1908 Mackie built a second, small distillery inside Lagavulin. He called it Malt Mill. He wanted it to make whisky like Laphroaig.
+In 1908 Mackie built a second distillery inside Lagavulin. He called it Malt Mill. It had its own malting floor, a peat kiln and two stills.
 
-Malt Mill had its own malting floor, its own peat kiln and two stills. The story is that the stills were copies of Laphroaig's and that Mackie hired Laphroaig's brewer to run the place.
+According to Laphroaig, Mackie copied their stills and hired their brewer. By all accounts, what came off those stills tasted nothing like Laphroaig. Most of us will have to take their word for it. Malt Mill went into blends, including White Horse, and closed around 1960.
 
-Malt Mill's whisky was nothing like Laphroaig. It went into Mackie's blends, and White Horse was one of them.
-
-Malt Mill kept going after Mackie died. It stopped around 1960, and some accounts say 1962. Its stills were moved into Lagavulin. Nobody has a bottle of Malt Mill that has been proved genuine. In the 2012 film _The Angel's Share_ the lost cask is a cask of Malt Mill.
+> **If someone remembers the film**
+> Malt Mill is the whisky in the lost cask in The Angel’s Share.
 
 ## [SLIDE 11] 1887: Barnard on two distilleries a short distance apart
 
-Barnard's book came out in 1887. That was 21 years before Mackie built Malt Mill.
+Twenty-one years before Mackie built Malt Mill, Alfred Barnard had already picked these two neighbours as an example of how hard it was to copy a whisky. He put the difference down to the water and the ground each distillery stood on.
 
-At the end of his pages on Laphroaig, Barnard says a distiller cannot change the character of a whisky. He says it depends on the place, the water and the position of the distillery. The example he gives is Lagavulin and Laphroaig. They are a short distance apart, and each makes a different kind of whisky.
-
-He also says Laphroaig's owners would not change anything at the distillery, in case the whisky changed.
+Keep the Lagavulin handy. We’re about to find out how far apart the two taste.
 
 ## [SLIDE 12] Laphroaig sells its own whisky
 
@@ -211,16 +180,10 @@ _Ask: "What is the biggest difference between glass 3 and glass 4?"_
 
 ## [SLIDE 14] The two distilleries today
 
-Lagavulin has four stills. It stopped malting its own barley in 1974. Diageo owns it.
+They still draw water from different places. Lagavulin uses the lochs up on the hill. Laphroaig takes water from the Kilbride stream.
 
-Laphroaig has seven stills and still malts some of its own barley. Suntory has owned it since 2014.
-
-They still use different water. Lagavulin's comes from the lochs on the hill. Laphroaig says its water comes from the Kilbride stream.
+_If you want to try them blind, let a neighbour switch the order of your last two glasses while you look away. Try naming them by smell alone._
 
 ## [SLIDE 15] Sláinte
 
-Thanks for coming, and thanks to everyone who helped pour.
-
-Raise a glass to Lagavulin and to Laphroaig. Sláinte.
-
-_Leave the bottles out for anyone who wants to compare glasses 3 and 4 again._
+To the two neighbours. Sláinte.

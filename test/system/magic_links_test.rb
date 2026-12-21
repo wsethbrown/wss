@@ -81,10 +81,11 @@ class MagicLinksTest < ApplicationSystemTestCase
     assert_field "magic-link-email"
 
     fill_in "magic-link-email", with: @user.email
-    click_button "Send magic link"
+    click_button "Email me a sign-in link"
 
     assert_current_path auth_path
-    assert_text "Check your email for a magic link to sign in."
+    assert_text "Check your email"
+    assert_text "Open it within 15 minutes"
 
     deliver_enqueued_mail
 
@@ -98,11 +99,12 @@ class MagicLinksTest < ApplicationSystemTestCase
     visit auth_path
     assert_selector "#magic-link-form", visible: true
     fill_in "magic-link-email", with: new_email
-    click_button "Send magic link"
+    click_button "Email me a sign-in link"
 
     # New and existing addresses get the same message (no account disclosure)
     assert_current_path auth_path
-    assert_text "Check your email for a magic link to sign in."
+    assert_text "Check your email"
+    assert_text "Open it within 15 minutes"
 
     deliver_enqueued_mail
 
@@ -120,8 +122,9 @@ class MagicLinksTest < ApplicationSystemTestCase
     visit auth_path
     assert_selector "#magic-link-form", visible: true
     fill_in "magic-link-email", with: new_email
-    click_button "Send magic link"
-    assert_text "Check your email for a magic link to sign in."
+    click_button "Email me a sign-in link"
+    assert_text "Check your email"
+    assert_text "Open it within 15 minutes"
     deliver_enqueued_mail
     _content, token = magic_link_token_sent_to(new_email)
 
@@ -150,8 +153,9 @@ class MagicLinksTest < ApplicationSystemTestCase
     # filling immediately after visit hit a detached node on CI.
     assert_selector "#magic-link-form", visible: true
     fill_in "magic-link-email", with: @user.email
-    click_button "Send magic link"
-    assert_text "Check your email for a magic link to sign in."
+    click_button "Email me a sign-in link"
+    assert_text "Check your email"
+    assert_text "Open it within 15 minutes"
 
     deliver_enqueued_mail
     _content, token = magic_link_token_sent_to(@user.email)

@@ -146,7 +146,7 @@ module SubscriptionProducts
     end
   end
 
-  # Every plan a member can be on (the three membership plans and the two
+  # Every plan a member can be on (the three membership plans and the
   # founding offers), keyed by plan id, with the billed price and period.
   def plans_by_id
     (all + founding).index_by { |p| p[:id].to_s }
@@ -160,23 +160,25 @@ module SubscriptionProducts
     prices
   end
 
-  # The two Founding Member offers (first 50, kept while never cancelling):
-  # the $5/mo society-only plan and the $5-off full monthly. Live amounts from
-  # Stripe when the env price ids exist; fallback display values otherwise.
+  # An annual invoice still grants one deck credit per month.
   def founding
     return founding_fallback if Rails.env.test?
     return founding_fallback unless Stripe.api_key.present?
 
     degraded = nil
-    cached = Rails.cache.fetch("stripe_founding_products", expires_in: 1.hour, race_condition_ttl: 10.seconds, skip_nil: true) do
+    cached = Rails.cache.fetch([ "founding_prices_v2", *founding_fallback.map { |p| p[:price_id] } ], expires_in: 1.hour, race_condition_ttl: 10.seconds, skip_nil: true) do
       failed = false
       offers = founding_fallback.map do |offer|
-        env_id = offer[:id] == "founding_society" ? "STRIPE_FOUNDING_SOCIETY_PRICE_ID" : "STRIPE_FOUNDING_MONTHLY_PRICE_ID"
+        env_id = User::PLAN_PRICE_ENV.fetch(offer[:id])
         next offer if ENV[env_id].blank?
 
         begin
           price = Stripe::Price.retrieve({ id: ENV[env_id] })
-          offer.merge(price: price.unit_amount, billed_price: price.unit_amount, price_id: price.id)
+          months = billing_months(price.recurring, offer[:interval])
+          unless price.active && price.currency == "usd" && months == offer[:billing_months]
+            raise "Unexpected founding price configuration"
+          end
+          offer.merge(price: (price.unit_amount.to_f / months).round, billed_price: price.unit_amount, price_id: price.id)
         rescue => e
           failed = true
           Rails.logger.error "Error fetching founding price #{env_id}: #{e.message}"
@@ -199,25 +201,14 @@ module SubscriptionProducts
 
   def founding_fallback
     [
-      {
-        id: "founding_society",
-        name: "Founding Society",
-        price: 500,
-        billed_price: 500,
-        billing_months: 1,
-        interval: "month",
-        price_id: ENV.fetch("STRIPE_FOUNDING_SOCIETY_PRICE_ID", "price_founding_society")
-      },
-      {
-        id: "founding_monthly",
-        name: "Founding Monthly",
-        price: 1099,
-        billed_price: 1099,
-        billing_months: 1,
-        interval: "month",
-        price_id: ENV.fetch("STRIPE_FOUNDING_MONTHLY_PRICE_ID", "price_founding_monthly")
-      }
-    ]
+      [ "founding_monthly", "Founding Monthly", 999, 1 ],
+      [ "founding_yearly", "Founding Yearly", 9900, 12 ],
+      [ "founding_society", "Founding Society", 500, 1 ]
+    ].map do |id, name, amount, months|
+      { id: id, name: name, price: amount / months, billed_price: amount,
+        billing_months: months, interval: months == 12 ? "year" : "month",
+        price_id: ENV.fetch(User::PLAN_PRICE_ENV.fetch(id), "price_#{id}") }
+    end
   end
 
   def fallback

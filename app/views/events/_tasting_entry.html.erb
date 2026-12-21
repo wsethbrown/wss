@@ -1,0 +1,15 @@
+<div id="tasting-entry">
+  <% if event.live? && (going || policy(event).manage_pours?) %>
+    <%= link_to "Join tasting", tasting_event_path(event), class: "btn btn-primary w-full" %>
+  <% elsif event.awaiting_tasting? %>
+    <% if policy(event).manage_pours? %>
+      <%= button_to "Start tasting", tasting_event_path(event), method: :patch, params: { command: "start" },
+          form: { data: { turbo_confirm: "Start now? RSVPs and the pour list will close. Only guests marked Yes can score." } }, class: "btn btn-primary w-full" %>
+      <% if !going && !event.new_yes_closed? %><p class="mt-2 text-sm text-mute">RSVP Yes before starting if you want to score, too.</p>
+      <% elsif !going %><p class="mt-2 text-sm text-mute">You can run this tasting. Scoring is limited to guests who replied Yes.</p><% end %>
+    <% elsif going %>
+      <p class="mb-2 text-sm text-mute">The first pour appears when the host starts the tasting.</p>
+      <%= link_to "Join tasting", tasting_event_path(event), class: "btn btn-secondary w-full" %>
+    <% end %>
+  <% end %>
+</div>

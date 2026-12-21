@@ -25,6 +25,10 @@ class AuthController < ApplicationController
       return
     end
     remember_return_to(params[:return_to])
+    @joining = params[:mode] == "join"
+    recipient = session.delete(:link_recipient)
+    @sent_to = recipient if flash[:link_sent]
+    flash.delete(:notice) if @sent_to
   end
 
   # The password path asks for the email first (it reuses the magic-link
@@ -55,7 +59,8 @@ class AuthController < ApplicationController
       Rails.logger.warn "Failed password sign-in attempt (#{user ? "user #{user.id}" : 'no matching account'}) from #{request.remote_ip}"
       # Re-render the auth page with a 422 so Turbo swaps in the error state
       # instead of following a redirect (which loses the entered email).
-      flash.now[:alert] = "Invalid Email or password"
+      @password_email = creds[:email].to_s.strip
+      @remember_me = creds[:remember_me] == "1"
       render :unified, status: :unprocessable_entity
     end
   end

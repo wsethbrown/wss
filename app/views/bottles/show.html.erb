@@ -1,116 +1,99 @@
-<div class="mx-auto w-full max-w-6xl px-4 pb-16">
-  <header class="pb-8 pt-28 sm:pb-10">
+<% content_for :title, "#{@bottle.name} reviews - Whiskey Share Society" %>
+<div class="mx-auto w-full max-w-5xl px-4 pb-16">
+  <header class="pb-6 pt-24 sm:pb-8 sm:pt-28">
     <%= link_to "← The tasting record", reviews_path, class: "mb-4 inline-block text-sm font-medium text-mute hover:text-ink" %>
-    <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-      <div class="flex min-w-0 items-center gap-5">
-        <%= render "bottles/identity_tile", bottle: @bottle, tone: :light %>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+      <div class="flex min-w-0 basis-full items-center gap-4 md:basis-64 md:grow">
+        <%= render "bottles/identity_tile", bottle: @bottle, tone: :light, expandable: true %>
         <div class="min-w-0">
-          <h1 class="font-display text-3xl font-semibold text-ink sm:text-5xl">
-            <%= @bottle.name %>
-          </h1>
-          <p class="mt-2 text-[17px] text-mute">
-            <%= meta_line(@bottle.style, @bottle.region, (@bottle.abv && "#{@bottle.abv.to_f % 1 == 0 ? @bottle.abv.to_i : @bottle.abv}% ABV"),
-                          (link_to(@bottle.distillery, reviews_path(distillery: @bottle.distillery), class: "font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink") if @bottle.distillery.present?)) %>
+          <h1 class="font-display text-3xl font-semibold text-ink [overflow-wrap:anywhere] sm:text-5xl"><%= @bottle.name %></h1>
+          <p class="mt-2 text-mute">
+            <%= meta_line(@bottle.style, @bottle.region, ("#{number_with_precision(@bottle.abv, precision: 1, strip_insignificant_zeros: true)}% ABV" if @bottle.abv),
+              (link_to(@bottle.distillery, reviews_path(distillery: @bottle.distillery), class: "underline underline-offset-4") if @bottle.distillery.present?)) %>
           </p>
-          <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <%= render "shared/score", value: @bottle.average_rating %>
-            <% if @bottle.average_rating %>
-              <span class="text-mute"><%= pluralize(@bottle.reviewer_count, "reviewer") %><% if @bottle.price_summary %>,<% end %></span>
-            <% end %>
-            <% if (prices = @bottle.price_summary) %>
-              <span class="text-mute">
-                <% if prices[:median] %>
-                  ~<%= number_to_currency(prices[:median], precision: 0) %>
-                <% else %>
-                  most paid <%= number_to_currency(prices[:low], precision: 0) %>&ndash;<%= number_to_currency(prices[:high], precision: 0) %>
-                <% end %>
-              </span>
-            <% end %>
-          </div>
         </div>
       </div>
-      <div class="flex shrink-0 flex-wrap items-center gap-3">
-        <% if !user_signed_in? %>
-          <%= link_to "Sign in to review", sign_in_path_returning, class: "btn btn-primary" %>
-        <% elsif @my_review %>
-          <%= link_to "Update your review", edit_review_path(@my_review), class: "btn btn-primary" %>
-        <% else %>
-          <%= link_to "Review this bottle", new_bottle_review_path(@bottle), class: "btn btn-primary" %>
-        <% end %>
-      </div>
+      <% if @review_count.positive? %>
+        <div class="mr-auto text-sm md:border-l md:border-hairline md:pl-6">
+          <p class="font-semibold text-mute">Community average</p>
+          <div class="rating-primary"><%= render "shared/score", value: @bottle.average_rating %><span aria-hidden="true">/ 5</span></div>
+          <%= link_to "#{pluralize(@bottle.reviewer_count, 'person')}, #{pluralize(@review_count, 'review')}", "#individual-reviews", class: "underline underline-offset-4" %>
+        </div>
+      <% end %>
+      <% if !user_signed_in? %>
+        <%= link_to "Sign in to review", sign_in_path_returning, class: "btn btn-primary" %>
+      <% elsif @my_review && @eligible_events.empty? %>
+        <%= link_to "Update your review", edit_review_path(@my_review), class: "btn btn-primary" %>
+      <% else %>
+        <%= link_to "Review this bottle", new_bottle_review_path(@bottle), class: "btn btn-primary" %>
+      <% end %>
     </div>
   </header>
-
-  <%# Two columns below the header: the room's palate stays put on the left
-      while the tastings scroll on the right. %>
-  <div class="grid items-start gap-8 lg:grid-cols-2">
-    <div class="min-w-0 space-y-6 lg:sticky lg:top-24">
-      <% facts = { "Style" => @bottle.style, "Region" => @bottle.region,
-                   "Distillery" => @bottle.distillery,
-                   "ABV" => (@bottle.abv && "#{@bottle.abv.to_f % 1 == 0 ? @bottle.abv.to_i : @bottle.abv}%") }.compact_blank %>
-      <% if facts.any? || @bottle.price_summary %>
-        <div class="card p-5">
-          <h2 class="text-xl font-semibold text-ink">The bottle</h2>
-          <dl class="mt-3 grid grid-cols-2 gap-x-6 gap-y-3">
-            <% facts.each do |label, value| %>
-              <div><dt class="text-sm font-medium text-mute"><%= label %></dt><dd class="mt-0.5 text-gray-900"><%= value %></dd></div>
-            <% end %>
-            <% if (prices = @bottle.price_summary) %>
-              <div><dt class="text-sm font-medium text-mute">What people pay</dt>
-                <dd class="mt-0.5 text-gray-900">
-                  <% if prices[:median] %>~<%= number_to_currency(prices[:median], precision: 0) %><% else %><%= number_to_currency(prices[:low], precision: 0) %>&ndash;<%= number_to_currency(prices[:high], precision: 0) %><% end %>
-                </dd></div>
-            <% end %>
-          </dl>
-          <% if user_signed_in? %>
-            <%= link_to "Suggest a correction", new_bottle_edit_path(@bottle), class: "mt-3 inline-block text-sm font-semibold text-ink hover:underline" %>
+  <div class="reading-layout">
+    <section>
+      <% if @society_verdicts.any? %>
+        <section class="card mb-7 px-5 pt-5 sm:px-7 sm:pt-6" aria-label="Society verdicts">
+          <h2 class="text-xl font-semibold sm:text-2xl">Society ratings</h2>
+          <p class="mb-4 mt-1 text-sm text-mute">Each society averages its tasters’ latest ratings from its events.</p>
+          <% by_society = @nights.group_by(&:society_id) %>
+          <% @society_verdicts.first(2).each do |society| %>
+            <%= render "society_verdict_card", bottle: @bottle, society: society, nights: by_society.fetch(society.id, []), reviews: @verdict_reviews.fetch(society.id, []) %>
           <% end %>
-          <% if (words = @bottle.top_descriptors).any? %>
-            <div class="mt-4 flex flex-wrap gap-1.5 border-t border-hairline pt-4">
-              <% words.each do |word| %>
-                <%= link_to word, reviews_path(tags: word), class: "rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-ink transition hover:bg-whiskey-100" %>
+          <% if @society_verdicts.size > 2 %>
+            <details class="border-t border-hairline">
+              <summary class="cursor-pointer py-4 text-sm font-semibold">Show <%= pluralize(@society_verdicts.size - 2, "more society", "more societies") %></summary>
+              <% @society_verdicts.drop(2).each do |society| %>
+                <%= render "society_verdict_card", bottle: @bottle, society: society, nights: by_society.fetch(society.id, []), reviews: @verdict_reviews.fetch(society.id, []) %>
               <% end %>
-            </div>
+            </details>
           <% end %>
-        </div>
-      <% end %>
-      <%= render "bottles/flavor_wave", bottle: @bottle %>
-    </div>
-
-    <div class="min-w-0">
-      <%# Decks that call for this bottle (Phase 3 deck ties). PUBLISHED only:
-          a draft deck is not public, and this is a public page. %>
-      <% decks = @bottle.presentations.published.distinct.to_a %>
-      <% if decks.any? %>
-        <div class="card mb-6 p-5">
-          <h2 class="text-xl font-semibold text-ink">Poured in <%= decks.size == 1 ? "this deck" : "these decks" %></h2>
-          <ul class="mt-3 divide-y divide-hairline">
-            <% decks.each do |deck| %>
-              <li class="py-2 first:pt-0 last:pb-0">
-                <%= link_to deck.title, presentation_path(deck), class: "font-semibold text-ink hover:underline" %>
-                <% if deck.reviewed? %>
-                  <span class="ml-1 align-middle"><%= render "shared/score", value: deck.average_review_rating %></span>
-                <% end %>
-              </li>
-            <% end %>
-          </ul>
-        </div>
+        </section>
       <% end %>
 
-      <h2 class="mb-4 font-display text-2xl font-semibold text-ink sm:text-3xl">Tastings</h2>
-
-      <% if @reviews.none? && @society_verdicts.none? %>
-        <p class="text-mute">No one has reviewed this bottle yet. Be the first pour.</p>
-      <% end %>
-
-      <div class="space-y-6">
-        <%# The rooms' verdicts lead; individual tastings follow. %>
-        <% @society_verdicts.each do |society| %>
-          <%= render "bottles/society_verdict_card", society: society, bottle: @bottle, reviews: @verdict_reviews[society.id] || [] %>
+      <section id="individual-reviews" class="scroll-mt-24">
+        <% if @review_count.zero? %>
+          <h2 class="text-2xl font-semibold">No reviews yet</h2>
+          <p class="mt-2 text-mute">Be the first to rate <%= @bottle.name %>. Anyone with a WSS account can review this bottle.</p>
+        <% else %>
+          <h2 class="text-2xl font-semibold">Individual reviews <span class="text-base font-normal text-mute"><%= @review_count %></span></h2>
+          <%= render "ratings_help" %>
+          <% if @event_count.positive? && @event_count < @review_count %>
+            <nav class="review-tabs" aria-label="Review setting">
+              <% [[nil, "All", @review_count], ["events", "At events", @event_count], ["outside", "Outside events", @review_count - @event_count]].each do |setting, label, count| %>
+                <%= link_to "#{label} #{count}", bottle_path(@bottle, setting: setting, anchor: "individual-reviews"), aria: { current: @setting == setting ? "page" : nil } %>
+              <% end %>
+            </nav>
+          <% end %>
+          <%= render partial: "bottles/tasting_card", collection: @reviews, as: :review %>
+          <%= paginate @reviews, params: { anchor: "individual-reviews" } %>
         <% end %>
-        <%= render partial: "bottles/tasting_card", collection: @reviews, as: :review %>
-      </div>
-      <div class="mt-8"><%= paginate @reviews if @reviews.respond_to?(:total_pages) %></div>
-    </div>
+      </section>
+    </section>
+
+    <aside class="space-y-6">
+      <% if @nights.any? %>
+        <section>
+          <h2>By event</h2>
+          <p class="mt-1 text-sm text-mute">How this bottle placed in each lineup.</p>
+          <%= render partial: "night_result", collection: @nights, as: :night, locals: { bottle: @bottle } %>
+        </section>
+      <% end %>
+      <% if (prices = @bottle.price_summary) %>
+        <p class="text-mute">What people pay
+          <strong><% if prices[:median] %>~<%= number_to_currency(prices[:median], precision: 0) %><% else %><%= number_to_currency(prices[:low], precision: 0) %>&ndash;<%= number_to_currency(prices[:high], precision: 0) %><% end %></strong>
+        </p>
+      <% end %>
+      <% if user_signed_in? %>
+        <%= link_to "Suggest a correction", new_bottle_edit_path(@bottle), class: "block text-sm font-semibold hover:underline" %>
+        <% unless @bottle.pinned_label_image.attached? %><%= render "contribute_photo", bottle: @bottle %><% end %>
+      <% end %>
+      <%= render "flavor_wave", bottle: @bottle %>
+      <% if (words = @bottle.top_descriptors).any? %>
+        <div class="flex flex-wrap gap-2">
+          <% words.each do |word| %><%= link_to word, reviews_path(tags: word), class: "chip" %><% end %>
+        </div>
+      <% end %>
+      <%= render "related_decks" %>
+    </aside>
   </div>
 </div>

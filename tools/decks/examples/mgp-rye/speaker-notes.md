@@ -4,32 +4,18 @@ Speaker's notes
 
 The Whiskey Share Society
 
-_READ THIS FIRST. Pour the first glass at slide 2, so people have a drink during the history. Pour the other three at their own slides. Read the back label of each bottle before the night. Brands change where they buy their whiskey, and the label will tell you._
-
 ## Part One: before the night
 
-### The short version
+Read the back of each bottle before your guests arrive. A brand can switch suppliers between batches. Pour the first glass on slide 2 and ask someone to find the state where it was distilled. There are four pours, with High West Double Rye as an optional fifth.
 
-A distillery in Lawrenceburg, Indiana made a 95% rye for Seagram's blends. It nearly closed in 2006. Its later owners sold that rye to other brands, and a lot of the American rye sold since 2011 was distilled there. Tonight we pour four of those ryes.
-
-### What the night is
-
-Pour glass 1 first and tell the distillery's history while people drink it. Then go one bottle at a time: Bulleit, George Dickel, Templeton, and the distillery's own Rossville Union.
-
-Be fair to the brands. Each of them chose the barrels, the age and the proof. Some of them filtered or blended the rye. Several now have distilleries of their own.
-
-### How many bottles
-
-Four. You can add High West Double Rye at the end to make five. More than five is too many to taste properly.
-
-### Cast the roles, then find the bottles
+### Pouring order
 
 - **Glass 1: the Lawrenceburg rye that is easiest to find.** Suggested bottle: Bulleit 95 Rye.
 - **Glass 2: the same rye with a step added by the brand.** Suggested bottle: George Dickel Rye, which is filtered through sugar-maple charcoal.
 - **Glass 3: a brand named for a town that has since built a distillery there.** Suggested bottle: Templeton Straight Rye.
 - **Glass 4: a rye sold by the distillery itself.** Suggested bottle: Rossville Union Straight Rye.
 
-### Bottle ideas by role
+### Buying the bottles
 
 Prices are rough US shelf prices, checked in November 2026. They vary by state. Buy what you can find.
 
@@ -74,39 +60,31 @@ There is one slide per glass: 10, 11, 12 and 14. If you swap a bottle, change it
 
 ## Part Two: the script
 
-_SET UP: four glasses per person, marked 1 to 4. Pour glass 1 before slide 2 if you can. Leave the bottles on the table._
+_SET UP: four glasses per person, marked 1 to 4. Have the Bulleit ready for slide 2. Leave the bottles on the table._
 
 ## [SLIDE 1] MGP Rye
 
-Good evening.
+_Put the four bottles on the table. Before you show the title slide, turn the labels toward your guests._
 
-Tonight is about one distillery, in Lawrenceburg, Indiana.
+How many distilleries do you think made these four ryes?
 
-For most of its life it made whiskey for Seagram's blends. Since 2011 it has sold its rye to other companies, and they bottle it under their own names. A lot of the rye on American shelves was distilled there.
+_Take a few guesses, then show the slide._
 
-We have four of those ryes tonight.
+Look at the names on the front. You’ve got brands from Kentucky, Tennessee and Iowa. We’re going to turn those bottles around in a few minutes and see how many roads lead back to Lawrenceburg, Indiana.
 
 ## [SLIDE 2] Glass 1: Bulleit 95 Rye
 
-_Pour glass 1, the Bulleit 95 Rye. Keep talking while you pour._
+_Pour Bulleit 95 Rye._
 
-This is Bulleit 95 Rye. Drink it whenever you like.
+Bulleit 95 is 90 proof. The 95 is how much of the grain was rye. The other five percent is malted barley. A lot of American ryes are just over half rye.
 
-The 95 is the recipe. It's 95% rye and 5% malted barley. Many American ryes are only a little over half rye, and much of the rest is corn. So the spice and the grassy, herbal notes in this glass come mostly from the rye.
-
-Keep a little in the glass. George Dickel Rye and Templeton Rye, glasses 2 and 3, are made to the same recipe, and it helps to taste them together.
+Save a little. You’ll want this glass when we get to the Dickel.
 
 ## [SLIDE 3] 1847: the Rossville distillery
 
-In 1847 George Ross and two partners built a distillery at Rossville, a settlement next to Lawrenceburg, Indiana. Ross had started the town's first brewery two years before.
+The name on our last bottle, Rossville Union, goes back to a little settlement beside Lawrenceburg. George Ross and two partners built a distillery there in 1847.
 
-A county history printed in 1885 lists the owners after Ross. It says two of them ran it during the Civil War, "when the tax was put on and made them rich."
-
-In 1877 a man named N. J. Walsh bought it and rebuilt it in brick. It could mash 2,100 bushels of grain a day. In October 1897 it burned. A newspaper report of the fire called it the largest distillery in the state and put its value at $200,000.
-
-Today's owner says the Rossville distillery made rye. The 1885 history doesn't say what it made.
-
-The distillery started using the Rossville name again in 2018, for its Rossville Union rye.
+Thirty years later a new owner rebuilt it in brick. It could get through 2,100 bushels of grain a day. When it burned in 1897, the newspaper covering the fire called it the largest distillery in Indiana.
 
 ## [SLIDE 4] 1885: a whiskey town
 
@@ -130,25 +108,19 @@ _The distillery's owner sells a bourbon called Remus today. If someone has a bot
 
 ## [SLIDE 6] 1933: Seagram
 
-In August 1933 Prohibition was about to end. The industrial alcohol company at Rossville changed its name to Rossville Union Distilleries and went back to making whiskey.
+Prohibition ended on December 5, 1933. The next day, the Indianapolis Times reported that Seagram had bought the plant for $2.4 million plus shares.
 
-Prohibition ended on the 5th of December 1933. On the 6th, the Indianapolis Times reported that Seagram, the Canadian company, had bought the plant. The price was $2.4 million plus Seagram shares. The paper called it one of the largest distilleries in North America. It said this was how Seagram got into the United States.
+_Point to the building in the photograph._
 
-The photograph is the Seagram's building on Ridge Avenue in Lawrenceburg.
-
-Seagram owned the plant for nearly seventy years. Much of the whiskey it made there went into blends.
+The Canadian company kept this place for nearly seventy years. Much of the whiskey it made here went into blends.
 
 ## [SLIDE 7] A rye made for blending
 
-Seagram's business was blended whiskey. 7 Crown and 5 Crown were two of its blends. A blend gets much of its flavor from a small amount of strong-tasting whiskey.
+Try another sip of the Bulleit. Imagine how little of that rye you’d need to taste it in a blend.
 
-Larry Ebersold started at the plant in 1972 and was its master distiller for more than twenty years. In the early 1990s he was asked for a rye strong enough to taste through a blend.
+That was Larry Ebersold’s assignment at Seagram in the early 1990s. He started with a whiskey made entirely from malted rye. He remembers it as one of the best whiskeys he ever made. It also cost too much.
 
-Ebersold says he first tried a whiskey made entirely from malted rye. He says it was among the best whiskey he ever made, and that it cost too much. He settled on 95% rye and 5% malted barley.
-
-One account says Seagram tried to make the same rye at its plant in Manitoba and couldn't.
-
-The rye in your glass was made to go into blends. For years it wasn't sold on its own.
+The recipe he settled on was the one in your hand. For years it went into blends like 7 Crown.
 
 ## [SLIDE 8] Three owners in ten years
 
@@ -164,53 +136,35 @@ In December 2011 MGP Ingredients, a Kansas company, bought the distillery for ab
 
 ## [SLIDE 9] The brands that bottled it
 
-Rye was becoming popular again, and new brands wanted to sell it. Rye needs years in a barrel, so a new brand couldn't make its own in time. The Lawrenceburg plant had aged rye and was willing to sell it.
-
-Templeton, in Iowa, was the first to bottle it. Bulleit Rye came out in 2011. George Dickel, the Tennessee distillery, put out a rye. So did Redemption, Smooth Ambler in West Virginia, High West in Utah, and others. The slide doesn't show all of them.
-
-Each brand started with the same rye and chose its own age and proof. Some filtered it or blended it. Bulleit, George Dickel and Templeton are three of those brands.
+Bulleit, Dickel and Templeton could sell aged rye right away. Lawrenceburg already had it in barrels. Each buyer could choose when to bottle it, how strong to make it and what to do with it after aging.
 
 ## [SLIDE 10] Glass 1 again: Bulleit 95 Rye
 
-Go back to glass 1, the Bulleit.
+_Return to the first glass._
 
-Bulleit Rye came out in 2011. It is 95% rye and 5% malted barley from the Indiana plant. It is bottled at 90 proof and the label gives no age.
+Bulleit makes bourbon in Kentucky. Turn the rye bottle around and find the distilling state. What does it say?
 
-Bulleit has two distilleries of its own in Kentucky, and they make its bourbon. All of its rye has come from Indiana, and the company says that won't change.
-
-_Ask: "What in this glass would you call 'rye'?"_
+_Before you show the next slide, you can offer the Dickel and Templeton blind. Ask which one went through charcoal. Keep track of the order._
 
 ## [SLIDE 11] Glass 2: George Dickel Rye
 
-_Pour glass 2._
+_Pour Dickel Rye if you haven’t already. If you poured blind, reveal which glass holds the Dickel._
 
-George Dickel is a Tennessee distillery. Its rye is the same 95% recipe as glass 1, and it is distilled in Lawrenceburg.
+The Bulleit and the Dickel are both 90 proof. They start with the same 95 percent rye recipe. Taste them together. Which one feels softer?
 
-The difference is charcoal. Dickel filters its Tennessee whisky through sugar-maple charcoal before it goes into the barrel. The rye is filtered the same way after it comes out of the barrel. In 2012 Dickel's master distiller said the aged rye was trucked to a bottling plant in Plainfield, Illinois. There it was chilled to 40 degrees and filtered through charcoal sent up from the Dickel distillery.
-
-That's what the company said in 2012. It may have changed since.
-
-It is usually the cheapest of tonight's four, at under $30.
-
-_If you played the optional game, give the answer now. Then ask: "Taste glasses 1 and 2 together. Can you taste the charcoal filtering?"_
+Dickel filters its Tennessee whisky through maple charcoal before aging. With the rye, the charcoal comes afterwards. In 2012 their master distiller described trucking the aged whiskey to Illinois, chilling it and filtering it through charcoal sent up from Tennessee.
 
 ## [SLIDE 12] Glass 3: Templeton
 
-_Pour glass 3._
+_Pour Templeton Straight Rye, or identify the glass if you poured it blind. The photograph shows the six-year bottling._
 
-Templeton is a town in Iowa. The brand came out in the mid-2000s. It says the town made bootleg rye during Prohibition, and it sold the whiskey on that story.
+Templeton is a town in Iowa. The brand took its name from the town and told a story about bootleg rye during Prohibition. The early bottles didn’t say much about Indiana, where the whiskey was actually made.
 
-The whiskey was distilled and aged in Indiana and bottled in Iowa. The label said little about Indiana. A Chicago man sued in 2014, and two more lawsuits followed. They were settled in July 2015. Buyers could claim $3 a bottle, or $6 with a receipt, for up to six bottles. The company agreed to put "Distilled in Indiana" on the back label and to take "Small Batch" and "Prohibition Era Recipe" off the front.
+After a string of lawsuits, Templeton agreed in 2015 to put “Distilled in Indiana” on the back label. Three years later they opened a distillery of their own in Iowa.
 
-In 2018 Templeton opened its own distillery in the town. It cost $35 million. That whiskey needed time to age.
+The Straight Rye launched in 2024 came from purchased stocks. Templeton also released an Iowa-made single barrel in 2025. Let’s check what we’ve got here.
 
-The Straight Rye in your glass came out in November 2024. It is at least four years old and 90 proof, and it uses the 95% recipe. The company says it is selected from whiskey it bought. The company didn't say where it was distilled. The back label should name the state.
-
-In October 2025 Templeton released its first rye distilled, aged and bottled in Iowa. It was a limited single barrel.
-
-_The photograph on the slide is the Templeton 6 Year, not the Straight Rye. Say so if anyone asks._
-
-_Ask: "Of the three so far, which would you buy again?"_
+_Read the state from your bottle. If it differs from the slide, explain which release you have._
 
 ## [SLIDE 13] Reading the back label
 
@@ -224,17 +178,11 @@ _Give people a minute to find the line on tonight's bottles._
 
 ## [SLIDE 14] Glass 4: Rossville Union
 
-_Pour glass 4._
+_Pour Rossville Union._
 
-In May 2018 MGP released its first rye under its own label and called it Rossville Union. Rossville was the 1847 distillery. Rossville Union was the name the company took in 1933.
+Until now we’ve been tasting other people’s ideas of what to do with Lawrenceburg rye. This is what the distillery chose to put its own name on in 2018.
 
-This is a blend of two of the distillery's ryes. One is the 95% rye from the first three glasses. The other is a 51% rye. It is at least four years old, 94 proof, and about $40.
-
-The plant has had two more names since. In 2021 it became Ross & Squibb Distillery, after the two families we heard about earlier. In September this year it was renamed MGP Distillery.
-
-This is the only bottle tonight that is sold by the distillery that made it.
-
-_Ask: "What does the 51% rye change?"_
+They blended the 95 percent recipe with a second rye that’s only 51 percent rye. Go back to the Bulleit, then try this one. What do you notice?
 
 ## [SLIDE 15] Where the brands are now
 
@@ -246,6 +194,4 @@ The owner has changed its name too. On the 2nd of November 2026, MGP Ingredients
 
 ## [SLIDE 16] Sláinte
 
-Raise a glass to George Ross and his partners, to Larry Ebersold, and to the people making rye in Lawrenceburg now. Sláinte.
-
-_Pour another round of whichever glass the room liked best._
+To the people making rye in Lawrenceburg. Sláinte.

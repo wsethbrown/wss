@@ -13,7 +13,6 @@
 
     <%= render "shared/page_header",
           title: "Your whiskey societies",
-          lede: "Manage your communities and discover new ones",
           clear_nav: true,
           actions: (can_create_society ? link_to("Create a society", new_society_path, class: "btn btn-primary") : nil) %>
 
@@ -22,7 +21,7 @@
       <h2 id="your-societies-heading" data-appear-target="item" class="mb-5 font-display text-2xl font-semibold text-ink sm:text-3xl">Your societies</h2>
 
       <% if @user_societies.any? %>
-        <div class="card overflow-hidden">
+        <div class="border-y border-hairline">
           <ul class="divide-y divide-hairline">
             <% @user_societies.each do |society| %>
               <li data-appear-target="item">
@@ -33,13 +32,11 @@
           </ul>
         </div>
       <% else %>
-        <div class="card flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between" data-appear-target="item">
+        <div class="flex flex-col gap-4 border-y border-hairline py-5 sm:flex-row sm:items-center sm:justify-between" data-appear-target="item">
           <div>
-            <h3 class="text-xl font-semibold text-ink">Start your whiskey journey</h3>
-            <% if can_create_society %>
-              <p class="mt-1 text-mute">You haven't joined any societies yet, discover one below, or start your own.</p>
-            <% else %>
-              <p class="mt-1 text-mute">You haven't joined any societies yet, discover one below. Starting your own society is a membership benefit.</p>
+            <h3 class="text-xl font-semibold text-ink">You haven't joined any societies yet</h3>
+            <% unless can_create_society %>
+              <p class="mt-1 text-mute">Joining a group is free. To start your own, choose a membership.</p>
             <% end %>
           </div>
           <% unless can_create_society %>
@@ -51,7 +48,7 @@
 
     <%# Discover %>
     <section aria-labelledby="discover-heading">
-      <h2 id="discover-heading" data-appear-target="item" class="mb-5 font-display text-2xl font-semibold text-ink sm:text-3xl">Discover societies</h2>
+      <h2 id="discover-heading" data-appear-target="item" class="mb-5 font-display text-2xl font-semibold text-ink sm:text-3xl">Find a society</h2>
 
       <%# Search: name + location text. The old ZIP-radius search was decorative,
           no coordinates or geocoding existed; it even requested browser
@@ -81,7 +78,7 @@
       <% end %>
 
       <% if @societies.any? %>
-        <div class="card overflow-hidden">
+        <div class="border-y border-hairline">
           <ul class="divide-y divide-hairline">
             <% @societies.each do |society| %>
               <li data-appear-target="item">
@@ -92,13 +89,13 @@
           </ul>
         </div>
       <% else %>
-        <div class="card p-6" data-appear-target="item">
+        <div class="border-t border-hairline py-5" data-appear-target="item">
           <h3 class="text-xl font-semibold text-ink">No societies found</h3>
           <% if params[:search].present? || params[:location].present? %>
-            <p class="mt-1 text-mute">Try adjusting your search criteria to find more societies.</p>
+            <p class="mt-1 text-mute">Try another name or location.</p>
             <%= link_to with_arrow("Show all societies"), societies_path, class: "mt-4 inline-block font-semibold text-ink hover:underline" %>
           <% else %>
-            <p class="mt-1 text-mute">There are no societies to discover right now.</p>
+            <p class="mt-1 text-mute">If a friend started a private society, ask them for an invitation.</p>
           <% end %>
         </div>
       <% end %>
@@ -107,7 +104,7 @@
   <% else %>
     <%= render "shared/page_header",
           title: "Find <em>your society</em>".html_safe,
-          lede: "From public meetups to private tastings, discover your perfect whiskey society.",
+          lede: "Join a public group or use an invitation to join a private one.",
           clear_nav: true %>
 
     <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-start">
@@ -117,19 +114,19 @@
         <%= render "shared/duotone", src: "photos/saloon-1897.jpg",
               alt: "Men gathered at the bar of a saloon in Black Hawk, Colorado, in 1897",
               css: "mb-7 aspect-[4/3]" %>
-        <h2 id="what-heading" class="font-display text-2xl font-semibold text-cream sm:text-3xl">Gather <em>your society</em></h2>
+        <h2 id="what-heading" class="font-display text-2xl font-semibold text-cream sm:text-3xl">Hosting a tasting</h2>
         <p class="mt-4 text-[17px] leading-relaxed text-cream/80">
-          Start a private society for your friends or join a public one near you. Schedule the night, share the link, and RSVPs take care of themselves.
+          Invite friends, choose a date and see who can make it. Afterward, compare your notes on each bottle.
         </p>
         <p class="mt-4 text-sm text-cream/70">Joining a society is free. Running one takes a membership.</p>
-        <%= link_to "Join the community", new_user_registration_path,
+        <%= link_to "Create an account", new_user_registration_path,
               class: "mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-cream px-5 py-3 text-sm font-semibold text-ink transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-char" %>
       </section>
 
       <section class="md:col-span-7" aria-labelledby="public-heading">
         <h2 id="public-heading" class="sr-only">Featured public societies</h2>
         <% if @societies.any? %>
-          <div class="card overflow-hidden">
+          <div class="border-y border-hairline">
             <ul class="divide-y divide-hairline">
               <% @societies.limit(6).each do |society| %>
                 <li data-appear-target="item">
@@ -141,9 +138,9 @@
           <%= link_to with_arrow("Join to see all societies"), new_user_registration_path,
                 class: "mt-5 inline-block font-semibold text-ink hover:underline" %>
         <% else %>
-          <div class="card p-6" data-appear-target="item">
+          <div class="border-t border-hairline py-5" data-appear-target="item">
             <h3 class="text-xl font-semibold text-ink">No public societies yet</h3>
-            <p class="mt-1 text-mute">Be the first to create a public whiskey society!</p>
+            <p class="mt-1 text-mute">You can still join a private society by invitation.</p>
           </div>
         <% end %>
       </section>

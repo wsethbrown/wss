@@ -68,11 +68,11 @@ def strip(s, y, h, t, size=19):
 
 
 def pour_slide(n, pour, name, note, maker, style, abv, two_line_name=False, widths=(2.75, 3.15, 1.1),
-               val_size=18, photo=None, credit=None):
-    """One pour: the bottle's photograph (or the placeholder card when there is none),
+               val_size=18, photo=None, credit=None, question=None):
+    """One pour: a bottle photograph or tasting question,
     the pour line, the name, the old slide's note, and Maker / Style / ABV."""
     s = new_slide()
-    bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit)
+    bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit, question=question)
     x, w = 4.85, 7.63
     kicker(s, pour, x=x)
     name_h = 1.55 if two_line_name else 0.85
@@ -245,7 +245,7 @@ heading(s, 0.75, ['The US goes dry. Canadian', 'distilleries keep making', 'whis
         size=34, w=6.7, h=1.8)
 rows_card(s, X, 2.85, 6.7, [
     ('1920', 'National Prohibition begins in the\u00a0US.'),
-    ('1930', 'Canada amends its Export Act and stops clearing liquor shipments to the\u00a0US.'),
+    ('1930', 'Canada stops clearing liquor exports to countries that ban them.'),
     ('1933', 'Repeal.'),
 ], label_w=1.05, row_h=[0.85, 1.25, 0.85], mark=2, label_size=26, size=18)
 photo_right(s, 'detroit-police-prohibition.jpg', 1056, 1254,
@@ -323,7 +323,10 @@ pour_slide(16, 'Pour 4 of 4', ['Forty Creek', 'Copper Pot Reserve'],
            ['Made on the Niagara Peninsula at a distillery a winemaker took over in 1992.',
             'The grains are distilled and aged apart, then blended.'],
            ['Forty Creek Distillery,', 'Grimsby, Ontario (Campari)'], 'Canadian whisky', '43%',
-           two_line_name=True, widths=(3.35, 2.6, 0.85))
+           two_line_name=True, widths=(3.35, 2.6, 0.85),
+           photo='forty-creek-barrels.jpg',
+           credit='Barrels at Forty Creek. Gogerr, CC BY-SA 4.0.',
+           question='Forty Creek blends after aging. Canadian Club blends before.')
 
 # ---------------------------------------------------------------- 17 reading the label
 s = new_slide()

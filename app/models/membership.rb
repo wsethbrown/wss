@@ -16,11 +16,10 @@
 module Membership
   # What paid membership unlocks beyond a free account.
   BENEFITS = [
-    "One deck credit every month, unlock any narrative tasting deck",
+    "One deck credit every month. Choose any deck.",
     "Selected decks are included with your membership.",
-    "Create and run your own society, host tasting nights, manage members and events",
-    "Decks you open with a credit stay open while you're a member. If you cancel, they lock until " \
-    "you rejoin or buy them, and your unused credits are kept for when you come back."
+    "Create and run your own society. Invite friends and schedule tastings.",
+    "A credit buys a deck you keep. You can spend your remaining credits after you cancel."
   ].freeze
 
   # What any free account can already do (no membership required).
@@ -28,6 +27,6 @@ module Membership
     "Join any public society",
     "Write reviews, rate and favorite bottles",
     "Follow the tasters and societies whose picks you trust",
-    "Buy any deck outright to own it forever"
+    "Buy a deck to keep"
   ].freeze
 end

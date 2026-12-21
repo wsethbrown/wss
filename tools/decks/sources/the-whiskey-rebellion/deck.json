@@ -1,11 +1,12 @@
 {
   "slug": "The-Whiskey-Rebellion",
+  "tasting_guide": "the-whiskey-rebellion",
   "title": "The Whiskey Rebellion",
   "subtitle": "Western Pennsylvania, 1791–1794",
   "category": "American History",
   "difficulty": "Beginner",
   "duration": "45 min",
-  "description": "The 1791 federal tax on whiskey, the uprising against it in western Pennsylvania, and how it ended without a battle. Four pours.",
+  "description": "Why did Washington send an army to collect a whiskey tax? Taste three ryes and a bourbon, including a Pittsburgh rye named for a rebel.",
   "pours": [
     {
       "name": "Old Overholt Straight Rye",
@@ -22,11 +23,11 @@
       "notes": "A Maryland rye name. Maryland was one of the four states that sent militia west in 1794. It is 110 proof, so try it with water."
     },
     {
-      "name": "Michter’s US*1 Straight Rye",
-      "origin": "Michter’s, Kentucky",
-      "style": "Single barrel straight rye",
-      "strength": "84.8 proof",
-      "notes": "The name comes from an old distillery in Lebanon County, Pennsylvania. The company now distills in Louisville."
+      "name": "Wigle Pennsylvania Straight Rye",
+      "origin": "Wigle Whiskey, Pittsburgh",
+      "style": "Pennsylvania straight rye",
+      "strength": "84 proof",
+      "notes": "The Pittsburgh distillery takes its name from Philip Wigle, one of the men Washington pardoned."
     },
     {
       "name": "Elijah Craig Small Batch",
@@ -36,5 +37,20 @@
       "notes": "Named for a Baptist preacher in Kentucky. People later said he made the first bourbon. There is no proof of that."
     }
   ],
-  "tags": "american history, rye, bourbon"
+  "tags": "american history, rye, bourbon",
+  "price": "16.99",
+  "takeaways": [
+    {
+      "title": "Price a trip east",
+      "text": "Why would a farmer turn grain into whiskey before crossing the mountains?"
+    },
+    {
+      "title": "Find the rebel on the label",
+      "text": "Follow Philip Wigle from a treason conviction to a presidential pardon, then taste the rye that bears his name."
+    },
+    {
+      "title": "Check the bourbon story",
+      "text": "Finish with Elijah Craig and weigh the story that fleeing rebels brought bourbon to Kentucky."
+    }
+  ]
 }

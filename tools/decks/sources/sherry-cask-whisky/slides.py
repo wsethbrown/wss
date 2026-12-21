@@ -80,11 +80,11 @@ def table_card(s, y, heads, rows, mark_col, label_w=3.0, row_hs=None, size=19):
         yy += rh
 
 
-def pour_slide(n, pour, name, note, maker, style, abv, two_line_name=False, note_size=21, photo=None, credit=None):
-    """One pour: the bottle's photograph (or the placeholder card when there is none), the pour
+def pour_slide(n, pour, name, note, maker, style, abv, two_line_name=False, note_size=21, photo=None, credit=None, question=None):
+    """One pour: a bottle photograph or tasting question, the pour
     line, the name, the old slide's note, and Maker / Style / ABV."""
     s = new_slide()
-    bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit)
+    bottle_panel(s, photo, X, 0.8, 3.4, 5.3, credit, question=question)
     x, w = 4.85, 7.63
     kicker(s, pour, x=x)
     name_h = 1.55 if two_line_name else 0.85
@@ -290,7 +290,9 @@ footer(s, 13)
 # ---------------------------------------------------------------- 14 pour 3
 pour_slide(14, 'Pour 3 of 4', ['Macallan 12', 'Sherry Oak'],
            ['Aged in sherry-seasoned oak casks', 'from Jerez, mostly European oak.'],
-           'Macallan, Speyside', 'Single malt, 12 years', '43%', two_line_name=True, note_size=20)
+           'Macallan, Speyside', 'Single malt, 12 years', '43%', two_line_name=True, note_size=20,
+           photo='macallan-sherry-12.jpg',
+           credit='Macallan 12, earlier sherry oak label. Jean-Francois Pilon, CC BY-SA 2.0.')
 
 # ---------------------------------------------------------------- 15 oloroso and PX
 s = new_slide()
@@ -318,13 +320,16 @@ footer(s, 16)
 # ---------------------------------------------------------------- 17 pour 4
 pour_slide(17, 'Pour 4 of 4', 'GlenDronach 12',
            ['Aged in Pedro Ximénez and oloroso casks.'],
-           'GlenDronach, Forgue', 'Single malt, 12 years', '43%')
+           'GlenDronach, Forgue', 'Single malt, 12 years', '43%',
+           photo='glendronach-12.jpg',
+           credit='GlenDronach Original 12. Whisky Notes JP, CC BY 2.0.',
+           question='Which tastes sweeter to you, Macallan or GlenDronach?')
 
 # ---------------------------------------------------------------- 18 reading the label
 s = new_slide()
 heading(s, 0.85, 'Reading the cask on a Scotch label', size=40, w=CW, h=0.9)
 rows_card(s, X, 1.9, CW, [
-    ('Ex-bourbon', 'Barrels that held American whiskey.'),
+    ('Ex-bourbon', 'Barrels that previously held bourbon.'),
     ('Sherry cask, sherry oak', 'Almost always a seasoned cask. European or American oak.'),
     ('Matured in / finished in', 'All or most of its life, or only the last part.'),
     ('Oloroso, PX', 'The sherry that seasoned the cask.'),
