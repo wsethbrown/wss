@@ -74,6 +74,7 @@ class ClubNightTest < ActionDispatch::IntegrationTest
     assert_match "Waiting for the first pour", response.body
     assert_no_match @pour.bottle.name, response.body
     sign_in @owner
+    travel_to @night.start_time - 10.minutes
     patch path, params: { command: "start" }
     assert_equal @pour.id, @night.reload.current_pour_id
     sign_in @guest
@@ -137,5 +138,77 @@ class ClubNightTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_event_review_path(@night, bottle_id: bottles(:ardbeg_10))
     follow_redirect!
     assert_match "1 of 2 reviewed", response.body
+  end
+
+  test "a tasting cannot be started before the hour leading up to the night" do
+    get event_path(@night)
+    assert_select "#tasting-entry button", text: "Start tasting", count: 0
+    assert_select "#tasting-entry", text: /You can start the tasting from/
+    patch tasting_event_path(@night), params: { command: "start" }
+    assert_not @night.reload.live?
+    assert_match(/can start/, flash[:alert])
+    travel_to @night.start_time - 59.minutes
+    get event_path(@night)
+    assert_select "#tasting-entry button", text: "Start tasting"
+    patch tasting_event_path(@night), params: { command: "start" }
+    assert @night.reload.live?
+  end
+
+  test "a guest review saved before the host starts does not block tasting mode" do
+    @night.update!(pours_hidden_until_complete: false)
+    @night.event_rsvps.find_or_create_by!(user: @guest) { |r| r.status = "yes" }.update!(status: "yes")
+    travel_to @night.start_time + 10.minutes
+    sign_in @guest
+    post event_reviews_path(@night), params: { bottle_id: @pour.bottle.to_param, review: { rating: "3", notes: "Early" } }
+    early = @night.reviews.find_by!(user: @guest)
+    sign_in @owner
+    get event_path(@night)
+    assert_select "#tasting-entry button", text: "Start tasting"
+    patch tasting_event_path(@night), params: { command: "start" }
+    assert @night.reload.live?
+    sign_in @guest
+    post score_event_path(@night), params: { pour_id: @pour.id, rating: 4.5, notes: "" }
+    sign_in @owner
+    assert_no_difference "Review.count" do
+      patch tasting_event_path(@night), params: { command: "finish", pour_id: @pour.id }
+    end
+    assert_not @night.reload.live?
+    assert @night.tasting_finished_at?
+    assert_equal 4.5, early.reload.rating
+    assert_equal "Early", early.notes
+    assert_empty @pour.tasting_scores.reload
+  end
+
+  test "the host can mark a member going at the door, during and after the night" do
+    late = users(:jane)
+    @club.society_memberships.find_or_create_by!(user: late) { |m| m.role = "member"; m.status = "active" }
+    get event_path(@night)
+    assert_select "#door-guests", count: 0
+    post door_guests_event_path(@night), params: { user_id: late.id }
+    assert_not @night.event_rsvps.yes.exists?(user: late)
+    travel_to @night.start_time - 10.minutes
+    patch tasting_event_path(@night), params: { command: "start" }
+    get event_path(@night)
+    assert_select "#door-guests option", text: late.full_name
+    post door_guests_event_path(@night), params: { user_id: late.id }
+    assert_redirected_to event_path(@night)
+    assert @night.event_rsvps.yes.exists?(user: late)
+    sign_in late
+    get tasting_event_path(@night)
+    assert_response :success
+    post score_event_path(@night), params: { pour_id: @pour.id, rating: 4, notes: "Late" }
+    assert_equal 1, @pour.tasting_scores.where(user: late).count
+  end
+
+  test "only the host and event managers can add a guest at the door, and only society members" do
+    travel_to @night.start_time + 10.minutes
+    outsider = users(:jane)
+    @club.society_memberships.where(user: outsider).destroy_all
+    post door_guests_event_path(@night), params: { user_id: outsider.id }
+    assert_not @night.event_rsvps.exists?(user: outsider)
+    @club.society_memberships.find_or_create_by!(user: outsider) { |m| m.role = "member"; m.status = "active" }
+    sign_in @guest
+    post door_guests_event_path(@night), params: { user_id: outsider.id }
+    assert_not @night.event_rsvps.exists?(user: outsider)
   end
 end

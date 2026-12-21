@@ -126,6 +126,8 @@ Rails.application.routes.draw do
       get :tasting, controller: "tastings", action: :show
       patch :tasting, controller: "tastings", action: :update
       post :score, controller: "tastings", action: :score
+      # The host marks a member going after answers have closed.
+      post :door_guests, controller: "events/door_guests", action: :create
     end
     resources :event_rsvps, only: [ :create, :update, :destroy ]
     # The pour list (organizer/society admins manage it; everyone reads it).

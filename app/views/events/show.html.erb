@@ -234,6 +234,21 @@
         </section>
       <% end %>
 
+      <%# Guests at the door: once answers have closed, the people who run the
+          night can mark a member going so they can score and review. %>
+      <% if @event.door_open? && policy(@event).add_guest? && (door_candidates = @event.door_candidates.to_a).any? %>
+        <section id="door-guests" class="border-t border-hairline pt-5">
+          <h2 class="text-xl font-semibold text-ink">Add a guest at the door</h2>
+          <p class="mt-1 text-sm text-mute">For a member who came without answering Yes. They can then score and review the pours.</p>
+          <%= form_with url: door_guests_event_path(@event), class: "mt-3 space-y-3" do %>
+            <%= label_tag :door_guest_user_id, "Member", class: "block text-sm font-medium text-ink" %>
+            <%= select_tag :user_id, options_for_select(door_candidates.map { |member| [ member.full_name, member.id ] }),
+                  id: "door_guest_user_id", class: "w-full rounded-2xl border border-hairline bg-white px-4 py-3 text-base" %>
+            <button type="submit" class="btn-secondary w-full cursor-pointer">Mark going</button>
+          <% end %>
+        </section>
+      <% end %>
+
       <%# RSVP replies: the host and event managers only. %>
       <% if policy(@event).view_rsvps? && @event.event_rsvps.any? %>
         <section class="border-t border-hairline pt-5">
