@@ -267,8 +267,35 @@ class Event < ApplicationRecord
 
   def live? = current_pour_id.present?
 
+  # A guest's review saved before the host starts no longer rules tasting
+  # mode out (issue #88): TastingSession#finish! folds live scores into it.
   def awaiting_tasting?
-    !live? && !tasting_finished_at? && end_time.future? && event_bottles.exists? && !reviews.exists?
+    !live? && !tasting_finished_at? && end_time.future? && event_bottles.exists?
+  end
+
+  # Starting closes RSVPs and the pour list and can only be ended by finishing
+  # the night, so it opens in the hour before the start, not days ahead.
+  TASTING_OPENS_BEFORE = 1.hour
+
+  def tasting_opens_at = start_time - TASTING_OPENS_BEFORE
+
+  def tasting_start_open? = tasting_opens_at <= Time.current
+
+  # Guests at the door: once answers have closed (the night has started), the
+  # host or a manager can mark a member going so they can score and review.
+  def door_open? = rsvp_closed?
+
+  def door_candidates
+    going = event_rsvps.yes.select(:user_id)
+    society.members.where(society_memberships: { status: "active" }).where.not(id: going).order(:first_name, :last_name)
+  end
+
+  def add_at_door!(user)
+    rsvp = event_rsvps.find_or_initialize_by(user: user)
+    rsvp.status = "yes"
+    rsvp.at_the_door = true
+    rsvp.save!
+    rsvp
   end
 
   def scoring_open?

@@ -71,6 +71,11 @@ class EventPolicy < ApplicationPolicy
     record.host_id == user.id || update?
   end
 
+  # Marking a member going at the door: the people who run the night.
+  def add_guest?
+    manage_pours?
+  end
+
   # The night's deck: same circle as the pours (managers + host).
   def manage_deck?
     manage_pours?

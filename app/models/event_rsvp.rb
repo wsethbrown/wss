@@ -8,8 +8,12 @@ class EventRsvp < ApplicationRecord
   # Validations
   validates :user_id, uniqueness: { scope: :event_id, message: "has already RSVPed to this event" }
   validates :status, presence: true, inclusion: { in: statuses.keys }
-  validate :event_not_past
-  validate :rsvp_window_open
+  # Set by Event#add_at_door!: the host marks a member going after answers
+  # have closed, so neither window check applies.
+  attr_accessor :at_the_door
+
+  validate :event_not_past, unless: :at_the_door
+  validate :rsvp_window_open, unless: :at_the_door
 
   # Note: Rails generates scopes automatically for enums
   # .yes, .maybe, .no are available

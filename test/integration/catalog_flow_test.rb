@@ -77,6 +77,7 @@ class CatalogFlowTest < ActionDispatch::IntegrationTest
     keep = Bottle.create!(name: "Replacement")
     draft = EventDraft.create!(society: @event.society, user: @admin, plan: { lineup: [ old.id, keep.id, bottles(:ardbeg_10).id ] })
     session = TastingSession.new(@event, @admin)
+    travel_to @event.tasting_opens_at
     session.change!("start", nil)
     merger = Bottles::Merge.new(keep: keep, merge: old, admin: @admin)
     assert_not merger.call.success?

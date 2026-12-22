@@ -11,8 +11,9 @@ class TastingSession
   def change!(command, expected_id)
     @event.with_lock do
       if command == "start"
-        raise Conflict, "This tasting has already started." if @event.live? || @event.tasting_finished_at? || @event.reviews.exists?
+        raise Conflict, "This tasting has already started." if @event.live? || @event.tasting_finished_at?
         raise Conflict, "This event has ended." if @event.end_time.past?
+        raise Conflict, "You can start the tasting from an hour before the event." unless @event.tasting_start_open?
         first = @event.event_bottles.ordered.first
         raise Conflict, "Add a pour first." unless first
         @event.update!(current_pour_id: first.id)
@@ -59,8 +60,15 @@ class TastingSession
     @event.update!(current_pour_id: nil, pours_hidden_until_complete: false, tasting_finished_at: Time.current)
     @event.event_bottles.includes(:tasting_scores).each do |pour|
       pour.tasting_scores.each do |score|
-        @event.reviews.create!(user_id: score.user_id, bottle_id: pour.bottle_id,
-                               rating: score.rating, notes: score.notes)
+        # A guest may have reviewed this pour before the host started: the
+        # live score replaces that rating and keeps their words unless they
+        # wrote new ones.
+        review = @event.reviews.find_or_initialize_by(user_id: score.user_id, bottle_id: pour.bottle_id)
+        merged = review.persisted?
+        review.rating = score.rating
+        review.notes = score.notes if score.notes.present? || !merged
+        review.save!
+        Rails.logger.info "Tasting #{@event.id}: live score by user #{score.user_id} updated review #{review.id}" if merged
         score.destroy!
       end
     end
